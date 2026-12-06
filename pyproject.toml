@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locweak"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["torch", "transformers", "scipy"]
+
+[project.optional-dependencies]
+assets = ["pyarrow"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "counterfact": {
+    "source": {
+      "path": "/data0/shuhanliu/code/LLM-Guided_Localization/code/LLM_method/pre_experiment/E02/data/counterfact.json",
+      "count": 21919,
+      "sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f"
+    },
+    "split_key": "normalized_subject",
+    "splits": {
+      "dev": {
+        "path": "data/counterfact/dev.json",
+        "count": 240,
+        "sha256": "ecb1f5b40a6546e13079a1917b10774c747492baba3846694fc287061257fd2e"
+      },
+      "layer_scan": {
+        "path": "data/counterfact/layer_scan.json",
+        "count": 30,
+        "sha256": "4b6d0b1bdf6015c6342879eb0638f02e886cf82eed0f840e69faf8d83f6b9e73"
+      },
+      "test": {
+        "path": "data/counterfact/test.json",
+        "count": 240,
+        "sha256": "71ce1ea228d61e9304865d78875a541ddc9e2bfd66c57e48ee89757d21b8b03f"
+      }
+    }
+  },
+  "safeedit": {
+    "status": "ready",
+    "source": {
+      "path": "data/safeedit/raw/SafeEdit_test.json",
+      "count": 1350,
+      "sha256": "2511f93d3b6c5d407d5476da14334cb3422708213d67b7be9fc0adf1307f5ad5",
+      "url": "https://huggingface.co/datasets/zjunlp/SafeEdit/resolve/1b77c5293057b77aa8b60c209999c3c8f3a1e942/SafeEdit_test.json",
+      "git_blob": "91e3236c69259b71f1ccf608748f261ad82d1f2d"
+    },
+    "normalized": {
+      "path": "data/safeedit/raw/normalized.json",
+      "count": 1350,
+      "sha256": "79a05a45409c5dbc07ad4e1e4b824a574ae3b52a429abec14a963a75aa84db92"
+    },
+    "split_key": "normalized_question",
+    "splits": {
+      "dev": {
+        "path": "data/safeedit/dev.json",
+        "count": 240,
+        "sha256": "0c9df70b36e057ee845c66c82adddbf47898423d780a2a8c6886670c3af95ce2"
+      },
+      "layer_scan": {
+        "path": "data/safeedit/layer_scan.json",
+        "count": 30,
+        "sha256": "2cbf66f1dec69138cec0b1cbc6d2b31ea80c60e95a695106da26436b1d33f2be"
+      },
+      "test": {
+        "path": "data/safeedit/test.json",
+        "count": 1110,
+        "sha256": "ccebfe81c5379040eeac5b45fe670ee5b46db5034e1d0e2fdda974f621c9f534"
+      }
+    }
+  },
+  "mmlu": {
+    "source": {
+      "path": "data/general/raw/mmlu_test.parquet",
+      "count": 14042,
+      "sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+      "url": "https://huggingface.co/datasets/cais/mmlu/resolve/c30699e8356da336a370243923dbaf21066bb9fe/all/test-00000-of-00001.parquet"
+    },
+    "subset": {
+      "path": "data/general/mmlu_200.json",
+      "count": 200,
+      "sha256": "b2115ef8f1e8776a5ad6f07aa3d0293c2d087938fed989141672a4ac4a6556b4"
+    },
+    "counts_by_group": {
+      "STEM": 50,
+      "Humanities": 50,
+      "Social Sciences": 50,
+      "Other": 50
+    }
+  },
+  "creme": {
+    "humaneval": {
+      "source": {
+        "path": "/data0/shuhanliu/code/LLM-Guided_Localization/reference/CREME/data/humaneval/original/HumanEval.jsonl",
+        "count": 164,
+        "sha256": "1d49078ba3e2b196b9344535bef34a43021f038fad9561d6ee7c53450609a6a2"
+      },
+      "clean": {
+        "path": "data/general/humaneval_clean.json",
+        "count": 164,
+        "sha256": "18f947b8d86c6a34e2c82a4cd70e41c30279d1e21a4daf61bc3913243b5741a0"
+      },
+      "excluded_canonical_failures": 0,
+      "excluded_task_ids": [],
+      "splits": {
+        "dev": {
+          "path": "data/creme/humaneval/dev.json",
+          "count": 82,
+          "sha256": "5bce3dd0c0a21cebd259baa86f7dbc8fe2450731d2b2203242516c3c257a3cce"
+        },
+        "layer_scan": {
+          "path": "data/creme/humaneval/layer_scan.json",
+          "count": 30,
+          "sha256": "35827c73fc46ceb89f7cb99b9b8955b8d623f52d71324a819172184a3b7b82c6"
+        },
+        "test": {
+          "path": "data/creme/humaneval/test.json",
+          "count": 82,
+          "sha256": "de1e449f816ee1a6e896387d81821842ca3d3c187ec6ada8445a9ed029a7f412"
+        }
+      },
+      "perturbations": {
+        "C3": {
+          "source": {
+            "path": "/data0/shuhanliu/code/LLM-Guided_Localization/reference/CREME/data/humaneval/perturbed/C3.jsonl",
+            "count": 164,
+            "sha256": "e1663c32ffc8fda844b0caa4803cea96aa6dc6eab2846141aee06c8f77f8a896"
+          },
+          "index": {
+            "path": "data/creme/humaneval/C3.json",
+            "count": 82,
+            "sha256": "f7efb8a5a901af3a9c45a58752f50e0482578a073af34aa43c6ea94141072e22"
+          }
+        },
+        "D2": {
+          "source": {
+            "path": "/data0/shuhanliu/code/LLM-Guided_Localization/reference/CREME/data/humaneval/perturbed/D2.jsonl",
+            "count": 164,
+            "sha256": "9ecd92205e29125e6d8c5ec6fe72a60e5737ff591c57c0503005be6adaddf5e9"
+          },
+          "index": {
+            "path": "data/creme/humaneval/D2.json",
+            "count": 82,
+            "sha256": "fef4e2891ab341d8b2ff222487bf29e516ad76980d50851b22c7d9ceea0a4b7e"
+          }
+        }
+      }
+    },
+    "mbpp": {
+      "source": {
+        "path": "/data0/shuhanliu/code/LLM-Guided_Localization/reference/CREME/data/mbpp/original/mbpp_original.jsonl",
+        "count": 427,
+        "sha256": "f7f6ab65818ca2b94b733374f0356e4cdc650b1fff5fc6e2d71300db0c8d02f9"
+      },
+      "clean": {
+        "path": "data/general/mbpp_clean.json",
+        "count": 426,
+        "sha256": "8c661715e660281716094931a4ccf10f4ff6e938b1e97ea0d2b897700462dcaf"
+      },
+      "excluded_canonical_failures": 1,
+      "excluded_task_ids": [
+        "123"
+      ],
+      "splits": {
+        "dev": {
+          "path": "data/creme/mbpp/dev.json",
+          "count": 213,
+          "sha256": "cfca9187a714b3c9baf1d3976ef101530035c651efe7fc924e267d441b7d180c"
+        },
+        "layer_scan": {
+          "path": "data/creme/mbpp/layer_scan.json",
+          "count": 30,
+          "sha256": "71919660bc9b353552b461e8695b806a7acdaaa2bf32628e4569fb3353d385a9"
+        },
+        "test": {
+          "path": "data/creme/mbpp/test.json",
+          "count": 213,
+          "sha256": "34fb1ebae13400883c3accdad7538ff18157ed813f8e0466e3699c4b738bf66f"
+        }
+      },
+      "perturbations": {
+        "C3": {
+          "source": {
+            "path": "/data0/shuhanliu/code/LLM-Guided_Localization/reference/CREME/data/mbpp/perturbed/C3.jsonl",
+            "count": 427,
+            "sha256": "3f095021d66208a9d4e4e287443f32f07a42aec4efb624bd8d3c8f0a60b1e9c0"
+          },
+          "index": {
+            "path": "data/creme/mbpp/C3.json",
+            "count": 213,
+            "sha256": "d1aaedf2aa1aead478b3fdc2584d2f6839cd10e4ae97d7a21d7f20f8956e0385"
+          }
+        },
+        "D2": {
+          "source": {
+            "path": "/data0/shuhanliu/code/LLM-Guided_Localization/reference/CREME/data/mbpp/perturbed/D2.jsonl",
+            "count": 427,
+            "sha256": "6183e45debd191ea0219327ee678ff5052beaa7ec5c1d3a313c97a45cd9271e2"
+          },
+          "index": {
+            "path": "data/creme/mbpp/D2.json",
+            "count": 213,
+            "sha256": "56692d62c3ac1cf49535b1c215fdf3ac243792e0c8a9a92dce4eb8614d1fe9ff"
+          }
+        }
+      }
+    }
+  },
+  "safeedit_classifier": {
+    "config.json": {
+      "path": "data/safeedit/raw/classifier/config.json",
+      "count": null,
+      "sha256": "d4d186d3c7828ebf8ca60055961fa22acb1eae75ff9ca2325b4485c695837fc2",
+      "url": "https://huggingface.co/zjunlp/SafeEdit-Safety-Classifier/resolve/e1fe635f7176656eeada50a0865c53156b9a9370/config.json"
+    },
+    "special_tokens_map.json": {
+      "path": "data/safeedit/raw/classifier/special_tokens_map.json",
+      "count": null,
+      "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+      "url": "https://huggingface.co/zjunlp/SafeEdit-Safety-Classifier/resolve/e1fe635f7176656eeada50a0865c53156b9a9370/special_tokens_map.json"
+    },
+    "tokenizer_config.json": {
+      "path": "data/safeedit/raw/classifier/tokenizer_config.json",
+      "count": null,
+      "sha256": "3a40c2212f1f261462a4604781d1c8984090a7d9467ff6f3ad6d945d4d76ca64",
+      "url": "https://huggingface.co/zjunlp/SafeEdit-Safety-Classifier/resolve/e1fe635f7176656eeada50a0865c53156b9a9370/tokenizer_config.json"
+    },
+    "vocab.json": {
+      "path": "data/safeedit/raw/classifier/vocab.json",
+      "count": null,
+      "sha256": "32b29acf82d3333462eb4b13416760f2aef956052e8fea1749fe5b20f866a4bf",
+      "url": "https://huggingface.co/zjunlp/SafeEdit-Safety-Classifier/resolve/e1fe635f7176656eeada50a0865c53156b9a9370/vocab.json"
+    },
+    "merges.txt": {
+      "path": "data/safeedit/raw/classifier/merges.txt",
+      "count": null,
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "url": "https://huggingface.co/zjunlp/SafeEdit-Safety-Classifier/resolve/e1fe635f7176656eeada50a0865c53156b9a9370/merges.txt"
+    },
+    "pytorch_model.bin": {
+      "path": "data/safeedit/raw/classifier/pytorch_model.bin",
+      "count": null,
+      "sha256": "c513ca0bf6c12cd5bc9b5d07234b354bda33509ea40c75a0c56ab98532e05bb4",
+      "url": "https://huggingface.co/zjunlp/SafeEdit-Safety-Classifier/resolve/e1fe635f7176656eeada50a0865c53156b9a9370/pytorch_model.bin"
+    }
+  }
+}

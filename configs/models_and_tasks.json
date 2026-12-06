@@ -1,0 +1,37 @@
+{
+  "models": {
+    "llama3.1": "/data0/shuhanliu/models/llama3.1",
+    "qwen3-8B": "/data0/shuhanliu/models/qwen3-8B",
+    "qwencoder": "/data0/shuhanliu/models/qwencoder",
+    "deepseekcoder": "/data0/shuhanliu/models/deepseekcoder",
+    "gpt2-xl": "/data0/shuhanliu/models/gpt2-xl"
+  },
+  "reference_root": "/data0/shuhanliu/code/LLM-Guided_Localization/reference",
+  "counterfact": "/data0/shuhanliu/code/LLM-Guided_Localization/code/LLM_method/pre_experiment/E02/data/counterfact.json",
+  "split_seed": 42,
+  "tasks": {
+    "factual": {"model": "llama3.1", "editor": "ROME", "locators": ["ROME-CT", "WilKE", "FiDAL", "KN"]},
+    "safety": {"model": "llama3.1", "editor": "DINM", "locators": ["DINM-Loc"]},
+    "code": {"model": "qwencoder", "editor": "CREME", "locators": ["CREME-Loc"], "perturbations": ["C3", "D2"]}
+  },
+  "rome": {
+    "llama3.1": {"v_num_grad_steps": 25, "v_lr": 0.5, "v_weight_decay": 0.001, "mom2_adjustment": false},
+    "qwen3-8B": {"v_num_grad_steps": 25, "v_lr": 0.5, "v_weight_decay": 0.001, "mom2_adjustment": false},
+    "gpt2-xl": {"v_num_grad_steps": 20, "v_lr": 0.5, "v_weight_decay": 0.5, "mom2_adjustment": false}
+  },
+  "smoke": {
+    "min_free_gib": 30,
+    "factual_candidates": 24,
+    "code_candidates": 32,
+    "code_generalization_cases": 4,
+    "rome_ct_samples": 4,
+    "wilke_steps": 3,
+    "fidal_steps": 3,
+    "rome_steps": 12,
+    "dinm_steps": 6,
+    "creme_steps": 8,
+    "creme_samples": 3,
+    "code_generation_tokens": 128,
+    "safety_generation_tokens": 96
+  }
+}
