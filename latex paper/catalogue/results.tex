@@ -1,0 +1,216 @@
+\label{subsec:results_overview}
+We organize our evaluation around three research questions (RQs):
+
+\noindent\textbf{RQ1. (Capability)} How well do code agents resolve repository-level feature addition tasks on \appname?
+
+\noindent\textbf{RQ2. (Reasoning)} How well do code agents perform on intermediate reasoning evaluation, and what does the reasoning profile reveal about their strengths and limitations?
+
+\noindent\textbf{RQ3. (Generality)} How does the choice of the agent's base LLM affect performance on \appname Lite?
+ 
+
+
+\subsection{RQ1: Capability}
+\label{rq:rq1}
+RQ1 evaluates the patch-level capability of code agents to resolve repository-level feature addition tasks.
+We evaluate three agents on the full \appname and measure their end-to-end effectiveness by whether the generated patch can (i) be applied cleanly and (ii) pass the benchmark tests.
+Table~\ref{tab:rq1_main} summarizes the results.
+
+\noindent\faHandORight~\noindent \textbf{Main results.}
+AutoCodeRover resolves 28.79\% (152/528) of the instances while achieving a very high \texttt{Patch Apply Rate} of 96.21\% (508/528).
+This suggests that AutoCodeRover is generally reliable at producing syntactically valid patches, but it often fails to fully satisfy the functional requirements enforced by the test suite.
+TraeAgent attains a notably higher \texttt{Resolved Rate} of 52.65\% (278/528), indicating stronger task-solving effectiveness.
+However, its \texttt{Patch Apply Rate} is substantially lower at 78.98\% (417/528).
+mini-SWE-Agent achieves the highest \texttt{Resolved Rate} of 70.08\% (370/528), substantially outperforming both AutoCodeRover and TraeAgent.
+At the same time, it maintains a high \texttt{Patch Apply Rate} of 95.83\% (506/528).
+This indicates that mini-SWE-Agent combines strong problem-solving capability with stable patch generation, making it the most effective agent on the \appname.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Patch-level results of code agents on the full \appname (528 instances).}
+\vspace{-1em}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Agent} & \textbf{Patch Apply Rate} & \textbf{Resolved Rate} \\
+\midrule
+AutoCodeRover & 508/528 (96.21\%) & 152/528 (28.79\%) \\
+TraeAgent & 417/528 (78.98\%) & 278/528 (52.65\%) \\
+mini-SWE-Agent & 506/528 (95.83\%) & 370/528 (70.08\%) \\
+\bottomrule
+\end{tabular}
+\label{tab:rq1_main}
+\vspace{-1em}
+\end{table}
+
+\noindent\faHandORight~\noindent \textbf{Why does TraeAgent have a lower \texttt{Patch Apply Rate}?}
+Through manual inspection of failed cases, we find that many apply-check failures are caused by unstable agent-environment interactions rather than incorrect patch intent.
+In particular, TraeAgent can enter unrecoverable terminal states during tool use, such as invoking interactive \texttt{Python} sessions or opening files with blocking commands that require explicit keystrokes to exit.
+These behaviors may cause the run to hang and prevent clean patch application.
+
+
+\vspace{-0.5em}
+\begin{center}
+    \resizebox{\linewidth}{!}{
+\begin{tabular}{l!{\vrule width 1pt}p{0.9\columnwidth}}
+    \makecell{{\LARGE \faLightbulbO}}  &\textbf{Answer to RQ1:}
+On \appname, mini-SWE-Agent has the highest \texttt{Resolved Rate} (70.08\%), outperforming TraeAgent (52.65\%) and AutoCodeRover (28.79\%). TraeAgent’s performance is limited by a lower \texttt{Patch Apply Rate} (78.98\%), highlighting the importance of stable agent–tool interaction.\\
+\end{tabular}}
+\end{center}
+
+
+\subsection{RQ2: Reasoning}
+\label{rq:rq2}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Reasoning evaluation results on \appname (mean scores). ``Success''/``Failure'' are split by patch success. We additionally report ``Failure (excl. apply-fail)'' whose patches apply successfully but fail at least one test.
+}
+\vspace{-1em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Agent} & \textbf{Group} & \textbf{Score@Goal} & \textbf{Recall@Files} & \textbf{OverPred@Files} & \textbf{Recall@Tasks} & \textbf{OverPred@Tasks} & \textbf{Recall@Steps} & \textbf{OverPred@Steps} \\
+\midrule
+\multirow{4}{*}{AutoCodeRover} 
+& All & 9.344 & 0.840 & 0.067 & 0.675 & 0.255 & 0.397 & 0.579 \\
+& Success & 9.397 & 0.961 & 0.034 & 0.853 & 0.136 & 0.565 & 0.447 \\
+& Failure & 9.321 & 0.791 & 0.080 & 0.602 & 0.304 & 0.329 & 0.633 \\
+& \footnotesize{Failure (excl. apply-fail)} & 9.348 & 0.814 & 0.084 & 0.613 & 0.311 & 0.329 & 0.655 \\
+\midrule
+\multirow{4}{*}{TraeAgent}
+& All & 9.506 & 0.746 & 0.420 & 0.607 & 0.334 & 0.340 & 0.652 \\
+& Success & 9.538 & 0.955 & 0.321 & 0.858 & 0.149 & 0.515 & 0.538 \\
+& Failure & 9.463 & 0.515 & 0.530 & 0.329 & 0.540 & 0.144 & 0.778 \\
+& \footnotesize{Failure (excl. apply-fail)} & 9.574 & 0.640 & 0.568 & 0.472 & 0.377 & 0.214 & 0.742 \\
+\midrule
+\multirow{4}{*}{mini-SWE-Agent}
+& All & 9.251 & 0.890 & 0.049 & 0.751 & 0.208 & 0.445 & 0.584 \\
+& Success & 9.261 & 0.954 & 0.039 & 0.841 & 0.141 & 0.527 & 0.508 \\
+& Failure & 9.220 & 0.736 & 0.073 & 0.537 & 0.366 & 0.251 & 0.762 \\
+& \footnotesize{Failure (excl. apply-fail)} & 9.264 & 0.747 & 0.069 & 0.580 & 0.326 & 0.281 & 0.753 \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:rq2_reasoning}
+\vspace{-1.3em}
+\end{table*}
+
+
+While RQ1 focuses on end-to-end patch correctness, RQ2 aims to evaluate the intermediate reasoning processes of code agents when solving repository-level feature addition tasks.
+Following the \emph{Reasoning Assessment} workflow described in Section~\ref{sec:evaluationWorkflow}, we first employ an independent summarizer LLM to normalize the intermediate reasoning process (i.e., \emph{Concept Explanations}, \emph{Goal Expectation}, \emph{File Localization}, \emph{Specific Tasks}, and \emph{Task Steps}) of each instance.
+If an apply-success patch is generated, we further refine the reasoning chain by applying the same back-inference procedure used to construct the \dx{\emph{Reference Reasoning}} (Section~\ref{sec:reasoninggroundtruthconstruction}), deriving intermediate reasoning directly from the generated patch.
+We then compare each agent's reasoning chain against the benchmark-provided \dx{\emph{Reference Reasoning}} using the evaluation metrics introduced in Section~\ref{sec:evaluationMetrics}.
+Since modules such as \emph{File Localization} and \emph{Specific Tasks} can be reconstructed and supplemented from the generated patch, apply-fail instances prevent structural reconstruction. To ensure fair comparison, we additionally report the failure subset that excludes apply-fail instances.
+Table~\ref{tab:rq2_reasoning} reports the mean reasoning scores for four groups: \emph{All}, \emph{Success} (apply-success and test-success), \emph{Failure} (apply-fail or test-fail), and \emph{Failure (excluding apply-fail)}.
+Our key findings are summarized as follows:
+
+\noindent\faLightbulbO~\textbf{Finding 1. Implicit Conceptual Understanding.}
+Across the intermediate reasoning process of 528 instances, explicit concept explanations are nearly absent. AutoCodeRover provides them in 0.18\% (1/528) of cases, TraeAgent in 1.70\% (9/528), and mini-SWE-Agent in 0.94\% (5/528). In most instances, agents proceed directly to file exploration or code edits without clarifying domain concepts. This pattern reflects an execution-first reasoning style that is shaped by agent prompting. However, all agents achieve consistently high \texttt{Score@Goal} values (9.2–9.6). To reach such high goal expectation scores, the agents must correctly interpret the domain-specific concepts described in the issue. This indicates that the models understand these concepts internally, even though they rarely explain them explicitly in their intermediate reasoning processes.
+
+\noindent\faLightbulbO~\textbf{Finding 2. Strong Intent Understanding but Waterfall Degradation in Execution.}
+Intent comprehension is not the primary difficulty for repository-level code agents. As shown in Table~\ref{tab:rq2_reasoning}, all three agents demonstrate a high-level understanding of feature requests. The \texttt{Score@Goal} metric remains high across agents, with average scores exceeding 9.2 out of 10 (e.g., 9.506 for TraeAgent and 9.344 for AutoCodeRover). Even in failed instances, these goal comprehension scores show a negligible decline. These results indicate that agents can accurately capture high-level intent from natural language issues.
+However, the main challenge arises when translating high-level intent into concrete implementation plans. We observe a clear waterfall-style degradation in performance as the reasoning chain progresses from file localization to specific tasks and finally to task steps. For example, although mini-SWE-Agent achieves a strong \texttt{Recall@Files} of 0.890, its coverage decreases to 0.751 for \texttt{Recall@Tasks} and further drops to 0.445 for \texttt{Recall@Steps}. At the same time, \texttt{OverPred@Steps} increases across all models, reaching 0.652 for TraeAgent and 0.584 for mini-SWE-Agent in the overall setting. These findings suggest that while identifying high-level intent is comparatively easy for code agents, accurately planning how to execute it step by step remains a significant challenge.
+
+\noindent\faLightbulbO~\textbf{Finding 3. \dx{Higher Reference Alignment is Associated with Patch Success.}}
+By comparing the \emph{Success} and \emph{Failure (excluding apply-fail)} subgroups in Table~\ref{tab:rq2_reasoning}, we observe that successful instances are characterized by high recall and low over-prediction. Specifically, they maintain \texttt{Recall@Files} above 0.950, \texttt{Recall@Tasks} above 0.840 and \texttt{Recall@Steps} above 0.510. In contrast, apply-success but test-fail cases show a decline in recall and an increase in over-prediction. TraeAgent illustrates this pattern with lower \texttt{Recall@Files} (0.955 $\rightarrow$ 0.640) and higher \texttt{OverPred@Files} (0.321 $\rightarrow$ 0.568). Similar trends are observed across other reasoning modules (i.e., tasks and steps).
+Averaged across all agents and reasoning modules, apply-success but test-fail instances are characterized by a 35.7\% overall decrease in recall and a 94.1\% increase in over-prediction compared to successful instances.
+\dx{These results suggest that functional failure is often associated with lower alignment to the developer-accepted reasoning and a broader modification scope.}
+
+
+
+\noindent\faLightbulbO~\textbf{Finding 4. Distinct Reasoning Styles Across Agents.}
+The three agents exhibit clearly different reasoning behaviors, reflecting trade-offs between exploration and exploitation.
+AutoCodeRover represents a conservative style. It records low over-prediction scores across all reasoning modules. For example, its overall \texttt{OverPred@Files} is only 0.067 and \texttt{OverPred@Tasks} is 0.255. This strict restriction on redundant edits directly explains its high \texttt{Patch Apply Rate} of 96.21\% observed in RQ1. The agent only modifies code entities when it is highly confident. However, this conservative exploitation also limits recall, leading to missed \dx{reference} changes.
+In contrast, TraeAgent adopts an exploratory strategy. Although it achieves a high \texttt{Resolved Rate} (52.65\%), its over-prediction is substantially higher, especially at the file and step levels (\texttt{OverPred@Files} = 0.420, \texttt{OverPred@Steps} = 0.652). This pattern indicates that Trae Agent tends to explore more files and task steps, but with weaker control over modification boundaries, which may contribute to its lower \texttt{Patch Apply Rate} (78.98\%).
+mini-SWE-Agent demonstrates a more effective balance between coverage and precision. It achieves the highest recall across reasoning modules (\texttt{Recall@Files} = 0.890 and \texttt{Recall@Tasks} = 0.751), while keeping over-prediction relatively low (\texttt{OverPred@Files} = 0.049 and \texttt{OverPred@Tasks} = 0.208). This combination of broad coverage and controlled redundancy contributes to the higher \texttt{Resolved Rate} (70.08\%) observed in RQ1.
+
+\noindent\faLightbulbO~\textbf{Finding 5. Implementation Diversity and Equifinality in Successful Patches.}
+Even in successful cases where patches pass all tests, recall at the task and step levels does not reach 1.0. For example, within the \emph{Success} subgroup, \texttt{Recall@Tasks} ranges from 0.841 to 0.858, and \texttt{Recall@Steps} ranges from 0.515 to 0.565. These results indicate that agents can achieve functional correctness without strictly following the \dx{\emph{Reference Reasoning}}.
+This reflects a fundamental characteristic of software development: a functional objective can be implemented through multiple implementation paths. An agent can deviate from the \dx{reference} but still produce a successful patch.
+\dx{Consequently, the recall metrics in \appname evaluate alignment with developer-accepted reference reasoning rather than strict matching to a single prescribed solution.}
+
+
+
+
+
+\vspace{-0.5em}
+\begin{center}
+    \resizebox{\linewidth}{!}{
+\begin{tabular}{l!{\vrule width 1pt}p{0.9\columnwidth}}
+    \makecell{{\LARGE \faLightbulbO}}  &\textbf{Answer to RQ2:}
+Code agents demonstrate strong high-level intent comprehension (average \texttt{Score@Goal} = 9.37/10), but exhibit a waterfall-style degradation when translating goals into specific tasks and plans.
+Furthermore, apply-success but test-fail cases are characterized by lower recall (35.7\% decrease) and higher over-prediction (94.1\% increase) compared to successful cases. Finally, agents exhibit distinct exploration–exploitation profiles in their reasoning styles.\\
+\end{tabular}}
+\end{center}
+
+
+
+
+
+
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Patch-level and reasoning-level results on \appname Lite under different base LLMs. We report the intermediate reasoning metrics for the Failure (excl. apply-fail) group. Here, R@ and O@ denote Recall and OverPrediction, respectively.}
+\vspace{-1em}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+\textbf{Agent} & \textbf{Base} & \textbf{Resolved Rate} & \textbf{Apply Rate} &
+\textbf{Score@Goal} & \textbf{R@Files} & \textbf{O@Files} &
+\textbf{R@Tasks} & \textbf{O@Tasks} &
+\textbf{R@Steps} & \textbf{O@Steps} \\
+\midrule
+\multirow{3}{*}{AutoCodeRover}
+& DeepSeek &0.290&0.960&9.358&0.791& 0.056 &0.615 & 0.319 & 0.280 & 0.694 \\
+& GLM &0.190&0.960&9.000&0.773& 0.055& 0.585 & 0.257 & 0.295 & 0.681 \\
+& GPT&0.370&0.990&9.113&0.769& 0.066& 0.655 &0.238 & 0.362& 0.661 \\
+\midrule
+\multirow{3}{*}{TraeAgent}
+& DeepSeek &0.520&0.800&9.731&0.665& 0.415& 0.558& 0.361 & 0.284 & 0.735 \\
+& GLM &0.720&0.920&8.850&0.677& 0.378& 0.549& 0.347& 0.273& 0.729 \\
+& GPT&0.770&0.900&9.333&0.767& 0.000& 0.688& 0.156& 0.221& 0.672\\
+\midrule
+\multirow{3}{*}{mini-SWE-Agent}
+& DeepSeek &0.710&0.970&9.238&0.760& 0.019 & 0.637 & 0.197& 0.333 &0.667 \\
+& GLM &0.790&0.990&8.222&0.664& 0.127& 0.521 & 0.215 & 0.333 & 0.600 \\
+& GPT&0.710&0.990&9.890&0.749& 0.033 & 0.745 & 0.213 & 0.400 & 0.590\\
+\bottomrule
+\end{tabular}%
+}
+\vspace{-1em}
+\label{tab:rq3_reasoning}
+\end{table*}
+
+\subsection{RQ3: Generality}
+\label{rq:rq3}
+To understand how the underlying LLM influences agent behavior, we evaluate three agents under different base LLMs. 
+Beyond reporting overall performance, we analyze the intermediate reasoning process of \emph{Failure (excluding apply-fail)} cases to investigate why patches fail the tests.
+The results are shown in Table~\ref{tab:rq3_reasoning}.
+
+\noindent\faThumbsUp ~\textbf{Finding 1. Base LLM Impact Depends on Agent Architecture.}
+The choice of the base LLM leads to performance variations. For example, the \texttt{Resolved Rate} of AutoCodeRover varies from 0.190 (\texttt{GLM}) to 0.370 (\texttt{GPT}), while TraeAgent shows a wider variation from 0.520 (\texttt{DeepSeek}) to 0.770 (\texttt{GPT}). In contrast, mini-SWE-Agent remains relatively stable across models, with \texttt{Resolved Rate} ranging from 0.710 to 0.790.
+These results indicate that no single base LLM consistently performs best across agents, and the agent framework determines the operational boundary of the base LLM. 
+In conservative agents such as AutoCodeRover, strict AST-guided navigation restricts exploration and causes different LLMs to exhibit similar reasoning behaviors. For instance, AutoCodeRover shows consistent reasoning patterns across models, with \texttt{Recall@Steps} ranging only from 0.280 to 0.362 and \texttt{OverPred@Steps} remaining high (0.661–0.694). This indicates that the reasoning trajectory is largely determined by the agent framework rather than the underlying model.
+In contrast, a more balanced architecture can reduce the system’s sensitivity to the base LLM. 
+mini-SWE-Agent shows relatively stable performance across models, achieving \texttt{Resolved Rate} of 0.710 (\texttt{DeepSeek}), 0.790 (\texttt{GLM}), and 0.710 (\texttt{GPT}) while maintaining high \texttt{Patch Apply Rate} (0.970–0.990). 
+This finding suggests that well-designed agent architectures can mitigate differences in model capability and achieve more robust cross-model performance.
+
+\noindent\faThumbsUp ~\textbf{Finding 2. Stronger Base LLMs Improve Different Agents Through Different Mechanisms.}
+The benefits of stronger base LLMs vary depending on the agent design. For conservative agents such as AutoCodeRover, improvements from \texttt{GPT} primarily appear on the recall side, increasing coverage of relevant tasks and steps. For example, \texttt{Recall@Steps} increases from 0.280 to 0.362, while the reduction in over-prediction remains relatively small (\texttt{OverPred@Steps} decreases from 0.694 to 0.661). This pattern indicates that stronger models help AutoCodeRover identify more required modifications.
+In contrast, exploratory agents benefit through improved redundancy control. For TraeAgent, switching to \texttt{GPT} reduces unnecessary exploration. \texttt{OverPred@Files} drops from 0.415 (\texttt{DeepSeek}) to 0.000, while \texttt{OverPred@Tasks} decreases from 0.361 to 0.156. These results suggest that stronger base LLMs improve exploratory agents mainly by reducing redundant modifications.
+
+\noindent\faThumbsUp ~\textbf{Finding 3. Base LLMs Exhibit Distinct Reasoning Styles.}
+Different base LLMs consistently exhibit distinct behavioral patterns. \texttt{GPT} tends to produce more precise modifications, resulting in lower over-prediction across multiple settings. This effect is most evident in TraeAgent, where \texttt{OverPred@Files} decreases from 0.415 to 0.000 with \texttt{GPT}, while \texttt{OverPred@Tasks} declines from 0.361 to 0.156. These results suggest that \texttt{GPT} is more effective at restricting the modification scope and avoiding unnecessary exploration.
+In contrast, \texttt{GLM} consistently achieves the lowest \texttt{Score@Goal} across all agents, averaging 7.9\% lower than the other base LLMs. This pattern indicates weaker alignment with the overall task objective, making \texttt{GLM} more prone to deviating from the intended feature goal. Overall, these results suggest that different base LLMs introduce distinct reasoning styles into repository-level code agents.
+
+\vspace{-0.5em}
+\begin{center}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{l!{\vrule width 1pt}p{0.9\columnwidth}}
+\makecell{{\LARGE \faLightbulbO}} & \textbf{Answer to RQ3:}
+The choice of the base LLM affects agent performance on \appname, but its impact is influenced by the agent architecture. For well-designed agents such as mini-SWE-Agent, performance remains stable across base LLMs. Moreover, different base LLMs exhibit distinct reasoning styles: \texttt{GPT} tends to produce more precise modifications, whereas \texttt{GLM} shows weaker goal alignment.\\
+\end{tabular}}
+\end{center}

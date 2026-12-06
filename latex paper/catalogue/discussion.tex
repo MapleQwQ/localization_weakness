@@ -1,0 +1,73 @@
+\subsection{Limits of Tests and Reference Reasoning}
+\label{sec:LimitsofTests}
+\dx{The reference reasoning in \appname is derived from developer-accepted patches. However, feature requests define expected behavior rather than a unique implementation. A test-passing patch may use a different implementation path while still satisfying the request. We examine this limitation from three aspects: whether the exposed FTP tests cover the feature request, whether the reference reasoning can be derived from agent-visible inputs, and whether successful patches use alternative implementation paths.}
+
+
+\noindent\dx{\textbf{Executable Specification Coverage.}
+Prior work shows that developer tests may not fully capture issue semantics~\cite{wang2026solvedissues}. Because \appname exposes \emph{FTP} tests to agents, we examine how well these tests cover the corresponding \emph{Feature Requests}. We use \texttt{GPT-5.5} to compare each issue description with its exposed \emph{FTP} tests and classify the coverage as full, partial, or insufficient. Among the 528 instances, 499 (94.5\%) have full or partial coverage, while 29 (5.5\%) are insufficient. \appname includes \emph{FTP} tests in the prompt as a shared specification of expected behavior. Our goal is therefore to evaluate whether agents can solve feature addition tasks with developer-provided tests. Although these tests may not capture every functional requirement, they provide a practical basis for evaluating agents under this setting.}
+
+
+
+
+\noindent\dx{\textbf{Visible Input Derivability.}
+Because parts of the \emph{Reference Reasoning} are inferred from the \emph{Gold Patch}, we assess how much of it can be derived from the agent-visible inputs. Since \appname targets feature-addition tasks where agents receive both the \emph{Feature Request} and \emph{FTP} tests, we perform this analysis under the same setting using 100 sampled instances. Two reviewers independently inspect the \emph{Feature Request} and \emph{FTP} tests to determine whether each reference \emph{Specific Task} and \emph{Task Step} can be derived from these inputs.
+They also identify required tasks or steps that are supported by the inputs but absent from the \emph{Reference Reasoning}.
+Disagreements are resolved through discussion.
+Overall, 174 of 185 \emph{Specific Tasks} (94.05\%) and 251 of 256 \emph{Task Steps} (98.05\%) are supported by the visible inputs.
+The reviewers also identify six required \emph{Specific Tasks} and two \emph{Task Steps} that are absent from the \emph{Reference Reasoning}, affecting eight instances.
+These results show that the \emph{Reference Reasoning} is largely grounded in agent-visible inputs and support its use as a diagnostic signal for reasoning alignment.}
+
+
+\noindent\dx{\textbf{Implementation Diversity.}
+To examine whether successful patches always follow the developer-accepted reference trajectory, we analyze 100 sampled instances with at least one successful patch, yielding 457 successful records. Among them, 422 (92.3\%) fully cover the reference \emph{Relevant Files}, and 342 (74.8\%) fully cover the reference \emph{Specific Tasks}. The remaining 127 records (27.8\%) pass patch evaluation but do not fully align with the reference trajectory. We use GPT-5.5 to classify these cases and find that 89 (70.1\%) reflect meaningful implementation diversity. The most common pattern is \emph{alternative minimal path}, where the agent satisfies the feature request through a smaller or different implementation than the reference. For example, in a pytest instance, the agent reuses the existing mechanism to pass timing fields into \texttt{TestReport}, while the reference modifies \texttt{TestReport.\_\_init\_\_} directly. These results show that imperfect alignment does not necessarily indicate incorrect reasoning. The reasoning metrics in \appname measure alignment with a developer-accepted reference trajectory rather than absolute correctness.}
+
+
+
+
+\subsection{Design Insights for Code Agents}
+\dx{Beyond comparing agent performance, \appname provides diagnostic signals that reveal reasoning failures in agents. These signals offer practical design principles and guide improvements for agents.}
+
+\noindent\dx{\textbf{Design Insights.}
+\appname provides practical design principles for repository-level code agents.
+\emph{(1) Avoid overly narrow search.}
+AutoCodeRover uses AST and API information to guide repository navigation.
+It achieves a high \texttt{Patch Apply Rate} of 96.21\% and low over-prediction, but its \texttt{Resolved Rate} is only 28.79\% and its recall is low.
+This result suggests that conservative exploration can produce stable patches,
+but may miss files or changes required to complete the task.
+\emph{(2) Control redundant modification.}
+TraeAgent uses iterative exploration and test-time scaling.
+It achieves a higher \texttt{Resolved Rate} of 52.65\%, but has a much
+higher \texttt{OverPred@Files} of 0.420.
+This result suggests that broad exploration should be combined with stronger
+control over the modification scope.
+\emph{(3) Maintain robust tool states.}
+Manual inspection shows that some TraeAgent failures arise from unstable
+tool interactions, such as interactive sessions and blocking commands.
+In contrast, mini-SWE-Agent uses a lightweight bash-centered interaction loop that keeps the interaction workflow simple and stable. These suggest that repository-level agents should manage tool states to keep the reasoning and action loop executable.}
+
+
+
+\noindent\dx{\textbf{Benchmark-guided Case Study.}
+To examine whether the reasoning metrics can guide practical improvements, we conduct a case study on TraeAgent with \texttt{DeepSeek} as the base model. RQ2 shows that apply-success but test-fail cases often have low file-level alignment (\texttt{Recall@Files}=0.640).
+Manual inspection reveals a consistent pattern. TraeAgent often starts editing after finding the first plausible implementation file and stops exploring the repository too early. When the initial edit introduces new errors, it follows stack traces for local debugging instead of returning to file localization, leaving other required files undiscovered.
+Based on this observation, we add a lightweight \emph{Repository-Level File Localization} stage before code editing. The agent first summarizes signals from the issue description and FTP tests, identifies candidate implementation files, and records the final localization decision. The remaining workflow is unchanged.
+On 16 representative localization-failure cases, the modified agent improves \texttt{Recall@Files} from 0.496 to 0.565, increases perfect file localization from 0\% to 18.8\%, and resolves four previously failed instances. We also evaluate 10 previously successful cases and observe regressions in some of them, mainly due to TraeAgent becoming stuck during long-text interactions. Our goal is not to build a stronger agent, but to validate whether \appname can identify actionable reasoning bottlenecks. The improvements on previously failed cases show that the file localization is a key bottleneck and the corresponding diagnostic signal can guide architectural improvements.}
+
+
+
+\subsection{Threats to Validity}
+\subsubsection{Internal Validity}
+A potential threat arises from the use of the \emph{LLM-as-Judge} in reasoning assessment, which may introduce evaluator bias in semantic matching. To mitigate this risk, we adopt a hybrid evaluation strategy. For tasks involving structured outputs (e.g., \emph{Specific Tasks}), we combine deterministic matching rules with semantic similarity checks, thereby reducing reliance on purely LLM-based judgments.
+Another threat comes from the construction of the \dx{\emph{Reference Reasoning}}, as several reasoning modules are generated with LLM assistance and may therefore contain inaccuracies or omissions. To mitigate this threat, we complement LLM-assisted construction with patch-driven analysis and further perform an LLM-assisted audit over all instances, followed by targeted human validation (Section~\ref{sec:human_validation}) to verify the semantic correctness and consistency of the resulting \dx{\emph{Reference Reasoning}}.
+Another threat concerns the LLM-based classifications used in Section~\ref{sec:LimitsofTests}. Although these analyses provide supporting evidence, their classifications have not been independently validated by human reviewers. Future work may further assess their reliability through manual checks.
+A further threat concerns potential randomness in agent evaluation. In our experiments, we report results from a single run for each instance, which may introduce variance. However, this design follows the \emph{first-attempt} evaluation setting commonly adopted in existing agent benchmarks~\cite{li2025fea,jimenez2023swe}, reflecting realistic deployment scenarios in which agents are expected to solve tasks without repeated retries.
+In addition, we set the generation temperature to 0 to ensure more stable and reproducible results.
+
+
+
+\subsubsection{External Validity}
+A threat to external validity is that our experiments cover only a limited set of agents and base models. To mitigate this threat, we select agents with diverse design philosophies and base models from different providers.
+Future work may extend the evaluation to additional agents and models as the ecosystem continues to evolve.
+Another threat is that our benchmark evaluates only the explicit intermediate reasoning exposed by agents, whereas agents may also rely on implicit reasoning that is not directly observable. To mitigate this limitation, we refine intermediate reasoning by analyzing the final code patches generated by the agents. This approach allows us to approximate the underlying reasoning process even when parts of it are not explicitly reported.
+The final threat arises from differences in how agents expose their intermediate reasoning processes, which may affect the fairness of cross-agent comparison. To mitigate this threat, we map the intermediate reasoning process into unified reasoning modules, making the evaluation more comparable across different agent frameworks.
+

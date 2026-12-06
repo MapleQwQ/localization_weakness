@@ -1,0 +1,763 @@
+
+% Journals
+
+% First the Full Name is given, then the abbreviation used in the AMS Math
+% Reviews, with an indication if it could not be found there.
+% Note the 2nd overwrites the 1st, so swap them if you want the full name.
+
+ %{AMS}
+ @String{AMSTrans = "American Mathematical Society Translations" }
+ @String{AMSTrans = "Amer. Math. Soc. Transl." }
+ @String{BullAMS = "Bulletin of the American Mathematical Society" }
+ @String{BullAMS = "Bull. Amer. Math. Soc." }
+ @String{ProcAMS = "Proceedings of the American Mathematical Society" }
+ @String{ProcAMS = "Proc. Amer. Math. Soc." }
+ @String{TransAMS = "Transactions of the American Mathematical Society" }
+ @String{TransAMS = "Trans. Amer. Math. Soc." }
+
+ %ACM
+ @String{CACM = "Communications of the {ACM}" }
+ @String{CACM = "Commun. {ACM}" }
+ @String{CompServ = "Comput. Surveys" }
+ @String{JACM = "J. ACM" }
+ @String{ACMMathSoft = "{ACM} Transactions on Mathematical Software" }
+ @String{ACMMathSoft = "{ACM} Trans. Math. Software" }
+ @String{SIGNUM = "{ACM} {SIGNUM} Newsletter" }
+ @String{SIGNUM = "{ACM} {SIGNUM} Newslett." }
+
+ @String{AmerSocio = "American Journal of Sociology" }
+ @String{AmerStatAssoc = "Journal of the American Statistical Association" }
+ @String{AmerStatAssoc = "J. Amer. Statist. Assoc." }
+ @String{ApplMathComp = "Applied Mathematics and Computation" }
+ @String{ApplMathComp = "Appl. Math. Comput." }
+ @String{AmerMathMonthly = "American Mathematical Monthly" }
+ @String{AmerMathMonthly = "Amer. Math. Monthly" }
+ @String{BIT = "{BIT}" }
+ @String{BritStatPsych = "British Journal of Mathematical and Statistical
+          Psychology" }
+ @String{BritStatPsych = "Brit. J. Math. Statist. Psych." }
+ @String{CanMathBull = "Canadian Mathematical Bulletin" }
+ @String{CanMathBull = "Canad. Math. Bull." }
+ @String{CompApplMath = "Journal of Computational and Applied Mathematics" }
+ @String{CompApplMath = "J. Comput. Appl. Math." }
+ @String{CompPhys = "Journal of Computational Physics" }
+ @String{CompPhys = "J. Comput. Phys." }
+ @String{CompStruct = "Computers and Structures" }
+ @String{CompStruct = "Comput. \& Structures" }
+ @String{CompJour = "The Computer Journal" }
+ @String{CompJour = "Comput. J." }
+ @String{CompSysSci = "Journal of Computer and System Sciences" }
+ @String{CompSysSci = "J. Comput. System Sci." }
+ @String{Computing = "Computing" }
+ @String{ContempMath = "Contemporary Mathematics" }
+ @String{ContempMath = "Contemp. Math." }
+ @String{Crelle = "Crelle's Journal" }
+ @String{GiornaleMath = "Giornale di Mathematiche" }
+ @String{GiornaleMath = "Giorn. Mat." } % didn't find in AMS MR., ibid.
+
+ %IEEE
+ @String{Computer = "{IEEE} Computer" }
+ @String{IEEETransComp = "{IEEE} Transactions on Computers" }
+ @String{IEEETransComp = "{IEEE} Trans. Comput." }
+ @String{IEEETransAC = "{IEEE} Transactions on Automatic Control" }
+ @String{IEEETransAC = "{IEEE} Trans. Automat. Control" }
+ @String{IEEESpec = "{IEEE} Spectrum" } % didn't find in AMS MR
+ @String{ProcIEEE = "Proceedings of the {IEEE}" }
+ @String{ProcIEEE = "Proc. {IEEE}" } % didn't find in AMS MR
+ @String{IEEETransAeroElec = "{IEEE} Transactions on Aerospace and Electronic
+     Systems" }
+ @String{IEEETransAeroElec = "{IEEE} Trans. Aerospace Electron. Systems" }
+
+ @String{IMANumerAna = "{IMA} Journal of Numerical Analysis" }
+ @String{IMANumerAna = "{IMA} J. Numer. Anal." }
+ @String{InfProcLet = "Information Processing Letters" }
+ @String{InfProcLet = "Inform. Process. Lett." }
+ @String{InstMathApp = "Journal of the Institute of Mathematics and
+     its Applications" }
+ @String{InstMathApp = "J. Inst. Math. Appl." }
+ @String{IntControl = "International Journal of Control" }
+ @String{IntControl = "Internat. J. Control" }
+ @String{IntNumerEng = "International Journal for Numerical Methods in
+     Engineering" }
+ @String{IntNumerEng = "Internat. J. Numer. Methods Engrg." }
+ @String{IntSuper = "International Journal of Supercomputing Applications" }
+ @String{IntSuper = "Internat. J. Supercomputing Applic." } % didn't find
+%% in AMS MR
+ @String{Kibernetika = "Kibernetika" }
+ @String{JResNatBurStand = "Journal of Research of the National Bureau
+     of Standards" }
+ @String{JResNatBurStand = "J. Res. Nat. Bur. Standards" }
+ @String{LinAlgApp = "Linear Algebra and its Applications" }
+ @String{LinAlgApp = "Linear Algebra Appl." }
+ @String{MathAnaAppl = "Journal of Mathematical Analysis and Applications" }
+ @String{MathAnaAppl = "J. Math. Anal. Appl." }
+ @String{MathAnnalen = "Mathematische Annalen" }
+ @String{MathAnnalen = "Math. Ann." }
+ @String{MathPhys = "Journal of Mathematical Physics" }
+ @String{MathPhys = "J. Math. Phys." }
+ @String{MathComp = "Mathematics of Computation" }
+ @String{MathComp = "Math. Comp." }
+ @String{MathScand = "Mathematica Scandinavica" }
+ @String{MathScand = "Math. Scand." }
+ @String{TablesAidsComp = "Mathematical Tables and Other Aids to Computation" }
+ @String{TablesAidsComp = "Math. Tables Aids Comput." }
+ @String{NumerMath = "Numerische Mathematik" }
+ @String{NumerMath = "Numer. Math." }
+ @String{PacificMath = "Pacific Journal of Mathematics" }
+ @String{PacificMath = "Pacific J. Math." }
+ @String{ParDistComp = "Journal of Parallel and Distributed Computing" }
+ @String{ParDistComp = "J. Parallel and Distrib. Comput." } % didn't find
+%% in AMS MR
+ @String{ParComputing = "Parallel Computing" }
+ @String{ParComputing = "Parallel Comput." }
+ @String{PhilMag = "Philosophical Magazine" }
+ @String{PhilMag = "Philos. Mag." }
+ @String{ProcNAS = "Proceedings of the National Academy of Sciences
+                    of the USA" }
+ @String{ProcNAS = "Proc. Nat. Acad. Sci. U. S. A." }
+ @String{Psychometrika = "Psychometrika" }
+ @String{QuartMath = "Quarterly Journal of Mathematics, Oxford, Series (2)" }
+ @String{QuartMath = "Quart. J. Math. Oxford Ser. (2)" }
+ @String{QuartApplMath = "Quarterly of Applied Mathematics" }
+ @String{QuartApplMath = "Quart. Appl. Math." }
+ @String{RevueInstStat = "Review of the International Statisical Institute" }
+ @String{RevueInstStat = "Rev. Inst. Internat. Statist." }
+
+ %SIAM
+ @String{JSIAM = "Journal of the Society for Industrial and Applied
+     Mathematics" }
+ @String{JSIAM = "J. Soc. Indust. Appl. Math." }
+ @String{JSIAMB = "Journal of the Society for Industrial and Applied
+     Mathematics, Series B, Numerical Analysis" }
+ @String{JSIAMB = "J. Soc. Indust. Appl. Math. Ser. B Numer. Anal." }
+ @String{SIAMAlgMeth = "{SIAM} Journal on Algebraic and Discrete Methods" }
+ @String{SIAMAlgMeth = "{SIAM} J. Algebraic Discrete Methods" }
+ @String{SIAMAppMath = "{SIAM} Journal on Applied Mathematics" }
+ @String{SIAMAppMath = "{SIAM} J. Appl. Math." }
+ @String{SIAMComp = "{SIAM} Journal on Computing" }
+ @String{SIAMComp = "{SIAM} J. Comput." }
+ @String{SIAMMatrix = "{SIAM} Journal on Matrix Analysis and Applications" }
+ @String{SIAMMatrix = "{SIAM} J. Matrix Anal. Appl." }
+ @String{SIAMNumAnal = "{SIAM} Journal on Numerical Analysis" }
+ @String{SIAMNumAnal = "{SIAM} J. Numer. Anal." }
+ @String{SIAMReview = "{SIAM} Review" }
+ @String{SIAMReview = "{SIAM} Rev." }
+ @String{SIAMSciStat = "{SIAM} Journal on Scientific and Statistical
+     Computing" }
+ @String{SIAMSciStat = "{SIAM} J. Sci. Statist. Comput." }
+
+ @String{SoftPracExp = "Software Practice and Experience" }
+ @String{SoftPracExp = "Software Prac. Experience" } % didn't find in AMS MR
+ @String{StatScience = "Statistical Science" }
+ @String{StatScience = "Statist. Sci." }
+ @String{Techno = "Technometrics" }
+ @String{USSRCompMathPhys = "{USSR} Computational Mathematics and Mathematical
+     Physics" }
+ @String{USSRCompMathPhys = "{U. S. S. R.} Comput. Math. and Math. Phys." }
+ @String{VLSICompSys = "Journal of {VLSI} and Computer Systems" }
+ @String{VLSICompSys = "J. {VLSI} Comput. Syst." }
+ @String{ZAngewMathMech = "Zeitschrift fur Angewandte Mathematik und
+     Mechanik" }
+ @String{ZAngewMathMech = "Z. Angew. Math. Mech." }
+ @String{ZAngewMathPhys = "Zeitschrift fur Angewandte Mathematik und Physik" }
+ @String{ZAngewMathPhys = "Z. Angew. Math. Phys." }
+
+% Publishers % ================================================= |
+
+ @String{Academic = "Academic Press" }
+ @String{ACMPress = "{ACM} Press" }
+ @String{AdamHilger = "Adam Hilger" }
+ @String{AddisonWesley = "Addison-Wesley" }
+ @String{AllynBacon = "Allyn and Bacon" }
+ @String{AMS = "American Mathematical Society" }
+ @String{Birkhauser = "Birkha{\"u}ser" }
+ @String{CambridgePress = "Cambridge University Press" }
+ @String{Chelsea = "Chelsea" }
+ @String{ClaredonPress = "Claredon Press" }
+ @String{DoverPub = "Dover Publications" }
+ @String{Eyolles = "Eyolles" }
+ @String{HoltRinehartWinston = "Holt, Rinehart and Winston" }
+ @String{Interscience = "Interscience" }
+ @String{JohnsHopkinsPress = "The Johns Hopkins University Press" }
+ @String{JohnWileySons = "John Wiley and Sons" }
+ @String{Macmillan = "Macmillan" }
+ @String{MathWorks = "The Math Works Inc." }
+ @String{McGrawHill = "McGraw-Hill" }
+ @String{NatBurStd = "National Bureau of Standards" }
+ @String{NorthHolland = "North-Holland" }
+ @String{OxfordPress = "Oxford University Press" }  %address Oxford or London?
+ @String{PergamonPress = "Pergamon Press" }
+ @String{PlenumPress = "Plenum Press" }
+ @String{PrenticeHall = "Prentice-Hall" }
+ @String{SIAMPub = "{SIAM} Publications" }
+ @String{Springer = "Springer-Verlag" }
+ @String{TexasPress = "University of Texas Press" }
+ @String{VanNostrand = "Van Nostrand" }
+ @String{WHFreeman = "W. H. Freeman and Co." }
+
+%Entries
+
+@article{achiam2023gpt,
+  title={GPT-4 technical report},
+  author={Achiam, Josh and Adler, Steven and Agarwal, Sandhini and Ahmad, Lama and Akkaya, Ilge and Aleman, Florencia Leoni and Almeida, Diogo and Altenschmidt, Janko and Altman, Sam and Anadkat, Shyamal and others},
+  journal={arXiv preprint arXiv:2303.08774},
+  year={2023}
+}
+
+@article{team2023gemini,
+  title={Gemini: a family of highly capable multimodal models},
+  author={Team, Gemini and Anil, Rohan and Borgeaud, Sebastian and Alayrac, Jean-Baptiste and Yu, Jiahui and Soricut, Radu and Schalkwyk, Johan and Dai, Andrew M and Hauth, Anja and Millican, Katie and others},
+  journal={arXiv preprint arXiv:2312.11805},
+  year={2023}
+}
+
+@article{guo2024deepseek,
+  title={DeepSeek-Coder: When the Large Language Model Meets Programming--The Rise of Code Intelligence},
+  author={Guo, Daya and Zhu, Qihao and Yang, Dejian and Xie, Zhenda and Dong, Kai and Zhang, Wentao and Chen, Guanting and Bi, Xiao and Wu, Yu and Li, YK and others},
+  journal={arXiv preprint arXiv:2401.14196},
+  year={2024}
+}
+
+
+@article{roziere2023code,
+  title={Code llama: Open foundation models for code},
+  author={Roziere, Baptiste and Gehring, Jonas and Gloeckle, Fabian and Sootla, Sten and Gat, Itai and Tan, Xiaoqing Ellen and Adi, Yossi and Liu, Jingyu and Sauvestre, Romain and Remez, Tal and others},
+  journal={arXiv preprint arXiv:2308.12950},
+  year={2023}
+}
+
+@article{lin2024llm,
+  title={When llm-based code generation meets the software development process},
+  author={Lin, Feng and Kim, Dong Jae and Chen, Tse-Hsun},
+  journal={arXiv preprint arXiv:2403.15852},
+  year={2024},
+  publisher={Mar}
+}
+
+@article{yang2024ecosystem,
+  title={Ecosystem of large language models for code},
+  author={Yang, Zhou and Shi, Jieke and Devanbu, Premkumar and Lo, David},
+  journal={ACM Transactions on Software Engineering and Methodology},
+  volume={35},
+  number={1},
+  pages={1--30},
+  year={2025},
+  publisher={ACM New York, NY},
+  doi={10.1145/3731753}
+}
+
+@inproceedings{wermelinger2023using,
+  title={Using github copilot to solve simple programming problems},
+  author={Wermelinger, Michel},
+  booktitle={Proceedings of the 54th ACM Technical Symposium on Computer Science Education V. 1},
+  pages={172--178},
+  year={2023},
+  doi={10.1145/3545945.3569830}
+}
+
+
+@article{barke2023grounded,
+author = {Barke, Shraddha and James, Michael B. and Polikarpova, Nadia},
+title = {Grounded Copilot: How Programmers Interact with Code-Generating Models},
+year = {2023},
+issue_date = {April 2023},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {7},
+number = {OOPSLA1},
+url = {https://doi.org/10.1145/3586030},
+doi = {10.1145/3586030},
+abstract = {Powered by recent advances in code-generating models, AI assistants like Github Copilot promise to change the face of programming forever. But what is this new face of programming? We present the first grounded theory analysis of how programmers interact with Copilot, based on observing 20 participants—with a range of prior experience using the assistant—as they solve diverse programming tasks across four languages. Our main finding is that interactions with programming assistants are bimodal: in acceleration mode, the programmer knows what to do next and uses Copilot to get there faster; in exploration mode, the programmer is unsure how to proceed and uses Copilot to explore their options. Based on our theory, we provide recommendations for improving the usability of future AI programming assistants.},
+journal = {Proc. ACM Program. Lang.},
+month = apr,
+articleno = {78},
+numpages = {27},
+keywords = {Program Synthesis, Grounded Theory, AI Assistants}
+}
+
+@article{dakhel2023copilot,
+  title={GitHub Copilot AI pair programmer: Asset or liability?},
+  author={Dakhel, Arghavan Moradi and Majdinasab, Vahid and Nikanjam, Amin and Khomh, Foutse and Desmarais, Michel C and Jiang, Zhen Ming Jack},
+  journal={Journal of Systems and Software},
+  volume={203},
+  pages={111734},
+  year={2023},
+  publisher={Elsevier},
+  doi={10.1016/j.jss.2023.111734}
+}
+
+@misc{githubcopilot,
+  title        = {GitHub Copilot},
+  author       = {GitHub},
+  year         = {2021},
+  howpublished = {\url{https://github.com/features/copilot}},
+}
+
+@inproceedings{joshi2023repair,
+  title={Repair is nearly generation: Multilingual program repair with llms},
+  author={Joshi, Harshit and Sanchez, Jos{\'e} Cambronero and Gulwani, Sumit and Le, Vu and Verbruggen, Gust and Radi{\v{c}}ek, Ivan},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={37},
+  number={4},
+  pages={5131--5140},
+  year={2023},
+  doi={10.1609/aaai.v37i4.25642}
+}
+
+@inproceedings{vaithilingam2022expectation,
+  title={Expectation vs. experience: Evaluating the usability of code generation tools powered by large language models},
+  author={Vaithilingam, Priyan and Zhang, Tianyi and Glassman, Elena L},
+  booktitle={Chi conference on human factors in computing systems extended abstracts},
+  pages={1--7},
+  year={2022},
+  doi={10.1145/3491101.3519665}
+}
+
+@article{chen2021evaluating,
+  title={Evaluating large language models trained on code},
+  author={Chen, Mark},
+  journal={arXiv preprint arXiv:2107.03374},
+  year={2021}
+}
+@article{austin2021program,
+  title={Program synthesis with large language models},
+  author={Austin, Jacob and Odena, Augustus and Nye, Maxwell and Bosma, Maarten and Michalewski, Henryk and Dohan, David and Jiang, Ellen and Cai, Carrie and Terry, Michael and Le, Quoc and others},
+  journal={arXiv preprint arXiv:2108.07732},
+  year={2021}
+}
+
+
+@inproceedings{jain2024livecodebench,
+	author = {Jain, Naman and Han and Gu, Alex and Li, Wen-Ding and Yan, Fanjia and Zhang, Tianjun and Wang, Sida and Solar-Lezama, Armando and Sen, Koushik and Stoica, Ion},
+	booktitle = {International Conference on Learning Representations},
+	editor = {Y. Yue and A. Garg and N. Peng and F. Sha and R. Yu},
+	pages = {58791--58831},
+	title = {LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code},
+	url = {https://proceedings.iclr.cc/paper_files/paper/2025/file/94074dd5a072d28ff75a76dabed43767-Paper-Conference.pdf},
+	volume = {2025},
+	year = {2025},
+	bdsk-url-1 = {https://proceedings.iclr.cc/paper_files/paper/2025/file/94074dd5a072d28ff75a76dabed43767-Paper-Conference.pdf}}
+
+
+
+@inproceedings{jimenez2023swe,
+	author = {Jimenez, Carlos E and Yang, John and Wettig, Alexander and Yao, Shunyu and Pei, Kexin and Press, Ofir and Narasimhan, Karthik},
+	booktitle = {International Conference on Learning Representations},
+	editor = {B. Kim and Y. Yue and S. Chaudhuri and K. Fragkiadaki and M. Khan and Y. Sun},
+	pages = {54107--54157},
+	title = {SWE-bench: Can Language Models Resolve Real-world Github Issues?},
+	url = {https://proceedings.iclr.cc/paper_files/paper/2024/file/edac78c3e300629acfe6cbe9ca88fb84-Paper-Conference.pdf},
+	volume = {2024},
+	year = {2024},
+	bdsk-url-1 = {https://proceedings.iclr.cc/paper_files/paper/2024/file/edac78c3e300629acfe6cbe9ca88fb84-Paper-Conference.pdf}}
+
+
+@inproceedings{li2025fea,
+  title={Fea-bench: A benchmark for evaluating repository-level code generation for feature implementation},
+  author={Li, Wei and Zhang, Xin and Guo, Zhongxin and Mao, Shaoguang and Luo, Wen and Peng, Guangyue and Huang, Yangyu and Wang, Houfeng and Li, Scarlett},
+  booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={17160--17176},
+  year={2025},
+  doi={10.18653/v1/2025.acl-long.839}
+}
+@article{gao2025trae,
+  title={Trae agent: An llm-based agent for software engineering with test-time scaling},
+  author={Gao, Pengfei and Tian, Zhao and Meng, Xiangxin and Wang, Xinchen and Hu, Ruida and Xiao, Yuanan and Liu, Yizhou and Zhang, Zhao and Chen, Junjie and Gao, Cuiyun and others},
+  journal={arXiv preprint arXiv:2507.23370},
+  year={2025}
+}
+@inproceedings{zhang2024autocoderover,
+  title={AutoCodeRover: Autonomous program improvement},
+  author={Zhang, Yuntong and Ruan, Haifeng and Fan, Zhiyu and Roychoudhury, Abhik},
+  booktitle={Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis},
+  pages={1592--1604},
+  year={2024},
+  doi={10.1145/3650212.3680384}
+}
+
+
+@inproceedings{wang2024openhands,
+	author = {Wang, Xingyao and Li, Boxuan and Song, Yufan and Xu, Frank F and Tang, Xiangru and Zhuge, Mingchen and Pan, Jiayi and Song, Yueqi and Li, Bowen and Singh, Jaskirat and Tran, Hoang and Li, Fuqiang and Ma, Ren and Zheng, Mingzhang and Qian, Bill and Shao, Daniel and Muennighoff, Niklas and Zhang, Yizhe and Hui, Binyuan and Lin, Junyang and Brennan, Robert and Peng, Hao and Ji, Heng and Neubig, Graham},
+	booktitle = {International Conference on Learning Representations},
+	editor = {Y. Yue and A. Garg and N. Peng and F. Sha and R. Yu},
+	pages = {65882--65919},
+	title = {OpenHands: An Open Platform for AI Software Developers as Generalist Agents},
+	url = {https://proceedings.iclr.cc/paper_files/paper/2025/file/a4b6ad6b48850c0c331d1259fc66a69c-Paper-Conference.pdf},
+	volume = {2025},
+	year = {2025},
+	bdsk-url-1 = {https://proceedings.iclr.cc/paper_files/paper/2025/file/a4b6ad6b48850c0c331d1259fc66a69c-Paper-Conference.pdf}}
+
+
+@inproceedings{bouzenia2024repairagent,
+  title={Repairagent: An autonomous, llm-based agent for program repair},
+  author={Bouzenia, Islem and Devanbu, Premkumar and Pradel, Michael},
+  booktitle={2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)},
+  pages={2188--2200},
+  year={2025},
+  organization={IEEE},
+  doi={10.1109/icse55347.2025.00157}
+}
+
+
+
+@inproceedings{yang2024swe,
+	author = {Yang, John and Jimenez, Carlos and Wettig, Alexander and Lieret, Kilian and Yao, Shunyu and Narasimhan, Karthik and Press, Ofir},
+	booktitle = {Advances in Neural Information Processing Systems},
+	doi = {10.52202/079017-1601},
+	editor = {A. Globerson and L. Mackey and D. Belgrave and A. Fan and U. Paquet and J. Tomczak and C. Zhang},
+	pages = {50528--50652},
+	publisher = {Curran Associates, Inc.},
+	title = {SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering},
+	url = {https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf},
+	volume = {37},
+	year = {2024},
+	bdsk-url-1 = {https://proceedings.neurips.cc/paper_files/paper/2024/file/5a7c947568c1b1328ccc5230172e1e7c-Paper-Conference.pdf},
+	bdsk-url-2 = {https://doi.org/10.52202/079017-1601}}
+
+
+@inproceedings{mundler2024code,
+  title={Code agents are state of the art software testers},
+  author={M{\"u}ndler, Niels and M{\"u}ller, Mark Niklas and He, Jingxuan and Vechev, Martin},
+  booktitle={ICML 2024 Workshop on LLMs and Cognition},
+  year={2024}
+}
+@article{ahmed2024tdd,
+  title={TDD-Bench Verified: Can LLMs Generate Tests for Issues Before They Get Resolved?},
+  author={Ahmed, Toufique and Hirzel, Martin and Pan, Rangeet and Shinnar, Avraham and Sinha, Saurabh},
+  journal={arXiv preprint arXiv:2412.02883},
+  year={2024}
+}
+@article{nashid2025issue2test,
+  title={Issue2Test: Generating Reproducing Test Cases from Issue Reports},
+  author={Nashid, Noor and Bouzenia, Islem and Pradel, Michael and Mesbah, Ali},
+  journal={arXiv preprint arXiv:2503.16320},
+  year={2025}
+}
+
+
+@inproceedings{hu2025repo2run,
+	author = {Hu, Ruida and Peng, Chao and XinchenWang and Xu, Junjielong and Gao, Cuiyun},
+	booktitle = {Advances in Neural Information Processing Systems},
+	doi = {10.52202/085713-1096},
+	editor = {D. Belgrave and C. Zhang and H. Lin and R. Pascanu and P. Koniusz and M. Ghassemi and N. Chen},
+	pages = {32679--32718},
+	publisher = {Curran Associates, Inc.},
+	title = {Repo2Run: Automated Building Executable Environment for Code Repository at Scale},
+	url = {https://proceedings.neurips.cc/paper_files/paper/2025/file/2f2b1d6bbd50865eca40e2774a057eef-Paper-Conference.pdf},
+	volume = {38},
+	year = {2025},
+	bdsk-url-1 = {https://proceedings.neurips.cc/paper_files/paper/2025/file/2f2b1d6bbd50865eca40e2774a057eef-Paper-Conference.pdf},
+	bdsk-url-2 = {https://doi.org/10.52202/085713-1096}}
+
+
+@article{bouzenia2025you,
+  title={You name it, I run it: An LLM agent to execute tests of arbitrary projects},
+  author={Bouzenia, Islem and Pradel, Michael},
+  journal={Proceedings of the ACM on Software Engineering},
+  volume={2},
+  number={ISSTA},
+  pages={1054--1076},
+  year={2025},
+  publisher={ACM New York, NY, USA},
+  doi={10.1145/3728922}
+}
+@article{chen2025featbench,
+  title={FeatBench: Evaluating Coding Agents on Feature Implementation for Vibe Coding},
+  author={Chen, Haorui and Li, Chengze and Li, Jia},
+  journal={arXiv preprint arXiv:2509.22237},
+  year={2025}
+}
+@article{deng2025nocode,
+  title={Nocode-bench: A benchmark for evaluating natural language-driven feature addition},
+  author={Deng, Le and Jiang, Zhonghao and Cao, Jialun and Pradel, Michael and Liu, Zhongxin},
+  journal={arXiv preprint arXiv:2507.18130},
+  year={2025}
+}
+
+
+@inproceedings{liu2023g,
+    title = "{G}-Eval: {NLG} Evaluation using Gpt-4 with Better Human Alignment",
+    author = "Liu, Yang  and
+      Iter, Dan  and
+      Xu, Yichong  and
+      Wang, Shuohang  and
+      Xu, Ruochen  and
+      Zhu, Chenguang",
+    editor = "Bouamor, Houda  and
+      Pino, Juan  and
+      Bali, Kalika",
+    booktitle = "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+    month = dec,
+    year = "2023",
+    address = "Singapore",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2023.emnlp-main.153/",
+    doi = "10.18653/v1/2023.emnlp-main.153",
+    pages = "2511--2522",
+    abstract = "The quality of texts generated by natural language generation (NLG) systems is hard to measure automatically. Conventional reference-based metrics, such as BLEU and ROUGE, have been shown to have relatively low correlation with human judgments, especially for tasks that require creativity and diversity. Recent studies suggest using large language models (LLMs) as reference-free metrics for NLG evaluation, which have the benefit of being applicable to new tasks that lack human references. However, these LLM-based evaluators still have lower human correspondence than medium-size neural evaluators. In this work, we present G-Eval, a framework of using large language models with chain-of-thoughts (CoT) and a form-filling paradigm, to assess the quality of NLG outputs. We experiment with two generation tasks, text summarization and dialogue generation. We show that G-Eval with GPT-4 as the backbone model achieves a Spearman correlation of 0.514 with human on summarization task, outperforming all previous methods by a large margin. We also propose analysis on the behavior of LLM-based evaluators, and highlight the potential concern of LLM-based evaluators having a bias towards the LLM-generated texts."
+}
+
+@inproceedings{song2024finesure,
+  title={FineSurE: Fine-grained summarization evaluation using LLMs},
+  author={Song, Hwanjun and Su, Hang and Shalyminov, Igor and Cai, Jason and Mansour, Saab},
+  booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={906--922},
+  year={2024},
+  doi={10.18653/v1/2024.acl-long.51}
+}
+@article{he2025code,
+  title={From code to courtroom: Llms as the new software judges},
+  author={He, Junda and Shi, Jieke and Zhuo, Terry Yue and Treude, Christoph and Sun, Jiamou and Xing, Zhenchang and Du, Xiaoning and Lo, David},
+  journal={arXiv preprint arXiv:2503.02246},
+  year={2025}
+}
+@article{wang2025can,
+  title={Can llms replace human evaluators? an empirical study of llm-as-a-judge in software engineering},
+  author={Wang, Ruiqi and Guo, Jiyu and Gao, Cuiyun and Fan, Guodong and Chong, Chun Yong and Xia, Xin},
+  journal={Proceedings of the ACM on Software Engineering},
+  volume={2},
+  number={ISSTA},
+  pages={1955--1977},
+  year={2025},
+  publisher={ACM New York, NY, USA},
+  doi={10.1145/3728963}
+}
+@article{hendrycks2021measuring,
+  title={Measuring coding challenge competence with apps},
+  author={Hendrycks, Dan and Basart, Steven and Kadavath, Saurav and Mazeika, Mantas and Arora, Akul and Guo, Ethan and Burns, Collin and Puranik, Samir and He, Horace and Song, Dawn and others},
+  journal={arXiv preprint arXiv:2105.09938},
+  year={2021}
+}
+@article{liu2023your,
+  title={Is your code generated by chatgpt really correct? rigorous evaluation of large language models for code generation},
+  author={Liu, Jiawei and Xia, Chunqiu Steven and Wang, Yuyao and Zhang, Lingming},
+  journal={Advances in Neural Information Processing Systems},
+  volume={36},
+  pages={21558--21572},
+  year={2023},
+  doi={10.52202/075280-0943}
+}
+@inproceedings{yu2024codereval,
+  title={Codereval: A benchmark of pragmatic code generation with generative pre-trained models},
+  author={Yu, Hao and Shen, Bo and Ran, Dezhi and Zhang, Jiaxin and Zhang, Qi and Ma, Yuchi and Liang, Guangtai and Li, Ying and Wang, Qianxiang and Xie, Tao},
+  booktitle={Proceedings of the 46th IEEE/ACM International Conference on Software Engineering},
+  pages={1--12},
+  year={2024},
+  doi={10.1145/3597503.3623316}
+}
+@article{du2023classeval,
+  title={Classeval: A manually-crafted benchmark for evaluating llms on class-level code generation},
+  author={Du, Xueying and Liu, Mingwei and Wang, Kaixin and Wang, Hanlin and Liu, Junwei and Chen, Yixuan and Feng, Jiayi and Sha, Chaofeng and Peng, Xin and Lou, Yiling},
+  journal={arXiv preprint arXiv:2308.01861},
+  year={2023}
+}
+
+@inproceedings{zhuo2024bigcodebench,
+	author = {Zhuo, Terry Yue and Vu, Minh Chien and Chim, Jenny and Hu, Han and Yu, Wenhao and Widyasari, Ratnadira and Yusuf, Imam Nur Bani and Zhan, Haolan and He, Junda and Paul, Indraneil and Brunner, Simon and GONG, Chen and Hoang, James and Zebaze, Armel and Hong, Xiaoheng and Li, Wen-Ding and Kaddour, Jean and Xu, Ming and Zhang, Zhihan and Yadav, Prateek and Jain, Naman and Gu, Alex and Cheng, Zhoujun and Liu, Jiawei and Liu, Qian and Wang, Zijian and Hui, Binyuan and Muennighoff, Niklas and Lo, David and Fried, Daniel and Du, Xiaoning and de Vries, Harm and Von Werra, Leandro},
+	booktitle = {International Conference on Learning Representations},
+	editor = {Y. Yue and A. Garg and N. Peng and F. Sha and R. Yu},
+	pages = {66602--66656},
+	title = {BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions},
+	url = {https://proceedings.iclr.cc/paper_files/paper/2025/file/a6a90bcc2aa470c3871b2d39a67d26e8-Paper-Conference.pdf},
+	volume = {2025},
+	year = {2025},
+	bdsk-url-1 = {https://proceedings.iclr.cc/paper_files/paper/2025/file/a6a90bcc2aa470c3871b2d39a67d26e8-Paper-Conference.pdf}}
+
+@article{cheng2024fullstack,
+  title={FullStack Bench: Evaluating LLMs as Full Stack Coders},
+  author={Cheng, Yao and Chen, Jianfeng and Chen, Jie and Chen, Li and Chen, Liyu and Chen, Wentao and Chen, Zhengyu and Geng, Shijie and Li, Aoyan and Li, Bo and others},
+  journal={arXiv preprint arXiv:2412.00535},
+  year={2024}
+}
+@inproceedings{li2024deveval,
+  title={Deveval: A manually-annotated code generation benchmark aligned with real-world code repositories},
+  author={Li, Jia and Li, Ge and Zhao, Yunfei and Li, Yongmin and Liu, Huanyu and Zhu, Hao and Wang, Lecheng and Liu, Kaibo and Fang, Zheng and Wang, Lanshen and others},
+  booktitle={Findings of the Association for Computational Linguistics: ACL 2024},
+  pages={3603--3614},
+  year={2024},
+  doi={10.18653/v1/2024.findings-acl.214}
+}
+@article{li2024evocodebench,
+  title={Evocodebench: An evolving code generation benchmark aligned with real-world code repositories},
+  author={Li, Jia and Li, Ge and Zhang, Xuanming and Dong, Yihong and Jin, Zhi},
+  journal={arXiv preprint arXiv:2404.00599},
+  year={2024}
+}
+@article{pan2024codev,
+  title={Codev-Bench: How Do LLMs Understand Developer-Centric Code Completion?},
+  author={Pan, Zhenyu and Cao, Rongyu and Cao, Yongchang and Ma, Yingwei and Li, Binhua and Huang, Fei and Liu, Han and Li, Yongbin},
+  journal={arXiv preprint arXiv:2410.01353},
+  year={2024}
+}
+@article{yang2024execrepobench,
+  title={Execrepobench: Multi-level executable code completion evaluation},
+  author={Yang, Jian and Zhang, Jiajun and Yang, Jiaxi and Jin, Ke and Zhang, Lei and Peng, Qiyao and Deng, Ken and Miao, Yibo and Liu, Tianyu and Cui, Zeyu and others},
+  journal={arXiv preprint arXiv:2412.11990},
+  year={2024}
+}
+@article{ruan2024specrover,
+  title={Specrover: Code intent extraction via llms},
+  author={Ruan, Haifeng and Zhang, Yuntong and Roychoudhury, Abhik},
+  journal={arXiv preprint arXiv:2408.02232},
+  year={2024}
+}
+
+@article{xia2025demystifying,
+author = {Xia, Chunqiu Steven and Deng, Yinlin and Dunn, Soren and Zhang, Lingming},
+title = {Demystifying LLM-Based Software Engineering Agents},
+year = {2025},
+issue_date = {July 2025},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {2},
+number = {FSE},
+url = {https://doi.org/10.1145/3715754},
+doi = {10.1145/3715754},
+abstract = {Recent advancements in large language models (LLMs) have significantly advanced the automation of software development tasks, including code synthesis, program repair, and test generation. More recently, researchers and industry practitioners have developed various autonomous LLM agents to perform end-to-end software development tasks. These agents are equipped with the ability to use tools, run commands, observe feedback from the environment, and plan for future actions. However, the complexity of these agent-based approaches, together with the limited abilities of current LLMs, raises the following question: Do we really have to employ complex autonomous software agents? To attempt to answer this question, we build Agentless – an agentless approach to automatically resolve software development issues. Compared to the verbose and complex setup of agent-based approaches, Agentless employs a simplistic three-phase process of localization, repair, and patch validation, without letting the LLM decide future actions or operate with complex tools. Our results on the popular SWE-bench Lite benchmark show that surprisingly the simplistic Agentless is able to achieve both the highest performance (32.00\%, 96 correct fixes) and low cost ($0.70) compared with all existing open-source software agents at the time of paper submission! Agentless also achieves more than 50\% solve rate when using Claude 3.5 Sonnet on the new SWE-bench Verified benchmark. In fact, Agentless has already been adopted by OpenAI as the go-to approach to showcase the real-world coding performance of both GPT-4o and the new o1 models; more recently, Agentless has also been used by DeepSeek to evaluate their newest DeepSeek V3 and R1 models. Furthermore, we manually classified the problems in SWE-bench Lite and found problems with exact ground truth patches or insufficient/misleading issue descriptions. As such, we construct SWE-bench Lite-�� by excluding such problematic issues to perform more rigorous evaluation and comparison. Our work highlights the currently overlooked potential of a simplistic, cost-effective technique in autonomous software development. We hope Agentless will help reset the baseline, starting point, and horizon for autonomous software agents, and inspire future work along this crucial direction. We have open-sourced Agentless at: https://github.com/OpenAutoCoder/Agentless},
+journal = {Proc. ACM Softw. Eng.},
+month = jun,
+articleno = {FSE037},
+numpages = {24},
+keywords = {AI Software Engineer, Automated Program Repair, Autonomous Programming, Large Language Model}
+}
+
+@article{liu2024marscode,
+  title={Marscode agent: Ai-native automated bug fixing},
+  author={Liu, Yizhou and Gao, Pengfei and Wang, Xinchen and Liu, Jie and Shi, Yexuan and Zhang, Zhao and Peng, Chao},
+  journal={arXiv preprint arXiv:2409.00899},
+  year={2024}
+}
+@misc{anthropic2026claudecode,
+  title = {Claude Code},
+  author = {Anthropic},
+  year = {2026},
+  howpublished = {\url{https://claude.com/product/claude-code}},
+}
+@misc{swebenchleaderboard2024,
+  title        = {SWE-bench Leaderboard},
+  author       = {{SWE-bench}},
+  year         = {2024},
+  howpublished = {\url{https://www.swebench.com/}},
+}
+@article{liu2024deepseek,
+  title={DeepSeek-v3 technical report},
+  author={Liu, Aixin and Feng, Bei and Xue, Bing and Wang, Bingxuan and Wu, Bochao and Lu, Chengda and Zhao, Chenggang and Deng, Chengqi and Zhang, Chenyu and Ruan, Chong and others},
+  journal={arXiv preprint arXiv:2412.19437},
+  year={2024}
+}
+@misc{glm47,
+  title        = {GLM-4.7},
+  author       = {{Zhipu AI}},
+  year         = {2025},
+  howpublished = {\url{https://open.bigmodel.cn/}},
+}
+@misc{openai_gpt5,
+  title        = {GPT-5.2},
+  author       = {{OpenAI}},
+  year         = {2025},
+  howpublished = {\url{https://platform.openai.com/}},
+}
+@misc{zenodo_race2026,
+  title        = {Replication Package for RACE-Bench},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.19221764},
+  url          = {https://doi.org/10.5281/zenodo.19221764}
+}
+@article{wang2026solvedissues,
+  title={Are" solved issues" in swe-bench really solved correctly? an empirical study},
+  author={Wang, You and Pradel, Michael and Liu, Zhongxin},
+  journal={arXiv preprint arXiv:2503.15223},
+  year={2025}
+}
+@article{golovneva2022roscoe,
+  title={Roscoe: A suite of metrics for scoring step-by-step reasoning},
+  author={Golovneva, Olga and Chen, Moya and Poff, Spencer and Corredor, Martin and Zettlemoyer, Luke and Fazel-Zarandi, Maryam and Celikyilmaz, Asli},
+  journal={arXiv preprint arXiv:2212.07919},
+  year={2022}
+}
+@inproceedings{prasad2023receval,
+  title={Receval: Evaluating reasoning chains via correctness and informativeness},
+  author={Prasad, Archiki and Saha, Swarnadeep and Zhou, Xiang and Bansal, Mohit},
+  booktitle={Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  pages={10066--10086},
+  year={2023},
+  doi={10.18653/v1/2023.emnlp-main.622}
+}
+@inproceedings{zheng2025processbench,
+  title={Processbench: Identifying process errors in mathematical reasoning},
+  author={Zheng, Chujie and Zhang, Zhenru and Zhang, Beichen and Lin, Runji and Lu, Keming and Yu, Bowen and Liu, Dayiheng and Zhou, Jingren and Lin, Junyang},
+  booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={1009--1024},
+  year={2025},
+  doi={10.18653/v1/2025.acl-long.50}
+}
+@article{gu2024cruxeval,
+  title={Cruxeval: A benchmark for code reasoning, understanding and execution},
+  author={Gu, Alex and Rozi{\`e}re, Baptiste and Leather, Hugh and Solar-Lezama, Armando and Synnaeve, Gabriel and Wang, Sida I},
+  journal={arXiv preprint arXiv:2401.03065},
+  year={2024}
+}
+@inproceedings{xue2026empirical,
+  title={An Empirical Study of Reasoning Steps in Thinking Code LLMs},
+  author={Xue, Haoran and Uddin, Gias and Wang, Song},
+  booktitle={Proceedings of the 3rd ACM International Conference on AI-Powered Software},
+  pages={151--159},
+  year={2026},
+  doi={10.1145/3805760.3814905}
+}
+@article{ma2024agentboard,
+  title={Agentboard: An analytical evaluation board of multi-turn llm agents},
+  author={Ma, Chang and Zhang, Junlei and Zhu, Zhihao and Yang, Cheng and Yang, Yujiu and Jin, Yaohui and Lan, Zhenzhong and Kong, Lingpeng and He, Junxian},
+  journal={Advances in neural information processing systems},
+  volume={37},
+  pages={74325--74362},
+  year={2024},
+  doi={10.52202/079017-2365}
+}
+
+@inproceedings{kuang2025process,
+	author = {Kuang, Jiayi and Li, Yinghui and Zhang, Xin and Li, Yangning and yin, di and Sun, Xing and Shen, Ying and Yu, Philip},
+	booktitle = {International Conference on Learning Representations},
+	editor = {C. Vondrick and B. Hariharan and C. Raffel and L. Pinto and D. Yang and A. Faust},
+	pages = {113832--113855},
+	title = {Process-Level Trajectory Evaluation for Environment Configuration in Software Engineering Agents},
+	url = {https://proceedings.iclr.cc/paper_files/paper/2026/file/b90f65cbc09dffca7be5f7034232cc6e-Paper-Conference.pdf},
+	volume = {2026},
+	year = {2026},
+	bdsk-url-1 = {https://proceedings.iclr.cc/paper_files/paper/2026/file/b90f65cbc09dffca7be5f7034232cc6e-Paper-Conference.pdf}}
+
+
+@article{sahoo2026agentlens,
+  title={AgentLens: Revealing The Lucky Pass Problem in SWE-Agent Evaluation},
+  author={Sahoo, Priyam and Mittal, Gaurav and Li, Xiaomin and Ma, Shengjie and Steenhoek, Benjamin and Lin, Pingping and Hu, Yu},
+  journal={arXiv preprint arXiv:2605.12925},
+  year={2026}
+}
+
+@article{liu2025creme,
+  title={CREME: Robustness Enhancement of Code LLMs via Layer-Aware Model Editing},
+  author={Liu, Shuhan and Hu, Xing and Huang, Kerui and Yang, Xiaohu and Lo, David and Xia, Xin},
+  journal={arXiv preprint arXiv:2507.16407},
+  year={2025}
+}
+
+@article{liu2025empirical,
+author = {Liu, Shuhan and Zhou, Jiayuan and Hu, Xing and Cogo, Filipe Roseiro and Xia, Xin and Yang, Xiaohu},
+title = {An Empirical Study on Vulnerability Disclosure Management of Open Source Software Systems},
+year = {2025},
+issue_date = {September 2025},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {34},
+number = {7},
+issn = {1049-331X},
+url = {https://doi.org/10.1145/3716822},
+doi = {10.1145/3716822},
+abstract = {Vulnerability disclosure is critical for ensuring the security and reliability of open source software (OSS). However, in practice, many vulnerabilities are reported and discussed on public platforms before being formally disclosed, posing significant risks to vulnerability management. Inadequate vulnerability disclosure can expose users to security threats and severely impact the stability and reliability of software systems. For example, prior work shows that over 21\% of CVEs are publicly discussed before a patch is released. Despite its importance, we still lack clarity on the vulnerability disclosure practices adopted by open source communities and the preferences of practitioners regarding vulnerability management. To fill this gap, we analyzed the vulnerability disclosure practices of 8,073 OSS projects spanning from 2017 to 2023. We then conducted an empirical study by surveying practitioners about their preferences and recommendations in vulnerability disclosure management. Finally, we compared the survey results with the actual vulnerability practice observed within the OSS projects. Our results show that while over 80\% of practitioners support Coordinated Vulnerability Disclosure (CVD), only 55\% of vulnerabilities conform to CVD in practice. Although only 20\% of practitioners advocate discussions before disclosure, 42\% of vulnerabilities are discussed in issue reports before their disclosure. This study reveals the vulnerability management practices in OSS, provides valuable guidance to OSS owners, and highlights potential directions to improve the security of OSS platforms.},
+journal = {ACM Trans. Softw. Eng. Methodol.},
+month = aug,
+articleno = {214},
+numpages = {31},
+keywords = {Empirical Studies, Vulnerability Disclosure Model, Practitioner’s Expectations}
+}

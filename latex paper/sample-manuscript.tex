@@ -1,0 +1,157 @@
+\documentclass[sigconf,screen]{acmart}
+
+\setcopyright{cc}
+\setcctype{by}
+\acmDOI{10.1145/3832783.3837426}
+\acmYear{2026}
+\copyrightyear{2026}
+\acmISBN{979-8-4007-2882-2/2026/10}
+\acmConference[ASE '26]{Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering}{October 12--16, 2026}{Munich, Germany}
+\acmBooktitle{Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26), October 12--16, 2026, Munich, Germany}
+\acmSubmissionID{ase26main-p208-p}
+\received{2026-03-26}
+\received[accepted]{2026-06-18}
+
+\input{setup}
+
+
+\begin{document}
+
+\title{RACE-Bench: A Reasoning-Augmented Benchmark for Repository-Level Code Agents on Feature Addition}
+
+
+\author{Shuhan Liu}
+\authornote{Both authors contributed equally to this research.}
+\orcid{0009-0000-2848-3735}
+\affiliation{
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{liushuhan@zju.edu.cn}
+
+\author{Zhiyi Zhao}
+\authornotemark[1]
+\orcid{0009-0002-3564-6605}
+\affiliation{
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{zhaozhiyi@zju.edu.cn}
+
+\author{Xing Hu}
+\authornote{Corresponding authors: Xing Hu and Kui Liu}
+\orcid{0000-0003-0093-3292}
+\affiliation{
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{xinghu@zju.edu.cn}
+
+\author{Kui Liu}
+\authornotemark[2]
+\orcid{0000-0003-0145-615X}
+\affiliation{
+  \institution{Independent researcher}
+  \city{Shanghai}
+  \country{China}
+}
+\email{brucekuiliu@gmail.com}
+
+\author{Xiaohu Yang}
+\orcid{0000-0003-4111-4189}
+\affiliation{
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{yangxh@zju.edu.cn}
+
+\author{Xin Xia}
+\orcid{0000-0002-6302-3256}
+\affiliation{
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\affiliation{
+  \institution{Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{xin.xia@acm.org}
+
+
+
+
+
+\begin{abstract}
+\input{catalogue/abstract}
+\end{abstract}
+
+
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10011007.10011074</concept_id>
+       <concept_desc>Software and its engineering~Software creation and management</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Software creation and management}
+
+
+\keywords{Benchmark, Code Agents, Feature Addition, Large Language Model}
+
+\maketitle
+
+\vspace{-0.1cm}
+
+\section{Introduction}
+\label{sec:introduction}
+\input{catalogue/introduction}
+
+\section{\appname}
+\label{sec:racebench}
+\input{catalogue/racebench}
+
+\section{Experimental Setup}
+\label{sec:experimentSetUp}
+\input{catalogue/experimentsetup}
+
+\section{Results and Analysis}
+\label{sec:results}
+\input{catalogue/results}
+
+\section{Discussion}
+\label{sec:discussion}
+\input{catalogue/discussion}
+
+\section{Related Work}
+\label{sec:relatedwork}
+\input{catalogue/relatedwork}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{catalogue/conclusion}
+
+\vspace{-0.15cm}
+\section{Data Availability Statement}
+\label{sec:dataAvailability}
+\input{catalogue/dataavailability}
+
+\vspace{-0.15cm}
+\begin{acks} 
+This research is supported by National Key R\&D Program of China (No. 2024YFB4506400) and the CCF-Huawei Populus Grove Fund.
+\end{acks} 
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references} 
+
+\end{document}

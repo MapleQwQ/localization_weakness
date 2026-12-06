@@ -1,0 +1,58 @@
+Recent years have witnessed the rapid growth of large language models (LLMs), giving rise to powerful models such as ChatGPT~\cite{achiam2023gpt} and Gemini~\cite{team2023gemini}. These models have quickly reshaped automated software engineering and are now widely applied to code generation and related development tasks~\cite{guo2024deepseek,roziere2023code,lin2024llm,yang2024ecosystem,liu2025creme}. This technological shift has influenced real-world development practices: a substantial proportion of developers regularly rely on LLM-based tools (e.g., GitHub Copilot~\cite{githubcopilot}) to write, modify, or review code~\cite{wermelinger2023using,barke2023grounded,dakhel2023copilot}. These tools significantly improve productivity and reduce cognitive load during programming activities~\cite{joshi2023repair,vaithilingam2022expectation}.
+
+
+Beyond single-turn code generation, recent research has introduced code agents that extend LLMs into autonomous, multi-step problem-solving systems capable of interacting with code repositories~\cite{gao2025trae,zhang2024autocoderover,wang2024openhands}. Unlike LLMs that generate code in isolation, code agents iteratively reason about a given problem, invoke external tools (e.g., code search, testing frameworks, and execution environments), and adapt their behavior based on intermediate feedback. They can perform a broad range of repository-level development tasks, including fixing bugs and implementing feature requests~\cite{bouzenia2024repairagent,zhang2024autocoderover,wang2024openhands,yang2024swe}, generating tests from natural-language issue descriptions~\cite{mundler2024code,ahmed2024tdd,nashid2025issue2test}, and automating complex project setups~\cite{hu2025repo2run,bouzenia2025you}.
+\dx{Among these tasks, feature addition is a distinct setting for code agents. Unlike bug fixing, which often starts from an observed failure and asks the agent to restore intended behavior, feature addition requires the agent to infer new externally visible behavior, decide how to integrate it into existing APIs or module boundaries, and preserve existing behavior while adding the new capability.} This trend highlights the need to systematically evaluate the capabilities of code agents in feature addition scenarios.
+
+
+
+However, the failure modes of code agents are more complex compared with traditional code-generation LLMs. In real-world feature addition workflows, producing a correct patch is the outcome of a structured reasoning pipeline that involves \ding{182} understanding the issue and its requirements, \ding{183} identifying the relevant files, \ding{184} locating the necessary code entities, and \ding{185} formulating an appropriate modification plan. Errors can arise at any stage of this process: an agent may misunderstand the problem intent, modify irrelevant files, introduce unnecessary changes, or omit essential steps. Moreover, code agents may occasionally pass test cases despite relying on coincidental reasoning, leading to apparent success that hides underlying problems. As a result, evaluating code agents solely based on whether the final patch passes tests, without examining the intermediate reasoning process, offers limited insight into their true capabilities and failure characteristics.
+
+
+Existing benchmarks for evaluating code LLMs and code agents fall short in capturing the intermediate reasoning challenges in repository-level feature addition scenarios. Function-level benchmarks such as HumanEval~\cite{chen2021evaluating}, MBPP~\cite{austin2021program}, and LiveCodeBench~\cite{jain2024livecodebench} focus on small, context-independent function generation tasks. While effective for evaluating isolated code generation capabilities, these benchmarks fail to reflect real-world development, where changes often span across multiple interdependent files and code entities. To bridge this gap, recent benchmarks such as SWE-bench~\cite{jimenez2023swe} and FEA-bench~\cite{li2025fea} derive tasks from real issues and patches in open-source repositories. However, although these benchmarks represent a step toward more realistic evaluation, they focus solely on whether the final generated patch passes the tests. This black-box evaluation paradigm offers limited visibility into an agent’s intermediate reasoning process and makes it difficult to diagnose where and why an agent fails within the development workflow. 
+
+
+
+To address this gap, we present a new benchmark named \textbf{\appname}
+(Reasoning-Augmented Code Agent Evaluation) for systematically evaluating 
+code agents in realistic repository-level feature addition scenarios with explicit reasoning evaluation.
+\appname is designed with the following key characteristics:
+\ding{192} \appname is constructed from high-quality, actively maintained open-source repositories, with each instance grounded in a real feature request and its corresponding pull request (PR).
+\ding{193} \appname focuses on feature addition tasks, which require agents to infer intended functionality from natural-language issues and coordinate changes across multiple files and code entities.
+\ding{194} \appname provides structured \dx{developer-accepted reference trajectories} for intermediate reasoning stages, including issue understanding, relevant file identification, concrete implementation tasks, and abstract task-step decomposition.
+\ding{195} Each task is equipped with the \emph{Fail-to-Pass (FTP)} and \emph{Pass-to-Pass (PTP)} test cases, verifying both the correctness of generated code and the preservation of original functionality.
+\ding{196} \appname enables fine-grained evaluation beyond final patch correctness by measuring reasoning recall and over-prediction (e.g., redundant reasoning steps) at different modules of the development workflow.
+\ding{197} \appname provides a unified, containerized execution environment for each instance using Docker, enabling reliable reproduction of repository states and consistent evaluation across different agents.
+Overall, \appname contains 528 feature addition instances derived from 12 actively maintained open-source GitHub repositories. 
+To facilitate more efficient experimentation, we construct a lightweight subset named \appname Lite. This subset contains 100 instances selected through a difficulty-aware sampling strategy designed to preserve the overall challenge level of the \appname.
+
+
+To evaluate the effectiveness of \appname, we assess three representative code agents on the full benchmark using \texttt{DeepSeek} as the base model. The results reveal substantial performance variation across agents, with \texttt{Resolved Rate} ranging from 29\% to 70\%.
+\dx{Beyond final patch correctness, our reasoning evaluation shows that code agents usually understand high-level intent, but their reference-alignment recall drops as reasoning becomes more concrete, from file localization to task steps. Furthermore, patches that can be applied but still fail the tests show 35.7\% lower reference-reasoning recall and 94.1\% higher over-prediction than successful patches.}
+We further extend the evaluation on \appname Lite by incorporating additional base LLMs. The results indicate that although the choice of base LLM influences agent performance, its impact is constrained by the agent architecture. Agents with better-designed frameworks maintain relatively stable performance across different base LLMs.
+
+\noindent\textbf{Contributions:} In summary, the main contributions of this paper can be summarized as follows:
+\vspace{-0.05cm}
+\begin{itemize}[leftmargin=*]
+    \item We introduce \appname, a repository-level feature-addition benchmark for code agents. It contains 528 real-world feature addition instances from 12 GitHub repositories, each equipped with executable patch verification and structured intermediate \dx{\emph{Reference Reasoning}}.
+    \item We propose a dual-track evaluation framework that measures both patch correctness and \dx{reasoning alignment with developer-accepted trajectories} through five structured reasoning modules, enabling fine-grained diagnosis beyond patch-only evaluation.
+    \item  We conduct a systematic study of three representative code agents with multiple base LLMs on \appname, revealing differences in effectiveness, reasoning behavior, and efficiency.
+\end{itemize}
+
+
+
+
+
+
+
+
+% Many existing benchmarks (e.g., HumanEval~\cite{chen2021evaluating}, MBPP~\cite{austin2021program}, and LiveCodeBench~\cite{jain2024livecodebench}) focus primarily on small, context-independent function generation tasks. While these benchmarks are effective for evaluating isolated code generation capabilities, they fail to reflect the challenges developers encounter in real repository-level tasks. In practical software development, codebases comprise numerous interdependent files, and modifying one component often necessitates coordinated changes across multiple modules. Such collaborative, large-scale development is referred to as repository-level development.
+
+% 为了更准确地评估存储库级开发中的LLM性能，最近的基准测试（如sw -bench \cite{jimenez2023swe}和FEA-Bench \cite{li2025fea}）引入了源自开源存储库中的实际问题和补丁的任务。然而，尽管这些基准测试代表了向更现实的评估迈出的一步，但它们只关注最终生成的补丁是否通过了测试。它们对模型是否真正理解问题提供了有限的见解。在真实的开发者去解决一个issue时，他们会先去理解这个issue的背景与目标，找到这个issue相关的文件并规划解决方案。当前benchmark缺乏对这个中间过程的评估。因此，当最终生成代码无法成功通过test时我们无法评估LLM是哪一个环节的能力缺失导致了代码生成的失败。
+
+
+% To more accurately evaluate LLM performance in repository-level development, recent benchmarks such as SWE-bench~\cite{jimenez2023swe} and FEA-Bench~\cite{li2025fea} introduce tasks derived from real issues and patches in open-source repositories. However, although these benchmarks represent a step toward more realistic evaluation, they only focus on whether the final generated patch passes the tests. They offer limited insight into whether a model truly understands the issue. In real development workflows, developers begin by understanding the background and intent of an issue, identifying the relevant files, and formulating a plan to address it. Existing benchmarks, however, do not evaluate this intermediate reasoning process. Consequently, when a generated patch fails to pass the tests, it becomes difficult to determine which stage of the workflow (e.g., problem comprehension, file localization, or solution planning) the model struggled with, leaving the root cause of failure unclear.
+
+
+
+

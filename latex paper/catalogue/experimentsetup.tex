@@ -1,0 +1,30 @@
+\subsection{Agents and Models}
+\noindent \textbf{Agent selection.}
+We evaluate three representative repository-level code agents selected from the SWE-bench leaderboard~\cite{swebenchleaderboard2024}, which provides a widely used reference point for current automated software engineering agents.
+Specifically, we include AutoCodeRover~\cite{zhang2024autocoderover}, a research system that emphasizes structured repository navigation and localized edits; TraeAgent~\cite{gao2025trae}, which investigates test-time scaling and iterative refinement for software engineering tasks; and mini-SWE-Agent~\cite{yang2024swe}, a lightweight agent framework derived from SWE-Agent that integrates LLM reasoning with repository execution environments.
+We select these agents because they are widely used in SWE-bench evaluations, represent both research-oriented and practical agent designs, and have publicly documented workflows that enable reproducible evaluation.
+
+
+\noindent \textbf{Model selection.}
+We use \texttt{DeepSeek V3.2}~\cite{liu2024deepseek} as the base model and evaluate it across all three agents on the full \appname.
+To broaden model coverage under a lower-cost setting, we additionally report the results of three agents on \appname Lite using \texttt{GLM-4.7}~\cite{glm47} and \texttt{GPT-5.2}~\cite{openai_gpt5} as base models.
+In addition, \texttt{DeepSeek V3.2} is used as the summarizer LLM to generate a normalized intermediate reasoning chain for the reasoning evaluation. 
+
+
+
+\subsection{Setup}
+\noindent \textbf{Execution environment.}
+To ensure reproducibility, we evaluate each instance in an isolated \emph{Instance Docker} built on the \emph{Environment Docker} image of the related release version described in Section~\ref{sec:experimentdocker}.
+For every instance, we reset the repository to its base commit, clone the target project, and perform the required project setup steps (e.g., installing the package with \texttt{pip install -e .}).
+
+\noindent \textbf{Hardware.}
+All experiments are conducted on a Linux server equipped with two Intel Xeon Platinum 8358P CPUs (64 cores total @ 2.60~GHz) and 2~TB RAM, running Ubuntu 20.04 LTS.
+
+\noindent \textbf{Agent configuration.}
+For all agents, we use their default configurations, following the recommendations in the official documentation.
+To compute \texttt{Resolved Rate}, we run each agent on each instance exactly once (i.e., single attempt per instance).
+
+\noindent \textbf{LLM configuration.}
+All LLM calls in this work are made through official APIs.
+We set \texttt{temperature}=0 and \texttt{top\_p}=1.
+The maximum generation length is set to 4,096 tokens for agent inference and 8,192 tokens when the model is used as the summarizer LLM for intermediate reasoning normalization.
