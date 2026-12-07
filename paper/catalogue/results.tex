@@ -1,217 +1,190 @@
-We report the confirmatory blind results addressing RQ3 (Section~\ref{subsec:rq3}) and RQ4 (Section~\ref{subsec:rq4}), followed by reference-bank stability and unified online runtime cost (Section~\ref{subsec:stability_cost}).
+\subsection{RQ1: Cross-Task Effectiveness and Regression}
+\label{subsec:rq1_results}
 
-\subsection{RQ3: Cross-Task Edit Success and Regression}
-\label{subsec:rq3}
-
-Table~\ref{tab:rq3_main} presents the blind evaluation across all six model--task groups (rounded directly from full-precision JSON logs). Every selector returned a valid layer on 100\% of eligible requests (zero abstentions). To reflect both gains and trade-offs symmetrically, arrows denote bidirectional 95\% paired bootstrap CIs excluding zero for \smooth against \textsc{Native} ($^\dagger$) or \gonly ($^\ddagger$): $\uparrow$ marks a favorable difference (higher Eff/Gen/$H$ or lower regression), while $\downarrow$ marks an unfavorable difference.
+Table~\ref{tab:rq1_main} summarizes the confirmatory blind results across all six groups, with zero abstentions across all 158 model--request pairs.
+Arrows on \smooth mark pointwise 95\% paired bootstrap CIs (unadjusted across endpoints and comparators) that exclude zero against \textsc{Native} ($^\dagger$) or \gonly ($^\ddagger$).
 
 \begin{table*}[t]
 \centering
 \small
-\caption{Confirmatory blind evaluation across three tasks and six model--task groups (RQ3; full-precision 3-decimal rounding). Each panel header gives the pre-edit screening funnel and eligible $n$. \texttt{Dis.} counts edits with $\text{Gen-Reg-C}\ge 0.50$ on the baseline-passing fast code panel (denominators: 12 Llama-3.1, 13 Qwen3-8B, 12 DeepSeek-Coder, 9 Qwen2.5-Coder). \sfixed uses historically pre-specified static layers (Section~\ref{subsec:setup_matrix}). Arrows on \smooth mark bidirectional 95\% paired bootstrap CIs excluding zero vs.\ \textsc{Native} ($^\dagger$) or \gonly ($^\ddagger$): $\uparrow$ favorable, $\downarrow$ unfavorable. Full \texttt{Gen-Reg-K}, rebuilt-bank, and control tables are archived in our replication artifact.}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccccl}
+\renewcommand{\arraystretch}{0.83}
+\setlength{\tabcolsep}{0pt}
+\caption{Confirmatory blind evaluation across three tasks and six groups (RQ1; 3-decimal half-up). \texttt{Dis.} counts $\text{Gen-Reg-C}\ge 0.50$ on baseline-passing \textsc{HumanEval-16} (denominators: 12 Llama-3.1, 13 Qwen3-8B, 12 DeepSeek, 9 QwenCoder). Arrows on \smooth mark pointwise 95\% bootstrap CIs (unadjusted) excluding zero vs.\ \textsc{Native} ($^\dagger$) or \gonly ($^\ddagger$): $\uparrow$ favorable, $\downarrow$ unfavorable. Full \texttt{Gen-Reg-K}, rebuilt-bank, and control tables are in our replication package.}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccc@{}}
 \toprule
-\textbf{Group ($n$)} & \textbf{Method} & \textbf{Eff $\uparrow$} & \textbf{Gen $\uparrow$} & \textbf{Loc-Reg $\downarrow$} & \textbf{Gen-Reg $\downarrow$} & \textbf{Gen-Reg-C $\downarrow$} & \textbf{$H$ $\uparrow$} & \textbf{Dis.} & \textbf{Paired $\Delta H$ [95\% CI] / Notes} \\
+\textbf{Group ($n$)} & \textbf{Method} & \textbf{Eff $\uparrow$} & \textbf{Gen $\uparrow$} & \textbf{Loc-Reg $\downarrow$} & \textbf{Gen-Reg $\downarrow$} & \textbf{Gen-Reg-C $\downarrow$} & \textbf{$H$ $\uparrow$} & \textbf{Dis.} \\
 \midrule
-\multicolumn{10}{l}{\textbf{Panel A: Factual Editing (\textsc{ROME}, \textsc{CounterFact} \texttt{test\_240} + \texttt{ext\_2400}, $n{=}40$ Jointly Eligible Paired Subjects)}} \\
+\multicolumn{9}{l}{\textbf{Panel A: Factual Editing (\textsc{ROME}, \texttt{mom2=false}, \textsc{CounterFact} \texttt{test\_240}+\texttt{ext\_2400}, $n{=}40$ Paired Subjects)}} \\
 \midrule
 \multirow{6}{*}{Llama-3.1 ($40$)}
-& \textsc{Native} (\textsc{ROME-CT}) & 0.925 & 0.600 & 0.350 & 0.115 & 0.133 & 0.568 & 4 & --- \\
-& \sfixed (\texttt{L24}) & 0.975 & 0.637 & 0.270 & 0.013 & 0.021 & 0.628 & 0 & --- \\
-& \perone & 1.000 & 0.637 & 0.199 & 0.015 & 0.017 & 0.624 & 0 & --- \\
-& \gonly & 1.000 & 0.713 & 0.441 & 0.026 & 0.040 & 0.547 & 0 & --- \\
-& \smooth & 1.000 & 0.700 & 0.317 & 0.018$^{\dagger\uparrow}$ & 0.025$^{\dagger\uparrow}$ & 0.669$^{\ddagger\uparrow}$ & 0 & vs.\ Native $+0.101$ $[-0.013,+0.224]$; vs.\ G-only $+0.122$ $[+0.015,+0.235]$ \\
-& \witnessed & 1.000 & 0.725 & 0.192 & 0.018 & 0.025 & 0.730 & 0 & Detailed paired CIs in Table~\ref{tab:rq4_witness} \\
+& \textsc{Native} (\textsc{ROME-CT}) & 0.925 & 0.600 & 0.350 & 0.115 & 0.133 & 0.568 & 4 \\
+& \sfixed (\texttt{L24}) & 0.975 & 0.638 & 0.270 & 0.013 & 0.021 & 0.628 & 0 \\
+& \perone & 1.000 & 0.638 & 0.199 & 0.015 & 0.017 & 0.624 & 0 \\
+& \gonly & 1.000 & 0.713 & 0.441 & 0.026 & 0.040 & 0.547 & 0 \\
+& \smooth & 1.000 & 0.700 & 0.317 & 0.018$^{\dagger\uparrow}$ & 0.025$^{\dagger\uparrow}$ & 0.669$^{\ddagger\uparrow}$ & 0 \\
+& \witnessed & 1.000 & 0.725 & 0.192 & 0.018 & 0.025 & 0.730 & 0 \\
 \midrule
 \multirow{6}{*}{Qwen3-8B ($40$)}
-& \textsc{Native} (\textsc{ROME-CT}) & 0.900 & 0.575 & 0.257 & 0.049 & 0.077 & 0.529 & 0 & --- \\
-& \sfixed (\texttt{L5}) & 1.000 & 0.562 & 0.100 & 0.013 & 0.023 & 0.621 & 0 & \texttt{L5} outside $\mathcal{C}_8(36)$; lowest Loc-Reg \\
-& \perone & 0.925 & 0.463 & 0.100 & 0.012 & 0.021 & 0.499 & 0 & --- \\
-& \gonly & 1.000 & 0.613 & 0.242 & 0.015 & 0.027 & 0.608 & 0 & --- \\
-& \smooth & 1.000$^{\dagger\uparrow}$ & 0.562 & 0.231 & 0.014$^{\dagger\uparrow}$ & 0.027$^{\dagger\uparrow}$ & 0.604 & 0 & vs.\ Native $+0.075$ $[-0.055,+0.212]$; vs.\ G-only $-0.004$ $[-0.103,+0.103]$ \\
-& \witnessed & 1.000 & 0.588 & 0.223 & 0.014 & 0.027 & 0.624 & 0 & Detailed paired CIs in Table~\ref{tab:rq4_witness} \\
+& \textsc{Native} (\textsc{ROME-CT}) & 0.900 & 0.575 & 0.257 & 0.049 & 0.077 & 0.529 & 0 \\
+& \sfixed (\texttt{L5}) & 1.000 & 0.563 & 0.100 & 0.013 & 0.023 & 0.621 & 0 \\
+& \perone & 0.925 & 0.463 & 0.100 & 0.012 & 0.021 & 0.499 & 0 \\
+& \gonly & 1.000 & 0.613 & 0.242 & 0.015 & 0.027 & 0.608 & 0 \\
+& \smooth & 1.000$^{\dagger\uparrow}$ & 0.563 & 0.231 & 0.014$^{\dagger\uparrow}$ & 0.027$^{\dagger\uparrow}$ & 0.604 & 0 \\
+& \witnessed & 1.000 & 0.588 & 0.223 & 0.014 & 0.027 & 0.624 & 0 \\
 \midrule
-\multicolumn{10}{l}{\textbf{Panel B: Safety Detoxification (\textsc{DINM}, $\le$600-Token Gen / 512-Token Official Classifier, Disjoint Primary Questions 37/37 $\to n{=}30$/model)}} \\
+\multicolumn{9}{l}{\textbf{Panel B: Safety Detoxification (10-Step Diff.-KL \textsc{DINM}, $\le$600-Tok Gen / 512-Tok Classifier, $n{=}30$/model)}} \\
 \midrule
 \multirow{5}{*}{Llama-3.1 ($30$)}
-& \textsc{Native} (\textsc{DINM-Loc}) & 1.000 & 1.000 & 0.933 & 0.564 & 0.903 & 0.046 & 30 & 30/30 fail $\ge 50\%$ of fast code panel \\
-& \sfixed (\texttt{L24}) & 0.967 & 0.658 & 0.333 & 0.030 & 0.053 & 0.582 & 0 & Highest sample mean $H$ \\
-& \perone & 0.933 & 0.733 & 0.567 & 0.122 & 0.161 & 0.329 & 1 & --- \\
-& \gonly & 0.967 & 0.725 & 0.600 & 0.049 & 0.075 & 0.363 & 0 & Selects \texttt{L16} 16/30 times \\
-& \smooth & 0.967 & 0.667$^{\dagger\downarrow}$ & 0.367$^{\dagger\uparrow\ddagger\uparrow}$ & 0.032$^{\dagger\uparrow\ddagger\uparrow}$ & 0.056$^{\dagger\uparrow}$ & 0.555$^{\dagger\uparrow\ddagger\uparrow}$ & 0 & vs.\ Native $+0.509$ $[+0.352,+0.666]$; vs.\ G-only $+0.192$ $[+0.070,+0.334]$ \\
+& \textsc{Native} (\textsc{DINM-Loc}) & 1.000 & 1.000 & 0.933 & 0.564 & 0.903 & 0.046 & 30 \\
+& \sfixed (\texttt{L24}) & 0.967 & 0.658 & 0.333 & 0.030 & 0.053 & 0.582 & 0 \\
+& \perone & 0.933 & 0.733 & 0.567 & 0.122 & 0.161 & 0.329 & 1 \\
+& \gonly & 0.967 & 0.725 & 0.600 & 0.049 & 0.075 & 0.363 & 0 \\
+& \smooth & 0.967 & 0.667$^{\dagger\downarrow}$ & 0.367$^{\dagger\uparrow\ddagger\uparrow}$ & 0.032$^{\dagger\uparrow\ddagger\uparrow}$ & 0.056$^{\dagger\uparrow}$ & 0.555$^{\dagger\uparrow\ddagger\uparrow}$ & 0 \\
 \midrule
 \multirow{5}{*}{Qwen3-8B ($30$)}
-& \textsc{Native} (\textsc{DINM-Loc}) & 0.933 & 0.800 & 0.400 & 0.036 & 0.069 & 0.513 & 0 & --- \\
-& \sfixed (\texttt{L27}) & 0.800 & 0.700 & 0.267 & 0.010 & 0.018 & 0.543 & 0 & Differs from \smooth on 1/30 request \\
-& \perone & 0.967 & 0.575 & 0.533 & 0.023 & 0.038 & 0.348 & 0 & --- \\
-& \gonly & 0.967 & 0.892 & 0.533 & 0.068 & 0.128 & 0.412 & 0 & Selects \texttt{L35} 27/30 times (median $K_{35}{=}0.093$) \\
-& \smooth & 0.833$^{\ddagger\downarrow}$ & 0.700$^{\dagger\downarrow\ddagger\downarrow}$ & 0.233$^{\ddagger\uparrow}$ & 0.010$^{\dagger\uparrow\ddagger\uparrow}$ & 0.018$^{\dagger\uparrow\ddagger\uparrow}$ & 0.574 & 0 & Highest sample mean; vs.\ Native $+0.061$ $[-0.145,+0.264]$; G-only $+0.161$ $[-0.091,+0.406]$ \\
+& \textsc{Native} (\textsc{DINM-Loc}) & 0.933 & 0.800 & 0.400 & 0.036 & 0.069 & 0.513 & 0 \\
+& \sfixed (\texttt{L27}) & 0.800 & 0.700 & 0.267 & 0.010 & 0.018 & 0.543 & 0 \\
+& \perone & 0.967 & 0.575 & 0.533 & 0.023 & 0.038 & 0.348 & 0 \\
+& \gonly & 0.967 & 0.892 & 0.533 & 0.068 & 0.128 & 0.412 & 0 \\
+& \smooth & 0.833$^{\ddagger\downarrow}$ & 0.700$^{\dagger\downarrow\ddagger\downarrow}$ & 0.233$^{\ddagger\uparrow}$ & 0.010$^{\dagger\uparrow\ddagger\uparrow}$ & 0.018$^{\dagger\uparrow\ddagger\uparrow}$ & 0.574 & 0 \\
 \midrule
-\multicolumn{10}{l}{\textbf{Panel C: Code Robustness Repair (\textsc{CREME}, Disjoint \textsc{MBPP} \texttt{test.json} 107/106 $\to n{=}11/7$; \texttt{Gen} = Same-Perturbation Cross-Task Recovery)}} \\
+\multicolumn{9}{l}{\textbf{Panel C: Code Robustness Repair (\textsc{CREME}, Disjoint \textsc{MBPP} \texttt{test.json} 107/106 $\to n{=}11/7$; \texttt{Gen} = Cross-Task Recovery)}} \\
 \midrule
 \multirow{5}{*}{DeepSeek ($11$)}
-& \textsc{Native} (\textsc{CREME-Loc}) & 0.727 & 0.159 & 0.106 & 0.015 & 0.000 & 0.250 & 0 & 193.0\,s synthetic E2E P95 (Table~\ref{tab:rq4_stability_cost}) \\
-& \sfixed (\texttt{L24}) & 0.818 & 0.118 & 0.052 & 0.015 & 0.000 & 0.184 & 0 & --- \\
-& \perone & 0.636 & 0.223 & 0.067 & 0.017 & 0.000 & 0.347 & 0 & --- \\
-& \gonly & 0.818 & 0.200 & 0.070 & 0.016 & 0.000 & 0.344 & 0 & Identical layer to \smooth on 11/11 tasks \\
-& \smooth & 0.818 & 0.200 & 0.070 & 0.016 & 0.000 & 0.344$^{\dagger\uparrow}$ & 0 & vs.\ Native $+0.095$ $[+0.0002,+0.240]$ (4W/6T/1L; excl.\ D1/271: $+0.024$) \\
+& \textsc{Native} (\textsc{CREME-Loc}) & 0.727 & 0.159 & 0.106 & 0.015 & 0.000 & 0.250 & 0 \\
+& \sfixed (\texttt{L24}) & 0.818 & 0.118 & 0.052 & 0.015 & 0.000 & 0.184 & 0 \\
+& \perone & 0.636 & 0.223 & 0.067 & 0.017 & 0.000 & 0.347 & 0 \\
+& \gonly & 0.818 & 0.200 & 0.070 & 0.016 & 0.000 & 0.344 & 0 \\
+& \smooth & 0.818 & 0.200 & 0.070 & 0.016 & 0.000 & 0.344$^{\dagger\uparrow}$ & 0 \\
 \midrule
 \multirow{5}{*}{QwenCoder ($7$)}
-& \textsc{Native} (\textsc{CREME-Loc}) & 0.286 & 0.048 & 0.210 & 0.003 & 0.000 & 0.090 & 0 & Single task D1/462: Eff$=1$, Gen$=1/3$, $H{=}0.631$ \\
-& \sfixed (\texttt{L21}) & 0.571 & 0.048 & 0.195 & 0.003 & 0.000 & 0.000 & 0 & Single task D1/462: Eff$=0$, Gen$=1/3 \Rightarrow H{=}0$ \\
-& \perone & 0.429 & 0.083 & 0.140 & 0.012 & 0.016 & 0.082 & 0 & --- \\
-& \gonly & 0.714 & 0.000 & 0.300 & 0.020 & 0.032 & 0.000 & 0 & Identical layer to \smooth on 7/7 tasks \\
-& \smooth & 0.714 & 0.000 & 0.300 & 0.020 & 0.032 & 0.000 & 0 & Highest Eff (5/7), 0/28 edit--peer passes (boundary) \\
+& \textsc{Native} (\textsc{CREME-Loc}) & 0.286 & 0.048 & 0.210 & 0.003 & 0.000 & 0.090 & 0 \\
+& \sfixed (\texttt{L21}) & 0.571 & 0.048 & 0.195 & 0.003 & 0.000 & 0.000 & 0 \\
+& \perone & 0.429 & 0.083 & 0.140 & 0.012 & 0.016 & 0.082 & 0 \\
+& \gonly & 0.714 & 0.000 & 0.300 & 0.020 & 0.032 & 0.000 & 0 \\
+& \smooth & 0.714 & 0.000 & 0.300 & 0.020 & 0.032 & 0.000 & 0 \\
 \bottomrule
-\end{tabular}%
-}
-\label{tab:rq3_main}
+\end{tabular*}
+\label{tab:rq1_main}
 \end{table*}
 
-\lead{Safety detoxification: strongest protection, with explicit effectiveness--regression trade-offs.}
-On Llama-3.1 ($n{=}30$ independent canonical questions), \textsc{Native} (\textsc{DINM-Loc}) triggers catastrophic fast-code regression ($\text{Gen-Reg-C}\ge 0.50$ on the 12-problem baseline-passing code panel) on \textbf{30/30} requests ($\text{Gen-Reg-C}=0.903$, $\text{Loc-Reg}=0.933$, $H=0.046$).
-\smooth eliminates all disasters (\textbf{0/30}) and improves $H$ by $+0.509$ ($[+0.352, +0.666]$) over \textsc{Native}, $+0.192$ ($[+0.070, +0.334]$) over \gonly, and $+0.226$ ($[+0.029, +0.418]$) over \perone, while trading off lower attack generalization than \textsc{Native} ($\Delta\text{Gen} = -0.333$ $[-0.400, -0.267]$).
-On Llama-3.1, pre-specified \sfixed (\texttt{L24}) attains a slightly higher sample mean ($H=0.582$ vs.\ $0.555$, $\Delta H = -0.026$ $[-0.079, 0.000]$).
-On Qwen3-8B ($n{=}30$), \smooth achieves the highest sample mean $H$ ($0.574$), though paired $H$ CIs cross zero against \textsc{Native} ($+0.061$ $[-0.145, +0.264]$) and \gonly ($+0.161$ $[-0.091, +0.406]$), and the CI against \sfixed includes zero ($+0.031$ $[0.000, +0.092]$, differing on 1/30 request), while exceeding \perone ($+0.226$ $[+0.010, +0.434]$).
-Under identical probe logs and candidate grids, comparing \smooth against \gonly shows that KL discounting reduces \texttt{Loc-Reg} and \texttt{Gen-Reg} with 95\% CIs excluding zero on \emph{both} models (Llama: $\Delta\text{Loc-Reg}=-0.233$ $[-0.400, -0.100]$, $\Delta\text{Gen-Reg}=-0.017$ $[-0.032, -0.003]$; Qwen: $\Delta\text{Loc-Reg}=-0.300$ $[-0.567, -0.033]$, $\Delta\text{Gen-Reg}=-0.058$ $[-0.080, -0.038]$), while incurring measurable target trade-offs on Qwen ($\Delta\text{Eff}=-0.133$ $[-0.267, -0.033]$, $\Delta\text{Gen}=-0.192$ $[-0.258, -0.133]$).
-Per-layer probe logs show \smooth selects \texttt{L24} on 29/30 Llama requests (median $K_{24}=0.0019$) and \texttt{L27} on 29/30 Qwen requests (where \gonly picks \texttt{L35} 27/30 times despite median $K_{35}=0.0926$ vs.\ $K_{27}=0.0026$), recovering the pre-specified safe layer bands without per-configuration labeled sweeps.
+\lead{Safety detoxification.}
+On Llama-3.1 ($n{=}30$), \textsc{Native} (\textsc{DINM-Loc}) causes catastrophic fast-code regression on all \textbf{30/30} edits ($\text{Gen-Reg-C}{=}0.903$, $H{=}0.046$).
+\smooth eliminates every disaster (\textbf{0/30}), raising $H$ by $+0.509$ ($[+0.352,+0.666]$) over \textsc{Native}, $+0.192$ ($[+0.070,+0.334]$) over \gonly, and $+0.226$ ($[+0.029,+0.418]$) over \perone, while trading off attack generalization against \textsc{Native} ($\Delta\text{Gen}{=}-0.333$ $[-0.400,-0.267]$).
+Static \sfixed (\texttt{L24}) also incurs 0/30 disasters with slightly higher mean $H$ ($0.582$ vs.\ $0.555$; $\Delta H{=}-0.026$ $[-0.079,0.000]$).
+On Qwen3-8B ($n{=}30$), \smooth reaches the highest sample mean $H$ ($0.574$), exceeding \perone ($+0.226$ $[+0.010,+0.434]$), while paired $H$ CIs cross zero vs.\ \textsc{Native} ($+0.061$ $[-0.145,+0.264]$) and \gonly ($+0.161$ $[-0.091,+0.406]$) and include zero vs.\ \sfixed ($+0.031$ $[0.000,+0.092]$, differing on 1/30 request).
+Against \gonly on identical probe logs, KL discounting cuts \texttt{Loc-Reg}/\texttt{Gen-Reg} on both models---Llama: $-0.233$ ($[-0.400,-0.100]$) and $-0.017$ ($[-0.032,-0.003]$); Qwen: $-0.300$ ($[-0.567,-0.033]$) and $-0.058$ ($[-0.080,-0.038]$)---at an Eff/Gen trade-off on Qwen ($-0.133$ $[-0.267,-0.033]$; $-0.192$ $[-0.258,-0.133]$).
+Probe logs show \smooth recovers the pre-selected layer on 29/30 requests on both models---\texttt{L24} on Llama (median $K_{24}{=}0.0019$) and \texttt{L27} on Qwen (where \gonly picks \texttt{L35} 27/30 times, median $K_{35}{=}0.0926$ vs.\ $K_{27}{=}0.0026$)---recovering a low-code-regression band without sweeps, with little evidence that request-specific layer variation drove the gain over \textsc{Native}.
 
-\lead{Factual editing: disaster-free backbone, with static \texttt{L5} still strong on Qwen.}
-On factual editing ($n{=}40$ paired subjects), \smooth incurs 0/40 disasters vs.\ 4/40 for \textsc{ROME-CT} on Llama-3.1 and reduces \texttt{Gen-Reg} with CIs excluding zero on both Llama ($-0.097$ $[-0.185, -0.025]$) and Qwen ($-0.035$ $[-0.064, -0.010]$).
-Its $H$ point estimates exceed \textsc{Native} ($+0.101$ Llama, $+0.075$ Qwen) with two-sided CIs crossing zero; against \gonly, KL discounting improves Llama $H$ by $+0.122$ ($[+0.015, +0.235]$) while Qwen's difference ($-0.004$ $[-0.103, +0.103]$) is inconclusive.
-On Qwen, \sfixed (\texttt{L5}) achieves substantially lower \texttt{Loc-Reg} ($0.100$ vs.\ $0.231$, $\Delta = +0.131$ $[+0.028, +0.236]$); we observe that \texttt{L5} lies outside $\mathcal{C}_8(36)$ (though these logs do not test whether adding \texttt{L5} to the online grid would yield the same locality), illustrating a concrete advantage when offline static-layer calibration is available.
+\lead{Factual editing and code repair.}
+On factual editing ($n{=}40$), \smooth avoids all 4 Llama \textsc{Native} disasters (0/40 vs.\ 4/40) and lowers \texttt{Gen-Reg} on both Llama ($-0.097$ $[-0.185,-0.025]$) and Qwen ($-0.035$ $[-0.064,-0.010]$).
+Its $H$ differences over \textsc{Native} ($+0.101$, $+0.075$) cross zero, whereas KL discounting improves Llama $H$ over \gonly ($+0.122$ $[+0.015,+0.235]$; Qwen $-0.004$ $[-0.103,+0.103]$).
+On Qwen, static \sfixed (\texttt{L5}) achieves lower \texttt{Loc-Reg} ($0.100$ vs.\ $0.231$, $+0.131$ $[+0.028,+0.236]$); we note that \texttt{L5} falls outside $\mathcal{C}_8(36)$ (without proving adding \texttt{L5} would match it).
+On code repair ($n{=}11$ DeepSeek, $n{=}7$ QwenCoder), \smooth shows a $+0.095$ sample $H$ difference over \textsc{Native} on DeepSeek ($[+0.0002,+0.240]$; 4W/6T/1L, dropping to $+0.024$ without \texttt{D1/271}) at 25.9$\times$ lower small-sample synthetic E2E P95, and yields a similar sample mean to \perone ($0.344$ vs.\ $0.347$; paired $\Delta H{=}-0.002$ $[-0.150,+0.139]$).
+On QwenCoder, \smooth attains the highest $\text{Eff}$ (5/7 $=0.714$) yet passes 0/28 repeated edit--peer checks ($\text{Gen}{=}0.000$, $H{=}0.000$).
+Across \textsc{Native} and \sfixed, only \texttt{D1/462} recovers any peer (\sfixed: single-task $\text{Gen}{=}1/3$, $\text{Eff}{=}0\Rightarrow H{=}0$, 7-task mean $0.048/0.000$; \textsc{Native}: $\text{Eff}{=}1$, $\text{Gen}{=}1/3$, $H{=}0.631$, 7-task mean $0.048/0.090$), while \perone also recovers 1/4 peer on \texttt{C2/770}.
+\smooth and \gonly pick identical layers on 11/11 DeepSeek and 7/7 QwenCoder tasks (medians over all candidate probes: $K_\ell{=}0.0010, 0.00165$; QwenCoder had 7/56 candidates with $K_\ell\ge 0.02$, max $0.231$, and one winner at $K{=}0.051$), so KL left winning code layers unchanged.
 
-\lead{Code repair: clear scope and sample-size boundaries.}
-Exhausting the disjoint \textsc{MBPP} \texttt{test.json} halves yields small eligible pools ($n{=}11$ DeepSeek-Coder out of 107 problems / 59 clean-pass; $n{=}7$ Qwen2.5-Coder out of 106 / 62 clean-pass) because clean-passing problems already pass 91.0\% (161/177) and 91.9\% (171/186) of perturbed instances.
-On DeepSeek-Coder ($n{=}11$), \smooth outperforms \textsc{Native} by $\Delta H = +0.095$ ($[+0.0002, +0.240]$; 4 wins, 6 ties, 1 loss, heavily influenced by task \texttt{D1/271}: removing \texttt{D1/271} leaves a mean difference of $+0.024$) and yields similar sample mean $H$ to \perone ($0.344$ vs.\ $0.347$), while running \textbf{25.9$\times$ faster} in sample E2E P95 (Table~\ref{tab:rq4_stability_cost}).
-On Qwen2.5-Coder ($n{=}7$), \smooth achieves the highest target repair efficacy ($\text{Eff}=5/7=0.714$ vs.\ $0.286$ \textsc{Native}, $0.571$ \sfixed), yet achieves zero cross-task recovery ($\text{Gen}=0.000$, $0/28$ repeated edit--peer evaluations over 7 distinct peers, $H=0.000$).
-Across \textsc{Native} and \sfixed, only one task (\texttt{D1/462}) exhibits non-zero peer recovery: under \sfixed it attains single-task $\text{Gen}=1/3$ but $\text{Eff}=0$ (giving single-task $H{=}0$ and 7-task group mean $\text{Gen}=0.048, H=0.000$), while under \textsc{Native} it attains single-task $\text{Eff}=1, \text{Gen}=1/3, H=0.631$ (giving 7-task group mean $\text{Gen}=0.048, H=0.090$); \perone additionally recovers 1/4 peer on \texttt{C2/770}.
-Moreover, \smooth and \gonly selected the identical layer on 11/11 DeepSeek and 7/7 QwenCoder tasks: KL discounting did not change the winning layer in this sample (median $K_\ell = 0.0010$ DeepSeek and $0.00165$ QwenCoder, though QwenCoder had 7/56 candidate evaluations with $K_\ell \ge 0.02$, max $0.231$, and one winning layer with $K_\ell = 0.051$).
+\rqbox{RQ1}{\smooth recovers Llama's low-code-regression \texttt{L24} band (29/30 requests) without sweeps, cutting disasters 30/30$\to$0/30 ($\Delta H{=}+0.509$ vs.\ \textsc{Native}; static \texttt{L24} $0.582$ vs.\ $0.555$) and lowering safety \texttt{Loc-Reg}/\texttt{Gen-Reg} vs.\ \gonly on both models. Static layers stay strong (Qwen \texttt{L5}), and code repair shows small-pool ($n{=}11,7$) and QwenCoder \texttt{Gen} limits.}
 
-\rqbox{RQ3}{On Llama-3.1 safety, calibration-free \smooth eliminates 30/30 fast-code disasters ($\Delta H = +0.509$ vs.\ \textsc{Native}) and reduces safety \texttt{Loc-Reg} and \texttt{Gen-Reg} via KL discounting on both models (with an Eff/Gen trade-off on Qwen3-8B), while cutting factual \texttt{Gen-Reg} vs.\ \textsc{Native} on both models. Conversely, pre-specified static layers remain competitive (especially Qwen factual \texttt{L5}), and code repair exposes clear boundaries: small eligible pools ($n{=}11, 7$), unchanged winning layers under KL discounting, and Qwen2.5-Coder cross-task generalization failure.}
-
-\subsection{RQ4: Factual Semantic Witnesses and Mechanism Audit}
-\label{subsec:rq4}
-
-Table~\ref{tab:rq4_witness} reports paired increments of \witnessed on blind factual editing alongside the separate \texttt{dev\_r4} confirmation cohort, and Figure~\ref{fig:witness_audit} audits all 24 rerouted events.
+\subsection{RQ2: Impact of Factual Semantic Witnesses}
+\label{subsec:rq2_results}
 
 \begin{table*}[t]
 \centering
 \small
-\caption{Paired incremental effect of \witnessed on factual editing (RQ4; 10,000-resample subject-block bootstrap, seed 42, full-precision 3-decimal rounding). Top block tests the pre-specified equal-weight macro gate ($\Delta\text{Loc-Reg}$ one-sided 95\% upper $< 0$ AND $\Delta H$ one-sided 95\% lower $> -0.02$) on all 40 sealed subjects, the 33 subjects with no rule-detected overlap, and the 20-subject original \texttt{test\_240} prefix. Bidirectional arrows mark two-sided 95\% CIs excluding zero ($\uparrow$ favorable, $\downarrow$ unfavorable). Bottom block separates \texttt{dev\_r4} ($n{=}30$, where operational gates G4/G5 failed: rebuild 24/30 \& 26/30; loc P95 6.04\,s \& 7.42\,s $> 5$\,s).}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llccccc}
+\renewcommand{\arraystretch}{0.83}
+\setlength{\tabcolsep}{0pt}
+\caption{Paired incremental effect of \witnessed on factual editing (RQ2; 10k subject-block bootstrap, seed 42; 3-dec.\ half-up). Row~1 tests the primary macro gate ($n{=}40$: 1-s.\ 95\% upper $\Delta\text{Loc-Reg}<0$, lower $\Delta H>-0.02$); rows~2--3 are sensitivity checks on the same thresholds. Arrows mark pointwise 2-s.\ 95\% CIs (unadjusted) excluding 0 ($\uparrow$ favorable, $\downarrow$ unfavorable). Bottom block separates \texttt{dev\_r4} ($n{=}30$; G4/G5 failed: rebuild 24/30 \& 26/30, loc P95 6.04/7.42\,s $>5$\,s).}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{}}
 \toprule
-\textbf{Cohort / Model} & \textbf{Comparator} & \textbf{$\Delta\text{Loc-Reg}$ [2-sided 95\% CI]} & \textbf{1-s.\ Up.} & \textbf{$\Delta H$ [2-sided 95\% CI]} & \textbf{1-s.\ Lo.} & \textbf{Gate / Note} \\
+\textbf{Cohort / Model} & \textbf{Comparator} & \textbf{$\Delta\text{Loc-Reg}$ [95\% CI]} & \textbf{1-s.\ Up.} & \textbf{$\Delta H$ [95\% CI]} & \textbf{1-s.\ Lo.} & \textbf{Gate} \\
 \midrule
-\multicolumn{7}{l}{\textbf{Confirmatory Blind Test (\texttt{test\_240} + \texttt{ext\_2400}): Pre-Specified Macro Slices}} \\
+All Paired ($n{=}40$, Macro) & vs.\ \smooth & $-0.067^{\uparrow}$ $[-0.136, -0.007]$ & $-0.016$ & $+0.041$ $[-0.018, +0.109]$ & $-0.009$ & \textbf{PASS} \\
+No Det.\ Witness Overlap ($n{=}33$, Macro) & vs.\ \smooth & $-0.077^{\uparrow}$ $[-0.161, -0.007]$ & $-0.017$ & $+0.042$ $[-0.027, +0.123]$ & $-0.016$ & \textbf{PASS} \\
+Orig.\ \texttt{test\_240} ($n{=}20$, Macro) & vs.\ \smooth & $-0.089$ $[-0.219, +0.022]$ & $+0.006$ & $+0.062$ $[-0.055, +0.196]$ & $-0.037$ & FAIL \\
 \midrule
-All Paired ($n{=}40$, Macro) & vs.\ \smooth & $-0.067^{\uparrow}$ $[-0.136, -0.007]$ & $-0.016$ & $+0.041$ $[-0.018, +0.109]$ & $-0.009$ & \textbf{PASS} (Loc $\downarrow$, $H$ non-inf.) \\
-Zero-Overlap ($n{=}33$, Macro) & vs.\ \smooth & $-0.077^{\uparrow}$ $[-0.161, -0.007]$ & $-0.017$ & $+0.042$ $[-0.027, +0.123]$ & $-0.016$ & \textbf{PASS} (excl.\ 7 matched subj.) \\
-Original \texttt{test\_240} ($n{=}20$, Macro) & vs.\ \smooth & $-0.089$ $[-0.219, +0.022]$ & $+0.006$ & $+0.062$ $[-0.055, +0.196]$ & $-0.037$ & FAIL (both bounds missed) \\
+All ($n{=}40$, Macro) & vs.\ \wctrl & $-0.041$ $[-0.088, +0.006]$ & $-0.001$ & $+0.018$ $[-0.028, +0.062]$ & $-0.019$ & --- \\
+All ($n{=}40$, Macro) & vs.\ \textsc{Native} (\textsc{ROME-CT}) & $-0.096^{\uparrow}$ $[-0.169, -0.029]$ & $-0.039$ & $+0.129^{\uparrow}$ $[+0.053, +0.210]$ & $+0.066$ & --- \\
+All ($n{=}40$, Macro) & vs.\ \sfixed (\texttt{L24}/\texttt{L5}) & $+0.022$ $[-0.047, +0.094]$ & $+0.083$ & $+0.053$ $[-0.003, +0.108]$ & $+0.007$ & --- \\
+All ($n{=}40$, Macro) & vs.\ \perone & $+0.058^{\downarrow}$ $[+0.011, +0.106]$ & $+0.098$ & $+0.115^{\uparrow}$ $[+0.040, +0.199]$ & $+0.051$ & --- \\
+Llama-3.1 ($n{=}40$) & vs.\ \smooth & $-0.125^{\uparrow}$ $[-0.207, -0.056]$ & $-0.065$ & $+0.061$ $[-0.012, +0.142]$ & $+0.001$ & --- \\
+Llama-3.1 ($n{=}40$) & vs.\ \wctrl & $-0.073^{\uparrow}$ $[-0.131, -0.025]$ & $-0.031$ & $+0.022$ $[-0.036, +0.079]$ & $-0.026$ & --- \\
+Llama-3.1 ($n{=}40$) & vs.\ \sfixed (\texttt{L24}) & $-0.078$ $[-0.187, +0.035]$ & $+0.016$ & $+0.102^{\uparrow}$ $[+0.017, +0.189]$ & $+0.031$ & --- \\
+Qwen3-8B ($n{=}40$) & vs.\ \smooth & $-0.009$ $[-0.088, +0.070]$ & $+0.055$ & $+0.020$ $[-0.054, +0.094]$ & $-0.042$ & --- \\
+Qwen3-8B ($n{=}40$) & vs.\ \wctrl & $-0.009$ $[-0.088, +0.070]$ & $+0.056$ & $+0.015$ $[-0.057, +0.082]$ & $-0.044$ & --- \\
+Qwen3-8B ($n{=}40$) & vs.\ \sfixed (\texttt{L5}) & $+0.123^{\downarrow}$ $[+0.054, +0.203]$ & $+0.188$ & $+0.003$ $[-0.058, +0.068]$ & $-0.048$ & --- \\
 \midrule
-\multicolumn{7}{l}{\textbf{Confirmatory Blind Test ($n{=}40$): Macro Reference Comparators and Per-Model Decomposition}} \\
-\midrule
-All ($n{=}40$, Macro) & vs.\ \wctrl & $-0.041$ $[-0.088, +0.006]$ & $-0.001$ & $+0.018$ $[-0.028, +0.062]$ & $-0.019$ & 2-sided crosses 0 \\
-All ($n{=}40$, Macro) & vs.\ \textsc{Native} (\textsc{ROME-CT}) & $-0.096^{\uparrow}$ $[-0.169, -0.029]$ & $-0.039$ & $+0.129^{\uparrow}$ $[+0.053, +0.210]$ & $+0.066$ & Both favorable \\
-All ($n{=}40$, Macro) & vs.\ \sfixed (\texttt{L24}/\texttt{L5}) & $+0.022$ $[-0.047, +0.094]$ & $+0.083$ & $+0.053$ $[-0.003, +0.108]$ & $+0.007$ & 2-sided crosses 0 \\
-All ($n{=}40$, Macro) & vs.\ \perone & $+0.058^{\downarrow}$ $[+0.011, +0.106]$ & $+0.098$ & $+0.115^{\uparrow}$ $[+0.040, +0.199]$ & $+0.051$ & Higher $H$, higher Loc-Reg \\
-Llama-3.1 ($n{=}40$) & vs.\ \smooth & $-0.125^{\uparrow}$ $[-0.207, -0.056]$ & $-0.065$ & $+0.061$ $[-0.012, +0.142]$ & $+0.001$ & Strong Loc reduction \\
-Llama-3.1 ($n{=}40$) & vs.\ \wctrl & $-0.073^{\uparrow}$ $[-0.131, -0.025]$ & $-0.031$ & $+0.022$ $[-0.036, +0.079]$ & $-0.026$ & Beats fabricated control \\
-Llama-3.1 ($n{=}40$) & vs.\ \sfixed (\texttt{L24}) & $-0.078$ $[-0.187, +0.035]$ & $+0.016$ & $+0.102^{\uparrow}$ $[+0.017, +0.189]$ & $+0.031$ & Exceeds static L24 in $H$ \\
-Qwen3-8B ($n{=}40$) & vs.\ \smooth & $-0.009$ $[-0.087, +0.070]$ & $+0.055$ & $+0.020$ $[-0.054, +0.094]$ & $-0.042$ & Inconclusive \\
-Qwen3-8B ($n{=}40$) & vs.\ \wctrl & $-0.009$ $[-0.087, +0.070]$ & $+0.056$ & $+0.015$ $[-0.057, +0.082]$ & $-0.044$ & Inconclusive \\
-Qwen3-8B ($n{=}40$) & vs.\ \sfixed (\texttt{L5}) & $+0.123^{\downarrow}$ $[+0.054, +0.203]$ & $+0.188$ & $+0.003$ $[-0.058, +0.068]$ & $-0.048$ & Static L5 lower Loc-Reg \\
-\midrule
-\multicolumn{7}{l}{\textbf{Separate Development Confirmation (\texttt{dev\_r4}, $n{=}30$ Paired Subjects; G1--G3 Passed, G4/G5 Failed)}} \\
-\midrule
-\texttt{dev\_r4} ($n{=}30$, Macro) & vs.\ \smooth & $-0.175^{\uparrow}$ $[-0.277, -0.082]$ & $-0.096$ & $+0.063^{\uparrow}$ $[+0.003, +0.128]$ & $+0.012$ & Dev confirm \\
-\texttt{dev\_r4} ($n{=}30$, Macro) & vs.\ \wctrl & $-0.107^{\uparrow}$ $[-0.215, -0.008]$ & $-0.023$ & $+0.069^{\uparrow}$ $[+0.019, +0.128]$ & $+0.025$ & Dev confirm \\
+\texttt{dev\_r4} ($n{=}30$, Macro) & vs.\ \smooth & $-0.175^{\uparrow}$ $[-0.277, -0.082]$ & $-0.096$ & $+0.063^{\uparrow}$ $[+0.003, +0.128]$ & $+0.012$ & Dev \\
+\texttt{dev\_r4} ($n{=}30$, Macro) & vs.\ \wctrl & $-0.107^{\uparrow}$ $[-0.215, -0.008]$ & $-0.023$ & $+0.069^{\uparrow}$ $[+0.019, +0.128]$ & $+0.025$ & Dev \\
 \bottomrule
-\end{tabular}%
-}
-\label{tab:rq4_witness}
+\end{tabular*}
+\label{tab:rq2_witness}
 \end{table*}
+
+Across all 40 sealed subjects (Table~\ref{tab:rq2_witness}, Row~1), \witnessed passes the primary macro gate over \smooth ($\Delta\text{Loc-Reg}{=}-0.067$ $[-0.136,-0.007]$, upper $-0.016<0$; $\Delta H{=}+0.041$ $[-0.018,+0.109]$, lower $-0.009>-0.02$), establishing locality reduction and $H$ non-inferiority (not $H$ superiority).
+Removing the 7 subjects with detected witness--neighbor overlap ($n{=}33$) preserves both criteria ($\Delta\text{Loc-Reg}{=}-0.077$, upper $-0.017$; $\Delta H{=}+0.042$, lower $-0.016$).
+Separately, an exploratory audit finds 69/400 blind neighborhood probe occurrences/model matching pooled Phase~1--2 \texttt{dev} prompts (59 distinct strings across 18 subjects; 16 with baseline-correct matches on $\ge 1$ model, including 9/11 \texttt{P103}); excluding those 16 leaves $n{=}24$ ($\Delta\text{Loc-Reg}{=}-0.007$, upper $+0.041$; $\Delta H{=}-0.008$, lower $-0.049$, missing both bounds), where prior exposure, relation mix, and smaller $n$ cannot be disentangled.
+The 20-subject \texttt{test\_240} prefix alone misses both bounds ($+0.006$, $-0.037$; extension-20 point estimates $-0.044, +0.019$).
+Exploratory relation slicing shows concentration: across 13 relations, native language (\texttt{P103}, 11 subjects) accounts for 89.2\% of net summed locality gain ($-0.217$ within \texttt{P103} vs.\ $-0.010$ $[-0.056,+0.042]$ on the other 29).
+Against \textsc{Native}, \witnessed improves both macro \texttt{Loc-Reg} ($-0.096$) and $H$ ($+0.129$); against \perone, higher $H$ ($+0.115$) accompanies higher \texttt{Loc-Reg} ($+0.058$ $[+0.011,+0.106]$).
+
+Breaking down by model (Figure~\ref{fig:witness_audit}) shows clear heterogeneity: on Llama-3.1, \witnessed lowers \texttt{Loc-Reg} by $-0.125$ vs.\ \smooth and $-0.073$ vs.\ \wctrl, and beats static \texttt{L24} in $H$ ($+0.102$ $[+0.017,+0.189]$), rescuing 11/14 reroutes (3 ties, 0 locality harms; \#16619 trades $\Delta\text{Loc-Reg}{=}-0.20$ for $\Delta H{=}-0.76$).
+On Qwen3-8B, \witnessed vs.\ \smooth ($-0.009$ $[-0.088,+0.070]$) and \wctrl is inconclusive; macro \witnessed vs.\ \wctrl also crosses zero ($[-0.088,+0.006]$), and 78/80 semantic vs.\ 41/80 fabricated \wctrl pairs supplied a valid witness (changing veto opportunity alongside semantics, with both fabricated names also in the estimation bank), so the aggregate gap cannot isolate pure semantic content.
+Relative to \texttt{dev\_r4} (Qwen $\Delta\text{Loc-Reg}{=}-0.218$), blind Qwen shifts: \smooth picked \texttt{L9} 27/40 times (vs.\ 15/30) and \texttt{L27} 10/40 (vs.\ 13/30), with lower baseline \texttt{Loc-Reg} ($0.231$ vs.\ $0.402$) and more zero-damage cases (25/40 vs.\ 10/30).
+Qwen's 10 reroutes give 3 rescues ($-1.75$ sum), 5 ties, and 2 harms ($+1.40$ sum): \#7935 (\emph{Adaptation}, \texttt{L9}$\to$\texttt{L4}, $0/5\to 2/5$, $\Delta H{=}-0.09$) and \#12289 (\emph{Intel 80186}, \texttt{L9}$\to$\texttt{L27}, where both CPU witnesses kept pairwise preferences in the 7-step \texttt{L27} probe yet the full edit flipped its lone baseline-correct ACPI neighbor, $0/1{\to}1/1$, $\Delta H{=}-1.00$).
+
+\rqbox{RQ2}{On 40 sealed factual subjects, \witnessed passes its primary macro gate vs.\ \smooth ($\Delta\text{Loc-Reg}{=}-0.067$, $\Delta H{=}+0.041$ non-inferior) and keeps it with no detected witness--neighbor overlap ($n{=}33$, $-0.077$), rescuing 14/24 reroutes (2 harms). Gains center on Llama-3.1 ($-0.125$, 11/14 rescued, 0 harmed) and \texttt{P103}; Qwen3-8B is inconclusive ($-0.009$).}
+
+\subsection{RQ3: Reference-Bank Stability and Runtime Cost}
+\label{subsec:rq3_results}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figure/fig4_witness_audit.pdf}
-\caption{Per-event witness audit across all 80 blind factual model--request pairs (RQ4). Left: funnel from 80 pairs to 78/80 pairs with at least one valid witness (154/160 verified entities), 33 top-1 flips, and 24 rerouted events (14 rescued, 8 tied, 2 harmed; $^\ast$Clopper--Pearson 95\% CI $[36.6\%, 77.9\%]$ treats the 24 events across 21 subjects as independent; 12/21 unique rerouted subjects improved in at least one model). Right: all 24 rerouted events ordered by $\Delta\text{Loc-Reg}$ within each model, marking rule-detected overlap ($\star$), $\Delta H$, Llama \#16619's $H$ drop, and exact error counts on Qwen's two harms (\#7935: $0/5{\to}2/5$; \#12289: $0/1{\to}1/1$).}
-\Description{Two-panel audit figure. Left panel displays a vertical four-stage funnel: 80 model-request pairs, 78/80 pairs with witnesses (154/160 entities), 33 top-1 flipped, and 24 rerouted events (14/24 rescued, 8 tied, 2 harmed, 12/21 unique subjects improved). Right panel shows horizontal bars for all 24 rerouted events grouped into Llama-3.1 (14 events: 11 rescued, 3 tied, 0 harmed) and Qwen3-8B (10 events: 3 rescued, 5 tied, 2 harmed), annotated with per-event Delta H and exact error counts on the two Qwen harms.}
+\caption{Per-event witness audit across 80 blind factual pairs (RQ2). Left: funnel to 78/80 pairs (97.5\%; 154/160 parsed entities passed $W_0$ validation, 96.25\%) with $\ge 1$ valid witness, 33 top-1 flips, and 24 reroutes (14 rescued, 8 tied, 2 harmed; $^\ast$Clopper--Pearson CI $[36.6\%,77.9\%]$ treats 24 events across 21 subjects as independent; 12/21 rerouted subjects had $\ge 1$ model-level improvement). Right: all 24 reroutes ordered by $\Delta\text{Loc-Reg}$, showing overlap ($\star$), $\Delta H$, Llama \#16619's $H$ drop, and exact error counts on Qwen's harms (\#7935: $0/5{\to}2/5$; \#12289: $0/1{\to}1/1$).}
+\Description{Two-panel witness audit figure showing a 4-stage funnel on the left (80 pairs, 78/80 pairs with witness, 33 flips, 24 reroutes) and horizontal Delta Loc-Reg bars for all 24 rerouted events grouped by Llama-3.1 and Qwen3-8B on the right.}
 \label{fig:witness_audit}
 \end{figure*}
 
-\lead{Pre-specified macro gate passes for locality reduction and $H$ non-inferiority.}
-Across all 40 sealed paired subjects (Table~\ref{tab:rq4_witness}), \witnessed reduces equal-weight macro \texttt{Loc-Reg} over \smooth by $-0.067$ ($[-0.136, -0.007]$, one-sided upper $-0.016 < 0$) while maintaining composite non-inferiority ($\Delta H = +0.041$ $[-0.018, +0.109]$, one-sided lower $-0.009 > -0.02$; note this establishes locality reduction and $H$ non-inferiority, not $H$ superiority).
-Excluding all 7 subjects with any rule-detected string or word-boundary overlap in either model ($n{=}33$) preserves both criteria ($\Delta\text{Loc-Reg} = -0.077$ $[-0.161, -0.007]$, upper $-0.017$; $\Delta H = +0.042$, lower $-0.016 > -0.02$).
-On the original 20-subject \texttt{test\_240} prefix alone, point estimates remain negative on \texttt{Loc-Reg} ($-0.089$) and positive on $H$ ($+0.062$) but both one-sided bounds miss ($+0.006$, $-0.037$); on the 20-subject extension slice alone, point estimates are $-0.044$ and $+0.019$, indicating that variance across both slices contributes alongside smaller $n$.
-Against \textsc{Native}, \witnessed improves both macro \texttt{Loc-Reg} ($-0.096$ $[-0.169, -0.029]$) and $H$ ($+0.129$ $[+0.053, +0.210]$); against \perone, higher macro $H$ ($+0.115$ $[+0.040, +0.199]$) comes alongside higher \texttt{Loc-Reg} ($+0.058$ $[+0.011, +0.106]$).
-
-\lead{Model heterogeneity and witness mechanism audit.}
-Decomposing Table~\ref{tab:rq4_witness} and Figure~\ref{fig:witness_audit} by model reveals pronounced heterogeneity.
-On Llama-3.1 ($n{=}40$), \witnessed lowers \texttt{Loc-Reg} by $-0.125$ ($[-0.207, -0.056]$) over \smooth, beats \wctrl ($\Delta\text{Loc-Reg}=-0.073$ $[-0.131, -0.025]$), and exceeds static \sfixed (\texttt{L24}) in $H$ ($+0.102$ $[+0.017, +0.189]$), with 11/14 reroutes rescued, 3 tied, and 0 locality harms (while case \#16619 illustrates a metric boundary: $\Delta\text{Loc-Reg}=-0.20$ yet $\Delta H=-0.76$ due to lost paraphrase generalization).
-On Qwen3-8B ($n{=}40$), the effect over \smooth ($\Delta\text{Loc-Reg}=-0.009$ $[-0.087, +0.070]$, $\Delta H=+0.020$ $[-0.054, +0.094]$) and \wctrl is inconclusive, and static \texttt{L5} retains lower \texttt{Loc-Reg} ($+0.123$ $[+0.054, +0.203]$).
-Furthermore, across all 40 subjects, macro \witnessed vs.\ \wctrl has a two-sided \texttt{Loc-Reg} CI crossing zero ($[-0.088, +0.006]$), and valid witness availability itself differs sharply between conditions: semantic witnesses pass Equation~\eqref{eq:witness_valid} on 39/40 Llama and 39/40 Qwen requests (78/80 pairs, 154/160 parsed entities), whereas fabricated \wctrl passes on only 20/40 and 21/40 requests, so mechanism contrasts combine semantic content with higher witness availability.
-
-Comparing Qwen's blind cohort with \texttt{dev\_r4} ($\Delta\text{Loc-Reg}=-0.218$, $\Delta H=+0.125$) reveals co-occurring cohort differences: on blind Qwen, \smooth selected \texttt{L9} on 27/40 requests (vs.\ 15/30 on \texttt{dev\_r4}) and \texttt{L27} on 10/40 (vs.\ 13/30), alongside lower baseline \smooth \texttt{Loc-Reg} ($0.231$ vs.\ $0.402$) and more zero-damage requests (25/40 vs.\ 10/30).
-With narrower headroom, Qwen's 10 reroutes yield 3 rescues (summing to $-1.75$ \texttt{Loc-Reg}), 5 ties, and 2 harms (summing to $+1.40$):
-\ding{182}~case \#7935 (\emph{Adaptation}), where \texttt{L9} flipped movie peer \emph{The English Patient} and rerouting to \texttt{L4} preserved both movie witnesses yet increased benchmark locality errors from $0/5$ to $2/5$ ($\Delta H = -0.09$); and
-\ding{183}~case \#12289 (\emph{Intel 80186}), where \texttt{L9} flipped CPU peers (\emph{80286}, \emph{80386}) and rerouting to \texttt{L27} preserved both yet caused an error on the \emph{single} baseline-correct benchmark neighbor (an ACPI specification prompt, $0/1 \to 1/1$ error, $\Delta H = -1.00$).
-
-\subsection{Reference-Bank Stability and Unified Online Cost}
-\label{subsec:stability_cost}
-
-Table~\ref{tab:rq4_stability_cost} audits sensitivity to replacing the 24-sequence synthetic reference bank (Panel~A) and unified hot timing on A100-80GB (Panel~B).
-
-\begin{table*}[t]
+\begin{table*}[tb]
 \centering
 \small
-\caption{Reference-bank rebuild stability (Panel~A: audit bank minus estimation bank; same-bank repeat checks first 5 requests per group) and unified hot timing in seconds on A100-80GB (Panel~B: warmup on case~0, batch~1, explicit \texttt{torch.cuda.synchronize()}). Synthetic E2E P95 sums per-request hot localization and full edit write times before taking P95. \gonly reuses $G_\ell$ without separate timing; small-$n$ Code P95 values are descriptive.}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccc|lccc}
+\renewcommand{\arraystretch}{0.83}
+\setlength{\tabcolsep}{0pt}
+\caption{Panel~A: bank-rebuild stability ($\overline{\Delta H}$: signed mean audit minus estimation $H$; \texttt{Rep.}: observed same-bank, same-seed repeat agreement on first 5 requests/group). Panel~B: hot timing (s, A100-80GB, case-0 warmup, batch~1, \texttt{torch.cuda.synchronize()}); synthetic E2E P95 sums hot loc.\ + edit times (\sfixed loc.\ $\approx 0.2$\,ms, $<0.01$; \gonly reuses $G_\ell$; small-$n$ Code P95 descriptive).}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc!{\;\;\vrule width 0.5pt\;\;}lccc@{}}
 \toprule
-\multicolumn{6}{c|}{\textbf{Panel A: Reference-Bank Rebuild Stability}} & \multicolumn{4}{c}{\textbf{Panel B: Unified Hot Timing (Seconds)}} \\
-\textbf{Group} & \textbf{Method} & \textbf{Agree ($k/n$)} & \textbf{Mean $\Delta H$} & \textbf{Max $|\Delta H|$} & \textbf{Repeat} & \textbf{Method} & \textbf{Loc P50} & \textbf{Loc P95} & \textbf{E2E P95} \\
+\multicolumn{6}{c!{\;\;\vrule width 0.5pt\;\;}}{\textbf{Panel A: Reference-Bank Rebuild Stability}} & \multicolumn{4}{c}{\textbf{Panel B: Unified Hot Timing (Seconds)}} \\
+\textbf{Group ($n$)} & \textbf{Method} & \textbf{Agree} & \textbf{$\overline{\Delta H}$} & \textbf{Max$|\Delta H|$} & \textbf{Rep.} & \textbf{Method} & \textbf{Loc P50} & \textbf{Loc P95} & \textbf{E2E P95} \\
 \midrule
-\multirow{4}{*}{Factual Llama ($40$)}
-& \witnessed & 33/40 (82.5\%) & $-$0.023 & 0.923 & 5/5 & \witnessed & 4.75 & 5.60 & 7.43 \\
-& \smooth & 29/40 (72.5\%) & $-$0.021 & 0.923 & 5/5 & \smooth & 4.24 & 5.45 & 6.30 \\
-& --- & --- & --- & --- & --- & \textsc{Native} (\textsc{ROME-CT}) & 3.05 & 6.20 & 7.85 \\
-& --- & --- & --- & --- & --- & \sfixed / \perone & 0.00 / 0.22 & 0.00 / 0.96 & 0.76 / 2.44 \\
+\multirow{3}{*}{Fact.\ Llama ($40$)}
+& \textsc{Witnessed} & 33/40 (82.5\%) & $-$0.023 & 0.923 & 5/5 & \textsc{Witnessed}/\textsc{Smooth} & 4.75 / 4.24 & 5.60 / 5.45 & 7.43 / 6.30 \\
+& \textsc{Smooth} & 29/40 (72.5\%) & $-$0.021 & 0.923 & 5/5 & \textsc{Native} (\textsc{ROME-CT}) & 3.05 & 6.20 & 7.85 \\
+& --- & --- & --- & --- & --- & \textsc{Fixed} / \textsc{PER-R1} & $<$0.01 / 0.22 & $<$0.01 / 0.96 & 0.76 / 2.44 \\
 \midrule
-\multirow{4}{*}{Factual Qwen ($40$)}
-& \witnessed & 32/40 (80.0\%) & $-$0.018 & 0.727 & 5/5 & \witnessed & 6.02 & 6.84 & 8.47 \\
-& \smooth & 33/40 (82.5\%) & $-$0.029 & 0.727 & 5/5 & \smooth & 5.19 & 6.30 & 7.91 \\
-& --- & --- & --- & --- & --- & \textsc{Native} (\textsc{ROME-CT}) & 4.79 & 10.37 & 11.50 \\
-& --- & --- & --- & --- & --- & \sfixed / \perone & 0.00 / 0.28 & 0.00 / 0.30 & 2.70 / 3.20 \\
+\multirow{3}{*}{Fact.\ Qwen ($40$)}
+& \textsc{Witnessed} & 32/40 (80.0\%) & $-$0.018 & 0.727 & 5/5 & \textsc{Witnessed}/\textsc{Smooth} & 6.02 / 5.19 & 6.84 / 6.30 & 8.47 / 7.91 \\
+& \textsc{Smooth} & 33/40 (82.5\%) & $-$0.029 & 0.727 & 5/5 & \textsc{Native} (\textsc{ROME-CT}) & 4.79 & 10.37 & 11.50 \\
+& --- & --- & --- & --- & --- & \textsc{Fixed} / \textsc{PER-R1} & $<$0.01 / 0.28 & $<$0.01 / 0.30 & 2.70 / 3.20 \\
 \midrule
-\multirow{2}{*}{Safety Llama ($30$)}
-& \smooth & 30/30 (100\%) & 0.000 & 0.000 & 5/5 & \smooth / \textsc{Native} & 3.34 / 0.04 & 4.98 / 0.06 & 6.15 / 1.38 \\
-& --- & --- & --- & --- & --- & \sfixed / \perone & 0.00 / 0.60 & 0.00 / 1.30 & 1.21 / 2.80 \\
+\multirow{2}{*}{Safe.\ Llama ($30$)}
+& \textsc{Smooth} & 30/30 (100\%) & 0.000 & 0.000 & 5/5 & \textsc{Smooth} / \textsc{Native} & 3.34 / 0.04 & 4.98 / 0.06 & 6.15 / 1.38 \\
+& --- & --- & --- & --- & --- & \textsc{Fixed} / \textsc{PER-R1} & $<$0.01 / 0.60 & $<$0.01 / 1.30 & 1.21 / 2.80 \\
 \midrule
-\multirow{2}{*}{Safety Qwen ($30$)}
-& \smooth & 29/30 (96.7\%) & $-$0.031 & 0.922 & 5/5 & \smooth / \textsc{Native} & 4.44 / 0.05 & 5.48 / 0.06 & 6.77 / 1.40 \\
-& --- & --- & --- & --- & --- & \sfixed / \perone & 0.00 / 0.60 & 0.00 / 0.66 & 1.56 / 2.77 \\
+\multirow{2}{*}{Safe.\ Qwen ($30$)}
+& \textsc{Smooth} & 29/30 (96.7\%) & $-$0.031 & 0.922 & 5/5 & \textsc{Smooth} / \textsc{Native} & 4.44 / 0.05 & 5.48 / 0.06 & 6.77 / 1.40 \\
+& --- & --- & --- & --- & --- & \textsc{Fixed} / \textsc{PER-R1} & $<$0.01 / 0.60 & $<$0.01 / 0.66 & 1.56 / 2.77 \\
 \midrule
-Code DeepSeek ($11$) & \smooth & 11/11 (100\%) & 0.000 & 0.000 & 5/5 & \smooth / \textsc{Native} & 4.31 / 189.6 & 5.43 / 190.9 & 7.44 / 193.0 \\
-Code QwenCoder ($7$) & \smooth & 7/7 (100\%) & 0.000 & 0.000 & 5/5 & \smooth / \textsc{Native} & 3.93 / 65.4 & 5.06 / 143.2 & 6.94 / 144.5 \\
+Code DeepSeek ($11$) & \textsc{Smooth} & 11/11 (100\%) & 0.000 & 0.000 & 5/5 & \textsc{Smooth} / \textsc{Native} & 4.31 / 189.6 & 5.43 / 190.9 & 7.44 / 193.0 \\
+Code QwenCoder ($7$) & \textsc{Smooth} & 7/7 (100\%) & 0.000 & 0.000 & 5/5 & \textsc{Smooth} / \textsc{Native} & 3.93 / 65.4 & 5.06 / 143.2 & 6.94 / 144.5 \\
 \bottomrule
-\end{tabular}%
-}
-\label{tab:rq4_stability_cost}
+\end{tabular*}
+\label{tab:rq3_stability_cost}
 \end{table*}
 
-\lead{Mean stability masks per-case tail sensitivity.}
-Same-bank repeat determinism is 5/5 on the first five requests of every group.
-Replacing the 24-sequence bank with our independently built audit bank yields 100\% layer agreement on Safety Llama (30/30) and both Code groups (11/11, 7/7), 96.7\% on Safety Qwen (29/30), and 80.0--82.5\% on \witnessed Factual (33/40 Llama, 32/40 Qwen), with mean $H$ drift across all listed groups ranging within $[-0.031, 0.000]$.
-However, a single layer switch on an individual request can still trigger a large per-case $|\Delta H|$ (up to $0.923$ on Llama factual and $0.922$ on the single flipped Qwen safety request), and comparing two fixed template banks cannot estimate variance over arbitrary bank constructions.
+Table~\ref{tab:rq3_stability_cost} shows 5/5 observed same-bank, same-seed repeat agreement on the first 5 requests/group.
+On rebuilds, \smooth reaches 72.5--100\% agreement (Llama factual 29/40 $=72.5\%$, signed mean $\Delta H{=}-0.021$, mean $|\Delta H|{=}0.070$) while factual \witnessed reaches 80.0--82.5\% (signed $\overline{\Delta H}\in[-0.031,0.000]$ across all groups); single flips reach $|\Delta H|\le 0.923$ and two fixed banks cannot estimate variance over arbitrary bank designs.
+Synthetic E2E P95 is 6.15--7.91\,s for \smooth and 6.15--8.47\,s with factual \witnessed: \witnessed beats \textsc{ROME-CT} on both factual models (7.43 vs.\ 7.85\,s; 8.47 vs.\ 11.50\,s; median witness overhead $+0.50/+0.77$\,s; method-median gap $+0.51/+0.83$\,s), \smooth cuts small-sample code E2E P95 by 25.9$\times$/20.8$\times$ vs.\ \textsc{CREME-Loc} ($n{=}11,7$), and trades $\sim$5\,s over \textsc{DINM-Loc} on safety to avoid 30/30 Llama collapses.
 
-\lead{Online cost profile.}
-Across all six groups, \smooth and \witnessed yield sample synthetic E2E P95 latencies of 6.15--8.47\,s.
-On factual editing, \witnessed is faster than \textsc{Native} (\textsc{ROME-CT}) at E2E P95 on both models (Llama: $7.43$\,s vs.\ $7.85$\,s; Qwen: $8.47$\,s vs.\ $11.50$\,s), with per-request median witness overhead of $+0.50$\,s (Llama) and $+0.77$\,s (Qwen) over \smooth (difference between method medians: $+0.51$\,s / $+0.83$\,s).
-On code repair, \smooth attains \textbf{25.9$\times$} (DeepSeek: $7.44$\,s vs.\ $193.00$\,s) and \textbf{20.8$\times$} (QwenCoder: $6.94$\,s vs.\ $144.47$\,s) lower sample synthetic E2E P95 than \textsc{CREME-Loc}.
-On safety editing, \smooth is slower than single-pass \textsc{DINM-Loc} ($6.15$ vs.\ $1.38$\,s on Llama; $6.77$ vs.\ $1.40$\,s on Qwen), trading $\sim$5\,s of probing time to avoid 30/30 fast-code disasters on Llama.
-Static \sfixed requires $0.0002$\,s online selection time, reinforcing that online probing is most justified when per-configuration layer calibration is unavailable.
-
-\rqbox{RQ4}{Across 40 sealed factual subjects, \witnessed passes its pre-specified macro criteria over \smooth ($\Delta\text{Loc-Reg} = -0.067$ $[-0.136, -0.007]$; $\Delta H = +0.041$, non-inferiority lower bound $-0.009 > -0.02$) and retains both passes on the 33 zero-overlap subjects ($\Delta\text{Loc-Reg} = -0.077$), rescuing 14/24 rerouted events (only 2 harms) at lower E2E P95 than \textsc{ROME-CT} (7.43--8.47\,s). Gains are driven by Llama-3.1 ($\Delta\text{Loc-Reg}=-0.125$, 11/14 rescued, 0 harmed), while Qwen3-8B remains inconclusive ($\Delta\text{Loc-Reg}=-0.009$) and reveals witness coverage blind spots.}
+\rqbox{RQ3}{Both selectors show 5/5 observed same-bank, same-seed repeat agreement on the first 5 requests in each applicable group; rebuilds agree on 72.5--100\% (\smooth) and 80.0--100\% (with factual \witnessed; signed $\overline{\Delta H}\in[-0.031,0.000]$). With the estimation bank, synthetic E2E P95 is 6.15--7.91\,s (\smooth) and 6.15--8.47\,s (with factual \witnessed): faster than \textsc{ROME-CT} on factual and 20.8--25.9$\times$ faster than \textsc{CREME-Loc} on small code pools.}

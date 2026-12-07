@@ -1,9 +1,10 @@
-% acmart already manages graphicx, xcolor, booktabs, amsmath, pifont, and column balancing (sigconf).
+% acmart already manages graphicx, xcolor, booktabs, amsmath, pifont, and column balancing.
 \usepackage{multirow}
 \usepackage{makecell}
 \usepackage{fontawesome}
 \usepackage{enumitem}
 \usepackage{xspace}
+\usepackage{tabularx}
 
 % Consistent method macros
 \newcommand{\smooth}{\textsc{Smooth F-PER}\xspace}
@@ -13,15 +14,19 @@
 \newcommand{\sfixed}{\textsc{Strong-Fixed}\xspace}
 \newcommand{\perone}{\textsc{PER-R1}\xspace}
 
-% Visual lead-in and RQ answer summary box matching ASE/acmart style
+% Visual lead-in and normal-size (9pt) full-column summary boxes
 \newcommand{\lead}[1]{\noindent\faHandORight~\textbf{#1}}
+\newcommand{\findingbox}[2]{%
+\par\addvspace{4pt}
+\noindent\begin{tabularx}{\columnwidth}{@{}c!{\vrule width 1pt}X@{}}
+{\large \faLightbulbO} & \normalsize\textbf{Finding #1:} #2 \\
+\end{tabularx}
+\par\addvspace{4pt}
+}
 \newcommand{\rqbox}[2]{%
-\vspace{0.3em}
-\begin{center}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{l!{\vrule width 1pt}p{0.9\columnwidth}}
-\makecell{{\LARGE \faLightbulbO}} & \textbf{Answer to #1:} #2 \\
-\end{tabular}}
-\end{center}
-\vspace{0.2em}
+\par\addvspace{4pt}
+\noindent\begin{tabularx}{\columnwidth}{@{}c!{\vrule width 1pt}X@{}}
+{\large \faLightbulbO} & \normalsize\textbf{Answer to #1:} #2 \\
+\end{tabularx}
+\par\addvspace{4pt}
 }

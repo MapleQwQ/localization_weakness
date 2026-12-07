@@ -1,106 +1,70 @@
-Guided by the empirical requirements from Section~\ref{subsec:mechanisms}, we design \smooth---an online layer selector applicable to all three editing tasks---and its factual-specific extension \witnessed.
-Throughout, \emph{calibration-free} means requiring no offline labeled layer-outcome sweeps for each new model--task pair at deployment; the global scoring formula, candidate grid, and scalar constants below were developed on \texttt{dev} cohorts and frozen prior to all blind evaluations.
-Figure~\ref{fig:workflow} summarizes the four-stage pipeline and clarifies which inputs are visible online versus reserved for offline evaluation.
+Guided by Section~\ref{subsec:mechanisms}, we design \smooth (a unified three-task online selector) and its factual extension \witnessed (Figure~\ref{fig:workflow}).
+Here, \emph{calibration-free} means requiring no offline labeled layer sweeps per model--task pair at deployment; global functional forms and scalar constants were chosen on \texttt{dev} cohorts and frozen before blind evaluation.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figure/fig3_workflow.pdf}
-\caption{Overview of \smooth and \witnessed. Stage~1 pre-generates up to two factual peer witnesses (factual only) and probes an eight-layer grid $\mathcal{C}_8(L)$ with short-run updates ($\le m$ steps) of the exact target editor, recording NLL gain $G_\ell$, exact full-vocabulary KL $K_\ell$, and witness flips before byte-restoring weights. Stage~2 ranks layers by $S_\ell$ ($\tau_K{=}0.02$) and abstains if $\max_\ell S_\ell \le 10^{-6}$. Stage~3 applies a factual-only zero-flip veto on the safe plateau (retaining $\ell_1$ if no plateau layer has zero flips); safety and code bypass directly to Stage~4.}
-\Description{Four-stage workflow diagram inside an online selection container above a dashed offline evaluation boundary. Stage 1 probes an 8-layer grid with short-run updates of the target editor, recording NLL gain G, KL K, and factual peer flips before restoring weights. Stage 2 ranks layers by S = max(G,0)/(1+K/0.02) and abstains if max S <= 1e-6. Stage 3 applies a factual-only witness veto comparing mean token log-prob of y* vs y_old and rerouting to the first zero-flip layer with K <= 0.02 and S >= 0.5 S1, else keeping l1. Stage 4 executes a single full T-step edit, with a dashed bypass arrow from Stage 2 to Stage 4 for Safety and Code.}
+\caption{Architecture of \smooth and \witnessed. Panel~1 prepares factual $W_0$ peers (if enabled), then loops over $\mathcal{C}_8(L)$: run $\le m$ steps of the target editor, measure $G_\ell$, exact $K_\ell$ on the 24-sequence bank, and factual flips on $W_\ell^{(m)}$, then byte-restore $W_0$. Panel~2 scores each layer (8-layer bars are illustrative), abstaining at $W_0$ if $\max S_\ell\le 10^{-6}$. Panel~3 branches in parallel---witnessed-factual zero-flip plateau veto (retaining $\ell_1$ if empty) vs.\ plain-factual/safety/code direct bypass ($\ell^*{=}\ell_1$)---merging at one full $\le T$-step edit.}
+\Description{Three-panel architecture diagram matching exact execution flow: Panel 1 prepares factual W0 peers before probing, then loops over C8(L) layers running the target editor for up to m steps, measuring gain, 24-sequence bank KL, and factual flips on the temporary weights, and byte-restoring W0; Panel 2 shows an illustrative 8-layer Gain vs KL bar chart, Smooth F-PER scoring, and a split into Ranked layers or terminal Abstain keeping W0; Panel 3 splits Ranked layers into two parallel branches (Witnessed-factual veto keeping l1 if plateau is empty, and Plain-factual, Safety, and Code bypass keeping l1) that merge into one full edit at layer l* producing W', above a dashed offline evaluation strip.}
 \label{fig:workflow}
 \end{figure*}
 
 \subsection{Unified Backbone: \smooth}
 \label{subsec:smooth_fper}
 
-Rather than relying on unaligned activation or gradient proxies, \smooth directly evaluates how the \emph{exact target editor} behaves over a short optimization horizon across a deterministic grid of candidate layers.
-
-\lead{1. Deterministic candidate grid.}
-For small models ($L \le 12$), \smooth enumerates all layers; for $L > 12$, it evaluates the deduplicated eight-layer grid
+\lead{1. Candidate grid and short-run probe.}
+For models with $L\le 12$ layers, \smooth tests every layer.
+For deeper models ($L>12$), it probes a fixed, deduplicated eight-layer grid:
 \begin{equation}
-    \mathcal{C}_8(L) = \text{sorted}\!\left(\left\{0, \lfloor L/8\rfloor, \lfloor L/4\rfloor, \lfloor L/2\rfloor, \lfloor 3L/4\rfloor, \lfloor 7L/8\rfloor, L{-}2, L{-}1\right\}\right),
+\begin{aligned}
+    \mathcal{C}_8(L) = \text{sorted}\!\big(&\big\{0,\, \lfloor L/8\rfloor,\, \lfloor L/4\rfloor,\, \lfloor L/2\rfloor, \\
+    &\;\lfloor 3L/4\rfloor,\, \lfloor 7L/8\rfloor,\, L{-}2,\, L{-}1\big\}\big),
+\end{aligned}
 \end{equation}
-yielding $\{0,4,8,16,24,28,30,31\}$ for $L{=}32$, $\{0,4,9,18,27,31,34,35\}$ for $L{=}36$, and $\{0,3,7,14,21,24,26,27\}$ for $L{=}28$.
-Deliberately retaining boundary layers ($0, L{-}2, L{-}1$) lets the KL denominator reject destructive endpoints dynamically rather than relying on hand-crafted layer exclusions, while bounding probes to eight layers keeps latency predictable.
+giving $\{0, 4, 8, 16, 24, 28, 30, 31\}$ ($L{=}32$), $\{0, 4, 9, 18, 27, 31, 34, 35\}$ ($L{=}36$), and $\{0, 3, 7, 14, 21, 24, 26, 27\}$ ($L{=}28$).
+Keeping boundary layers ($0, L{-}2, L{-}1$) in the grid allows KL discounting to reject harmful endpoints dynamically rather than hard-coding exclusions.
+For each candidate $\ell\in\mathcal{C}_8(L)$, we run up to $m=\min(T,\max(3,\lceil T/4\rceil))$ steps of the exact target editor $\mathcal{E}$ (subject to early stopping where supported; $(T,m)=(25,7)$ factual \textsc{ROME}, $(10,3)$ ten-step differentiable-KL \textsc{DINM} safety, $(20,5)$ \textsc{CREME} code), producing temporary weights $W_\ell^{(m)}$.
+We then compute the \textbf{behavioral NLL gain}
+$G_\ell = \text{NLL}(y_{\text{beh}}\mid x_{\text{beh}}; W_0) - \text{NLL}(y_{\text{beh}}\mid x_{\text{beh}}; W_\ell^{(m)})$
+on a shared behavioral target (the request target for factual and safety; the base model's clean continuation scored on the perturbed prompt for code), giving a common measure of edit progress across editors.
+After scoring (plus factual witnesses if enabled), we byte-restore $W_0$.
 
-\lead{2. Short-run probe and behavioral NLL gain.}
-For each candidate layer $\ell \in \mathcal{C}_8(L)$, we run up to $m$ optimization steps of the exact target editor $\mathcal{E}$ (subject to any native editor early stopping, where $T$ is the full step budget):
-\begin{equation}
-    m = \min\!\big(T,\, \max(3,\, \lceil T / 4 \rceil)\big),
-\end{equation}
-giving step caps $(T, m) = (25, 7)$ for factual (\textsc{ROME}), $(10, 3)$ for safety (\textsc{DINM}), and $(20, 5)$ for code (\textsc{CREME}).
-From the temporary weights $W_\ell^{(m)}$, we measure \textbf{behavioral NLL gain} $G_\ell$ as the reduction in mean token negative log-likelihood on a fixed behavioral target:
-\begin{equation}
-    G_\ell = \text{NLL}(y_{\text{beh}} \mid x_{\text{beh}}; W_0) - \text{NLL}(y_{\text{beh}} \mid x_{\text{beh}}; W_\ell^{(m)}),
-\end{equation}
-where $(x_{\text{beh}}, y_{\text{beh}})$ is the request prompt and desired target for factual and safety editing, and the perturbed prompt paired with the base model's clean continuation for code repair.
-Note that $G_\ell$ provides a unified behavioral progress signal across all three tasks even though the underlying editors optimize distinct internal objectives (e.g., \textsc{CREME} aligns hidden representations with a retention term, while \textsc{ROME} and \textsc{DINM} include their own objective terms).
-Immediately after scoring layer $\ell$ (and recording factual witness flips if enabled), we restore the modified weight tensor back to $W_0$ with byte-level fidelity.
-
-\lead{3. Exact full-vocabulary KL drift on a synthetic reference bank.}
-To measure collateral distribution shift online, we pre-cache base FP32 log-probabilities $\log P_{W_0}(\cdot \mid s)$ once per model on a deterministic 24-sequence synthetic reference bank $\mathcal{B}_{\text{ref}}$ evenly spanning three domains (8 factual prose, 8 general instruction, and 8 Python code sequences; right-padded to at most 32 tokens, scored in two cached device chunks of size 12).
-Our bank construction runs deterministic text and code matching checks against \textsc{MMLU}, clean code panels, and factual/safety \texttt{dev} prompts (though text matching does not prove semantic zero-overlap with entire sealed corpora).
-During the probe at layer $\ell$, we compute exact full-vocabulary forward KL divergence across all valid adjacent token positions of each sequence, average over positions, then over sequences with equal weight across the three domains, and clamp below at zero:
+\lead{2. Exact full-vocabulary KL drift and smooth ranking.}
+Once per model, we pre-cache FP32 base log-probabilities (in batches of 8) on a deterministic 24-sequence synthetic bank $\mathcal{B}_{\text{ref}}$ spanning three equal domains (8 factual, 8 general, and 8 Python sequences; right-padded to $\le 32$ tokens, scored during probing in two chunks of 12).
+Deterministic text and code checks confirm zero string overlap with \textsc{MMLU}, clean code panels, and factual/safety \texttt{dev} (without claiming semantic zero-overlap with entire sealed corpora).
+During each probe, we compute exact full-vocabulary forward KL over all valid adjacent token positions, averaged over positions, sequences, and equally across the three domains, clamped below at $0$:
 \begin{equation}
 \begin{aligned}
     K_\ell = \max\!\Bigg(0,\; &\frac{1}{3}\sum_{d=1}^{3} \frac{1}{|\mathcal{B}_d|} \sum_{s \in \mathcal{B}_d} \frac{1}{|s|-1} \\
     &\times \sum_{t=1}^{|s|-1} D_{\text{KL}}\!\Big(P_{W_0}(\cdot \mid s_{\le t}) \,\big\|\, P_{W_\ell^{(m)}}(\cdot \mid s_{\le t})\Big)\Bigg).
 \end{aligned}
 \end{equation}
-Using deterministic exact full-vocabulary KL eliminates Monte Carlo Fisher variance that destabilized our earlier first-order \perone prototype.
-
-\lead{4. Smooth risk-discounted ranking and abstention.}
-We score each candidate layer $\ell \in \mathcal{C}_8(L)$ by
+Using exact KL removes the Monte Carlo Fisher variance seen in our earlier first-order Taylor/Monte Carlo Fisher selector (\perone).
+We rank every candidate layer by
 \begin{equation}
     S_\ell = \frac{\max(G_\ell, 0)}{1 + K_\ell / \tau_K}, \qquad \tau_K = 0.02,
     \label{eq:smooth_score}
 \end{equation}
-sorting candidates by the tuple $(-S_\ell, K_\ell, \ell)$ (higher $S_\ell$, then smaller $K_\ell$, then smaller layer index).
-If $\max_{\ell \in \mathcal{C}_8} S_\ell \le 10^{-6}$, \smooth abstains rather than issuing an uninformative edit.
-(By contrast, the \gonly ablation sorts by $(-\max(G_\ell, 0), \ell)$ and abstains if $\max_\ell G_\ell \le 10^{-6}$.)
-Let $\ell_1, \ell_2, \dots$ denote the resulting \smooth ranking. For safety detoxification and code repair, \smooth directly selects $\ell^* = \ell_1$.
+sorting by $(-S_\ell, K_\ell, \ell)$ and abstaining if $\max_{\ell\in\mathcal{C}_8} S_\ell \le 10^{-6}$ (\gonly sorts by $(-\max(G_\ell,0), \ell)$ and abstains if $\max_\ell G_\ell \le 10^{-6}$).
+Let $\ell_1,\ell_2,\dots$ denote the \smooth ranking; plain factual, safety, and code editing select $\ell^*=\ell_1$ directly.
 
 \subsection{Factual Extension: \witnessed}
 \label{subsec:witnessed}
 
-While $\mathcal{B}_{\text{ref}}$ catches global distribution collapse, factual edits can also inflict \emph{entity-local semantic spillover} onto peer entities sharing the same relation while leaving generic 24-sequence KL small.
-\witnessed adds a zero-weight counterfactual veto strictly for factual requests without accessing held-out evaluation benchmarks.
-
-\lead{1. Peer generation without target leakage and log-probability verification.}
-Before probing begins, we generate candidate peer entities using a fixed two-shot prompt containing only the factual prompt $x_{\text{edit}}$, subject $s$, and original answer $y_{\text{old}}$---\emph{omitting the new edit target $y^*$ from the generation prompt}---under deterministic greedy decoding (\texttt{do\_sample=False}, max 20 new tokens, stopping after the first non-empty line).
-Parsed candidates are deduplicated, filtered to exclude $s$, and capped at two entities.
-Each candidate peer $w$ is substituted into the prompt template to form witness prompt $x_w$.
-To verify baseline validity and define probe flips, we score both complete answers $y_{\text{old}}$ and $y^*$ by their mean conditional log-probability across answer tokens, $\bar{\ell}(y \mid x_w; W) = \frac{1}{|y|}\sum_{j=1}^{|y|} \log P_W(y_j \mid x_w, y_{<j})$.
-A witness $w$ enters the valid witness set $\mathcal{W}_r$ ($|\mathcal{W}_r| \le 2$) iff the unedited model prefers the old answer over the edit target:
+Generic KL drift catches global model collapse, yet factual edits can still corrupt nearby entities sharing the same relation while keeping 24-sequence KL small.
+Before probing, \witnessed generates candidate peers via a fixed two-shot prompt receiving only $(x_{\text{edit}}, s, y_{\text{old}})$---omitting the request-target field (its fixed example contains ``Germany'', matching blind case \#3125's target; neither model rerouted \#3125, and excluding it preserves both macro bounds)---using greedy decoding (\texttt{do\_sample=False}, $\le 20$ new tokens, first non-empty line, deduplicated, excluding $s$, keeping $\le 2$ peers).
+Substituting each peer $w$ for $s$ forms witness prompt $x_w$.
+Scoring complete answers by mean conditional token log-probability $\bar{\ell}(y\mid x_w; W)=\frac{1}{|y|}\sum_{j=1}^{|y|}\log P_W(y_j\mid x_w, y_{<j})$, a witness passes the $W_0$ pairwise-preference check and enters $\mathcal{W}_r$ ($|\mathcal{W}_r|\le 2$) iff
 \begin{equation}
-    \bar{\ell}(y_{\text{old}} \mid x_w; W_0) \;>\; \bar{\ell}(y^* \mid x_w; W_0).
+    \bar{\ell}(y_{\text{old}} \mid x_w; W_0) \;>\; \bar{\ell}(y^* \mid x_w; W_0),
     \label{eq:witness_valid}
 \end{equation}
-(Note that Equation~\eqref{eq:witness_valid} compares $y_{\text{old}}$ against $y^*$ directly; an unrelated third completion could still score higher than both.)
-
-\lead{2. Embedded zero-flip rerouting on the safe plateau.}
-During Stage~1's short-run probe at each layer $\ell \in \mathcal{C}_8(L)$ (before byte-restoring $W_0$), we evaluate $f_{W_\ell^{(m)}}$ on all witnesses in $\mathcal{W}_r$ in one right-padded batch (batch size $\le 4$) and count a witness $w$ as \textbf{flipped} iff the new target strictly overtakes the old answer:
+noting that a third completion could still outrank both answers.
+During each layer probe (before restoring $W_0$), we score $\mathcal{W}_r$ in one right-padded batch ($\le 4$) and mark $w$ as \textbf{flipped} iff $\bar{\ell}(y^* \mid x_w; W_\ell^{(m)}) > \bar{\ell}(y_{\text{old}} \mid x_w; W_\ell^{(m)})$ (ties do not flip).
+If $\mathcal{W}_r=\emptyset$ or $\text{flips}_{\ell_1}=0$, we keep $\ell^*=\ell_1$.
+Otherwise, we pick the highest-ranked layer in the \textbf{safe plateau}
 \begin{equation}
-    \bar{\ell}(y^* \mid x_w; W_\ell^{(m)}) \;>\; \bar{\ell}(y_{\text{old}} \mid x_w; W_\ell^{(m)}),
-    \label{eq:witness_flip}
+    \mathcal{P} = \big\{\ell\in\mathcal{C}_8(L) : K_\ell \le 0.02 \;\wedge\; S_\ell \ge 0.5\,S_{\ell_1} \;\wedge\; \text{flips}_\ell = 0\big\},
 \end{equation}
-where equality does not count as a flip.
-Let $\text{flips}_\ell$ be the number of flipped witnesses at layer $\ell$.
-After Stage~2 ranks layers by $S_\ell$:
-\begin{itemize}[leftmargin=*]
-    \item If $\mathcal{W}_r = \emptyset$ or $\text{flips}_{\ell_1} = 0$, we select $\ell^* = \ell_1$.
-    \item If $\text{flips}_{\ell_1} > 0$, we scan the \smooth ranking for the first layer in the \textbf{safe plateau}
-    \begin{equation}
-        \mathcal{P} = \left\{\ell \in \mathcal{C}_8(L) : K_\ell \le 0.02 \;\wedge\; S_\ell \ge 0.5\, S_{\ell_1} \;\wedge\; \text{flips}_\ell = 0\right\}.
-    \end{equation}
-    If $\mathcal{P} \neq \emptyset$, we reroute to the highest-ranked $\ell \in \mathcal{P}$; if $\mathcal{P} = \emptyset$, we retain $\ell^* = \ell_1$ (even though $\ell_1$ flipped a witness).
-\end{itemize}
-This veto requires no scalar penalty weight balancing KL against witness flips, preserving the exact \smooth safe plateau whenever a zero-flip alternative exists.
-
-\subsection{Observation Scope and Applicability Boundaries}
-\label{subsec:scope}
-
-Our design enforces two explicit scope boundaries.
-First, \witnessed applies only to factual editing, where explicit subject--relation templates allow $W_0$-verifiable peer synthesis; safety and code editing bypass Stage~3 and use \smooth directly.
-Second, short-run witnesses inspect only the semantic subspace reachable by up to two greedy peers: if an edit damages an unrelated benchmark neighbor outside those peers (e.g., an ACPI hardware specification prompt when editing an Intel CPU), the witness set cannot anticipate that collision.
-Section~\ref{sec:results} audits both natural overlap and witness blind spots directly.
+or retain $\ell^*=\ell_1$ when $\mathcal{P}=\emptyset$ (even though $\ell_1$ flipped a witness).
+This zero-weight veto applies only to factual edits; short-run witnesses cover only $\le 2$ greedy peers and miss outside collisions.

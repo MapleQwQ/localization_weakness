@@ -1,10 +1,12 @@
 % Target template: ACM SIGCONF double-blind submission (e.g., ASE/ICSE 2026 research track).
-% Note: switch documentclass to IEEEtran for ASE/ICSE 2027 or acmsmall for FSE 2027 if targeting those editions.
+% Switch documentclass to IEEEtran for ASE/ICSE 2027 or acmsmall for FSE 2027 if needed.
 \documentclass[sigconf,screen,review,anonymous]{acmart}
 
-\settopmatter{printacmref=false}
+\acmConference[Under Review]{Anonymous Submission}{2026}{Double-Blind Review}
+\settopmatter{printacmref=false,printccs=false}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \pagestyle{plain}
+\emergencystretch=1.5em
 
 \input{setup}
 
@@ -24,25 +26,7 @@
 \input{catalogue/abstract}
 \end{abstract}
 
-\begin{CCSXML}
-<ccs2012>
-   <concept>
-       <concept_id>10011007.10011074.10011099.10011102</concept_id>
-       <concept_desc>Software and its engineering~Software defect analysis</concept_desc>
-       <concept_significance>500</concept_significance>
-   </concept>
-   <concept>
-       <concept_id>10010147.10010178</concept_id>
-       <concept_desc>Computing methodologies~Artificial intelligence</concept_desc>
-       <concept_significance>300</concept_significance>
-   </concept>
-</ccs2012>
-\end{CCSXML}
-
-\ccsdesc[500]{Software and its engineering~Software defect analysis}
-\ccsdesc[300]{Computing methodologies~Artificial intelligence}
-
-\keywords{Model Editing, Layer Localization, Large Language Models, Empirical Study, Regression Testing}
+% CCS concepts and keywords intentionally omitted during review drafting.
 
 \maketitle
 
@@ -62,7 +46,7 @@
 \label{sec:method}
 \input{catalogue/method}
 
-\section{Evaluation Protocol}
+\section{Experimental Setup}
 \label{sec:setup}
 \input{catalogue/experimentsetup}
 
@@ -81,10 +65,6 @@
 \section{Conclusion}
 \label{sec:conclusion}
 \input{catalogue/conclusion}
-
-\section*{Data Availability}
-\label{sec:data}
-\input{catalogue/dataavailability}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
