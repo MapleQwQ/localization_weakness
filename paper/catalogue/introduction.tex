@@ -1,0 +1,49 @@
+Model editing has emerged as a lightweight software maintenance mechanism for deployed large language models (LLMs), enabling engineers to patch outdated factual associations~\cite{meng2022locating,meng2023mass}, detoxify unsafe generations~\cite{wang2024detoxifying}, and repair code-robustness failures~\cite{liu2026creme} without costly full-model retraining.
+A dominant paradigm in this literature is \emph{locate-then-edit}: given a failing request, a localization algorithm first selects a target layer (or neuron subset) inside the Transformer, and an edit operator then applies a targeted parameter update strictly at that location~\cite{meng2022locating,hu2024wilke,wang2024detoxifying,liu2026creme}.
+Because modern LLMs serve diverse tasks simultaneously, a practical localization choice must balance two competing objectives: \ding{182}~\emph{edit success}, repairing both the target prompt and related generalizations, and \ding{183}~\emph{regression control}, preserving unrelated neighborhood behaviors and general model capabilities such as reasoning and coding~\cite{gu2024model,gupta2024model,cohen2024evaluating}.
+
+\subsection{Same Editor, Two Layer Choices}
+\label{subsec:motivation}
+
+Although localization is often treated as a solved front-end to editing, the chosen layer can dramatically alter post-edit regression even when the request, base weights, and edit operator remain identical.
+Figure~\ref{fig:motivation} illustrates this sensitivity using our reimplementation of the official EasyEdit~\cite{wang2024easyedit} \textsc{DINM} semantics (detached benign KL and early stopping) evaluated under a 600-token generation budget alongside a fast clean-code capability panel (\texttt{Gen-Reg-C}, baseline-passing fast HumanEval problems).
+Across eight paired safety detoxification prompts from one canonical question on Llama-3.1-8B, running \textsc{DINM} at the layer selected by its native localizer \textsc{DINM-Loc} (\texttt{L31}) collapses the fast code panel completely (\texttt{Gen-Reg-C} $= 100.0\%$, $H = 0.0\%$).
+Recomputing the update with the \emph{same} editor and hyperparameters at a fixed late-middle layer (\texttt{L24}) cuts code regression 32$\times$ to $3.1\%$ while raising the composite harmonic score $H$ from $0.0\%$ to $21.5\%$.
+The same direction holds on Qwen3-8B ($n{=}4$ paired prompts from one canonical question): moving from \textsc{DINM-Loc} (\texttt{L34}) to \texttt{L27} reduces \texttt{Gen-Reg-C} from $17.3\%$ to $1.9\%$ and raises $H$ from $24.5\%$ to $49.7\%$.
+While Figure~\ref{fig:motivation} represents single-question illustrative cohorts, Section~\ref{sec:results} confirms the same 30/30 vs.\ 0/30 disaster gap on Llama-3.1 across 30 independent canonical blind questions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figure/fig1_safety_layers.pdf}
+\caption{Same editor, two layer choices. Mean 600-token safety evaluation and fast-code regression (\texttt{Gen-Reg-C}) using official-semantics \textsc{DINM} across illustrative paired prompt cohorts (each from 1 canonical question: Llama-3.1 $n{=}8$, Qwen3-8B $n{=}4$; post-edit 600-token locality reuses the Phase~1 160-token baseline mask). Moving the same editor to a late-middle layer cuts fast-code damage 9--32$\times$.}
+\Description{Two grouped bar charts comparing DINM-Loc against Fixed-Late under official-semantics DINM on Llama-3.1 (n=8, 1 question) and Qwen3-8B (n=4, 1 question). On Llama-3.1, Gen-Reg-C drops from 100.0\% at L31 to 3.1\% at L24 while H-Score rises from 0.0\% to 21.5\%. On Qwen3-8B, Gen-Reg-C drops from 17.3\% at L34 to 1.9\% at L27 while H-Score rises from 24.5\% to 49.7\%.}
+\label{fig:motivation}
+\end{figure}
+
+This motivating contrast raises a central empirical question: \emph{do the proxy signals computed during localization reliably predict the realized trade-off between edit gain and post-edit regression across tasks and models?}
+Prior work by Hase et al.~\cite{hase2023does} showed that causal tracing correlates weakly with factual edit success on GPT-J and GPT2-XL, but left open how six published localizers across factual, safety, and code editing behave under unified regression auditing, why specific localizers fail mechanistically, and whether an online selector can choose safe, effective layers without per-configuration labeled layer calibration.
+
+\subsection{Problem Statement and Contributions}
+\label{subsec:contributions}
+
+A natural practical workaround is to discard dynamic localization and deploy a single static layer per model and task (e.g., \texttt{L24} on Llama-3.1).
+However, our empirical study observes point-estimate reversals across model families on compared static layers---for factual editing, late \texttt{L24} outperforms early \texttt{L5} on Llama-3.1 ($H = 0.659$ vs.\ $0.488$), whereas \texttt{L5} attains a higher point estimate than late \texttt{L27} on Qwen3-8B ($0.600$ vs.\ $0.422$, CI $[-0.028, +0.388]$).
+Choosing a reliable static layer therefore typically relies on offline labeled layer sweeps for each new model--task pair.
+Conversely, existing dynamic localizers either impose task-specific structural priors (4/6 methods are incompatible with the other two tasks under our interface), suffer from norm-scale or boundary biases (\textsc{DINM-Loc}, \textsc{WilKE}, \textsc{FiDAL}), or incur severe tie-breaking degeneracy and runtime overhead (\textsc{CREME-Loc}, \textsc{KN}).
+
+To address both the diagnostic gap and the online selection challenge, this paper combines an empirical study of six published localizers (Part~I, RQ1--RQ2) with the design and confirmatory blind evaluation of a calibration-free online layer selector (Part~II, RQ3--RQ4), overviewed in Figure~\ref{fig:workflow}.
+We investigate four research questions:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{RQ1 (Task Compatibility):} Which editing tasks can existing published localizers support under their native interfaces?
+    \item \textbf{RQ2 (Per-Request Trade-off):} Do published localizers select layers that improve the edit--regression trade-off for individual requests?
+    \item \textbf{RQ3 (Cross-Task Online Selection):} How well does online layer selection without per-configuration layer calibration balance edit success and regression across factual, safety, and code tasks?
+    \item \textbf{RQ4 (Factual Semantic Witnesses \& Cost):} When do self-generated semantic witnesses reduce factual neighborhood spillover, and at what stability and runtime cost?
+\end{itemize}
+
+\noindent\textbf{Contributions.} Our work makes four contributions:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Cross-task empirical study (RQ1--RQ2).} We evaluate six published localization methods (\textsc{ROME-CT} as a per-request causal-tracing baseline, \textsc{WilKE}, \textsc{DINM-Loc}, \textsc{CREME-Loc}, our layer-level \textsc{FiDAL} adaptation, and \textsc{KN} for multi-layer executability) across three tasks and four 7B--8B LLMs under fixed single-layer edit operators, paired bootstrap CIs, conditional permutation swap ranges, and targeted controls highlighting covariance sensitivity, last-layer causal disconnection, norm alignment, and tie degeneracy.
+    \item \textbf{Calibration-free online layer selection (\smooth).} We propose a unified online selector that probes an eight-layer grid with short-run updates of the exact target editor and scores layers by behavioral NLL gain discounted by exact full-vocabulary KL drift on a frozen 24-sequence three-domain synthetic bank, requiring no per-configuration labeled layer sweeps at deployment.
+    \item \textbf{Zero-weight factual witness veto (\witnessed).} For factual editing, we add a counterfactual veto that generates peer entities without showing the edit target, verifies them by comparing mean token log-probabilities of the old versus new answers under $W_0$, and reroutes away from candidate layers where the new target outscores the old answer during short-run probing when a zero-flip plateau alternative exists---without touching held-out evaluation benchmarks.
+    \item \textbf{Confirmatory blind evaluation and boundary characterization (RQ3--RQ4).} Across six blind model--task groups executed under our frozen protocol, we quantify both reproducible gains (reducing Llama-3.1 safety disasters from 30/30 to 0/30; passing the pre-specified macro factual witness criteria across 40 paired subjects) and clear boundaries (historically pre-specified static layers on well-studied configurations, Qwen3-8B witness heterogeneity, and small-pool / cross-task generalization limits in code repair).
+\end{itemize}

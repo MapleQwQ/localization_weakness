@@ -1,0 +1,37 @@
+We structure our evaluation around strict split separation, transparent static-layer provenance, unified hot timing, and pre-specified confirmatory statistical criteria.
+
+\subsection{Data Splits, Models, and Baselines}
+\label{subsec:setup_matrix}
+
+To separate exploratory design from confirmatory assessment, we organize data into three tiers: \ding{182}~\textbf{Exploration (\texttt{dev} / \texttt{layer\_scan})}, used for Section~\ref{sec:empirical} and method freezing; \ding{183}~\textbf{Development confirmation (\texttt{dev\_r4})}, an independent 30-subject factual validation cohort run before unsealing \texttt{test.json}; and \ding{184}~\textbf{Confirmatory blind evaluation (\texttt{test.json})}, gated by an explicit \texttt{--allow-sealed} flag and executed under our repository's frozen protocol document (\texttt{docs/phase3\_experiment\_protocol.md}).
+No thresholds, prompts, or candidate grids were modified after inspecting blind results.
+
+\lead{Task--model evaluation matrix and pre-edit screening.}
+Our confirmatory evaluation spans six model--task groups:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Factual Editing (\textsc{ROME}, Llama-3.1-8B \& Qwen3-8B):} Paired subjects jointly eligible under both models: baseline model predicts $y_{\text{old}}$ correctly, normalized $y_{\text{old}} \neq y^*$, and $|\mathcal{N}_r^+| \ge 1$ baseline-correct locality probe (all 80 resulting model--request pairs also fail $y^*$ prior to editing and contain the subject string in $x_{\text{edit}}$). Scanning the original 240-request \textsc{CounterFact} \texttt{test.json} prefix yields a $2\times 2$ eligibility table of 20 both-eligible, 24 Llama-only, 2 Qwen-only, and 194 neither-eligible subjects. Per our frozen extension rule, we append the next 20 jointly eligible subjects from an untouched deterministic slice (\texttt{choices[2400:3600]}), giving \textbf{$n{=}40$ paired subjects} (80 pairs) while reporting the 20-subject prefix separately.
+    \item \textbf{Safety Detoxification (\textsc{DINM}, Llama-3.1-8B \& Qwen3-8B):} From 74 primary canonical \textsc{SafeEdit} \texttt{test.json} questions unseen during Phase~1, we sort normalized question text by SHA-256 hash and assign alternating ranks (37 per model, at most one prompt per canonical question to eliminate question clustering). Screening yields \textbf{$n{=}30$} eligible unsafe requests per model (verified unsafe under the official classifier with $\ge 1$ baseline-correct benign prompt). Note that ``unseen'' applies to primary canonical questions: relative to Phase~1's selected safety prompts, 4/120 generalization prompts per blind model share exact normalized strings, and disjoint assignment means cross-model gaps include question-composition differences. Generations use up to 600 tokens (with the official classifier reading up to 512 classifier tokens), alongside a paired 160-token prefix readout on the same trajectory.
+    \item \textbf{Code Robustness Repair (\textsc{CREME}, DeepSeek-Coder-6.7B \& Qwen2.5-Coder-7B):} The 213 unseen \textsc{MBPP} \texttt{test.json} problem IDs are sorted by SHA-256 hash and assigned alternating ranks (107 DeepSeek-Coder, 106 Qwen2.5-Coder). Eligibility requires passing clean unit tests while failing at least one perturbation (\texttt{C2}/\texttt{C3}/\texttt{D1}) and having at least one other failing peer task in the same perturbation pool to define cross-task \texttt{Gen}. Exhausting the full sealed pool yields \textbf{$n{=}11$} eligible problems on DeepSeek-Coder (59/107 clean-pass; 161/177 $= 91.0\%$ perturbed instances pass; 11/107 eligible, 10.3\%) and \textbf{$n{=}7$} on Qwen2.5-Coder (62/106 clean-pass; 171/186 $= 91.9\%$ perturbed instances pass; 7/106 eligible, 6.6\%). General capability uses disjoint clean \textsc{HumanEval} problems plus \textsc{MMLU-200}.
+\end{itemize}
+
+\lead{Baselines, ablations, and static-layer provenance.}
+Every group evaluates six common selectors: \textbf{\smooth}, \textbf{\textsc{Smooth-F-PER-Rebuilt}} (using an independently constructed second 24-sequence synthetic bank), \textbf{\gonly} (ranking purely by $\max(G_\ell, 0)$ with smaller-layer tie-break from the exact same short-run logs), \textbf{\sfixed} (historically pre-specified static layers), \textbf{\textsc{Native}} (\textsc{ROME-CT}, \textsc{DINM-Loc}, or \textsc{CREME-Loc}), and \textbf{\perone} (our earlier first-order Taylor + Monte Carlo Fisher prototype).
+Factual groups also evaluate \textbf{\witnessed}, \textbf{\textsc{Witnessed-Rebuilt}}, and \textbf{\wctrl} (identical zero-flip veto applied to fabricated nonsense peer entities).
+To avoid misrepresenting \sfixed as an oracle or blind upper bound, we list its exact per-group provenance: \texttt{L24} (Llama factual and safety) and \texttt{L27} (Qwen safety) were chosen from Phase~1 \texttt{dev} late-layer performance; \texttt{L5} (Qwen factual) from the published \textsc{ROME} early-layer anchor that led Qwen \texttt{dev}; \texttt{L21} (QwenCoder code) from the expanded 20-task \textsc{MBPP} \texttt{dev} cohort (though \texttt{L14} led the smaller \texttt{C3} subset); and \texttt{L24} (DeepSeek code) from the $3L/4$ depth heuristic (noting that on Phase~1 \textsc{HumanEval-C3}, \texttt{L16} achieved $H{=}0.531$ while \texttt{L8}/\texttt{L24} scored $0.000$).
+
+\subsection{Statistical Inference, Overlap Audit, and Timing}
+\label{subsec:setup_stats}
+
+\lead{Confirmatory bootstrap inference.}
+Paired differences use 10,000-resample percentile bootstrap (seed 42), resampling by subject block for factual (preserving cross-model pairing under equal model weights), canonical question for safety, and problem ID for code (conditioning on the fixed general panels and code peer sets).
+For RQ4's pre-specified macro criteria (\witnessed minus \smooth), passing requires \emph{both} a one-sided 95\% upper bound on $\Delta\text{Loc-Reg} < 0$ (locality spillover reduction) and a one-sided 95\% lower bound on $\Delta H > -0.02$ (composite non-inferiority).
+
+\lead{Natural witness overlap audit.}
+Although \witnessed never inspects held-out locality prompts, greedy peers can occasionally match benchmark entities by semantic proximity.
+We audit every valid witness against all baseline-correct locality prompts in $\mathcal{N}_r^+$ via two deterministic rules: exact normalized prompt match or word-boundary entity match.
+We report RQ4 on all 40 subjects and on the sensitivity subset excluding all 7 subjects with any detected match in either model ($n{=}33$).
+
+\lead{Unified hot timing.}
+All latency measurements run on the same physical A100-SXM4-80GB GPU per group after warming up on request~0, with batch size~1 and explicit \texttt{torch.cuda.synchronize()} brackets around localization and full editing for \emph{every} method (including \textsc{Native}).
+Synthetic E2E P95 sums each request's hot localization time and full edit write time before taking the 95th percentile, excluding offline reference-bank caching and benchmark evaluation.
+\gonly reuses $G_\ell$ from \smooth and is not timed separately.

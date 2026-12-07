@@ -85,7 +85,7 @@ def build_paired_manifest(directory, n_subjects=30):
     return manifest
 
 
-def _locator(runner, method, model_name, caches):
+def _locator(runner, method, model_name, caches, *, kl_chunk_size=R4_CHUNK_SIZE):
     if method == FIXED:
         return FixedLayerLocator(R4_FIXED[f"factual_{model_name}"])
     if method == NATIVE:
@@ -95,8 +95,8 @@ def _locator(runner, method, model_name, caches):
         return PERLocator(runner.editor, bank.to(device_of(runner.model)))
     bank = caches["audit" if method in (W_REBUILT, S_REBUILT) else "estimation"]
     if method in (SMOOTH, S_REBUILT):
-        return SmoothFPERLocator(runner.editor, bank, kl_chunk_size=R4_CHUNK_SIZE)
-    return WitnessedSmoothFPERLocator(runner.editor, bank, kl_chunk_size=R4_CHUNK_SIZE,
+        return SmoothFPERLocator(runner.editor, bank, kl_chunk_size=kl_chunk_size)
+    return WitnessedSmoothFPERLocator(runner.editor, bank, kl_chunk_size=kl_chunk_size,
                                       witness_mode="control" if method == CONTROL else "semantic")
 
 

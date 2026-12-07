@@ -1,0 +1,17 @@
+\subsection{Explicit Localization and Model Editing}
+\label{subsec:rel_editing}
+
+Model editing updates targeted parameters in pretrained LLMs to revise factual associations, align safety behavior, or repair code robustness without full retraining~\cite{yao2023editing,de2021editing,mitchell2022fast}.
+In locate-then-edit pipelines, \textsc{ROME}~\cite{meng2022locating} used causal tracing to identify model-level middle MLP layers before applying rank-one updates, later extended to batched multi-layer edits by \textsc{MEMIT}~\cite{meng2023mass}, \textsc{PMET}~\cite{li2024pmet}, and null-space constrained \textsc{AlphaEdit}~\cite{fang2025alphaedit}.
+Subsequent methods introduced specialized localizers across domains: \textsc{KN}~\cite{dai2022knowledge} uses integrated gradients to attribute factual knowledge neurons; \textsc{WilKE}~\cite{hu2024wilke} selects the layer minimizing relative trial-edit update norm; \textsc{DINM-Loc}~\cite{wang2024detoxifying} picks the layer maximizing L2 hidden-state distance between safe and unsafe replies; \textsc{CREME-Loc}~\cite{liu2026creme} uses activation patching with executable unit tests to locate code-robustness layers; and \textsc{FiDAL}~\cite{xu2026fidal} scores parameters via Fisher information.
+
+Most closely related to Part~I of our study, Hase et al.~\cite{hase2023does} showed that causal tracing scores correlate weakly with factual edit success on GPT-J and GPT2-XL, while Li et al.~\cite{li2025modelediting} empirically evaluated model-editing techniques on code LLMs across tasks and editors.
+Our study complements both lines by holding the single-layer edit operator fixed within each task--model group (while auditing multi-layer \textsc{KN} separately for cross-task executability) to study the impact of layer selection across six published localizers, auditing both neighborhood and general-capability regression, and documenting specific failure patterns (norm alignment, covariance anisotropy vs.\ last-layer disconnection, and activation-patching tie degeneracy).
+
+\subsection{Post-Edit Regression and Behavioral Testing}
+\label{subsec:rel_regression}
+
+Prior work has documented that model editing often fails to propagate consistent multi-hop updates (ripple effects)~\cite{cohen2024evaluating}, degrades general model abilities~\cite{gu2024model}, and induces gradual or catastrophic forgetting under sequential edits~\cite{gupta2024model}.
+These trade-offs parallel classical software fault localization and regression testing~\cite{wong2016survey}, where repairing one defect must be verified against regressions elsewhere.
+Whereas prior regularizers modify the \emph{edit operator} itself (e.g., null-space projection~\cite{fang2025alphaedit} or general-ability regularization~\cite{gu2024model}), our Part~II approach operates purely at the \emph{layer-selection} stage while keeping the edit operator unchanged.
+Conceptually, our framework distinguishes three behavioral probe layers: \ding{182}~a frozen 24-sequence three-domain synthetic bank used online for global KL drift $K_\ell$, \ding{183}~model-generated $W_0$-verified semantic witnesses used online strictly for factual collision vetoing, and \ding{184}~offline benchmark evaluation suites (noting that safety \textsc{DINM} also reads each request's benign prompt for its internal KL constraint, whereas factual neighborhoods, post-edit safety classifier verdicts, code cross-task peers, and the disjoint \textsc{MMLU}/clean-code capability panels are never queried during layer selection).

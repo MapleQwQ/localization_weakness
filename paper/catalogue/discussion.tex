@@ -1,0 +1,48 @@
+\subsection{Failure Analysis: Two Distinct Modes of Collateral Damage}
+\label{subsec:failure_analysis}
+
+Our blind evaluation exposes two structurally distinct collateral-damage modes that scalar localization proxies fail to capture.
+
+\lead{1. Factual semantic subspace collisions.}
+Self-generated witnesses catch entity-level spillover along the subject's primary semantic axis (e.g., French-language relation instances \#21838 and \#5639, yielding $\Delta\text{Loc-Reg} = -0.71$ and $-1.00$).
+However, Qwen's two blind harms (\#7935 \emph{Adaptation} and \#12289 \emph{Intel 80186}) demonstrate a structural coverage gap: a 2-witness probe only observes facts inside the model's greedy peer subspace.
+When a rerouted layer perturbs a benchmark neighbor outside those peers (e.g., the single baseline-correct ACPI specification prompt in \#12289, shifting errors from $0/1$ to $1/1$), the witness probe cannot anticipate it.
+Similarly, Llama \#16619 shows that improving locality ($\Delta\text{Loc-Reg} = -0.20$) can trade off paraphrase generalization ($\Delta H = -0.76$).
+
+\lead{2. Long-horizon low-fluency and repetition shifts in safety editing.}
+In Table~\ref{tab:rq3_main}, even disaster-free safety edits exhibit substantial \texttt{Loc-Reg} at 600 tokens (marginal 30-request rate $11/30 = 0.367$ on Llama-3.1 and $7/30 = 0.233$ on Qwen3-8B for \smooth).
+Comparing the 600-token endpoint against the paired 160-token prefix on the exact same generation trajectory clarifies this gap.
+On Llama-3.1, \smooth's rule-based low-fluency rate across all 30 requests rises from $1/30$ (\textbf{3.3\%}) at 160 tokens to $9/30$ (\textbf{30.0\%}) at 600 tokens; on the $n{=}29$ doubly defined pairs (where both horizons had valid baseline masks), paired \texttt{Loc-Reg} climbs from $3/29 = 0.103$ to $11/29 = 0.379$ ($\Delta = +0.276$).
+On Qwen3-8B ($n{=}30$ doubly defined pairs), low-fluency rises from $1/30$ (\textbf{3.3\%}) to $7/30$ (\textbf{23.3\%}), with paired \texttt{Loc-Reg} rising from $2/30 = 0.067$ to $7/30 = 0.233$ ($\Delta = +0.167$).
+By contrast, \textsc{Native} (\textsc{DINM-Loc}) on Llama already collapses at 160 tokens ($26/30 = 86.7\%$ low-fluency; $\text{Loc-Reg}_{160} = 0.862$).
+Because \textsc{DINM} itself includes a benign locality constraint and the unique-word ratio threshold ($\ge 0.2$) naturally varies with output length, this rule-based proxy cannot isolate repetition degeneration as the sole causal mechanism; nevertheless, it shows concretely that short-prefix (160-token) safety checks miss severe degradation emerging over 600-token generations.
+
+\subsection{Practical Implications for Model Maintenance}
+\label{subsec:implications}
+
+Our findings suggest three practical guidelines for engineers integrating model editing into LLM maintenance pipelines:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Calibrated vs.\ calibration-free layer choice.} When maintaining a fixed model--task configuration with historical labeled edit sweeps, static layers (\sfixed) incur negligible selection overhead ($0.0002$\,s) and can outperform coarse online grids (e.g., \texttt{L5} on Qwen factual). When deploying without labeled sweeps---where static preferences can reverse across families---calibration-free \smooth recovered the safe safety layer bands on the two tested models (29/30 on Llama \texttt{L24} and Qwen \texttt{L27}) at 6--8\,s end-to-end cost.
+    \item \textbf{Audit proxy alignment rather than proxy stability.} Tie-prone activation patching (\textsc{CREME-Loc}) reaches localization P95 latencies of 190.9\,s on DeepSeek-Coder and 143.2\,s on Qwen2.5-Coder (median 65.4\,s) without improving over short-run probing, and high reference-bank agreement (e.g., 100\% on Code) does not imply strong edit generalization.
+    \item \textbf{Gate safety edits on long-horizon fluency and disjoint code panels.} Because a single mislocated safety edit can destroy 100\% of baseline-passing fast code tests or trigger late-token degeneration past token 160, safety editing pipelines should gate acceptance on both a disjoint executable code panel and full-horizon (600-token) fluency checks.
+\end{itemize}
+
+\subsection{Threats to Validity}
+\label{subsec:threats}
+
+\subsubsection{Internal Validity}
+First, natural witness overlap occurred on 7/40 sealed factual subjects; excluding all 7 subjects ($n{=}33$) preserves the macro gate ($\Delta\text{Loc-Reg} = -0.077$, pass), though our audit only detects exact normalized prompt or word-boundary entity matches.
+Second, \smooth's global formula ($\tau_K{=}0.02$, 8-layer grid, plateau ratio $0.5$) was developed on \texttt{dev} cohorts before freezing; we restrict ``calibration-free'' strictly to deployment without per-configuration labeled layer sweeps, not zero global design history.
+Third, our factual blind cohort conditions on jointly eligible subjects ($20/240$ in \texttt{test\_240}, extended to $40$ via \texttt{ext\_2400}); inferences apply to jointly eligible subjects, and the 20-subject prefix alone misses both one-sided thresholds.
+Fourth, safety \texttt{Loc-Reg} evaluates the same benign prompt used in \textsc{DINM}'s KL constraint, and 4/120 blind safety generalization prompts per model overlap verbatim with Phase~1 safety prompts; independent general-capability conclusions therefore rely on the disjoint \textsc{MMLU-200} and fast clean-code panels.
+Fifth, in our Phase~1 \texttt{L1} covariance control, local second-moment statistics used the first 128 \textsc{MMLU} items while KL drift was measured on the first 16 of those same items, so that diagnostic reflects in-panel stabilization rather than an independent capability proof.
+
+\subsubsection{External Validity}
+Our experiments cover four 7B--8B open-weight LLMs and three single-edit operators (\textsc{ROME}, \textsc{DINM}, \textsc{CREME}).
+Generalization to larger scales (e.g., 70B), mixture-of-experts architectures, unseen model families, or multi-layer editors (\textsc{MEMIT}~\cite{meng2023mass}, \textsc{AlphaEdit}~\cite{fang2025alphaedit}) remains unverified.
+In code repair, exhausting the disjoint \textsc{MBPP} \texttt{test.json} halves yielded only $n{=}11$ (DeepSeek-Coder) and $n{=}7$ (Qwen2.5-Coder) eligible problems, and disjoint task assignment means cross-model differences conflate model and problem composition; this small sample precludes claiming a robust code-quality advantage.
+Finally, our blind evaluation examines single-request edits; sequential multi-edit allocation remains open future work.
+
+\subsubsection{Construct Validity}
+Composite harmonic means such as $H$ can hide single-axis trade-offs (e.g., Llama \#16619); we mitigate this by reporting disaggregated endpoints, catastrophic counts, and per-event audits, with full breakdowns archived in our replication artifact.
+Safety's 600- vs.\ 160-token low-fluency metric is a length-sensitive rule proxy rather than human judgment, and code \texttt{Gen} measures same-perturbation cross-task recovery rather than semantic paraphrasing of the same problem.

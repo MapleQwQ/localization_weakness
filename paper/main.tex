@@ -1,0 +1,92 @@
+% Target template: ACM SIGCONF double-blind submission (e.g., ASE/ICSE 2026 research track).
+% Note: switch documentclass to IEEEtran for ASE/ICSE 2027 or acmsmall for FSE 2027 if targeting those editions.
+\documentclass[sigconf,screen,review,anonymous]{acmart}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\input{setup}
+
+\begin{document}
+
+\title{Selecting Layers for Model Editing: An Empirical Study and a Calibration-Free Online Approach}
+
+\author{Anonymous Author(s)}
+\affiliation{
+  \institution{Anonymous Institution}
+  \city{Anonymous City}
+  \country{Anonymous Country}
+}
+\email{anonymous@example.org}
+
+\begin{abstract}
+\input{catalogue/abstract}
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10011007.10011074.10011099.10011102</concept_id>
+       <concept_desc>Software and its engineering~Software defect analysis</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010147.10010178</concept_id>
+       <concept_desc>Computing methodologies~Artificial intelligence</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Software defect analysis}
+\ccsdesc[300]{Computing methodologies~Artificial intelligence}
+
+\keywords{Model Editing, Layer Localization, Large Language Models, Empirical Study, Regression Testing}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+\input{catalogue/introduction}
+
+\section{Problem Formulation and Study Scope}
+\label{sec:background}
+\input{catalogue/background}
+
+\section{An Empirical Study of Six Published Localizers}
+\label{sec:empirical}
+\input{catalogue/empiricalstudy}
+
+\section{Online Layer Selection with \smooth}
+\label{sec:method}
+\input{catalogue/method}
+
+\section{Evaluation Protocol}
+\label{sec:setup}
+\input{catalogue/experimentsetup}
+
+\section{Evaluation Results}
+\label{sec:results}
+\input{catalogue/results}
+
+\section{Discussion and Threats to Validity}
+\label{sec:discussion}
+\input{catalogue/discussion}
+
+\section{Related Work}
+\label{sec:related}
+\input{catalogue/relatedwork}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{catalogue/conclusion}
+
+\section*{Data Availability}
+\label{sec:data}
+\input{catalogue/dataavailability}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

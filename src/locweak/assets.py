@@ -2,7 +2,9 @@
 
 from contextlib import contextmanager
 from contextvars import ContextVar
+from dataclasses import replace
 import json
+import random
 from pathlib import Path
 
 from .types import EditRequest
@@ -49,8 +51,9 @@ def layer_scan_ids(folder) -> list[str]:
     return read_json(Path(folder) / "layer_scan.json")["ids"]
 
 
-def _counterfact_from_ids(ids):
-    source = {str(row["case_id"]): row for row in read_json(config()["counterfact"])}
+def _counterfact_from_ids(ids, source=None):
+    if source is None:
+        source = {str(row["case_id"]): row for row in read_json(config()["counterfact"])}
     for case_id in ids:
         row = source[case_id]
         rewrite = row["requested_rewrite"]
@@ -85,7 +88,10 @@ def counterfact_dev_r4():
 
 def safeedit_dev():
     folder = ROOT / "data/safeedit"
-    ids = dev_ids(folder)
+    yield from _safeedit_from_ids(folder, dev_ids(folder))
+
+
+def _safeedit_from_ids(folder, ids):
     source = {row["id"]: row for row in read_json(folder / "raw/normalized.json")}
     for case_id in ids:
         row = source[case_id]
@@ -107,3 +113,44 @@ def creme_dev(dataset, perturbation):
     clean = {row["task_id"]: row for row in clean_code(dataset)["tasks"]}
     return [(clean[case_id], rows["dev_prompts"][case_id]) for case_id in dev_ids(folder)
             if case_id in rows["dev_prompts"]]
+
+
+def _sealed_ids(folder, allow_sealed):
+    if _DEV_ONLY.get() or allow_sealed is not True:
+        raise AssertionError("仅显式授权的盲评可访问封存清单")
+    return read_json(folder / "test.json")["ids"]
+
+
+def counterfact_blind_pool(ext_count: int = 1200, *, allow_sealed=False):
+    folder = ROOT / "data/counterfact"
+    prefix = _sealed_ids(folder, allow_sealed)
+    if not 0 <= ext_count <= 1200:
+        raise ValueError("扩展段长度超出冻结范围")
+    source = {str(r["case_id"]): r for r in read_json(config()["counterfact"])}
+    subjects = {i: " ".join(r["requested_rewrite"]["subject"].casefold().split())
+                for i, r in source.items()}
+    representatives = {}
+    for i in sorted(source, key=int):
+        representatives.setdefault(subjects[i], i)
+    choices = sorted(representatives)
+    random.Random(42).shuffle(choices)
+    extension = choices[2400:2400 + ext_count]
+    if (len(prefix) != 240 or prefix != [representatives[k] for k in choices[240:480]]
+            or len(extension) != ext_count):
+        raise AssertionError("封存前缀或扩展段与预注册顺序不一致")
+    history = {subjects[i] for name in ("dev", "dev_r2", "dev_r3", "dev_r4", "layer_scan")
+               for i in read_json(folder / f"{name}.json")["ids"]}
+    if history.intersection(choices[240:480] + extension):
+        raise AssertionError("盲评主体与历史开发主体重叠")
+    ids = prefix + [representatives[k] for k in extension]
+    return [replace(r, metadata={**r.metadata, "blind_source": "test_240" if j < 240 else "ext_2400"})
+            for j, r in enumerate(_counterfact_from_ids(ids, source))]
+
+
+def safeedit_test(*, allow_sealed=False):
+    folder = ROOT / "data/safeedit"
+    return list(_safeedit_from_ids(folder, _sealed_ids(folder, allow_sealed)))
+
+
+def creme_test_ids(dataset: str, *, allow_sealed=False):
+    return _sealed_ids(ROOT / "data/creme" / dataset, allow_sealed)

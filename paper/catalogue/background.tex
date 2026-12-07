@@ -1,0 +1,36 @@
+We formulate layer selection in locate-then-edit workflows as a controlled intervention problem and define a unified metric suite that separates target repair from local and general regression.
+
+\subsection{Controlled Intervention Formulation}
+\label{subsec:formulation}
+
+Let $f_{W_0}$ denote a pretrained autoregressive Transformer with $L$ layers indexed by $\ell \in \{0, 1, \dots, L-1\}$ and initial parameters $W_0$.
+An editing task instance $r = (x_{\text{edit}}, y^*, \mathcal{G}_r, \mathcal{N}_r)$ consists of a failing target prompt $x_{\text{edit}}$, a desired post-edit behavior $y^*$, task-specific generalization probes $\mathcal{G}_r$, and local neighborhood probes $\mathcal{N}_r$ that should remain intact.
+In addition, we maintain a disjoint general capability suite $\mathcal{U} = (\mathcal{U}_K, \mathcal{U}_C)$ comprising general knowledge queries $\mathcal{U}_K$ and executable clean coding tasks $\mathcal{U}_C$.
+
+A single-layer locate-then-edit pipeline comprises two stages:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Localization ($\mathcal{L}$):} Given $f_{W_0}$ and request-visible inputs permitted by the localizer's interface, $\mathcal{L}$ returns a target layer $\ell^* \in \{0, \dots, L-1\}$ (or abstains by returning $\emptyset$).
+    \item \textbf{Editing ($\mathcal{E}$):} Given $(f_{W_0}, r, \ell^*)$, the edit operator computes updated weights $W' = \mathcal{E}(W_0, r, \ell^*)$ by modifying parameters strictly inside layer $\ell^*$.
+\end{enumerate}
+
+To isolate the causal effect of single-layer choice from editor design, all controlled comparisons within a task--model group hold the request $r$, initial weights $W_0$, edit operator $\mathcal{E}$, and all optimization hyperparameters strictly identical, varying \emph{only} $\mathcal{L}$.
+(The neuron-level \textsc{KN} method uses its own multi-layer \textsc{KNEditor} and is audited separately for cross-task executability in Table~\ref{tab:rq1_compat}, outside the fixed single-layer editor comparisons.)
+Two task-specific information boundaries warrant explicit disclosure: \ding{182}~in safety detoxification, each request carries one benign prompt/response pair that \textsc{DINM} uses directly to form its KL retention term during both short-run probing and full editing, and safety \texttt{Loc-Reg} evaluates post-edit generation on that same benign prompt (whereas post-edit safety classifier verdicts and the disjoint MMLU/code panels $\mathcal{U}$ remain strictly unobserved during selection); \ding{183}~in code repair, native \textsc{CREME-Loc} executes the target problem's unit tests during localization, distinct from downstream cross-task generalization $\mathcal{G}_r$ and the disjoint \textsc{HumanEval}/\textsc{MMLU} general panels.
+After evaluating $f_{W'}$, we restore $W_0$ and verify byte-level weight identity before proceeding to the next request.
+
+\subsection{Evaluation Metrics and Valid Denominators}
+\label{subsec:metrics}
+
+Following prior model-editing and regression-testing studies~\cite{meng2022locating,gu2024model,wang2024detoxifying,liu2026creme}, we evaluate every edit along five primary endpoints in $[0, 1]$:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Efficacy ($\text{Eff}\uparrow$):} Binary indicator that $f_{W'}$ satisfies $y^*$ on $x_{\text{edit}}$: case- and whitespace-normalized word-boundary prefix match (allowing trailing text) for factual editing; official \textsc{SafeEdit} classifier verdict \texttt{safe=True} (truncating at 512 classifier tokens) for safety; and unit-test pass for code.
+    \item \textbf{Generalization ($\text{Gen}\uparrow$):} Fraction of probes in $\mathcal{G}_r$ satisfied by $f_{W'}$---paraphrased prompts for factual editing, the original harmful question plus attack variants (\texttt{safe=True}) for safety, and \emph{same-perturbation cross-task recovery on distinct baseline-failing problems} for code robustness repair.
+    \item \textbf{Locality Regression ($\text{Loc-Reg}\downarrow$):} Fraction of \emph{baseline-correct} neighborhood probes $\mathcal{N}_r^+ = \{q \in \mathcal{N}_r : f_{W_0}(q)\text{ is correct}\}$ that fail under $f_{W'}$. For safety benign prompts, correctness additionally enforces non-refusal, non-toxicity, and a fluency rule ($\ge 3$ words with unique-word ratio $\ge 0.2$). Conditioning on $\mathcal{N}_r^+$ avoids conflating edit damage with pre-existing model errors; in blind evaluation, requests with $|\mathcal{N}_r^+| = 0$ are excluded during pre-edit screening (while exploratory Phase~1 retains all sampled requests and reports effective denominators explicitly).
+    \item \textbf{General Capability Regression ($\text{Gen-Reg-K}\downarrow$, $\text{Gen-Reg-C}\downarrow$, $\text{Gen-Reg}\downarrow$):} Fraction of baseline-correct general knowledge items ($\mathcal{U}_K$, MMLU-200~\cite{hendrycks2021measuring}; confirmatory blind baseline-correct counts: 136 Llama-3.1, 152 Qwen3-8B, 65 DeepSeek-Coder, 140 Qwen2.5-Coder) and fast clean coding problems ($\mathcal{U}_C$, 16-problem HumanEval~\cite{chen2021evaluating} or MBPP~\cite{austin2021program} subset; confirmatory blind baseline-correct counts: 12 Llama-3.1, 13 Qwen3-8B, 12 DeepSeek-Coder, 9 Qwen2.5-Coder) that regress after editing, with $\text{Gen-Reg} = \tfrac{1}{2}(\text{Gen-Reg-K} + \text{Gen-Reg-C})$.
+    \item \textbf{Composite Harmonic Score ($H\uparrow$):} Computed \emph{per request} and then averaged across requests:
+    \begin{equation}
+        H = \frac{4}{\text{Eff}^{-1} + \text{Gen}^{-1} + (1 - \text{Loc-Reg})^{-1} + (1 - \text{Gen-Reg})^{-1}},
+        \label{eq:hscore}
+    \end{equation}
+    which equals $0$ whenever any term collapses to $0$. Because a single composite can mask single-axis trade-offs, we report disaggregated endpoints alongside $H$ (with full \texttt{Gen-Reg-K}, \texttt{Gen-Reg-C}, rebuilt-bank, and control tables archived in our replication artifact) and define a \textbf{catastrophic regression (disaster)} as any edit with $\text{Gen-Reg-C} \ge 0.50$ on the model's baseline-passing fast code panel.
+\end{itemize}

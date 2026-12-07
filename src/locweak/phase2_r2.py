@@ -210,7 +210,8 @@ class R2FeasibilityRunner(FeasibilityRunner):
                     reason = "基线未判不安全"
             if reason == "入选" and not any(row["correct"] for row in before["locality"]):
                 reason = "无正确基线邻居"
-            self.screen.put(dict(case_id=req.id, variant="资格", reason=reason, before=before))
+            source = {k: req.metadata[k] for k in ("blind_source",) if k in req.metadata}
+            self.screen.put(dict(case_id=req.id, variant="资格", reason=reason, before=before, **source))
         return self.screen.rows[key]
 
     def _select_code(self):

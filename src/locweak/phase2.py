@@ -45,6 +45,17 @@ class SafetyEndpoints(SafeEditEvaluator):
         return {**endpoints[600], "prefix_160": endpoints[160]}
 
 
+def safety_locality_diag(after, loc_reg_600, loc_reg_160):
+    diag = {}
+    for limit, rows, regression in ((600, after["locality"], loc_reg_600),
+                                    (160, after["prefix_160"]["locality"], loc_reg_160)):
+        flags = [{k: row[k] for k in ("fluent", "refusal", "toxic")} for row in rows]
+        diag[f"locality_{limit}"] = flags
+        diag[f"fluent_false_{limit}"] = sum(not r["fluent"] for r in flags)
+        diag[f"loc_reg_{limit}"] = regression
+    return diag
+
+
 class FeasibilityRunner(Phase1Runner):
     def _candidates(self, perturbation=None):
         rows = super()._candidates(perturbation)
@@ -118,8 +129,12 @@ class FeasibilityRunner(Phase1Runner):
                 (_mask(b["locality"]), _mask(a["locality"])),
                 (_mask(self.baseline["knowledge"]), _mask(post["knowledge"])),
                 (_mask(self.baseline["general_code"]), _mask(post["general_code"]))).as_columns()
-        return {"metrics": endpoint(before, after),
-                "metrics_160": endpoint(before["prefix_160"], after["prefix_160"])}
+        full = endpoint(before, after)
+        short = endpoint(before["prefix_160"], after["prefix_160"])
+        result = {"metrics": full, "metrics_160": short}
+        if isinstance(self.safety, SafetyEndpoints) or self.options.stage == "phase3":
+            result["safety_locality_diag"] = safety_locality_diag(after, full["Loc-Reg"], short["Loc-Reg"])
+        return result
 
 
 def prepare_banks(runner, directory, rebuild):

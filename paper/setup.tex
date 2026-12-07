@@ -1,0 +1,27 @@
+% acmart already manages graphicx, xcolor, booktabs, amsmath, pifont, and column balancing (sigconf).
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{fontawesome}
+\usepackage{enumitem}
+\usepackage{xspace}
+
+% Consistent method macros
+\newcommand{\smooth}{\textsc{Smooth F-PER}\xspace}
+\newcommand{\witnessed}{\textsc{Witnessed Smooth F-PER}\xspace}
+\newcommand{\gonly}{\textsc{Smooth-G-only}\xspace}
+\newcommand{\wctrl}{\textsc{Witnessed-Control}\xspace}
+\newcommand{\sfixed}{\textsc{Strong-Fixed}\xspace}
+\newcommand{\perone}{\textsc{PER-R1}\xspace}
+
+% Visual lead-in and RQ answer summary box matching ASE/acmart style
+\newcommand{\lead}[1]{\noindent\faHandORight~\textbf{#1}}
+\newcommand{\rqbox}[2]{%
+\vspace{0.3em}
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l!{\vrule width 1pt}p{0.9\columnwidth}}
+\makecell{{\LARGE \faLightbulbO}} & \textbf{Answer to #1:} #2 \\
+\end{tabular}}
+\end{center}
+\vspace{0.2em}
+}
