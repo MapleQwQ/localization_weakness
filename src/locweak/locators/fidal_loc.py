@@ -11,10 +11,20 @@ from ..types import LocalizationResult
 from .base import BaseLocator
 
 
+def module_scores(left_grad, right_grad):
+    m, n = left_grad.numel(), right_grad.numel()
+    a, b = left_grad.square().sum(), right_grad.square().sum()
+    return dict(M=m, N=n, A=a.item(), B=b.item(), legacy_score=(a + b).item() / n,
+                eq4_score=a.item() + (m / n) * b.item())
+
+
 class FiDALLocator(BaseLocator):
     name = "FiDAL"
 
-    def __init__(self, *, steps=5, lr=0.1, seed=42, top_k=1, init_std=0.02):
+    def __init__(self, *, steps=5, lr=0.1, seed=42, top_k=1, init_std=0.02, formula="legacy"):
+        if formula not in ("eq4", "legacy"):
+            raise ValueError("Unknown FiDAL score formula")
+        self.formula = formula
         if steps < 1 or lr <= 0 or top_k < 1 or init_std <= 0:
             raise ValueError("FiDAL requires positive steps, learning rate, top_k and initialization scale")
         self.steps, self.lr, self.seed, self.top_k, self.init_std = steps, lr, seed, top_k, init_std
@@ -59,17 +69,23 @@ class FiDALLocator(BaseLocator):
                 probe()
                 optimizer.step()
             probe()
-            # FiDAL Eqs. (2), (4), (9) and Algorithm 1, measured after probing.
-            scores_by_module = {
-                f"{layer}.{name}": (left.grad.square().sum() + right.grad.square().sum()).item() / right.numel()
-                for (layer, name), (left, right) in probes.items()
-            }
-        # The study compares single W_V edits, so rank the FiDAL W_V scores.
+            stats = {f"{layer}.{name}": module_scores(left.grad, right.grad)
+                     for (layer, name), (left, right) in probes.items()}
+        scores_by_module = {k: v[self.formula + "_score"] for k, v in stats.items()}
+        aggregates = {k: {} for k in ("down@1", "all@1", "layer-sum")}
+        for layer in range(get_num_layers(model)):
+            values = {name: stats[f"{l}.{name}"]["eq4_score"] for l, name in probes if l == layer}
+            down = "down_proj" if "down_proj" in values else "c_proj"
+            aggregates["down@1"][layer] = values[down]
+            aggregates["all@1"][layer] = max(values.values())
+            aggregates["layer-sum"][layer] = sum(values.values())
         scores = {layer: scores_by_module[f"{layer}.{name}"] for layer, name in probes
                   if name in {"down_proj", "c_proj"}}
         selected = tuple(sorted(scores, key=scores.get, reverse=True)[:self.top_k])
         return LocalizationResult(self.name, selected, per_layer_scores=scores, metadata={
             "per_module_fisher": scores_by_module, "layer_score": "W_V empirical Fisher",
+            "formula": self.formula, "module_stats": stats, "eq4_layer_scores": aggregates,
+            "eq4_picks": {name: max(values, key=values.get) for name, values in aggregates.items()},
             "steps": self.steps, "lr": self.lr, "seed": self.seed, "top_k": self.top_k,
             "init_std": self.init_std,
         })

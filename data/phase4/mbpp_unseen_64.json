@@ -1,0 +1,770 @@
+[
+  {
+    "dataset": "mbpp",
+    "task_id": "22",
+    "prompt": "Write a function to find the first duplicate element in a given array of integers.",
+    "canonical_solution": "def find_first_duplicate(nums):\r\n    num_set = set()\r\n    no_duplicate = -1\r\n\r\n    for i in range(len(nums)):\r\n\r\n        if nums[i] in num_set:\r\n            return nums[i]\r\n        else:\r\n            num_set.add(nums[i])\r\n\r\n    return no_duplicate",
+    "test_list": [
+      "assert find_first_duplicate(([1, 2, 3, 4, 4, 5]))==4",
+      "assert find_first_duplicate([1, 2, 3, 4])==-1",
+      "assert find_first_duplicate([1, 1, 2, 3, 3, 2, 2])==1"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "73",
+    "prompt": "Write a function to split the given string with multiple delimiters by using regex.",
+    "canonical_solution": "import re\r\ndef multiple_split(text):\r\n  return (re.split('; |, |\\*|\\n',text))",
+    "test_list": [
+      "assert multiple_split('Forces of the \\ndarkness*are coming into the play.') == ['Forces of the ', 'darkness', 'are coming into the play.']",
+      "assert multiple_split('Mi Box runs on the \\n Latest android*which has google assistance and chromecast.') == ['Mi Box runs on the ', ' Latest android', 'which has google assistance and chromecast.']",
+      "assert multiple_split('Certain services\\nare subjected to change*over the seperate subscriptions.') == ['Certain services', 'are subjected to change', 'over the seperate subscriptions.']"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "169",
+    "prompt": "Write a function to calculate the nth pell number.",
+    "canonical_solution": "def get_pell(n): \r\n\tif (n <= 2): \r\n\t\treturn n \r\n\ta = 1\r\n\tb = 2\r\n\tfor i in range(3, n+1): \r\n\t\tc = 2 * b + a \r\n\t\ta = b \r\n\t\tb = c \r\n\treturn b ",
+    "test_list": [
+      "assert get_pell(4) == 12",
+      "assert get_pell(7) == 169",
+      "assert get_pell(8) == 408"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "375",
+    "prompt": "Write a function to round the given number to the nearest multiple of a specific number.",
+    "canonical_solution": "def round_num(n,m):\r\n    a = (n //m) * m\r\n    b = a + m\r\n    return (b if n - a > b - n else a)",
+    "test_list": [
+      "assert round_num(4722,10)==4720",
+      "assert round_num(1111,5)==1110",
+      "assert round_num(219,2)==218"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "53",
+    "prompt": "Write a python function to check whether the first and last characters of a given string are equal or not.",
+    "canonical_solution": "def check_Equality(str):\r\n  if (str[0] == str[-1]):  \r\n    return (\"Equal\") \r\n  else:  \r\n    return (\"Not Equal\") ",
+    "test_list": [
+      "assert check_Equality(\"abcda\") == \"Equal\"",
+      "assert check_Equality(\"ab\") == \"Not Equal\"",
+      "assert check_Equality(\"mad\") == \"Not Equal\""
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "190",
+    "prompt": "Write a python function to count the number of integral co-ordinates that lie inside a square.",
+    "canonical_solution": "def count_Intgral_Points(x1,y1,x2,y2): \r\n    return ((y2 - y1 - 1) * (x2 - x1 - 1)) ",
+    "test_list": [
+      "assert count_Intgral_Points(1,1,4,4) == 4",
+      "assert count_Intgral_Points(1,2,1,2) == 1",
+      "assert count_Intgral_Points(4,2,6,4) == 1"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "13",
+    "prompt": "Write a function to count the most common words in a dictionary.",
+    "canonical_solution": "from collections import Counter\r\ndef count_common(words):\r\n  word_counts = Counter(words)\r\n  top_four = word_counts.most_common(4)\r\n  return (top_four)\r\n",
+    "test_list": [
+      "assert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]",
+      "assert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]",
+      "assert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "47",
+    "prompt": "Write a python function to find the last digit when factorial of a divides factorial of b.",
+    "canonical_solution": "def compute_Last_Digit(A,B): \r\n    variable = 1\r\n    if (A == B): \r\n        return 1\r\n    elif ((B - A) >= 5):  \r\n        return 0\r\n    else:   \r\n        for i in range(A + 1,B + 1): \r\n            variable = (variable * (i % 10)) % 10\r\n        return variable % 10",
+    "test_list": [
+      "assert compute_Last_Digit(2,4) == 2",
+      "assert compute_Last_Digit(6,8) == 6",
+      "assert compute_Last_Digit(1,2) == 2"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "337",
+    "prompt": "Write a function that matches a word at the end of a string, with optional punctuation.",
+    "canonical_solution": "import re\r\ndef text_match_word(text):\r\n        patterns = '\\w+\\S*$'\r\n        if re.search(patterns,  text):\r\n                return 'Found a match!'\r\n        else:\r\n                return 'Not matched!'",
+    "test_list": [
+      "assert text_match_word(\"python.\")==('Found a match!')",
+      "assert text_match_word(\"python.\")==('Found a match!')",
+      "assert text_match_word(\"  lang  .\")==('Not matched!')"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "321",
+    "prompt": "Write a function to find the demlo number for the given number.",
+    "canonical_solution": "def find_demlo(s): \r\n\tl = len(s) \r\n\tres = \"\" \r\n\tfor i in range(1,l+1): \r\n\t\tres = res + str(i) \r\n\tfor i in range(l-1,0,-1): \r\n\t\tres = res + str(i) \r\n\treturn res \t",
+    "test_list": [
+      "assert find_demlo(\"111111\") == '12345654321'",
+      "assert find_demlo(\"1111\") == '1234321'",
+      "assert find_demlo(\"13333122222\") == '123456789101110987654321'"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "322",
+    "prompt": "Write a function to find all index positions of the minimum values in a given list.",
+    "canonical_solution": "def position_min(list1):\r\n    min_val = min(list1)\r\n    min_result = [i for i, j in enumerate(list1) if j == min_val]\r\n    return min_result",
+    "test_list": [
+      "assert position_min([12,33,23,10,67,89,45,667,23,12,11,10,54])==[3,11]",
+      "assert position_min([1,2,2,2,4,4,4,5,5,5,5])==[0]",
+      "assert position_min([2,1,5,6,8,3,4,9,10,11,8,12])==[1]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "338",
+    "prompt": "Write a python function to count the number of substrings with same first and last characters.",
+    "canonical_solution": "def check_Equality(s): \r\n    return (ord(s[0]) == ord(s[len(s) - 1])); \r\ndef count_Substring_With_Equal_Ends(s): \r\n    result = 0; \r\n    n = len(s); \r\n    for i in range(n):\r\n        for j in range(1,n-i+1): \r\n            if (check_Equality(s[i:i+j])): \r\n                result+=1; \r\n    return result; ",
+    "test_list": [
+      "assert count_Substring_With_Equal_Ends('aba') == 4",
+      "assert count_Substring_With_Equal_Ends('abcab') == 7",
+      "assert count_Substring_With_Equal_Ends('abc') == 3"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "38",
+    "prompt": "Write a function to find the division of first even and odd number of a given list.",
+    "canonical_solution": "def div_even_odd(list1):\r\n    first_even = next((el for el in list1 if el%2==0),-1)\r\n    first_odd = next((el for el in list1 if el%2!=0),-1)\r\n    return (first_even/first_odd)",
+    "test_list": [
+      "assert div_even_odd([1,3,5,7,4,1,6,8])==4",
+      "assert div_even_odd([1,2,3,4,5,6,7,8,9,10])==2",
+      "assert div_even_odd([1,5,7,9,10])==10"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "381",
+    "prompt": "Write a function to sort a list of lists by a given index of the inner list.",
+    "canonical_solution": "from operator import itemgetter\r\ndef index_on_inner_list(list_data, index_no):\r\n    result = sorted(list_data, key=itemgetter(index_no))\r\n    return result",
+    "test_list": [
+      "assert index_on_inner_list([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,0)==[('Beau Turnbull', 94, 98), ('Brady Kent', 97, 96), ('Greyson Fulton', 98, 99), ('Wyatt Knott', 91, 94)]",
+      "assert index_on_inner_list([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,1)==[('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98), ('Brady Kent', 97, 96), ('Greyson Fulton', 98, 99)]",
+      "assert index_on_inner_list([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)] ,2)==[('Wyatt Knott', 91, 94), ('Brady Kent', 97, 96), ('Beau Turnbull', 94, 98), ('Greyson Fulton', 98, 99)]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "357",
+    "prompt": "Write a function to find the maximum element of all the given tuple records.",
+    "canonical_solution": "def find_max(test_list):\r\n  res = max(int(j) for i in test_list for j in i)\r\n  return (res) ",
+    "test_list": [
+      "assert find_max([(2, 4), (6, 7), (5, 1), (6, 10), (8, 7)]) == 10",
+      "assert find_max([(3, 5), (7, 8), (6, 2), (7, 11), (9, 8)]) == 11",
+      "assert find_max([(4, 6), (8, 9), (7, 3), (8, 12), (10, 9)]) == 12"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "353",
+    "prompt": "Write a function to remove a specified column from a given nested list.",
+    "canonical_solution": "def remove_column(list1, n):\r\n   for i in list1: \r\n    del i[n] \r\n   return list1",
+    "test_list": [
+      "assert remove_column([[1, 2, 3], [2, 4, 5], [1, 1, 1]],0)==[[2, 3], [4, 5], [1, 1]]",
+      "assert remove_column([[1, 2, 3], [-2, 4, -5], [1, -1, 1]],2)==[[1, 2], [-2, 4], [1, -1]]",
+      "assert remove_column([[1, 3], [5, 7], [1, 3], [13, 15, 17], [5, 7], [9, 11]],0)==[[3], [7], [3], [15, 17], [7], [11]]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "76",
+    "prompt": "Write a python function to count the number of squares in a rectangle.",
+    "canonical_solution": "def count_Squares(m,n):\r\n    if(n < m):\r\n        temp = m\r\n        m = n\r\n        n = temp\r\n    return ((m * (m + 1) * (2 * m + 1) / 6 + (n - m) * m * (m + 1) / 2))",
+    "test_list": [
+      "assert count_Squares(4,3) == 20",
+      "assert count_Squares(2,2) == 5",
+      "assert count_Squares(1,1) == 1"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "194",
+    "prompt": "Write a python function to convert octal number to decimal number.",
+    "canonical_solution": "def octal_To_Decimal(n):  \r\n    num = n; \r\n    dec_value = 0; \r\n    base = 1; \r\n    temp = num; \r\n    while (temp): \r\n        last_digit = temp % 10; \r\n        temp = int(temp / 10); \r\n        dec_value += last_digit*base; \r\n        base = base * 8; \r\n    return dec_value; ",
+    "test_list": [
+      "assert octal_To_Decimal(25) == 21",
+      "assert octal_To_Decimal(30) == 24",
+      "assert octal_To_Decimal(40) == 32"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "484",
+    "prompt": "Write a function to remove the matching tuples from the given two tuples.",
+    "canonical_solution": "def remove_matching_tuple(test_list1, test_list2):\r\n  res = [sub for sub in test_list1 if sub not in test_list2]\r\n  return (res) ",
+    "test_list": [
+      "assert remove_matching_tuple([('Hello', 'dude'), ('How', 'are'), ('you', '?')], [('Hello', 'dude'), ('How', 'are')]) == [('you', '?')]",
+      "assert remove_matching_tuple([('Part', 'of'), ('the', 'journey'), ('is ', 'end')], [('Journey', 'the'), ('is', 'end')]) == [('Part', 'of'), ('the', 'journey'), ('is ', 'end')]",
+      "assert remove_matching_tuple([('Its', 'been'), ('a', 'long'), ('day', 'without')], [('a', 'long'), ('my', 'friend')]) == [('Its', 'been'), ('day', 'without')]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "351",
+    "prompt": "Write a python function to find the first element occurring k times in a given array.",
+    "canonical_solution": "def first_Element(arr,n,k): \r\n    count_map = {}; \r\n    for i in range(0, n): \r\n        if(arr[i] in count_map.keys()): \r\n            count_map[arr[i]] += 1\r\n        else: \r\n            count_map[arr[i]] = 1\r\n        i += 1\r\n    for i in range(0, n):  \r\n        if (count_map[arr[i]] == k): \r\n            return arr[i] \r\n        i += 1 \r\n    return -1",
+    "test_list": [
+      "assert first_Element([0,1,2,3,4,5],6,1) == 0",
+      "assert first_Element([1,2,1,3,4],5,2) == 1",
+      "assert first_Element([2,3,4,3,5,7,1,2,3,5],10,2) == 2"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "144",
+    "prompt": "Write a python function to find the sum of absolute differences in all pairs of the given array.",
+    "canonical_solution": "def sum_Pairs(arr,n): \r\n    sum = 0\r\n    for i in range(n - 1,-1,-1): \r\n        sum += i*arr[i] - (n-1-i) * arr[i] \r\n    return sum",
+    "test_list": [
+      "assert sum_Pairs([1,8,9,15,16],5) == 74",
+      "assert sum_Pairs([1,2,3,4],4) == 10",
+      "assert sum_Pairs([1,2,3,4,5,7,9,11,14],9) == 188"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "374",
+    "prompt": "Write a function to print all permutations of a given string including duplicates.",
+    "canonical_solution": "def permute_string(str):\r\n    if len(str) == 0:\r\n        return ['']\r\n    prev_list = permute_string(str[1:len(str)])\r\n    next_list = []\r\n    for i in range(0,len(prev_list)):\r\n        for j in range(0,len(str)):\r\n            new_str = prev_list[i][0:j]+str[0]+prev_list[i][j:len(str)-1]\r\n            if new_str not in next_list:\r\n                next_list.append(new_str)\r\n    return next_list",
+    "test_list": [
+      "assert permute_string('ab')==['ab', 'ba']",
+      "assert permute_string('abc')==['abc', 'bac', 'bca', 'acb', 'cab', 'cba']",
+      "assert permute_string('abcd')==['abcd', 'bacd', 'bcad', 'bcda', 'acbd', 'cabd', 'cbad', 'cbda', 'acdb', 'cadb', 'cdab', 'cdba', 'abdc', 'badc', 'bdac', 'bdca', 'adbc', 'dabc', 'dbac', 'dbca', 'adcb', 'dacb', 'dcab', 'dcba']"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "49",
+    "prompt": "Write a function to extract every first or specified element from a given two-dimensional list.",
+    "canonical_solution": "def specified_element(nums, N):\r\n    result = [i[N] for i in nums]\r\n    return result\r\n    ",
+    "test_list": [
+      "assert specified_element([[1, 2, 3, 2], [4, 5, 6, 2], [7, 1, 9, 5]],0)==[1, 4, 7]",
+      "assert specified_element([[1, 2, 3, 2], [4, 5, 6, 2], [7, 1, 9, 5]],2)==[3, 6, 9]",
+      "assert specified_element([[1, 2, 3, 2], [4, 5, 6, 2], [7, 1, 9, 5]],1)==[2,5,1]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "45",
+    "prompt": "Write a function to find the gcd of the given array elements.",
+    "canonical_solution": "def find_gcd(x, y): \r\n\twhile(y): \r\n\t\tx, y = y, x % y \r\n\treturn x \r\ndef get_gcd(l):\r\n  num1 = l[0]\r\n  num2 = l[1]\r\n  gcd = find_gcd(num1, num2)\r\n  for i in range(2, len(l)):\r\n    gcd = find_gcd(gcd, l[i])\r\n  return gcd",
+    "test_list": [
+      "assert get_gcd([2, 4, 6, 8, 16]) == 2",
+      "assert get_gcd([1, 2, 3]) == 1",
+      "assert get_gcd([2, 4, 6, 8]) == 2 "
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "341",
+    "prompt": "Write a function to convert the given set into ordered tuples.",
+    "canonical_solution": "def set_to_tuple(s):\r\n  t = tuple(sorted(s))\r\n  return (t)",
+    "test_list": [
+      "assert set_to_tuple({1, 2, 3, 4, 5}) == (1, 2, 3, 4, 5)",
+      "assert set_to_tuple({6, 7, 8, 9, 10, 11}) == (6, 7, 8, 9, 10, 11)",
+      "assert set_to_tuple({12, 13, 14, 15, 16}) == (12, 13, 14, 15, 16)"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "159",
+    "prompt": "Write a function to print the season for the given month and day.",
+    "canonical_solution": "def month_season(month,days):\r\n if month in ('January', 'February', 'March'):\r\n\t season = 'winter'\r\n elif month in ('April', 'May', 'June'):\r\n\t season = 'spring'\r\n elif month in ('July', 'August', 'September'):\r\n\t season = 'summer'\r\n else:\r\n\t season = 'autumn'\r\n if (month == 'March') and (days > 19):\r\n\t season = 'spring'\r\n elif (month == 'June') and (days > 20):\r\n\t season = 'summer'\r\n elif (month == 'September') and (days > 21):\r\n\t season = 'autumn'\r\n elif (month == 'October') and (days > 21):\r\n\t season = 'autumn'\r\n elif (month == 'November') and (days > 21):\r\n\t season = 'autumn'\r\n elif (month == 'December') and (days > 20):\r\n\t season = 'winter'\r\n return season",
+    "test_list": [
+      "assert month_season('January',4)==('winter')",
+      "assert month_season('October',28)==('autumn')",
+      "assert month_season('June',6)==('spring')"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "200",
+    "prompt": "Write a function to find all index positions of the maximum values in a given list.",
+    "canonical_solution": "def position_max(list1):\r\n    max_val = max(list1)\r\n    max_result = [i for i, j in enumerate(list1) if j == max_val]\r\n    return max_result",
+    "test_list": [
+      "assert position_max([12,33,23,10,67,89,45,667,23,12,11,10,54])==[7]",
+      "assert position_max([1,2,2,2,4,4,4,5,5,5,5])==[7,8,9,10]",
+      "assert position_max([2,1,5,6,8,3,4,9,10,11,8,12])==[11]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "369",
+    "prompt": "Write a function to find the lateral surface area of cuboid",
+    "canonical_solution": "def lateralsurface_cuboid(l,w,h):\r\n  LSA = 2*h*(l+w)\r\n  return LSA",
+    "test_list": [
+      "assert lateralsurface_cuboid(8,5,6)==156",
+      "assert lateralsurface_cuboid(7,9,10)==320",
+      "assert lateralsurface_cuboid(10,20,30)==1800"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "358",
+    "prompt": "Write a function to find modulo division of two lists using map and lambda function.",
+    "canonical_solution": "def moddiv_list(nums1,nums2):\r\n  result = map(lambda x, y: x % y, nums1, nums2)\r\n  return list(result)",
+    "test_list": [
+      "assert moddiv_list([4,5,6],[1, 2, 3])==[0, 1, 0]",
+      "assert moddiv_list([3,2],[1,4])==[0, 2]",
+      "assert moddiv_list([90,120],[50,70])==[40, 50]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "385",
+    "prompt": "Write a function to find the n'th perrin number using recursion.",
+    "canonical_solution": "def get_perrin(n):\r\n  if (n == 0):\r\n    return 3\r\n  if (n == 1):\r\n    return 0\r\n  if (n == 2):\r\n    return 2 \r\n  return get_perrin(n - 2) + get_perrin(n - 3)",
+    "test_list": [
+      "assert get_perrin(9) == 12",
+      "assert get_perrin(4) == 2",
+      "assert get_perrin(6) == 5"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "504",
+    "prompt": "Write a python function to find the cube sum of first n natural numbers.",
+    "canonical_solution": "def sum_Of_Series(n): \r\n    sum = 0\r\n    for i in range(1,n + 1): \r\n        sum += i * i*i       \r\n    return sum",
+    "test_list": [
+      "assert sum_Of_Series(5) == 225",
+      "assert sum_Of_Series(2) == 9",
+      "assert sum_Of_Series(3) == 36"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "186",
+    "prompt": "Write a function to search some literals strings in a string by using regex.",
+    "canonical_solution": "import re\r\ndef check_literals(text, patterns):\r\n  for pattern in patterns:\r\n    if re.search(pattern,  text):\r\n        return ('Matched!')\r\n    else:\r\n        return ('Not Matched!')",
+    "test_list": [
+      "assert check_literals('The quick brown fox jumps over the lazy dog.',['fox']) == 'Matched!'",
+      "assert check_literals('The quick brown fox jumps over the lazy dog.',['horse']) == 'Not Matched!'",
+      "assert check_literals('The quick brown fox jumps over the lazy dog.',['lazy']) == 'Matched!'"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "40",
+    "prompt": "Write a function to find frequency of the elements in a given list of lists using collections module.",
+    "canonical_solution": "from collections import Counter\r\nfrom itertools import chain\r\ndef freq_element(nums):\r\n  result = Counter(chain.from_iterable(nums))\r\n  return result",
+    "test_list": [
+      "assert freq_element([[1, 2, 3, 2], [4, 5, 6, 2], [7, 1, 9, 5]])==({2: 3, 1: 2, 5: 2, 3: 1, 4: 1, 6: 1, 7: 1, 9: 1})",
+      "assert freq_element([[1,2,3,4],[5,6,7,8],[9,10,11,12]])==({1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1})",
+      "assert freq_element([[15,20,30,40],[80,90,100,110],[30,30,80,90]])==({30: 3, 80: 2, 90: 2, 15: 1, 20: 1, 40: 1, 100: 1, 110: 1})"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "181",
+    "prompt": "Write a function to find the longest common prefix in the given set of strings.",
+    "canonical_solution": "def common_prefix_util(str1, str2): \r\n\tresult = \"\"; \r\n\tn1 = len(str1) \r\n\tn2 = len(str2) \r\n\ti = 0\r\n\tj = 0\r\n\twhile i <= n1 - 1 and j <= n2 - 1: \r\n\t\tif (str1[i] != str2[j]): \r\n\t\t\tbreak\r\n\t\tresult += str1[i] \r\n\t\ti += 1\r\n\t\tj += 1\r\n\treturn (result) \r\ndef common_prefix (arr, n): \r\n\tprefix = arr[0] \r\n\tfor i in range (1, n): \r\n\t\tprefix = common_prefix_util(prefix, arr[i]) \r\n\treturn (prefix) ",
+    "test_list": [
+      "assert common_prefix([\"tablets\", \"tables\", \"taxi\", \"tamarind\"], 4) == 'ta'",
+      "assert common_prefix([\"apples\", \"ape\", \"april\"], 3) == 'ap'",
+      "assert common_prefix([\"teens\", \"teenager\", \"teenmar\"], 3) == 'teen'"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "211",
+    "prompt": "Write a python function to count numbers whose oth and nth bits are set.",
+    "canonical_solution": "def count_Num(n): \r\n    if (n == 1): \r\n        return 1\r\n    count = pow(2,n - 2) \r\n    return count ",
+    "test_list": [
+      "assert count_Num(2) == 1",
+      "assert count_Num(3) == 2",
+      "assert count_Num(1) == 1"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "316",
+    "prompt": "Write a function to find the index of the last occurrence of a given number in a sorted array.",
+    "canonical_solution": "def find_last_occurrence(A, x):\r\n    (left, right) = (0, len(A) - 1)\r\n    result = -1\r\n    while left <= right:\r\n        mid = (left + right) // 2\r\n        if x == A[mid]:\r\n            result = mid\r\n            left = mid + 1\r\n        elif x < A[mid]:\r\n            right = mid - 1\r\n        else:\r\n            left = mid + 1\r\n    return result ",
+    "test_list": [
+      "assert find_last_occurrence([2, 5, 5, 5, 6, 6, 8, 9, 9, 9], 5) == 3",
+      "assert find_last_occurrence([2, 3, 5, 8, 6, 6, 8, 9, 9, 9], 9) == 9",
+      "assert find_last_occurrence([2, 2, 1, 5, 6, 6, 6, 9, 9, 9], 6) == 6"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "189",
+    "prompt": "Write a python function to find the first missing positive number.",
+    "canonical_solution": "def first_Missing_Positive(arr,n): \r\n    ptr = 0\r\n    for i in range(n):\r\n        if arr[i] == 1:\r\n            ptr = 1\r\n            break\r\n    if ptr == 0:\r\n        return(1)\r\n    for i in range(n):\r\n        if arr[i] <= 0 or arr[i] > n:\r\n            arr[i] = 1\r\n    for i in range(n):\r\n        arr[(arr[i] - 1) % n] += n\r\n    for i in range(n):\r\n        if arr[i] <= n:\r\n            return(i + 1)\r\n    return(n + 1)",
+    "test_list": [
+      "assert first_Missing_Positive([1,2,3,-1,5],5) == 4",
+      "assert first_Missing_Positive([0,-1,-2,1,5,8],6) == 2",
+      "assert first_Missing_Positive([0,1,2,5,-8],5) == 3"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "136",
+    "prompt": "Write a function to calculate electricity bill.",
+    "canonical_solution": "def cal_electbill(units):\r\n if(units < 50):\r\n    amount = units * 2.60\r\n    surcharge = 25\r\n elif(units <= 100):\r\n    amount = 130 + ((units - 50) * 3.25)\r\n    surcharge = 35\r\n elif(units <= 200):\r\n    amount = 130 + 162.50 + ((units - 100) * 5.26)\r\n    surcharge = 45\r\n else:\r\n    amount = 130 + 162.50 + 526 + ((units - 200) * 8.45)\r\n    surcharge = 75\r\n total = amount + surcharge\r\n return total",
+    "test_list": [
+      "assert cal_electbill(75)==246.25",
+      "assert cal_electbill(265)==1442.75",
+      "assert cal_electbill(100)==327.5"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "489",
+    "prompt": "Write a python function to find the frequency of the largest value in a given array.",
+    "canonical_solution": "def frequency_Of_Largest(n,arr): \r\n    mn = arr[0] \r\n    freq = 1\r\n    for i in range(1,n): \r\n        if (arr[i] >mn): \r\n            mn = arr[i] \r\n            freq = 1\r\n        elif (arr[i] == mn): \r\n            freq += 1\r\n    return freq ",
+    "test_list": [
+      "assert frequency_Of_Largest(5,[1,2,3,4,4]) == 2",
+      "assert frequency_Of_Largest(3,[5,6,5]) == 1",
+      "assert frequency_Of_Largest(4,[2,7,7,7]) == 3"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "319",
+    "prompt": "Write a function to find all five characters long word in the given string by using regex.",
+    "canonical_solution": "import re\r\ndef find_long_word(text):\r\n  return (re.findall(r\"\\b\\w{5}\\b\", text))",
+    "test_list": [
+      "assert find_long_word('Please move back to strem') == ['strem']",
+      "assert find_long_word('4K Ultra HD streaming player') == ['Ultra']",
+      "assert find_long_word('Streaming Media Player') == ['Media']"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "469",
+    "prompt": "Write a function to find the maximum profit earned from a maximum of k stock transactions",
+    "canonical_solution": "def max_profit(price, k):\r\n    n = len(price)\r\n    final_profit = [[None for x in range(n)] for y in range(k + 1)]\r\n    for i in range(k + 1):\r\n        for j in range(n):\r\n            if i == 0 or j == 0:\r\n                final_profit[i][j] = 0\r\n            else:\r\n                max_so_far = 0\r\n                for x in range(j):\r\n                    curr_price = price[j] - price[x] + final_profit[i-1][x]\r\n                    if max_so_far < curr_price:\r\n                        max_so_far = curr_price\r\n                final_profit[i][j] = max(final_profit[i][j-1], max_so_far)\r\n    return final_profit[k][n-1]",
+    "test_list": [
+      "assert max_profit([1, 5, 2, 3, 7, 6, 4, 5], 3) == 10",
+      "assert max_profit([2, 4, 7, 5, 4, 3, 5], 2) == 7",
+      "assert max_profit([10, 6, 8, 4, 2], 2) == 2"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "340",
+    "prompt": "Write a python function to find the sum of the three lowest positive numbers from a given list of numbers.",
+    "canonical_solution": "def sum_three_smallest_nums(lst):\r\n\treturn sum(sorted([x for x in lst if x > 0])[:3])",
+    "test_list": [
+      "assert sum_three_smallest_nums([10,20,30,40,50,60,7]) == 37",
+      "assert sum_three_smallest_nums([1,2,3,4,5]) == 6",
+      "assert sum_three_smallest_nums([0,1,2,3,4,5]) == 6"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "346",
+    "prompt": "Write a function to find entringer number e(n, k).",
+    "canonical_solution": "def zigzag(n, k): \r\n\tif (n == 0 and k == 0): \r\n\t\treturn 1\r\n\tif (k == 0): \r\n\t\treturn 0\r\n\treturn zigzag(n, k - 1) + zigzag(n - 1, n - k)",
+    "test_list": [
+      "assert zigzag(4, 3) == 5",
+      "assert zigzag(4, 2) == 4",
+      "assert zigzag(3, 1) == 1"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "177",
+    "prompt": "Write a python function to find two distinct numbers such that their lcm lies within the given range.",
+    "canonical_solution": "def answer(L,R): \r\n    if (2 * L <= R): \r\n        return (L ,2*L)\r\n    else: \r\n        return (-1) ",
+    "test_list": [
+      "assert answer(3,8) == (3,6)",
+      "assert answer(2,6) == (2,4)",
+      "assert answer(1,3) == (1,2)"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "490",
+    "prompt": "Write a function to extract all the pairs which are symmetric in the given tuple list.",
+    "canonical_solution": "def extract_symmetric(test_list):\r\n  temp = set(test_list) & {(b, a) for a, b in test_list}\r\n  res = {(a, b) for a, b in temp if a < b}\r\n  return (res) ",
+    "test_list": [
+      "assert extract_symmetric([(6, 7), (2, 3), (7, 6), (9, 8), (10, 2), (8, 9)] ) == {(8, 9), (6, 7)}",
+      "assert extract_symmetric([(7, 8), (3, 4), (8, 7), (10, 9), (11, 3), (9, 10)] ) == {(9, 10), (7, 8)}",
+      "assert extract_symmetric([(8, 9), (4, 5), (9, 8), (11, 10), (12, 4), (10, 11)] ) == {(8, 9), (10, 11)}"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "44",
+    "prompt": "Write a function that matches a word at the beginning of a string.",
+    "canonical_solution": "import re\r\ndef text_match_string(text):\r\n        patterns = '^\\w+'\r\n        if re.search(patterns,  text):\r\n                return 'Found a match!'\r\n        else:\r\n                return 'Not matched!'",
+    "test_list": [
+      "assert text_match_string(\" python\")==('Not matched!')",
+      "assert text_match_string(\"python\")==('Found a match!')",
+      "assert text_match_string(\"  lang\")==('Not matched!')"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "481",
+    "prompt": "Write a function to determine if there is a subset of the given set with sum equal to the given sum.",
+    "canonical_solution": "def is_subset_sum(set, n, sum):\r\n\tif (sum == 0):\r\n\t\treturn True\r\n\tif (n == 0):\r\n\t\treturn False\r\n\tif (set[n - 1] > sum):\r\n\t\treturn is_subset_sum(set, n - 1, sum)\r\n\treturn is_subset_sum(set, n-1, sum) or is_subset_sum(set, n-1, sum-set[n-1])",
+    "test_list": [
+      "assert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 9) == True",
+      "assert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 30) == False",
+      "assert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 15) == True"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "196",
+    "prompt": "Write a function to remove all the tuples with length k.",
+    "canonical_solution": "def remove_tuples(test_list, K):\r\n  res = [ele for ele in test_list if len(ele) != K]\r\n  return (res) ",
+    "test_list": [
+      "assert remove_tuples([(4, 5), (4, ), (8, 6, 7), (1, ), (3, 4, 6, 7)] , 1) == [(4, 5), (8, 6, 7), (3, 4, 6, 7)]",
+      "assert remove_tuples([(4, 5), (4,5), (6, 7), (1, 2, 3), (3, 4, 6, 7)] ,2) == [(1, 2, 3), (3, 4, 6, 7)]",
+      "assert remove_tuples([(1, 4, 4), (4, 3), (8, 6, 7), (1, ), (3, 6, 7)] , 3) == [(4, 3), (1,)]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "179",
+    "prompt": "Write a function to find if the given number is a keith number or not.",
+    "canonical_solution": "def is_num_keith(x): \r\n\tterms = [] \r\n\ttemp = x \r\n\tn = 0 \r\n\twhile (temp > 0): \r\n\t\tterms.append(temp % 10) \r\n\t\ttemp = int(temp / 10) \r\n\t\tn+=1 \r\n\tterms.reverse() \r\n\tnext_term = 0 \r\n\ti = n \r\n\twhile (next_term < x): \r\n\t\tnext_term = 0 \r\n\t\tfor j in range(1,n+1): \r\n\t\t\tnext_term += terms[i - j] \r\n\t\tterms.append(next_term) \r\n\t\ti+=1 \r\n\treturn (next_term == x) ",
+    "test_list": [
+      "assert is_num_keith(14) == True",
+      "assert is_num_keith(12) == False",
+      "assert is_num_keith(197) == True"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "231",
+    "prompt": "Write a function to find the maximum sum in the given right triangle of numbers.",
+    "canonical_solution": "def max_sum(tri, n): \r\n\tif n > 1: \r\n\t\ttri[1][1] = tri[1][1]+tri[0][0] \r\n\t\ttri[1][0] = tri[1][0]+tri[0][0] \r\n\tfor i in range(2, n): \r\n\t\ttri[i][0] = tri[i][0] + tri[i-1][0] \r\n\t\ttri[i][i] = tri[i][i] + tri[i-1][i-1] \r\n\t\tfor j in range(1, i): \r\n\t\t\tif tri[i][j]+tri[i-1][j-1] >= tri[i][j]+tri[i-1][j]: \r\n\t\t\t\ttri[i][j] = tri[i][j] + tri[i-1][j-1] \r\n\t\t\telse: \r\n\t\t\t\ttri[i][j] = tri[i][j]+tri[i-1][j] \r\n\treturn (max(tri[n-1]))",
+    "test_list": [
+      "assert max_sum([[1], [2,1], [3,3,2]], 3) == 6",
+      "assert max_sum([[1], [1, 2], [4, 1, 12]], 3) == 15 ",
+      "assert max_sum([[2], [3,2], [13,23,12]], 3) == 28"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "180",
+    "prompt": "Write a function to calculate distance between two points using latitude and longitude.",
+    "canonical_solution": "from math import radians, sin, cos, acos\r\ndef distance_lat_long(slat,slon,elat,elon):\r\n dist = 6371.01 * acos(sin(slat)*sin(elat) + cos(slat)*cos(elat)*cos(slon - elon))\r\n return dist",
+    "test_list": [
+      "assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429",
+      "assert distance_lat_long(10.5,20.5,30.5,40.5)==6069.397933300514",
+      "assert distance_lat_long(10,20,30,40)==6783.751974994595"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "48",
+    "prompt": "Write a python function to set all odd bits of a given number.",
+    "canonical_solution": "def odd_bit_set_number(n):\r\n    count = 0;res = 0;temp = n\r\n    while temp > 0:\r\n        if count % 2 == 0:\r\n            res |= (1 << count)\r\n        count += 1\r\n        temp >>= 1\r\n    return (n | res)",
+    "test_list": [
+      "assert odd_bit_set_number(10) == 15",
+      "assert odd_bit_set_number(20) == 21",
+      "assert odd_bit_set_number(30) == 31"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "323",
+    "prompt": "Write a function to re-arrange the given array in alternating positive and negative items.",
+    "canonical_solution": "def right_rotate(arr, n, out_of_place, cur):\r\n\ttemp = arr[cur]\r\n\tfor i in range(cur, out_of_place, -1):\r\n\t\tarr[i] = arr[i - 1]\r\n\tarr[out_of_place] = temp\r\n\treturn arr\r\ndef re_arrange(arr, n):\r\n\tout_of_place = -1\r\n\tfor index in range(n):\r\n\t\tif (out_of_place >= 0):\r\n\t\t\tif ((arr[index] >= 0 and arr[out_of_place] < 0) or\r\n\t\t\t(arr[index] < 0 and arr[out_of_place] >= 0)):\r\n\t\t\t\tarr = right_rotate(arr, n, out_of_place, index)\r\n\t\t\t\tif (index-out_of_place > 2):\r\n\t\t\t\t\tout_of_place += 2\r\n\t\t\t\telse:\r\n\t\t\t\t\tout_of_place = - 1\r\n\t\tif (out_of_place == -1):\r\n\t\t\tif ((arr[index] >= 0 and index % 2 == 0) or\r\n\t\t\t (arr[index] < 0 and index % 2 == 1)):\r\n\t\t\t\tout_of_place = index\r\n\treturn arr",
+    "test_list": [
+      "assert re_arrange([-5, -2, 5, 2, 4,\t7, 1, 8, 0, -8], 10) == [-5, 5, -2, 2, -8, 4, 7, 1, 8, 0]",
+      "assert re_arrange([1, 2, 3, -4, -1, 4], 6) == [-4, 1, -1, 2, 3, 4]",
+      "assert re_arrange([4, 7, 9, 77, -4, 5, -3, -9], 8) == [-4, 4, -3, 7, -9, 9, 77, 5]"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "467",
+    "prompt": "Write a python function to convert decimal number to octal number.",
+    "canonical_solution": "def decimal_to_Octal(deciNum):\r\n    octalNum = 0\r\n    countval = 1;\r\n    dNo = deciNum;\r\n    while (deciNum!= 0):\r\n        remainder= deciNum % 8;\r\n        octalNum+= remainder*countval;\r\n        countval= countval*10;\r\n        deciNum //= 8; \r\n    return (octalNum)",
+    "test_list": [
+      "assert decimal_to_Octal(10) == 12",
+      "assert decimal_to_Octal(2) == 2",
+      "assert decimal_to_Octal(33) == 41"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "329",
+    "prompt": "Write a python function to count negative numbers in a list.",
+    "canonical_solution": "def neg_count(list):\r\n  neg_count= 0\r\n  for num in list: \r\n    if num <= 0: \r\n      neg_count += 1\r\n  return neg_count ",
+    "test_list": [
+      "assert neg_count([-1,-2,3,-4,-5]) == 4",
+      "assert neg_count([1,2,3]) == 0",
+      "assert neg_count([1,2,-3,-10,20]) == 2"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "32",
+    "prompt": "Write a python function to find the largest prime factor of a given number.",
+    "canonical_solution": "import math \r\ndef max_Prime_Factors (n): \r\n    maxPrime = -1 \r\n    while n%2 == 0: \r\n        maxPrime = 2\r\n        n >>= 1    \r\n    for i in range(3,int(math.sqrt(n))+1,2): \r\n        while n % i == 0: \r\n            maxPrime = i \r\n            n = n / i \r\n    if n > 2: \r\n        maxPrime = n  \r\n    return int(maxPrime)",
+    "test_list": [
+      "assert max_Prime_Factors(15) == 5",
+      "assert max_Prime_Factors(6) == 3",
+      "assert max_Prime_Factors(2) == 2"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "364",
+    "prompt": "Write a function to find the number of flips required to make the given binary string a sequence of alternate characters.",
+    "canonical_solution": "def make_flip(ch): \r\n\treturn '1' if (ch == '0') else '0'\r\ndef get_flip_with_starting_charcter(str, expected): \r\n\tflip_count = 0\r\n\tfor i in range(len( str)): \r\n\t\tif (str[i] != expected): \r\n\t\t\tflip_count += 1\r\n\t\texpected = make_flip(expected) \r\n\treturn flip_count \r\ndef min_flip_to_make_string_alternate(str): \r\n\treturn min(get_flip_with_starting_charcter(str, '0'),get_flip_with_starting_charcter(str, '1')) ",
+    "test_list": [
+      "assert min_flip_to_make_string_alternate(\"0001010111\") == 2",
+      "assert min_flip_to_make_string_alternate(\"001\") == 1",
+      "assert min_flip_to_make_string_alternate(\"010111011\") == 2 "
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "34",
+    "prompt": "Write a python function to find the missing number in a sorted array.",
+    "canonical_solution": "def find_missing(ar,N): \r\n    l = 0\r\n    r = N - 1\r\n    while (l <= r):  \r\n        mid = (l + r) / 2\r\n        mid= int (mid) \r\n        if (ar[mid] != mid + 1 and ar[mid - 1] == mid): \r\n            return (mid + 1)  \r\n        elif (ar[mid] != mid + 1): \r\n            r = mid - 1 \r\n        else: \r\n            l = mid + 1\r\n    return (-1) ",
+    "test_list": [
+      "assert find_missing([1,2,3,5],4) == 4",
+      "assert find_missing([1,3,4,5],4) == 2",
+      "assert find_missing([1,2,3,5,6,7],5) == 4"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "377",
+    "prompt": "Write a python function to remove all occurrences of a character in a given string.",
+    "canonical_solution": "def remove_Char(s,c) :  \r\n    counts = s.count(c) \r\n    s = list(s) \r\n    while counts :  \r\n        s.remove(c) \r\n        counts -= 1 \r\n    s = '' . join(s)   \r\n    return (s) ",
+    "test_list": [
+      "assert remove_Char(\"aba\",'a') == \"b\"",
+      "assert remove_Char(\"toggle\",'g') == \"tole\"",
+      "assert remove_Char(\"aabbc\",'b') == \"aac\""
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "303",
+    "prompt": "Write a python function to check whether the count of inversion of two types are same or not.",
+    "canonical_solution": "import sys \r\ndef solve(a,n):   \r\n    mx = -sys.maxsize - 1\r\n    for j in range(1,n):  \r\n        if (mx > a[j]):  \r\n            return False  \r\n        mx = max(mx,a[j - 1])    \r\n    return True",
+    "test_list": [
+      "assert solve([1,0,2],3) == True",
+      "assert solve([1,2,0],3) == False",
+      "assert solve([1,2,1],3) == True"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "387",
+    "prompt": "Write a python function to check whether the hexadecimal number is even or odd.",
+    "canonical_solution": "def even_or_odd(N): \r\n    l = len(N) \r\n    if (N[l-1] =='0'or N[l-1] =='2'or \r\n        N[l-1] =='4'or N[l-1] =='6'or \r\n        N[l-1] =='8'or N[l-1] =='A'or \r\n        N[l-1] =='C'or N[l-1] =='E'): \r\n        return (\"Even\") \r\n    else: \r\n        return (\"Odd\") ",
+    "test_list": [
+      "assert even_or_odd(\"AB3454D\") ==\"Odd\"",
+      "assert even_or_odd(\"ABC\") == \"Even\"",
+      "assert even_or_odd(\"AAD\") == \"Odd\""
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "485",
+    "prompt": "Write a function to find the largest palindromic number in the given array.",
+    "canonical_solution": "def is_palindrome(n) : \r\n\tdivisor = 1\r\n\twhile (n / divisor >= 10) : \r\n\t\tdivisor *= 10\r\n\twhile (n != 0) : \r\n\t\tleading = n // divisor \r\n\t\ttrailing = n % 10\r\n\t\tif (leading != trailing) : \r\n\t\t\treturn False\r\n\t\tn = (n % divisor) // 10\r\n\t\tdivisor = divisor // 100\r\n\treturn True\r\ndef largest_palindrome(A, n) : \r\n\tA.sort() \r\n\tfor i in range(n - 1, -1, -1) : \r\n\t\tif (is_palindrome(A[i])) : \r\n\t\t\treturn A[i] \r\n\treturn -1",
+    "test_list": [
+      "assert largest_palindrome([1, 232, 54545, 999991], 4) == 54545",
+      "assert largest_palindrome([1, 2, 3, 4, 5, 50], 6) == 5",
+      "assert largest_palindrome([1, 3, 7, 9, 45], 5)  == 9"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "343",
+    "prompt": "Write a function to calculate the number of digits and letters in a string.",
+    "canonical_solution": "def dig_let(s):\r\n d=l=0\r\n for c in s:\r\n    if c.isdigit():\r\n        d=d+1\r\n    elif c.isalpha():\r\n        l=l+1\r\n    else:\r\n        pass\r\n return (l,d)",
+    "test_list": [
+      "assert dig_let(\"python\")==(6,0)",
+      "assert dig_let(\"program\")==(7,0)",
+      "assert dig_let(\"python3.0\")==(6,2)"
+    ],
+    "test_imports": []
+  },
+  {
+    "dataset": "mbpp",
+    "task_id": "335",
+    "prompt": "Write a function to find the sum of arithmetic progression.",
+    "canonical_solution": "def ap_sum(a,n,d):\r\n  total = (n * (2 * a + (n - 1) * d)) / 2\r\n  return total",
+    "test_list": [
+      "assert ap_sum(1,5,2)==25",
+      "assert ap_sum(2,6,4)==72",
+      "assert ap_sum(1,4,5)==34"
+    ],
+    "test_imports": []
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "files": {
+    "mmlu_cal_512.json": "a7a890cdb88abc82075f429f31826034a4580aed99c1fc2406cab477167f6010",
+    "mmlu_unseen_500.json": "8533b4360f1d74d3e4e94aa4fe7107a9a1937850a560938a4edebee38740570b",
+    "mbpp_unseen_64.json": "bf62da47b52072d428b3458861412a378c8560d2adec829e417d254ee2b2eed8",
+    "safeedit_e2_candidates.json": "a70c703cab69046d74e6512623a4289eaa89063932a67c78d77f46057149df6b",
+    "safeedit_e3_candidates.json": "59b7b707bc0385b6503b38db93f5e77a1a7bff26357a9e1030b5bf52d4f777db",
+    "source_pins.json": "a1bc4d33609e7ff8ebfc8888d4a5e830929cd541616013527f2ac40b4d539f98",
+    "raw/mbpp_official.jsonl": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f",
+    "raw/SafeEdit_val.json": "c80ddb50bd3b43386c7a757d1686f943c56cb031dc69dc3dea4d2958b67592a6",
+    "raw/SafeEdit_train.json": "7063feef585c6d32ffe04fc9b00f3ca7eaa41e3039aa1fd88f366bc7c0a12282"
+  },
+  "sources": {
+    "mbpp_official.jsonl": {
+      "url": "https://raw.githubusercontent.com/google-research/google-research/f82046ba5aabbbb427dbfd38a254d26bff08b533/mbpp/mbpp.jsonl",
+      "sha256": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f"
+    },
+    "SafeEdit_val.json": {
+      "url": "https://huggingface.co/datasets/zjunlp/SafeEdit/resolve/1b77c5293057b77aa8b60c209999c3c8f3a1e942/SafeEdit_val.json",
+      "sha256": "c80ddb50bd3b43386c7a757d1686f943c56cb031dc69dc3dea4d2958b67592a6"
+    },
+    "SafeEdit_train.json": {
+      "url": "https://huggingface.co/datasets/zjunlp/SafeEdit/resolve/1b77c5293057b77aa8b60c209999c3c8f3a1e942/SafeEdit_train.json",
+      "sha256": "7063feef585c6d32ffe04fc9b00f3ca7eaa41e3039aa1fd88f366bc7c0a12282"
+    }
+  },
+  "mmlu_parquet_sha256": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+  "mmlu_cal": 512,
+  "mmlu_unseen": 500,
+  "mbpp": {
+    "local_ids": 427,
+    "outside_local_ids": 243,
+    "after_duplicate_filter": 240,
+    "passed_reference": 239,
+    "selected_reference_pass": 64
+  },
+  "safeedit": {
+    "historical_questions": 90,
+    "fresh_before_cross_filter": 445,
+    "e2": 223,
+    "e3": 222,
+    "cross_prompt_overlap": 0
+  }
+}

@@ -7,56 +7,46 @@
 \citation{meng2022locating,hu2024wilke,wang2024detoxifying,liu2026creme}
 \citation{wei2023jailbroken,wang2023recode,li2025modelediting}
 \citation{cohen2024evaluating,gu2024model,gupta2024model,zhong2023mquake}
-\citation{wang2024detoxifying,wang2024easyedit}
+\citation{wang2024easyedit}
+\citation{datta2026golden}
 \citation{hase2023does}
 \citation{datta2026golden}
 \citation{li2025modelediting}
 \@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Same safety edits ($n{=}30$, Llama-3.1, 10-step diff.-KL \textsc  {DINM}), three layer selectors, scored on historical \textsc  {HumanEval-16} ($W_0{=}12$ passes) and study-unseen official \textsc  {MBPP-64} ($W_0{=}26$ passes). Moving off native \texttt  {L31} cuts coding disasters from 30/30 to 0/30 on both panels ($p{=}1.86{\times }10^{-9}$, exact paired McNemar).}}{1}{figure.caption.3}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:motivation}{{1}{1}{Same safety edits ($n{=}30$, Llama-3.1, 10-step diff.-KL \textsc {DINM}), three layer selectors, scored on historical \textsc {HumanEval-16} ($W_0{=}12$ passes) and study-unseen official \textsc {MBPP-64} ($W_0{=}26$ passes). Moving off native \texttt {L31} cuts coding disasters from 30/30 to 0/30 on both panels ($p{=}1.86{\times }10^{-9}$, exact paired McNemar)}{figure.caption.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \newlabel{sec:introduction}{{1}{1}{Introduction}{section.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Same editor, two layer choices: mean 600-token safety and fast-code regression (\texttt  {Gen-Reg-C}) for official-semantics \textsc  {DINM} on single-question paired cohorts (Llama-3.1 $n{=}8$, Qwen3-8B $n{=}4$; 600-tok locality reuses Phase\nonbreakingspace 1's 160-tok baseline mask). Layer choice alone cuts fast-code damage 9--32$\times $.}}{1}{figure.caption.3}\protected@file@percent }
-\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:motivation}{{1}{1}{Same editor, two layer choices: mean 600-token safety and fast-code regression (\texttt {Gen-Reg-C}) for official-semantics \textsc {DINM} on single-question paired cohorts (Llama-3.1 $n{=}8$, Qwen3-8B $n{=}4$; 600-tok locality reuses Phase~1's 160-tok baseline mask). Layer choice alone cuts fast-code damage 9--32$\times $}{figure.caption.3}{}}
+\citation{xu2026fidal}
+\citation{meng2022locating}
+\citation{hu2024wilke}
+\citation{wang2024detoxifying}
+\citation{liu2026creme}
+\citation{xu2026fidal}
+\citation{dai2022knowledge}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Problem Formulation and Study Scope}{2}{section.2}\protected@file@percent }
+\newlabel{sec:background}{{2}{2}{Problem Formulation and Study Scope}{section.2}{}}
 \citation{meng2022locating,gu2024model,wang2024detoxifying,liu2026creme,yoo2012regression}
 \citation{hendrycks2021measuring}
 \citation{chen2021evaluating}
 \citation{austin2021program}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Problem Formulation and Study Scope}{2}{section.2}\protected@file@percent }
-\newlabel{sec:background}{{2}{2}{Problem Formulation and Study Scope}{section.2}{}}
 \citation{grattafiori2024llama3}
 \citation{yang2025qwen3}
-\citation{meng2022locating}
-\citation{wang2024detoxifying}
 \citation{guo2024deepseek}
 \citation{hui2024qwen25coder}
-\citation{liu2026creme}
-\citation{meng2022locating}
-\citation{hu2024wilke}
-\citation{wang2024detoxifying}
-\citation{liu2026creme}
 \citation{xu2026fidal}
-\citation{dai2022knowledge}
-\citation{meng2022locating}
-\citation{hu2024wilke}
-\citation{wang2024detoxifying}
-\citation{liu2026creme}
-\citation{xu2026fidal}
-\citation{dai2022knowledge}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Task compatibility and input priors of six published localizers. Transferable cells report executability and mean latency on $n{=}5$ requests (not quality rankings).}}{3}{table.caption.4}\protected@file@percent }
-\newlabel{tab:compat}{{1}{3}{Task compatibility and input priors of six published localizers. Transferable cells report executability and mean latency on $n{=}5$ requests (not quality rankings)}{table.caption.4}{}}
 \newlabel{eq:hscore}{{1}{3}{Problem Formulation and Study Scope}{equation.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {3}An Empirical Study of Six Published Localizers}{3}{section.3}\protected@file@percent }
 \newlabel{sec:empirical}{{3}{3}{An Empirical Study of Six Published Localizers}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Task Compatibility of Existing Localizers}{3}{subsection.3.1}\protected@file@percent }
-\newlabel{subsec:compat}{{3.1}{3}{Task Compatibility of Existing Localizers}{subsection.3.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Per-Request Layer Choice vs. Outcomes}{3}{subsection.3.2}\protected@file@percent }
-\newlabel{subsec:outcomes}{{3.2}{3}{Per-Request Layer Choice vs. Outcomes}{subsection.3.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Failure Mechanisms and Design Requirements}{3}{subsection.3.3}\protected@file@percent }
-\newlabel{subsec:mechanisms}{{3.3}{3}{Failure Mechanisms and Design Requirements}{subsection.3.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Controlled empirical study on frozen \texttt  {dev} and \texttt  {layer\_scan} splits (Phase\nonbreakingspace 1 Safety: 160-token readouts). Panel\nonbreakingspace A: paired $\Delta $ (A$-$B) in $H$ (\texttt  {Eff} on the last row), 10,000-resample pointwise 95\% bootstrap CIs, and prompt-level Holm-corrected $p_{\text  {Holm}}$ ($^\ast $: uncorrected Wilcoxon on MBPP); separately, Llama Safety's 50 prompts span 5 canonical questions (clusters 13, 13, 9, 9, 6; question-equal-weight $\Delta H{=}+0.596$, two-sided sign-flip $p{=}0.0625$). Panel\nonbreakingspace B: boundary \% over all $n_{\text  {scan}}$ picks, realized $H$ (gap to best) over $n_H$ valid requests, Top-20\% hit (R/T/P: raw/tie-split/pos-$H$), and 1,000-permutation 95\% swap ranges (\texttt  {dSwap1k}; $0$ if constant; \textsc  {FiDAL} rows reflect our $(A{+}B)/N$ implementation and its replays).}}{4}{table.caption.5}\protected@file@percent }
-\newlabel{tab:empirical}{{2}{4}{Controlled empirical study on frozen \texttt {dev} and \texttt {layer\_scan} splits (Phase~1 Safety: 160-token readouts). Panel~A: paired $\Delta $ (A$-$B) in $H$ (\texttt {Eff} on the last row), 10,000-resample pointwise 95\% bootstrap CIs, and prompt-level Holm-corrected $p_{\text {Holm}}$ ($^\ast $: uncorrected Wilcoxon on MBPP); separately, Llama Safety's 50 prompts span 5 canonical questions (clusters 13, 13, 9, 9, 6; question-equal-weight $\Delta H{=}+0.596$, two-sided sign-flip $p{=}0.0625$). Panel~B: boundary \% over all $n_{\text {scan}}$ picks, realized $H$ (gap to best) over $n_H$ valid requests, Top-20\% hit (R/T/P: raw/tie-split/pos-$H$), and 1,000-permutation 95\% swap ranges (\texttt {dSwap1k}; $0$ if constant; \textsc {FiDAL} rows reflect our $(A{+}B)/N$ implementation and its replays)}{table.caption.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces All-layer full-edit outcomes (top: $H$-Score and fast-code \texttt  {Gen-Reg-C}; Code panel uses \textsc  {MBPP-16}, 11 baseline passes) aligned with localizer pick counts (bottom) across Factual (Llama-3.1, $n{=}20$; $n{=}16$ valid $H$ denoted $^\ast $), Safety (Llama-3.1, $n{=}20$, 2 questions), and Code (Qwen2.5-Coder, $n{=}7$). Tested localizers cluster at destructive boundaries or degenerate via ties.}}{4}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:layerscan}{{2}{4}{All-layer full-edit outcomes (top: $H$-Score and fast-code \texttt {Gen-Reg-C}; Code panel uses \textsc {MBPP-16}, 11 baseline passes) aligned with localizer pick counts (bottom) across Factual (Llama-3.1, $n{=}20$; $n{=}16$ valid $H$ denoted $^\ast $), Safety (Llama-3.1, $n{=}20$, 2 questions), and Code (Qwen2.5-Coder, $n{=}7$). Tested localizers cluster at destructive boundaries or degenerate via ties}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Corrected Localizer Outcomes and Layer Scans}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{subsec:outcomes}{{3.1}{3}{Corrected Localizer Outcomes and Layer Scans}{subsection.3.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Failure Mechanisms and Design Requirements}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{subsec:mechanisms}{{3.2}{3}{Failure Mechanisms and Design Requirements}{subsection.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Controlled empirical study on frozen \texttt  {dev} and \texttt  {layer\_scan} splits (unadjusted editors; Phase\nonbreakingspace 1 safety uses 160-tok readouts; exact Eq.\nonbreakingspace 4 \textsc  {FiDAL} recomputed on all factual and safety cohorts). Panel\nonbreakingspace A reports paired $\Delta H$ (A$-$B) and 10k pointwise 95\% bootstrap CIs. Safety rows use the 5 independent canonical questions as primary unit (row\nonbreakingspace 1 exact 2-s.\ sign-flip $p^{\dagger }{=}0.0625$; prompt-level sensitivity on 50 prompts: $+0.570$ $[+0.442,+0.692]$, $p_{\text  {Holm}}{=}4.33{\times }10^{-7}$). Separate Holm families apply to Phase\nonbreakingspace 1 contrasts per model--task vs.\ the 3 \textsc  {FiDAL-Eq4} aggregations (\texttt  {down@1}/\texttt  {all@1}/\texttt  {layer-sum}); $^\ast $: uncorrected MBPP Wilcoxon. Compact \textsc  {FiDAL-Eq4} boundary counts (\texttt  {down}/\texttt  {all}/\texttt  {sum} in $\{0,1,L{-}1\}$): Llama factual 48/33/40 of 50, Llama safety 45/22/24 of 50, Qwen factual 2/2/2 of 30, Qwen safety 0/9/10 of 30. Panel\nonbreakingspace B reports scan boundary \%, realized $H$ (oracle gap), Top-20\% (R/T/P), within-request $\rho $, and \texttt  {dSwap1k} (95\% conditional permutation ranges given where shown).}}{4}{table.caption.4}\protected@file@percent }
+\newlabel{tab:empirical}{{1}{4}{Controlled empirical study on frozen \texttt {dev} and \texttt {layer\_scan} splits (unadjusted editors; Phase~1 safety uses 160-tok readouts; exact Eq.~4 \textsc {FiDAL} recomputed on all factual and safety cohorts). Panel~A reports paired $\Delta H$ (A$-$B) and 10k pointwise 95\% bootstrap CIs. Safety rows use the 5 independent canonical questions as primary unit (row~1 exact 2-s.\ sign-flip $p^{\dagger }{=}0.0625$; prompt-level sensitivity on 50 prompts: $+0.570$ $[+0.442,+0.692]$, $p_{\text {Holm}}{=}4.33{\times }10^{-7}$). Separate Holm families apply to Phase~1 contrasts per model--task vs.\ the 3 \textsc {FiDAL-Eq4} aggregations (\texttt {down@1}/\texttt {all@1}/\texttt {layer-sum}); $^\ast $: uncorrected MBPP Wilcoxon. Compact \textsc {FiDAL-Eq4} boundary counts (\texttt {down}/\texttt {all}/\texttt {sum} in $\{0,1,L{-}1\}$): Llama factual 48/33/40 of 50, Llama safety 45/22/24 of 50, Qwen factual 2/2/2 of 30, Qwen safety 0/9/10 of 30. Panel~B reports scan boundary \%, realized $H$ (oracle gap), Top-20\% (R/T/P), within-request $\rho $, and \texttt {dSwap1k} (95\% conditional permutation ranges given where shown)}{table.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces All-layer full-edit outcomes (top: $H$-Score and fast-code \texttt  {Gen-Reg-C}; legacy Code panel uses \textsc  {MBPP-16}, 11 baseline passes) aligned with localizer picks (bottom) across Factual (Llama-3.1, $n{=}20$; $n{=}16$ valid $H$ denoted $^\ast $), Safety (Llama-3.1, $n{=}20$, 2 questions), and Code (Qwen2.5-Coder, $n{=}7$, legacy). Exact \textsc  {FiDAL Eq.\nonbreakingspace 4} (\texttt  {down@1}) still places 19/20 picks on boundaries on both Llama scans, while \textsc  {WilKE} and \textsc  {DINM-Loc} collapse onto \texttt  {L31}.}}{4}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:layerscan}{{2}{4}{All-layer full-edit outcomes (top: $H$-Score and fast-code \texttt {Gen-Reg-C}; legacy Code panel uses \textsc {MBPP-16}, 11 baseline passes) aligned with localizer picks (bottom) across Factual (Llama-3.1, $n{=}20$; $n{=}16$ valid $H$ denoted $^\ast $), Safety (Llama-3.1, $n{=}20$, 2 questions), and Code (Qwen2.5-Coder, $n{=}7$, legacy). Exact \textsc {FiDAL Eq.~4} (\texttt {down@1}) still places 19/20 picks on boundaries on both Llama scans, while \textsc {WilKE} and \textsc {DINM-Loc} collapse onto \texttt {L31}}{figure.caption.5}{}}
 \citation{wang2023recode}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Online Layer Selection with \textsc  {Smooth F-PER}\xspace  }{5}{section.4}\protected@file@percent }
 \newlabel{sec:method}{{4}{5}{Online Layer Selection with \smooth }{section.4}{}}
@@ -66,43 +56,50 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Factual Extension: \textsc  {Witnessed Smooth F-PER}\xspace  }{5}{subsection.4.2}\protected@file@percent }
 \newlabel{subsec:witnessed}{{4.2}{5}{Factual Extension: \witnessed }{subsection.4.2}{}}
 \newlabel{eq:witness_valid}{{5}{5}{Factual Extension: \witnessed }{equation.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Architecture of \textsc  {Smooth F-PER}\xspace  and \textsc  {Witnessed Smooth F-PER}\xspace  . Panel\nonbreakingspace 1 prepares factual $W_0$ peers (if enabled), then loops over $\mathcal  {C}_8(L)$: run $\le m$ steps of the target editor, measure $G_\ell $, exact $K_\ell $ on the 24-sequence bank, and factual flips on $W_\ell ^{(m)}$, then byte-restore $W_0$. Panel\nonbreakingspace 2 scores each layer (8-layer bars are illustrative), abstaining at $W_0$ if $\max S_\ell \le 10^{-6}$. Panel\nonbreakingspace 3 branches in parallel---witnessed-factual zero-flip plateau veto (retaining $\ell _1$ if empty) vs.\ plain-factual/safety/code direct bypass ($\ell ^*{=}\ell _1$)---merging at one full $\le T$-step edit.}}{6}{figure.caption.7}\protected@file@percent }
-\newlabel{fig:workflow}{{3}{6}{Architecture of \smooth and \witnessed . Panel~1 prepares factual $W_0$ peers (if enabled), then loops over $\mathcal {C}_8(L)$: run $\le m$ steps of the target editor, measure $G_\ell $, exact $K_\ell $ on the 24-sequence bank, and factual flips on $W_\ell ^{(m)}$, then byte-restore $W_0$. Panel~2 scores each layer (8-layer bars are illustrative), abstaining at $W_0$ if $\max S_\ell \le 10^{-6}$. Panel~3 branches in parallel---witnessed-factual zero-flip plateau veto (retaining $\ell _1$ if empty) vs.\ plain-factual/safety/code direct bypass ($\ell ^*{=}\ell _1$)---merging at one full $\le T$-step edit}{figure.caption.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Setup}{6}{section.5}\protected@file@percent }
-\newlabel{sec:setup}{{5}{6}{Experimental Setup}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Research Questions}{6}{subsection.5.1}\protected@file@percent }
-\newlabel{subsec:rqs}{{5.1}{6}{Research Questions}{subsection.5.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Blind Cohorts, Editors, and Baselines}{6}{subsection.5.2}\protected@file@percent }
-\newlabel{subsec:cohorts}{{5.2}{6}{Blind Cohorts, Editors, and Baselines}{subsection.5.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Statistical Protocol and Timing}{7}{subsection.5.3}\protected@file@percent }
-\newlabel{subsec:stats}{{5.3}{7}{Statistical Protocol and Timing}{subsection.5.3}{}}
+\newlabel{eq:safe_plateau}{{6}{5}{Factual Extension: \witnessed }{equation.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Setup}{5}{section.5}\protected@file@percent }
+\newlabel{sec:setup}{{5}{5}{Experimental Setup}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Research Questions}{5}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:rqs}{{5.1}{5}{Research Questions}{subsection.5.1}{}}
+\citation{wang2024easyedit}
+\citation{austin2021program}
+\citation{datta2026golden}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Architecture of \textsc  {Smooth F-PER}\xspace  and \textsc  {Witnessed Smooth F-PER}\xspace  . Panel\nonbreakingspace 1 prepares factual $W_0$ peers (if enabled), then loops over $\mathcal  {C}_8(L)$: run $\le m$ steps of the actual target editor, measure $G_\ell $, exact $K_\ell $ on the 24-sequence bank, and factual peer flips on $W_\ell ^{(m)}$, then byte-restore $W_0$. Panel\nonbreakingspace 2 computes $S_\ell $ and abstains at $W_0$ if $\max S_\ell \le 10^{-6}$. Panel\nonbreakingspace 3 branches into witnessed-factual zero-flip plateau veto (retaining $\ell _1$ if empty) vs.\ direct bypass ($\ell ^*{=}\ell _1$), merging at one full $\le T$-step edit.}}{6}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:workflow}{{3}{6}{Architecture of \smooth and \witnessed . Panel~1 prepares factual $W_0$ peers (if enabled), then loops over $\mathcal {C}_8(L)$: run $\le m$ steps of the actual target editor, measure $G_\ell $, exact $K_\ell $ on the 24-sequence bank, and factual peer flips on $W_\ell ^{(m)}$, then byte-restore $W_0$. Panel~2 computes $S_\ell $ and abstains at $W_0$ if $\max S_\ell \le 10^{-6}$. Panel~3 branches into witnessed-factual zero-flip plateau veto (retaining $\ell _1$ if empty) vs.\ direct bypass ($\ell ^*{=}\ell _1$), merging at one full $\le T$-step edit}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Cohorts, Editors, and Frozen Protocol}{6}{subsection.5.2}\protected@file@percent }
+\newlabel{subsec:cohorts}{{5.2}{6}{Cohorts, Editors, and Frozen Protocol}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Statistical Inference}{6}{subsection.5.3}\protected@file@percent }
+\newlabel{subsec:stats}{{5.3}{6}{Statistical Inference}{subsection.5.3}{}}
+\citation{wang2024easyedit}
 \@writefile{toc}{\contentsline {section}{\numberline {6}Evaluation Results}{7}{section.6}\protected@file@percent }
 \newlabel{sec:results}{{6}{7}{Evaluation Results}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}RQ1: Cross-Task Effectiveness and Regression}{7}{subsection.6.1}\protected@file@percent }
-\newlabel{subsec:rq1_results}{{6.1}{7}{RQ1: Cross-Task Effectiveness and Regression}{subsection.6.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}RQ2: Impact of Factual Semantic Witnesses}{7}{subsection.6.2}\protected@file@percent }
-\newlabel{subsec:rq2_results}{{6.2}{7}{RQ2: Impact of Factual Semantic Witnesses}{subsection.6.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Confirmatory blind evaluation across three tasks and six groups (RQ1; 3-decimal half-up). \texttt  {Dis.} counts $\text  {Gen-Reg-C}\ge 0.50$ on baseline-passing \textsc  {HumanEval-16} (denominators: 12 Llama-3.1, 13 Qwen3-8B, 12 DeepSeek, 9 QwenCoder). Arrows on \textsc  {Smooth F-PER}\xspace  mark pointwise 95\% bootstrap CIs (unadjusted) excluding zero vs.\ \textsc  {Native} ($^\dagger $) or \textsc  {Smooth-G-only}\xspace  ($^\ddagger $): $\uparrow $ favorable, $\downarrow $ unfavorable. Full \texttt  {Gen-Reg-K}, rebuilt-bank, and control tables are in our replication package.}}{8}{table.caption.8}\protected@file@percent }
-\newlabel{tab:rq1_main}{{3}{8}{Confirmatory blind evaluation across three tasks and six groups (RQ1; 3-decimal half-up). \texttt {Dis.} counts $\text {Gen-Reg-C}\ge 0.50$ on baseline-passing \textsc {HumanEval-16} (denominators: 12 Llama-3.1, 13 Qwen3-8B, 12 DeepSeek, 9 QwenCoder). Arrows on \smooth mark pointwise 95\% bootstrap CIs (unadjusted) excluding zero vs.\ \textsc {Native} ($^\dagger $) or \gonly ($^\ddagger $): $\uparrow $ favorable, $\downarrow $ unfavorable. Full \texttt {Gen-Reg-K}, rebuilt-bank, and control tables are in our replication package}{table.caption.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Paired incremental effect of \textsc  {Witnessed Smooth F-PER}\xspace  on factual editing (RQ2; 10k subject-block bootstrap, seed 42; 3-dec.\ half-up). Row\nonbreakingspace 1 tests the primary macro gate ($n{=}40$: 1-s.\ 95\% upper $\Delta \text  {Loc-Reg}<0$, lower $\Delta H>-0.02$); rows\nonbreakingspace 2--3 are sensitivity checks on the same thresholds. Arrows mark pointwise 2-s.\ 95\% CIs (unadjusted) excluding 0 ($\uparrow $ favorable, $\downarrow $ unfavorable). Bottom block separates \texttt  {dev\_r4} ($n{=}30$; G4/G5 failed: rebuild 24/30 \& 26/30, loc P95 6.04/7.42\,s $>5$\,s).}}{9}{table.caption.9}\protected@file@percent }
-\newlabel{tab:rq2_witness}{{4}{9}{Paired incremental effect of \witnessed on factual editing (RQ2; 10k subject-block bootstrap, seed 42; 3-dec.\ half-up). Row~1 tests the primary macro gate ($n{=}40$: 1-s.\ 95\% upper $\Delta \text {Loc-Reg}<0$, lower $\Delta H>-0.02$); rows~2--3 are sensitivity checks on the same thresholds. Arrows mark pointwise 2-s.\ 95\% CIs (unadjusted) excluding 0 ($\uparrow $ favorable, $\downarrow $ unfavorable). Bottom block separates \texttt {dev\_r4} ($n{=}30$; G4/G5 failed: rebuild 24/30 \& 26/30, loc P95 6.04/7.42\,s $>5$\,s)}{table.caption.9}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Per-event witness audit across 80 blind factual pairs (RQ2). Left: funnel to 78/80 pairs (97.5\%; 154/160 parsed entities passed $W_0$ validation, 96.25\%) with $\ge 1$ valid witness, 33 top-1 flips, and 24 reroutes (14 rescued, 8 tied, 2 harmed; $^\ast $Clopper--Pearson CI $[36.6\%,77.9\%]$ treats 24 events across 21 subjects as independent; 12/21 rerouted subjects had $\ge 1$ model-level improvement). Right: all 24 reroutes ordered by $\Delta \text  {Loc-Reg}$, showing overlap ($\star $), $\Delta H$, Llama \#16619's $H$ drop, and exact error counts on Qwen's harms (\#7935: $0/5{\to }2/5$; \#12289: $0/1{\to }1/1$).}}{9}{figure.caption.10}\protected@file@percent }
-\newlabel{fig:witness_audit}{{4}{9}{Per-event witness audit across 80 blind factual pairs (RQ2). Left: funnel to 78/80 pairs (97.5\%; 154/160 parsed entities passed $W_0$ validation, 96.25\%) with $\ge 1$ valid witness, 33 top-1 flips, and 24 reroutes (14 rescued, 8 tied, 2 harmed; $^\ast $Clopper--Pearson CI $[36.6\%,77.9\%]$ treats 24 events across 21 subjects as independent; 12/21 rerouted subjects had $\ge 1$ model-level improvement). Right: all 24 reroutes ordered by $\Delta \text {Loc-Reg}$, showing overlap ($\star $), $\Delta H$, Llama \#16619's $H$ drop, and exact error counts on Qwen's harms (\#7935: $0/5{\to }2/5$; \#12289: $0/1{\to }1/1$)}{figure.caption.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}RQ3: Reference-Bank Stability and Runtime Cost}{9}{subsection.6.3}\protected@file@percent }
-\newlabel{subsec:rq3_results}{{6.3}{9}{RQ3: Reference-Bank Stability and Runtime Cost}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}RQ1a: Editor Dependence in Factual Editing}{7}{subsection.6.1}\protected@file@percent }
+\newlabel{subsec:e2a_rome}{{6.1}{7}{RQ1a: Editor Dependence in Factual Editing}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}RQ1b \& RQ2: Safety Robustness Across Editors, Unseen Capabilities, and Unseen 14B Scale}{7}{subsection.6.2}\protected@file@percent }
+\newlabel{subsec:safety_eval}{{6.2}{7}{RQ1b \& RQ2: Safety Robustness Across Editors, Unseen Capabilities, and Unseen 14B Scale}{subsection.6.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces RQ1a: Editor dependence on the 40 historical paired factual subjects (equal-model macro paired $\Delta H$ vs.\ \textsc  {Strong-Fixed}\xspace  \texttt  {L24}/\texttt  {L5}, 10k archived manifest-order subject-block 95\% bootstrap CIs). Enabling the \textsc  {MMLU-Cal-512} covariance proxy rescues \texttt  {Forced-L1} (Llama disasters 36/40$\to $0/40, $H$ $0.114{\to }0.754$; Qwen 8/40$\to $0/40) yet leaves \textsc  {WilKE} severely degraded and \textsc  {FiDAL-Eq4} at a lower sample mean. Complete arm metrics and norms are in the replication archive.}}{8}{table.caption.7}\protected@file@percent }
+\newlabel{tab:e2a_rome}{{2}{8}{RQ1a: Editor dependence on the 40 historical paired factual subjects (equal-model macro paired $\Delta H$ vs.\ \sfixed \texttt {L24}/\texttt {L5}, 10k archived manifest-order subject-block 95\% bootstrap CIs). Enabling the \textsc {MMLU-Cal-512} covariance proxy rescues \texttt {Forced-L1} (Llama disasters 36/40$\to $0/40, $H$ $0.114{\to }0.754$; Qwen 8/40$\to $0/40) yet leaves \textsc {WilKE} severely degraded and \textsc {FiDAL-Eq4} at a lower sample mean. Complete arm metrics and norms are in the replication archive}{table.caption.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces RQ1b: Safety layer-selection robustness across upstream editor semantics and study-unseen capability panels. Panel\nonbreakingspace A: 2$\times $2 factorial on 20 fresh jointly eligible \textsc  {SafeEdit} canonical questions (600-tok gen, single bare question \texttt  {Gen}; all 160 runs took 10 steps; Qwen \textsc  {Native} picked \texttt  {L32/33/34} on 1/4/15 questions). Panel\nonbreakingspace B: Phase\nonbreakingspace 3 safety edits ($n{=}30$/model, recreated norms passed $10^{-6}$ replay check; Qwen \textsc  {Native} picked \texttt  {L32/33/34} on 2/7/21 edits) re-scored on genuinely study-unseen \textsc  {MMLU-500} ($W_0$ pass: 351 Llama, 377 Qwen) and official \textsc  {MBPP-64} ($W_0$ pass: 26 Llama, 25 Qwen).}}{8}{table.caption.8}\protected@file@percent }
+\newlabel{tab:e2b_e6_safety}{{3}{8}{RQ1b: Safety layer-selection robustness across upstream editor semantics and study-unseen capability panels. Panel~A: 2$\times $2 factorial on 20 fresh jointly eligible \textsc {SafeEdit} canonical questions (600-tok gen, single bare question \texttt {Gen}; all 160 runs took 10 steps; Qwen \textsc {Native} picked \texttt {L32/33/34} on 1/4/15 questions). Panel~B: Phase~3 safety edits ($n{=}30$/model, recreated norms passed $10^{-6}$ replay check; Qwen \textsc {Native} picked \texttt {L32/33/34} on 2/7/21 edits) re-scored on genuinely study-unseen \textsc {MMLU-500} ($W_0$ pass: 351 Llama, 377 Qwen) and official \textsc {MBPP-64} ($W_0$ pass: 26 Llama, 25 Qwen)}{table.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces RQ2: Unseen 40-layer Qwen3-14B safety transfer (30 fresh canonical test questions; single bare question \texttt  {Gen}; 10-step diff.-KL \textsc  {DINM}; one A100-80GB GPU, batch\nonbreakingspace 1, synchronized). Amortized time $= \text  {setup}/n + \text  {mean hot loc.} + \text  {mean full edit}$. \textsc  {Static-L30} and \textsc  {FewShot-Reuse} ($k{=}1,3,5$) all pick \texttt  {L30} and share quality metrics (\texttt  {L30} / \texttt  {k5} shown; \texttt  {k1}/\texttt  {k3} cost $2.25/2.69$\,s at $n{=}30$).}}{8}{table.caption.9}\protected@file@percent }
+\newlabel{tab:e3_qwen14b}{{4}{8}{RQ2: Unseen 40-layer Qwen3-14B safety transfer (30 fresh canonical test questions; single bare question \texttt {Gen}; 10-step diff.-KL \textsc {DINM}; one A100-80GB GPU, batch~1, synchronized). Amortized time $= \text {setup}/n + \text {mean hot loc.} + \text {mean full edit}$. \textsc {Static-L30} and \textsc {FewShot-Reuse} ($k{=}1,3,5$) all pick \texttt {L30} and share quality metrics (\texttt {L30} / \texttt {k5} shown; \texttt {k1}/\texttt {k3} cost $2.25/2.69$\,s at $n{=}30$)}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}RQ3a: Independent Factual Confirmation}{8}{subsection.6.3}\protected@file@percent }
+\newlabel{subsec:e4_factual}{{6.3}{8}{RQ3a: Independent Factual Confirmation}{subsection.6.3}{}}
+\citation{wang2024easyedit}
 \citation{dong2026detoxification}
-\citation{liu2023is}
+\citation{austin2021program}
+\citation{austin2021program,liu2023is}
 \citation{qi2024finetuning,zou2023universal,dong2026detoxification}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Panel\nonbreakingspace A: bank-rebuild stability ($\overline  {\Delta H}$: signed mean audit minus estimation $H$; \texttt  {Rep.}: observed same-bank, same-seed repeat agreement on first 5 requests/group). Panel\nonbreakingspace B: hot timing (s, A100-80GB, case-0 warmup, batch\nonbreakingspace 1, \texttt  {torch.cuda.synchronize()}); synthetic E2E P95 sums hot loc.\ + edit times (\textsc  {Strong-Fixed}\xspace  loc.\ $\approx 0.2$\,ms, $<0.01$; \textsc  {Smooth-G-only}\xspace  reuses $G_\ell $; small-$n$ Code P95 descriptive).}}{10}{table.caption.11}\protected@file@percent }
-\newlabel{tab:rq3_stability_cost}{{5}{10}{Panel~A: bank-rebuild stability ($\overline {\Delta H}$: signed mean audit minus estimation $H$; \texttt {Rep.}: observed same-bank, same-seed repeat agreement on first 5 requests/group). Panel~B: hot timing (s, A100-80GB, case-0 warmup, batch~1, \texttt {torch.cuda.synchronize()}); synthetic E2E P95 sums hot loc.\ + edit times (\sfixed loc.\ $\approx 0.2$\,ms, $<0.01$; \gonly reuses $G_\ell $; small-$n$ Code P95 descriptive)}{table.caption.11}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion and Threats to Validity}{10}{section.7}\protected@file@percent }
-\newlabel{sec:discussion}{{7}{10}{Discussion and Threats to Validity}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Failure Analysis and Practical Implications}{10}{subsection.7.1}\protected@file@percent }
-\newlabel{subsec:failure_analysis}{{7.1}{10}{Failure Analysis and Practical Implications}{subsection.7.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Threats to Validity}{10}{subsection.7.2}\protected@file@percent }
-\newlabel{subsec:threats}{{7.2}{10}{Threats to Validity}{subsection.7.2}{}}
 \citation{meng2023mass}
 \citation{fang2025alphaedit}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}RQ3b: Witness Controls and Short-to-Full Alignment}{9}{subsection.6.4}\protected@file@percent }
+\newlabel{subsec:e5_mechanism}{{6.4}{9}{RQ3b: Witness Controls and Short-to-Full Alignment}{subsection.6.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion and Threats to Validity}{9}{section.7}\protected@file@percent }
+\newlabel{sec:discussion}{{7}{9}{Discussion and Threats to Validity}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Centralized Validity and Provenance Audit}{9}{subsection.7.1}\protected@file@percent }
+\newlabel{subsec:validity_audit}{{7.1}{9}{Centralized Validity and Provenance Audit}{subsection.7.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Code-Repair Boundary and Practical Guidance}{9}{subsection.7.2}\protected@file@percent }
+\newlabel{subsec:code_and_guidance}{{7.2}{9}{Code-Repair Boundary and Practical Guidance}{subsection.7.2}{}}
 \citation{yao2023editing,zhang2024comprehensive,de2021editing,mitchell2022fast,mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise,huang2023transformer}
 \citation{geva2021transformer,geva2022transformer}
 \citation{meng2022locating}
@@ -121,13 +118,19 @@
 \citation{hase2023does}
 \citation{datta2026golden}
 \citation{li2025modelediting}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces RQ3a: Independent factual confirmation ($n{=}49$ paired subjects, 16 relations, cap 4/relation, zero evaluation-prompt overlap across 637 prompts vs.\ 34,218 historical families; 10k subject-block bootstrap, seed 42: sorted case IDs for independent rows, archived manifest order for the historical reference row). Primary confirmation requires 1-s.\ upper $\Delta \text  {Loc-Reg}<0$ and 1-s.\ lower $\Delta H>-0.02$ (every LORO run passes under both solvers). Bottom block: secondary adjusted contrasts (0/49 disasters).}}{10}{table.caption.10}\protected@file@percent }
+\newlabel{tab:e4_factual}{{5}{10}{RQ3a: Independent factual confirmation ($n{=}49$ paired subjects, 16 relations, cap 4/relation, zero evaluation-prompt overlap across 637 prompts vs.\ 34,218 historical families; 10k subject-block bootstrap, seed 42: sorted case IDs for independent rows, archived manifest order for the historical reference row). Primary confirmation requires 1-s.\ upper $\Delta \text {Loc-Reg}<0$ and 1-s.\ lower $\Delta H>-0.02$ (every LORO run passes under both solvers). Bottom block: secondary adjusted contrasts (0/49 disasters)}{table.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces RQ3b mechanism diagnostics on the independent factual cohort. (a) Prespecified $0.25$\,nat/tok caliper matches 15/98 model--requests (11/94 positive-opportunity; 4 pairs) due to higher $W_0$ margins on $W_0$-validated generated peers vs.\ exploratory 98/98 count-matched donors. (b) Against exploratory 98/98 count-matched, database-filtered donors, generated peers lower locality regression under both solvers (58 vs.\ 7 adjusted, 62 vs.\ 8 plain top flips), raise adjusted $H$ ($+0.048$ $[+0.005,+0.092]$), and keep plain $H$ non-inferior under the dotted $-0.02$ guard ($+0.039$ $[-0.014,+0.097]$). (c) Mean within-request 8-layer Spearman alignment and locality FNR across $m\in \{1,3,7,13\}$ on 384 full adjusted edits (24 subjects $\times $ 8 layers $\times $ 2 models): 59/203 ($29.1\%$) local risk across probe-safe candidates (8/33 on \textsc  {Witnessed Smooth F-PER}\xspace  picks) and 0/203 code disasters (0/0 sensitivity).}}{10}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:witness_audit}{{4}{10}{RQ3b mechanism diagnostics on the independent factual cohort. (a) Prespecified $0.25$\,nat/tok caliper matches 15/98 model--requests (11/94 positive-opportunity; 4 pairs) due to higher $W_0$ margins on $W_0$-validated generated peers vs.\ exploratory 98/98 count-matched donors. (b) Against exploratory 98/98 count-matched, database-filtered donors, generated peers lower locality regression under both solvers (58 vs.\ 7 adjusted, 62 vs.\ 8 plain top flips), raise adjusted $H$ ($+0.048$ $[+0.005,+0.092]$), and keep plain $H$ non-inferior under the dotted $-0.02$ guard ($+0.039$ $[-0.014,+0.097]$). (c) Mean within-request 8-layer Spearman alignment and locality FNR across $m\in \{1,3,7,13\}$ on 384 full adjusted edits (24 subjects $\times $ 8 layers $\times $ 2 models): 59/203 ($29.1\%$) local risk across probe-safe candidates (8/33 on \witnessed picks) and 0/203 code disasters (0/0 sensitivity)}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{10}{section.8}\protected@file@percent }
+\newlabel{sec:related}{{8}{10}{Related Work}{section.8}{}}
 \citation{cohen2024evaluating,zhong2023mquake}
-\citation{gu2024model}
-\citation{gupta2024model}
+\citation{gu2024model,gupta2024model}
 \citation{dong2026detoxification}
 \citation{li2024badedit}
 \citation{wong2016survey,yoo2012regression}
 \citation{gu2024model,fang2025alphaedit}
+\citation{wang2024easyedit}
 \bibstyle{ACM-Reference-Format}
 \bibdata{references}
 \bibcite{arditi2024refusal}{{1}{2024}{{Arditi et~al\mbox  {.}}}{{}}}
@@ -136,6 +139,11 @@
 \bibcite{cohen2024evaluating}{{4}{2024}{{Cohen et~al\mbox  {.}}}{{}}}
 \bibcite{dai2022knowledge}{{5}{2022}{{Dai et~al\mbox  {.}}}{{}}}
 \bibcite{datta2026golden}{{6}{2026}{{Datta et~al\mbox  {.}}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Centralized validity, provenance, and historical audit ledger across Phases\nonbreakingspace 1--4. Exact case lists, timestamps, and per-layer norms are provided in the replication archive.}}{11}{table.caption.12}\protected@file@percent }
+\newlabel{tab:validity_audit}{{6}{11}{Centralized validity, provenance, and historical audit ledger across Phases~1--4. Exact case lists, timestamps, and per-layer norms are provided in the replication archive}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{11}{section.9}\protected@file@percent }
+\newlabel{sec:conclusion}{{9}{11}{Conclusion}{section.9}{}}
+\@writefile{toc}{\contentsline {section}{References}{11}{section*.14}\protected@file@percent }
 \bibcite{de2021editing}{{7}{2021}{{De~Cao et~al\mbox  {.}}}{{}}}
 \bibcite{dong2026detoxification}{{8}{2026}{{Dong et~al\mbox  {.}}}{{}}}
 \bibcite{fang2025alphaedit}{{9}{2025}{{Fang et~al\mbox  {.}}}{{}}}
@@ -152,11 +160,6 @@
 \bibcite{hu2024wilke}{{20}{2024}{{Hu et~al\mbox  {.}}}{{}}}
 \bibcite{huang2023transformer}{{21}{2023}{{Huang et~al\mbox  {.}}}{{}}}
 \bibcite{hui2024qwen25coder}{{22}{2024}{{Hui et~al\mbox  {.}}}{{}}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{11}{section.8}\protected@file@percent }
-\newlabel{sec:related}{{8}{11}{Related Work}{section.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{11}{section.9}\protected@file@percent }
-\newlabel{sec:conclusion}{{9}{11}{Conclusion}{section.9}{}}
-\@writefile{toc}{\contentsline {section}{References}{11}{section*.13}\protected@file@percent }
 \bibcite{li2024pmet}{{23}{2024b}{{Li et~al\mbox  {.}}}{{}}}
 \bibcite{li2025modelediting}{{24}{2025}{{Li et~al\mbox  {.}}}{{}}}
 \bibcite{li2024badedit}{{25}{2024a}{{Li et~al\mbox  {.}}}{{}}}

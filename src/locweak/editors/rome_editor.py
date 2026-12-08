@@ -1,7 +1,8 @@
 """ROME key/value rank-one update with optional local second moments."""
 
 from contextlib import ExitStack
-from dataclasses import asdict, dataclass
+from dataclasses import InitVar, asdict, dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import torch
@@ -24,6 +25,10 @@ class ROMEConfig:
     mom2_path: str | None = None
     mom2_ridge: float = 0.0001
     context_templates: tuple[str, ...] = ("{}", "The following is true: {}", "As a fact, {}")
+    proxy_mom2_cache: InitVar[str | None] = None
+
+    def __post_init__(self, proxy_mom2_cache):
+        object.__setattr__(self, "proxy_mom2_cache", proxy_mom2_cache)
 
 
 def subject_lookups(tokenizer, request, hp):
@@ -32,9 +37,19 @@ def subject_lookups(tokenizer, request, hp):
     return prompts, positions
 
 
+@lru_cache(maxsize=4)
+def _load_proxy_factor(path, device, mtime_ns):
+    # The file generation is part of the key when a factor is atomically replaced.
+    return torch.load(path, map_location="cpu", mmap=True, weights_only=True).to(device)
+
+
 def rewrite_key(keys, layer, hp):
     key = keys.mean(0)
-    if hp.mom2_adjustment:
+    if hp.mom2_adjustment and hp.proxy_mom2_cache:
+        path = Path(hp.proxy_mom2_cache) / f"layer_{layer}.pt"
+        factor = _load_proxy_factor(path, key.device, path.stat().st_mtime_ns)
+        key = torch.cholesky_solve(key.to(factor.dtype)[:, None], factor).squeeze(1).float()
+    elif hp.mom2_adjustment:
         if not hp.mom2_path:
             raise ValueError("Set mom2_path to local layer-specific second-moment tensors")
         path = Path(hp.mom2_path.format(layer=layer))
@@ -73,7 +88,10 @@ class ROMEEditor(BaseEditor):
             raise ValueError("ROME requires the bare prompt first and at least one optimization step")
 
     def config(self, model, location):
-        return {**asdict(self.hparams), "fact_token": "subject_last",
+        options = asdict(self.hparams)
+        if self.hparams.proxy_mom2_cache is not None:
+            options["proxy_mom2_cache"] = self.hparams.proxy_mom2_cache
+        return {**options, "fact_token": "subject_last",
                 "v_loss_layer": "final_lm_head", "rewrite_layer": single_layer(location)}
 
     def _apply(self, model, tokenizer, request, location, cost):

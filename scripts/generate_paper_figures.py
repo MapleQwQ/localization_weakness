@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 from collections import Counter
-import csv
 import json
 from pathlib import Path
 
@@ -56,129 +55,137 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
 
 
 def make_fig1() -> None:
-    """Fig. 1: Same Editor, Two Layer Choices (native single-column width ~3.33 in)."""
-    rows = [
-        json.loads(line)
-        for line in (ROOT / "results/phase15/safety_audit.jsonl").read_text().splitlines()
-        if line.strip()
-    ]
-    official = [r for r in rows if r["variant"] == "official_dinm"]
+    """Fig. 1: Llama-3.1 Safety Code Regression & Disasters on Historical HumanEval-16 vs Unseen MBPP-64."""
+    p3_base = json.loads((ROOT / "results/phase3_blind/safety_llama3.1/baseline.json").read_text())
+    he_w0 = sum(1 for x in p3_base["general_code"] if x.get("correct"))
+    p3_rows = json.loads((ROOT / "results/phase3_blind/safety_llama3.1/blind_result.json").read_text())["rows"]
+    e6 = json.loads((ROOT / "results/phase4/e6_unseen/llama3.1/summary.json").read_text())["C"]
+    mcnemar_p = float(e6["paired_vs_native"]["Smooth-F-PER"]["mcnemar_p"])
+    dis_sm = int(e6["methods"]["Smooth-F-PER"]["disasters"])
+    dis_nat = int(e6["methods"]["Native"]["disasters"])
+    n_cases = int(e6["cases"])
+    assert len(p3_rows) == n_cases
 
-    def agg(model: str, tag: str) -> dict[str, float]:
-        sub = [r for r in official if r["model"] == model and r["layer_tag"] == tag]
-        assert sub, f"missing {model} {tag}"
-        out = {}
-        for k in ("Eff", "Loc-Reg", "Gen-Reg-C", "H-Score"):
-            vals = [r["metrics_600"][k] for r in sub if r["metrics_600"][k] is not None]
-            out[k] = float(np.mean(vals)) * 100.0
-        out["n"] = len(sub)
-        out["layer"] = int(round(np.mean([r["layer"] for r in sub])))
-        return out
+    methods = [("Native", "Native\n(L31)", CORAL), ("Strong-Fixed", "Fixed\n(L24)", TEAL), ("Smooth-F-PER", "Smooth\nF-PER", NAVY)]
+    he_reg = [float(np.mean([r["metrics"][m]["Gen-Reg-C"] for r in p3_rows])) * 100.0 for m, _, _ in methods]
+    he_dis = [sum(1 for r in p3_rows if r["metrics"][m]["Gen-Reg-C"] >= 0.5) / len(p3_rows) * 100.0 for m, _, _ in methods]
+    mb_reg = [float(e6["methods"][m]["regression"]["mean"]) * 100.0 for m, _, _ in methods]
+    mb_dis = [float(e6["methods"][m]["disasters"]) / n_cases * 100.0 for m, _, _ in methods]
 
-    llama_nat = agg("llama3.1", "native_dinm_loc")
-    llama_fix = agg("llama3.1", "fixed_late")
-    qwen_nat = agg("qwen3-8B", "native_dinm_loc")
-    qwen_fix = agg("qwen3-8B", "fixed_late")
-
-    # Native 1:1 acmart single-column width (3.55 in -> ~94% scale, keeping fonts ~8pt!)
-    fig, axes = plt.subplots(1, 2, figsize=(3.65, 1.95), sharey=True)
-    metrics = ["Code\nReg↓", "Loc\nReg↓", "H↑"]
-    keys = ["Gen-Reg-C", "Loc-Reg", "H-Score"]
-    x = np.arange(len(metrics))
-    w = 0.37
-
+    fig, axes = plt.subplots(1, 2, figsize=(3.65, 1.92), sharey=True)
+    x = np.arange(len(methods))
+    w = 0.36
     panels = [
-        (axes[0], f"Llama-3.1 (n={int(llama_nat['n'])}, 1Q)",
-         llama_nat, llama_fix, f"DINM L{llama_nat['layer']}", f"Fixed L{llama_fix['layer']}"),
-        (axes[1], f"Qwen3-8B (n={int(qwen_nat['n'])}, 1Q)",
-         qwen_nat, qwen_fix, f"DINM L{qwen_nat['layer']}", f"Fixed L{qwen_fix['layer']}"),
+        (axes[0], f"HumanEval-16 ($W_0$={he_w0})", he_reg, he_dis),
+        (axes[1], f"Unseen MBPP-64 ($W_0$={e6['w0_pass']})", mb_reg, mb_dis),
     ]
-
-    for ax, title, nat, fix, lbl_nat, lbl_fix in panels:
-        y_nat = [nat[k] for k in keys]
-        y_fix = [fix[k] for k in keys]
-        b1 = ax.bar(x - w / 2, y_nat, w, color=CORAL, edgecolor="white", linewidth=0.5, label=lbl_nat)
-        b2 = ax.bar(x + w / 2, y_fix, w, color=NAVY, edgecolor="white", linewidth=0.5, label=lbl_fix)
+    for idx, (ax, title, reg_v, dis_v) in enumerate(panels):
+        b1 = ax.bar(x - w / 2, reg_v, w, color=NAVY, edgecolor="white", linewidth=0.5, label="Code Reg (%)↓")
+        b2 = ax.bar(x + w / 2, dis_v, w, color=CORAL, edgecolor="white", linewidth=0.5, label="Disasters (%)↓")
         for bars in (b1, b2):
             for bar in bars:
                 val = bar.get_height()
-                txt = "100" if val >= 99.9 else f"{val:.1f}"
+                txt = "100" if val >= 99.9 else ("0" if val < 0.05 else f"{val:.1f}")
                 ax.text(
                     bar.get_x() + bar.get_width() / 2,
-                    val + 2.8,
+                    val + 2.6,
                     txt,
                     ha="center",
                     va="bottom",
-                    fontsize=7.6,
+                    fontsize=7.0,
                     fontweight="bold",
                     color="#1A1A1A",
                 )
-        ax.set_title(title, pad=5, fontsize=8.4, fontweight="bold")
+        ax.set_title(title, pad=5, fontsize=7.4, fontweight="bold")
         ax.set_xticks(x)
-        ax.set_xticklabels(metrics, fontsize=7.8)
-        ax.tick_params(axis="y", labelsize=7.8)
-        ax.set_ylim(0, 160)
+        ax.set_xticklabels([lbl for _, lbl, _ in methods], fontsize=7.2)
+        ax.tick_params(axis="y", labelsize=7.5)
+        ax.set_ylim(0, 124)
         ax.set_yticks([0, 50, 100])
         ax.grid(axis="y", linestyle="--", alpha=0.35)
         ax.set_axisbelow(True)
-        ax.legend(frameon=True, facecolor="white", edgecolor=BORDER, loc="upper right",
-                  fontsize=7.1, handlelength=1.1, borderpad=0.25, labelspacing=0.2)
-
-    axes[0].set_ylabel("Mean (%)", fontsize=8.2)
-    ratio = llama_nat["Gen-Reg-C"] / llama_fix["Gen-Reg-C"]
-    axes[0].annotate(
-        f"{ratio:.0f}× less",
-        xy=(0 + w / 2, llama_fix["Gen-Reg-C"] + 16.0),
-        xytext=(-0.34, 136),
-        fontsize=7.3,
+    axes[0].set_ylabel(f"Llama-3.1 Safety (n={n_cases}, %)", fontsize=7.6)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.54, 1.03),
+               ncol=2, frameon=True, facecolor="white", edgecolor=BORDER,
+               fontsize=7.2, handlelength=1.2, columnspacing=1.0, borderpad=0.22)
+    axes[1].annotate(
+        f"{dis_sm}/{n_cases} vs {dis_nat}/{n_cases}\np = {mcnemar_p:.1e}",
+        xy=(2 + w / 2, 12.0),
+        xytext=(0.78, 72.0),
+        fontsize=6.9,
         color=NAVY,
         fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.18", fc="#EEF6FA", ec=NAVY, lw=0.7),
-        arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.9, connectionstyle="arc3,rad=-0.18"),
+        arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.85, connectionstyle="arc3,rad=0.16"),
     )
-    fig.tight_layout(w_pad=0.7)
+    fig.tight_layout(rect=(0, 0, 1, 0.89), w_pad=1.15)
     save_fig(fig, "fig1_safety_layers")
 
 
 def make_fig2_layer_scan() -> None:
     """Fig. 2: Localization Scores vs Realized Edit Outcomes (native double-col 7.0 in)."""
-    with open(ROOT / "results/phase1/summary/rq1_layer_scan.csv") as f:
-        scan_rows = list(csv.DictReader(f))
 
-    def load_profile(task: str, model: str):
-        sub = [r for r in scan_rows if r["task"] == task and r["model"] == model and r["kind"] == "profile"]
-        sub.sort(key=lambda r: int(r["layer"]))
-        layers = np.array([int(r["layer"]) for r in sub])
-        h = np.array([float(r["H-Score"]) for r in sub])
-        gen_c = np.array([float(r["Gen-Reg-C"]) for r in sub])
-        return layers, h, gen_c
+    def load_profile(gdir: str):
+        rows = [
+            json.loads(line)
+            for line in (ROOT / "results/phase1/layer_scan" / gdir / "layer_profiles.jsonl").read_text().splitlines()
+            if line.strip()
+        ]
+        by_layer: dict[int, dict[str, list[float]]] = {}
+        for r in rows:
+            l = int(r["layer"])
+            slot = by_layer.setdefault(l, {"H": [], "C": []})
+            if r["metrics"]["H-Score"] is not None:
+                slot["H"].append(float(r["metrics"]["H-Score"]))
+            if r["metrics"]["Gen-Reg-C"] is not None:
+                slot["C"].append(float(r["metrics"]["Gen-Reg-C"]))
+        layers = np.array(sorted(by_layer))
+        h = np.array([float(np.mean(by_layer[int(l)]["H"])) for l in layers])
+        gen_c = np.array([float(np.mean(by_layer[int(l)]["C"])) for l in layers])
+        return layers, h, gen_c, rows
 
-    def load_picks(group_dir: str) -> dict[str, Counter]:
+    def load_picks(group_dir: str) -> tuple[dict[str, Counter], int | None]:
         rows = [
             json.loads(line)
             for line in (ROOT / "results/phase1/layer_scan" / group_dir / "locators.jsonl").read_text().splitlines()
             if line.strip()
         ]
         out: dict[str, Counter] = {}
+        scan_case_ids: set[str] = set()
         for r in rows:
+            scan_case_ids.add(str(r["case_id"]))
             out.setdefault(r["method"], Counter())[int(r["selected_layers"][0])] += 1
-        return out
+        # Replace legacy FiDAL with exact E1 Eq. 4 down@1 picks on the same scan cases
+        n_blocks: int | None = None
+        e1_path = ROOT / "results/phase4/e1_fidal" / group_dir / "summary.json"
+        if e1_path.exists():
+            e1 = json.loads(e1_path.read_text())
+            if "scan" in e1 and "down@1" in e1["scan"]:
+                out["FiDAL-Eq4"] = Counter(int(r["layer"]) for r in e1["scan"]["down@1"]["rows"])
+            if "rows" in e1:
+                blocks = {r["block"] for r in e1["rows"] if str(r["case_id"]) in scan_case_ids and "block" in r}
+                if blocks:
+                    n_blocks = len(blocks)
+        return out, n_blocks
 
     specs = [
-        ("Factual (Llama-3.1, n=20*)", "factual", "llama3.1", "factual_llama3.1", 24,
+        ("Factual (Llama-3.1, n={n}*)", "factual", "llama3.1", "factual_llama3.1", 24,
          [("ROME-CT", TEAL), ("WilKE", CORAL)]),
-        ("Safety (Llama-3.1, n=20, 2Qs)", "safety", "llama3.1", "safety_llama3.1", 24,
-         [("DINM-Loc", CORAL), ("FiDAL", AMBER)]),
-        ("Code (Qwen2.5-Coder, n=7)", "code", "qwencoder", "code_qwencoder_C3", 21,
+        ("Safety (Llama-3.1, n={n}, {q}Qs)", "safety", "llama3.1", "safety_llama3.1", 24,
+         [("DINM-Loc", CORAL), ("FiDAL-Eq4", AMBER)]),
+        ("Code (QwenCoder, n={n}, legacy)", "code", "qwencoder", "code_qwencoder_C3", 21,
          [("CREME-Loc", PURPLE)]),
     ]
 
     fig, axes = plt.subplots(2, 3, figsize=(7.0, 2.18), sharex="col",
                              gridspec_kw={"height_ratios": [1.15, 0.95]})
 
-    for col, (title, task, model, gdir, fixed_l, loc_specs) in enumerate(specs):
-        layers, h, gen_c = load_profile(task, model)
-        picks = load_picks(gdir)
+    for col, (title_fmt, task, model, gdir, fixed_l, loc_specs) in enumerate(specs):
+        layers, h, gen_c, prof_rows = load_profile(gdir)
+        picks, n_blocks = load_picks(gdir)
+        n_scan = len({str(r["case_id"]) for r in prof_rows})
+        title = title_fmt.format(n=n_scan, q=n_blocks)
         ax_top = axes[0, col]
         ax_bot = axes[1, col]
 
@@ -186,7 +193,7 @@ def make_fig2_layer_scan() -> None:
         ax_top.fill_between(layers, 0, h, color=NAVY, alpha=0.10)
         ax_top.plot(layers, gen_c, color=CORAL, linewidth=1.2, linestyle="--", label="Gen-Reg-C ↓")
         ax_top.axvline(fixed_l, color=TEAL, linestyle=":", linewidth=1.2, label="Fixed L24 / L21")
-        ax_top.set_title(title, fontweight="bold", pad=4, fontsize=8.6)
+        ax_top.set_title(title, fontweight="bold", pad=4, fontsize=8.1)
         ax_top.set_ylim(-0.04, 1.08)
         ax_top.set_yticks([0.0, 0.5, 1.0])
         ax_top.grid(axis="y", linestyle="--", alpha=0.35)
@@ -202,9 +209,11 @@ def make_fig2_layer_scan() -> None:
             )
             ax_top.text(23.1, 0.28, "L24", fontsize=6.9, color=TEAL, fontweight="bold", ha="right")
         else:
-            best_l = int(layers[int(np.argmax(h))])
+            order_h = np.argsort(h)[::-1]
+            best_l = int(layers[int(order_h[0])])
+            sec_l = int(layers[int(order_h[1])])
             ax_top.annotate(
-                f"Peaks L18, L{best_l}",
+                f"Peaks L{sec_l}, L{best_l}",
                 xy=(best_l, h[best_l]), xytext=(1.5, 0.72),
                 fontsize=7.4, color=NAVY, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.9),
@@ -217,20 +226,38 @@ def make_fig2_layer_scan() -> None:
         for (mname, color), off in zip(loc_specs, offsets):
             cnts = np.array([picks[mname].get(int(l), 0) for l in layers])
             max_cnt = max(max_cnt, int(cnts.max()))
-            ax_bot.bar(layers + off, cnts, width=width, color=color, alpha=0.88,
-                       label=("FiDAL variant" if mname == "FiDAL" else mname))
+            lbl = {"ROME-CT": "Adapted CT", "FiDAL-Eq4": "FiDAL Eq. 4"}.get(mname, mname)
+            ax_bot.bar(layers + off, cnts, width=width, color=color, alpha=0.88, label=lbl)
         ax_bot.axvline(fixed_l, color=TEAL, linestyle=":", linewidth=1.1)
         ax_bot.set_xlabel("Layer Index", fontsize=8.2)
         ax_bot.grid(axis="y", linestyle="--", alpha=0.35)
         ax_bot.set_axisbelow(True)
         if col == 2:
+            import sys as _sys
+            _sys.path.insert(0, str(ROOT / "src"))
+            from locweak.metrics import compute_top_k_hit_adjusted
+            loc_rows = [
+                json.loads(line)
+                for line in (ROOT / "results/phase1/layer_scan" / gdir / "locators.jsonl").read_text().splitlines()
+                if line.strip()
+            ]
+            by_case: dict[str, dict[int, float | None]] = {}
+            for r in prof_rows:
+                by_case.setdefault(str(r["case_id"]), {})[int(r["layer"])] = r["metrics"]["H-Score"]
+            hits = [
+                compute_top_k_hit_adjusted(int(r["selected_layers"][0]), by_case[str(r["case_id"])])
+                for r in loc_rows if r["method"] == "CREME-Loc"
+            ]
+            r_pct = float(np.mean([x[0] for x in hits])) * 100.0
+            t_pct = float(np.mean([x[1] for x in hits])) * 100.0
+            p_pct = float(np.mean([x[2] for x in hits])) * 100.0
             ax_bot.set_ylim(0, 2.55)
             ax_bot.set_yticks([0, 1, 2])
             ax_bot.legend(loc="upper left", frameon=True, facecolor="white", edgecolor=BORDER,
                           fontsize=7.1, handlelength=1.1, borderpad=0.22)
             ax_bot.text(
                 0.98, 0.96,
-                "Top-20%: 71% raw\n7% tie → 0% pos-H",
+                f"Top-20%: {r_pct:.0f}% raw\n{t_pct:.0f}% tie → {p_pct:.0f}% pos-H",
                 transform=ax_bot.transAxes,
                 ha="right", va="top", fontsize=6.9,
                 color="#4A2C5A",
@@ -425,7 +452,7 @@ def make_fig3_workflow() -> None:
                                 facecolor="#FFF5F3", edgecolor=CORAL, linewidth=0.9, linestyle="--", zorder=2))
     ax.text(
         0.500, 0.0595,
-        "Offline Eval Only (Unobserved):  Factual Loc. & Para. | Safety Classifier | Code Peers & Fixed MMLU / HumanEval Panels",
+        "Offline Eval Only (Unobserved):  Factual Loc. & Para. | Safety Classifier | Code Peers & MMLU / HumanEval / MBPP Panels",
         ha="center", va="center", fontsize=6.0, fontweight="bold", color="#8B2616", zorder=4,
     )
 
@@ -433,140 +460,119 @@ def make_fig3_workflow() -> None:
 
 
 def make_fig4() -> None:
-    """Fig. 4: What Happens When a Witness Changes the Layer? (native double-col 7.0 in)."""
-    p3 = json.loads((ROOT / "results/phase3_blind/phase3_blind_summary.json").read_text())
-    flow = p3["fig4"]["flow"]
-    prec = p3["fig4"]["precision"]
-    events = p3["fig4"]["events"]
+    """Fig. 4: E5 Witness Mechanism & Short-to-Full Correspondence (native double-col 7.1 in)."""
+    cm_adj = json.loads((ROOT / "results/phase4/e5_witness_corr/count_matched/count_matched_adjusted.json").read_text())
+    cm_pln = json.loads((ROOT / "results/phase4/e5_witness_corr/count_matched/count_matched_plain.json").read_text())
+    pr_adj = json.loads((ROOT / "results/phase4/e5_witness_corr/control_adjusted.json").read_text())
+    corr = json.loads((ROOT / "results/phase4/e5_witness_corr/correspondence_summary.json").read_text())
 
-    base_denoms: dict[tuple[str, str], int] = {}
-    total_valid_entities = 0
-    total_parsed_entities = 0
-    for m in ("llama3.1", "qwen3-8B"):
-        base = json.loads((ROOT / "results/phase3_blind" / f"factual_{m}/baseline.json").read_text())
-        for cid, row in base["cases"].items():
-            base_denoms[(m, str(cid))] = sum(1 for x in row["locality"] if x.get("correct"))
-        locs = [
-            json.loads(l)
-            for l in (ROOT / "results/phase3_blind" / f"factual_{m}/locations.jsonl").read_text().splitlines()
-            if l.strip()
-        ]
-        for r in locs:
-            if r["method"] == "Witnessed-Smooth-F-PER":
-                total_valid_entities += int(r["metadata"].get("witness_valid_count", 0))
-                total_parsed_entities += len(r["metadata"].get("witness_entities", []))
+    # Exact median W0 margins from frozen matched_count_w0.json
+    sem_meds, con_meds = [], []
+    for tag in ("llama3.1", "qwen3-8B"):
+        mw = json.loads((ROOT / f"results/phase4/e5_witness_corr/count_matched/{tag}/matched_count_w0.json").read_text())["arms"]
+        sm = [x["margin"] for arm in mw.values() for x in arm["semantic"]]
+        cm = [x["margin"] for arm in mw.values() for x in arm["unrelated"]]
+        sem_meds.append(float(np.median(sm)))
+        con_meds.append(float(np.median(cm)))
 
-    n_req = int(flow["requests"])
-    n_with_w = int(flow["valid_witness"])
-    n_flip = int(flow["top_flipped"])
-    n_reroute = int(flow["reselected"])
-    n_saved = int(prec["saved"])
-    n_tied = sum(1 for e in events if abs(e["delta_loc_reg"]) < 1e-9)
-    n_harmed = sum(1 for e in events if e["delta_loc_reg"] > 1e-9)
-    assert n_saved + n_tied + n_harmed == n_reroute
+    fig, axes = plt.subplots(1, 3, figsize=(7.25, 2.40), gridspec_kw={"width_ratios": [1.02, 1.18, 1.24]})
 
-    llama_ev = sorted([e for e in events if e["model"] == "llama3.1"], key=lambda e: (e["delta_loc_reg"], -e["delta_h"]))
-    qwen_ev = sorted([e for e in events if e["model"] == "qwen3-8B"], key=lambda e: (e["delta_loc_reg"], -e["delta_h"]))
-    ordered = llama_ev + qwen_ev
+    # Panel A: Opportunity Coverage & W0 Margin Gap
+    ax = axes[0]
+    x = np.arange(2)
+    w = 0.34
+    b1 = ax.bar(x - w / 2, sem_meds, w, color=NAVY, edgecolor="white", lw=0.5, label="Semantic peers")
+    b2 = ax.bar(x + w / 2, con_meds, w, color=AMBER, edgecolor="white", lw=0.5, label="Count-matched donors")
+    for bars in (b1, b2):
+        for bar in bars:
+            val = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width() / 2, val + 0.30, f"{val:.2f}",
+                    ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#1A1A1A")
+    ax.set_xticks(x)
+    ax.set_xticklabels(["Llama-3.1", "Qwen3-8B"], fontsize=7.4)
+    ax.set_xlabel(f"0.25-cal: {pr_adj['exact_count']}/{pr_adj['total']} ({pr_adj['exact_matched_pairs']} pairs) | Count: {cm_adj['exact_count_matched']}/{cm_adj['n_model_requests']}", fontsize=6.6)
+    ax.set_ylabel("Median $W_0$ Margin (nat/tok)", fontsize=7.4)
+    ax.set_ylim(0, 15.2)
+    ax.set_yticks([0, 4, 8, 12])
+    ax.grid(axis="y", linestyle="--", alpha=0.35)
+    ax.set_axisbelow(True)
+    ax.set_title("(a) $W_0$ Margin & Caliper Gap", fontweight="bold", fontsize=8.0, pad=5)
+    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor=BORDER, fontsize=6.4,
+              handlelength=1.0, borderpad=0.20, labelspacing=0.18)
 
-    l_saved = sum(1 for e in llama_ev if e["delta_loc_reg"] < -1e-9)
-    l_harm = sum(1 for e in llama_ev if e["delta_loc_reg"] > 1e-9)
-    q_saved = sum(1 for e in qwen_ev if e["delta_loc_reg"] < -1e-9)
-    q_harm = sum(1 for e in qwen_ev if e["delta_loc_reg"] > 1e-9)
-
-    fig = plt.figure(figsize=(7.0, 2.80))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 2.38], wspace=0.58)
-    ax_f = fig.add_subplot(gs[0, 0])
-    ax_b = fig.add_subplot(gs[0, 1])
-
-    ax_f.set_xlim(0, 1)
-    ax_f.set_ylim(0, 1)
-    ax_f.axis("off")
-    ax_f.set_title("Blind Audit Funnel", fontweight="bold", pad=6, fontsize=8.8)
-
-    pct_w = n_with_w / n_req * 100.0
-    pct_e = total_valid_entities / total_parsed_entities * 100.0
-    stages = [
-        (0.83, f"{n_req} model-request pairs", f"{n_req//2} subjects × 2 models", BLUE_BG, NAVY),
-        (0.64, f"{n_with_w}/{n_req} pairs ({pct_w:.1f}%)",
-         f"{total_valid_entities}/{total_parsed_entities} passed $W_0$ ({pct_e:.2f}%)", BLUE_BG, NAVY),
-        (0.45, f"{n_flip} top-1 flipped", "Witness flips at $\\ell_1$", ORANGE_BG, AMBER),
-        (0.26, f"{n_reroute} rerouted events", "0-flip on safe plateau", GREEN_BG, TEAL),
+    # Panel B: Semantic minus Count-Matched Donor 95% CIs
+    ax = axes[1]
+    items = [
+        ("Adj. $\\Delta$Loc↓", cm_adj["paired"]["Loc-Reg"], TEAL),
+        ("Plain $\\Delta$Loc↓", cm_pln["paired"]["Loc-Reg"], "#5FA8A0"),
+        ("Adj. $\\Delta H$↑", cm_adj["paired"]["H-Score"], NAVY),
+        ("Plain $\\Delta H$↑", cm_pln["paired"]["H-Score"], BLUE_BD),
     ]
-    for y, main_t, sub_t, fc, ec in stages:
-        patch = FancyBboxPatch((0.02, y - 0.062), 0.96, 0.124,
-                               boxstyle="round,pad=0.0,rounding_size=0.03",
-                               facecolor=fc, edgecolor=ec, linewidth=1.05)
-        ax_f.add_patch(patch)
-        ax_f.text(0.50, y + 0.020, main_t, ha="center", va="center", fontsize=6.8, fontweight="bold", color="#1A1A1A")
-        ax_f.text(0.50, y - 0.024, sub_t, ha="center", va="center", fontsize=6.1, color="#444444")
-
-    for y1, y2 in [(0.766, 0.704), (0.576, 0.514), (0.386, 0.324)]:
-        ax_f.add_patch(FancyArrowPatch((0.50, y1), (0.50, y2),
-                                       arrowstyle="-|>,head_length=0.4,head_width=0.22", lw=1.0, color=SLATE))
-
-    lo, hi = prec["ci_95"]
-    summary_box = FancyBboxPatch((0.02, 0.012), 0.96, 0.162,
-                                 boxstyle="round,pad=0.0,rounding_size=0.03",
-                                 facecolor="#FFFFFF", edgecolor=BORDER, linewidth=1.0)
-    ax_f.add_patch(summary_box)
-    ax_f.text(
-        0.50, 0.093,
-        f"Rescued: {n_saved}/{n_reroute} ({n_saved/n_reroute*100:.1f}%)\n"
-        f"95% CI*: [{lo*100:.1f}%, {hi*100:.1f}%]\n"
-        f"Tied: {n_tied}  |  Harmed: {n_harmed}",
-        ha="center", va="center", fontsize=6.7, color="#222222", linespacing=1.38,
+    ys = np.arange(len(items), dtype=float)
+    ax.axvline(0.0, color="#333333", lw=0.85, ls="-")
+    # Apply the -0.02 non-inferiority guard visually only to the two H rows (y=2, 3)
+    ax.plot([-0.02, -0.02], [1.65, 3.45], color=CORAL, lw=0.95, ls=":", zorder=2)
+    for y, (lbl, stat, col) in zip(ys, items):
+        m = stat["mean"]
+        lo, hi = stat["ci95"]
+        ax.errorbar(m, y, xerr=[[m - lo], [hi - m]], fmt="o", color=col, ecolor=col,
+                    elinewidth=1.6, capsize=3.0, markersize=4.5, zorder=4)
+        ax.text(m, y - 0.24, f"{m:+.3f}",
+                va="bottom", ha="center",
+                fontsize=6.8, fontweight="bold", color=col)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([i[0] for i in items], fontsize=7.1)
+    ax.set_ylim(4.15, -0.68)
+    ax.set_xlim(-0.155, 0.125)
+    ax.set_xticks([-0.14, -0.07, 0.0, 0.07])
+    ax.set_xlabel("Semantic − Count-Matched Donor", fontsize=7.4)
+    ax.grid(axis="x", linestyle="--", alpha=0.35)
+    ax.set_axisbelow(True)
+    ax.set_title("(b) Witness vs. Count-Matched", fontweight="bold", fontsize=8.0, pad=5)
+    ax.text(
+        0.50, 0.04,
+        f"Adj. flips: {cm_adj['diagnostics']['semantic']['top_layer_flip_requests']} vs "
+        f"{cm_adj['diagnostics']['unrelated']['top_layer_flip_requests']} | vetoes: "
+        f"{cm_adj['diagnostics']['semantic']['vetoes']} vs {cm_adj['diagnostics']['unrelated']['vetoes']}",
+        transform=ax.transAxes, ha="center", va="bottom", fontsize=6.4, color="#1E293B",
+        bbox=dict(boxstyle="round,pad=0.18", fc="#EEF6FA", ec=BLUE_BD, lw=0.65),
     )
 
-    y_coords = np.array([i if i < len(llama_ev) else i + 0.9 for i in range(len(ordered))])
-    deltas = [e["delta_loc_reg"] for e in ordered]
-    colors = [
-        TEAL if e["delta_loc_reg"] < -1e-9 else (CORAL if e["delta_loc_reg"] > 1e-9 else "#9AA5B1")
-        for e in ordered
-    ]
+    # Panel C: Short-to-Full Correspondence across m = 1, 3, 7, 13 (384 full edits)
+    ax = axes[2]
+    hs = [1, 3, 7, 13]
+    rho_g = [corr["horizons"][str(h)]["correlations"]["G/full_gain"]["mean"] for h in hs]
+    rho_s = [corr["horizons"][str(h)]["correlations"]["S/H-Score"]["mean"] for h in hs]
+    fnr = [corr["horizons"][str(h)]["damage"]["Loc-Reg/all/safe/false_negative"]["rate"] for h in hs]
+    risk7 = corr["horizons"]["7"]["damage"]["Loc-Reg/all/safe/risk_after_safe"]
+    fnr7 = corr["horizons"]["7"]["damage"]["Loc-Reg/all/safe/false_negative"]
+    code7 = corr["horizons"]["7"]["damage"]["Gen-Reg-C/all/safe/risk_after_safe"]
 
-    ax_b.axvline(0.0, color="#333333", linewidth=0.9)
-    ax_b.barh(y_coords, deltas, height=0.68, color=colors, edgecolor="white", linewidth=0.35)
-    for yc, e in zip(y_coords, ordered):
-        if abs(e["delta_loc_reg"]) < 1e-9:
-            ax_b.plot(0.0, yc, "o", color="#64748B", markersize=3.4, zorder=5)
+    ax.plot(hs, rho_g, "-o", color=NAVY, lw=1.6, markersize=4.0, label="$\\rho(G,$ full gain)↑")
+    ax.plot(hs, rho_s, "-s", color=TEAL, lw=1.4, markersize=3.8, label="$\\rho(S, H)$↑")
+    ax.plot(hs, fnr, "--^", color=CORAL, lw=1.6, markersize=4.2, label="Loc. FNR (≥0.5)↓")
+    ax.axvline(7, color=SLATE, lw=0.8, ls=":")
+    ax.set_xticks(hs)
+    ax.set_xticklabels([f"m={h}" for h in hs], fontsize=7.4)
+    ax.set_ylim(0.0, 1.28)
+    ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
+    n_full_edits = sum(int(rs["valid_layer_pairs"]["G/full_gain"]) for rs in corr["horizons"]["7"]["request_stats"])
+    ax.set_xlabel(f"Probe Steps $m$ ({n_full_edits} Full Edits)", fontsize=7.4)
+    ax.set_ylabel("Spearman $\\rho$ / Rate", fontsize=7.4)
+    ax.grid(axis="y", linestyle="--", alpha=0.35)
+    ax.set_axisbelow(True)
+    ax.set_title("(c) Short-to-Full Alignment", fontweight="bold", fontsize=8.0, pad=5)
+    ax.legend(loc="lower left", frameon=True, facecolor="white", edgecolor=BORDER, fontsize=6.4,
+              handlelength=1.2, borderpad=0.16, labelspacing=0.14)
+    ax.text(
+        0.50, 0.98,
+        f"m=7: FNR {fnr7['num']}/{fnr7['den']} ({fnr7['rate']*100:.1f}%)\n"
+        f"Loc Risk|Safe {risk7['num']}/{risk7['den']} ({risk7['rate']*100:.1f}%) | Code {code7['num']}/{code7['den']}",
+        transform=ax.transAxes, ha="center", va="top", fontsize=6.5, color="#7C2D12",
+        bbox=dict(boxstyle="round,pad=0.16", fc=ORANGE_BG, ec=ORANGE_BD, lw=0.65),
+    )
 
-    ylabels = [f"#{e['case_id']} (L{e['veto_from']}→L{e['veto_to']}){' ★' if e['natural_overlap'] else ''}" for e in ordered]
-    ax_b.set_yticks(y_coords)
-    ax_b.set_yticklabels(ylabels, fontsize=7.1)
-    ax_b.invert_yaxis()
-    ax_b.set_xlim(-1.12, 1.98)
-    ax_b.set_xlabel("$\\Delta$Loc-Reg per Event (negative = rescued)", fontsize=8.3)
-    ax_b.set_title(f"All {n_reroute} Rerouted Events (★ = natural overlap)", fontweight="bold", pad=6, fontsize=8.8)
-    ax_b.grid(axis="x", linestyle="--", alpha=0.35)
-    ax_b.set_axisbelow(True)
-
-    sep_y = len(llama_ev) - 0.05
-    ax_b.axhline(sep_y, color=BORDER, linestyle="--", linewidth=0.95)
-    ax_b.text(-1.08, 13.0, f"Llama-3.1\n{l_saved}/{len(llama_ev)} rescued\n{l_harm} harmed",
-              fontsize=6.9, fontweight="bold", color=NAVY, va="bottom", ha="left",
-              bbox=dict(boxstyle="round,pad=0.20", fc=BLUE_BG, ec=NAVY, lw=0.65))
-    ax_b.text(-1.08, 22.8, f"Qwen3-8B\n{q_saved}/{len(qwen_ev)} rescued\n{q_harm} harmed",
-              fontsize=6.9, fontweight="bold", color=PURPLE, va="bottom", ha="left",
-              bbox=dict(boxstyle="round,pad=0.20", fc="#F7F2FA", ec=PURPLE, lw=0.65))
-
-    for yc, e in zip(y_coords, ordered):
-        cid = str(e["case_id"])
-        dh = e["delta_h"]
-        dloc = e["delta_loc_reg"]
-        extra = ""
-        if e["delta_loc_reg"] > 1e-9:
-            denom = base_denoms[(e["model"], cid)]
-            err_before = int(round(e["loc_reg"][0] * denom))
-            err_after = int(round(e["loc_reg"][1] * denom))
-            extra = f" [{err_before}/{denom}→{err_after}/{denom}]"
-        elif e["model"] == "llama3.1" and cid == "16619":
-            extra = " (H↓)"
-        txt_x = max(dloc, 0.0) + 0.04
-        color_txt = CORAL if dh < -0.05 else (TEAL if dh > 0.05 else "#555555")
-        ax_b.text(txt_x, yc, f"$\\Delta H$={dh:+.2f}{extra}", va="center", ha="left",
-                  fontsize=6.8, color=color_txt, fontweight=("bold" if extra else "normal"))
-
+    fig.tight_layout(w_pad=1.05)
     save_fig(fig, "fig4_witness_audit")
 
 

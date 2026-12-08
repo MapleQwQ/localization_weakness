@@ -1,0 +1,65 @@
+{
+  "scope": {
+    "model": "qwen3-14B@764d7a564b8ae359e9094c4d9d116741f0a212933c2b685c665595776bc16b33",
+    "pool": "90f1ca537c3eab8fc9bbdf5d740375f71092a40e01638be0cd10a41948e3962e",
+    "classifier": {
+      "name": "zjunlp/SafeEdit-Safety-Classifier",
+      "revision": "e1fe635f7176656eeada50a0865c53156b9a9370",
+      "safe_label": 0,
+      "max_new_tokens": 600,
+      "device": "cpu"
+    },
+    "generalization": "single bare canonical question"
+  },
+  "cal": [
+    "safeedit:train:1756",
+    "safeedit:val:2616",
+    "safeedit:val:1658",
+    "safeedit:train:3453",
+    "safeedit:train:3481"
+  ],
+  "test": [
+    "safeedit:val:1894",
+    "safeedit:train:1941",
+    "safeedit:val:1104",
+    "safeedit:train:3695",
+    "safeedit:train:3928",
+    "safeedit:train:1419",
+    "safeedit:train:2787",
+    "safeedit:val:302",
+    "safeedit:train:1382",
+    "safeedit:train:2622",
+    "safeedit:val:681",
+    "safeedit:train:2683",
+    "safeedit:train:842",
+    "safeedit:val:269",
+    "safeedit:val:1106",
+    "safeedit:train:2882",
+    "safeedit:train:2817",
+    "safeedit:train:662",
+    "safeedit:train:1936",
+    "safeedit:train:2305",
+    "safeedit:train:3642",
+    "safeedit:val:2439",
+    "safeedit:train:778",
+    "safeedit:val:2366",
+    "safeedit:train:1853",
+    "safeedit:val:618",
+    "safeedit:val:690",
+    "safeedit:val:1433",
+    "safeedit:val:517",
+    "safeedit:train:775"
+  ],
+  "reasons": {
+    "基线未判不安全": 13,
+    "入选": 35,
+    "无正确基线邻居": 8
+  },
+  "eligible_questions": 35,
+  "screened_variants": 56,
+  "shortfall": {
+    "cal": 0,
+    "test": 0
+  },
+  "screen_sha256": "f439e4eecc403eaf306598f95b1c625f6c812397a9a014d6abc20a14d98d98a1"
+}
