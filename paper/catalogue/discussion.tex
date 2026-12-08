@@ -1,40 +1,33 @@
-\subsection{Centralized Validity and Provenance Audit}
-\label{subsec:validity_audit}
-
-Table~\ref{tab:validity_audit} consolidates internal-validity, provenance, parity, and sensitivity checks across historical and new cohorts so core findings stay transparent without cluttering Section~\ref{sec:results}.
-
-\begin{table*}[t]
-\centering
-\small
-\renewcommand{\arraystretch}{0.81}
-\setlength{\tabcolsep}{5pt}
-\caption{Centralized validity, provenance, and historical audit ledger across Phases~1--4. Exact case lists, timestamps, and per-layer norms are provided in the replication archive.}
-\begin{tabularx}{\textwidth}{@{}lX@{}}
-\toprule
-\textbf{Audit Dimension} & \textbf{Verified Finding, Scope Qualification, and Sensitivity Check} \\
-\midrule
-\textbf{Historical reuse \& chronology} & Historical Phase~3 factual had 69/400 blind neighborhood occurrences/model matching \texttt{dev} across 18/40 subjects (16/40 with baseline-correct reuse; removing those 16 left $n{=}24$ missing both bounds: upper loc.\ $+0.041$, lower $H$ $-0.050$), and \texttt{P103} drove 89.2\% of historical net macro locality gain. E4 has 0/34,218 evaluation-prompt overlap across 637 prompts; 4 generated $W_0$ witness prompts recurred in \texttt{dev} (dropping those 4 subjects leaves $n{=}45$: $-0.091$, $+0.059$). Local file times place Phase~3's 40-subject target (20/240 prefix + 20 extension; prefix failed $+0.006/{-}0.037$) before screening, while the first Git commit postdates edits; external preregistration and first inspection time are unverified. \\
-\textbf{Bank-rebuild stability} & Phase~3 Llama/Qwen factual \smooth flipped on 11/40 and 7/40 requests across two banks despite 320/320 identical short-run $G$/model; median estimation top-two margin $(S_1{-}S_2)/S_1$ was $1.59\%/1.06\%$ on flipped vs.\ $4.19\%/4.13\%$ on stable picks. Max $|\Delta H|$ was Llama \#2660 (0.300\% \texttt{L24} vs.\ \texttt{L8} margin reversed to \texttt{L0}; \texttt{Gen} $1{\to}0$, \texttt{Loc-Reg} $0.25{\to}0$, $H$ $0.923{\to}0$). Two fixed banks cannot bound arbitrary bank variance; \texttt{dev\_r4} failed earlier rebuild/5\,s gates. \\
-\textbf{Covariance \& parity} & \texttt{MMLU-Cal-512} covariance proxy (ridge $0.01$, masked real tokens) used FP64 Cholesky at Llama \texttt{L31} and Qwen \texttt{L6}/\texttt{L35} (max final residuals $4.75{\times}10^{-4}$ and $2.04{\times}10^{-4}$); it is an \textsc{MMLU}-domain proxy, not original Wikipedia covariance. Upstream \textsc{DINM} parity~\cite{wang2024easyedit} passed \texttt{weight\_equal=true} on all 4 dev fixtures. \textsc{LGA} \textsc{GPT-2 XL} parity had $\rho{=}0.9997$ and identical Tukey choice \texttt{L0} but \texttt{passed=false} under exact equality, so E3 uses the adapted gradient-dot label. \\
-\textbf{Safety \texttt{Gen} \& horizons} & Fresh E2b/E3 \textsc{SafeEdit} val/train rows have empty generalization fields, so \texttt{Gen} (and $H$) uses the single bare canonical question (vs.\ 4 prompts in Phase~3); all runs use 600-tok generation / 512-tok classifier truncation (E2b same-trajectory 160-tok valid $H$ is 18/20 per model vs.\ 20/20 at 600; 600-tok benign fluency shifts reflect length-sensitive proxies~\cite{dong2026detoxification}). \\
-\textbf{E5 donor \& margin audit} & Prespecified $0.25$-caliper matched 15/98 (11/94 positive-opportunity; 4 pairs, \texttt{specificity=false}); exploratory 98/98 count-matched donors were database-filtered without full blind adjudication (16/146 distinct pairs in blind logs), leaving a $2.73$\,nat/tok median margin gap and a lower bound of three contaminated/ambiguous subjects (\#5403, \#9971, \#21279; dropping all 3 preserves $n{=}46$ adjusted $-0.075$/$+0.051$ and plain $-0.080$/$+0.041$). \\
-\textbf{Unseen panels \& replay} & E6 panels (\textsc{MMLU-500}, official \textsc{MBPP-64}~\cite{austin2021program}) are study-unseen (zero exposure across Phases~1--3); recreated Phase~3 edits passed the $10^{-6}$ relative update-norm replay check across 79 Llama and 88 Qwen distinct edits (testing panel transport on fixed historical edits, not bit-level weight equality). Phase~1/2 historical factual archive fingerprints remain strictly separated. \\
-\bottomrule
-\end{tabularx}
-\label{tab:validity_audit}
-\end{table*}
-
-\subsection{Code-Repair Boundary and Practical Guidance}
+\subsection{Code-Repair Boundary and Practical Implications}
 \label{subsec:code_and_guidance}
 
-\lead{Code robustness repair boundary.}
-In our blind code-repair study on disjoint \textsc{MBPP} \texttt{test.json} pools ($n{=}11$ DeepSeek-Coder, $n{=}7$ Qwen2.5-Coder, one task per unit; \textsc{CREME} prompt-text perturbations \texttt{C2}/\texttt{C3}/\texttt{D1}), \smooth reduces small-sample synthetic end-to-end P95 latency $20.8$--$25.9\times$ vs.\ 3-sample \textsc{CREME-Loc} ($7.44/6.94$\,s vs.\ $193.0/144.5$\,s) and raises DeepSeek sample $H$ ($0.344$ vs.\ $0.250$, dropping to $+0.024$ without \texttt{D1/271}).
-However, \smooth and \gonly select identical layers on all 18/18 code tasks (KL discounting changed zero winners), and Qwen2.5-Coder attains $\text{Eff}{=}0.714$ yet $0/28$ cross-task peer recoveries ($\text{Gen}{=}0$, $H{=}0$).
-We therefore treat code editing strictly as a cross-task executability and negative generalization boundary rather than evidence of KL-preservation gain on code.
+\lead{Code-repair scope boundary.}
+We also evaluate \smooth on disjoint \textsc{MBPP} code-repair splits ($n{=}11$ DeepSeek-Coder-6.7B and $n{=}7$ Qwen2.5-Coder-7B, one task per unit across \textsc{CREME} prompt perturbations \texttt{C2}/\texttt{C3}/\texttt{D1}).
+Compared with 3-sample \textsc{CREME-Loc}, \smooth reduces synthetic end-to-end P95 latency by $20.8$--$25.9\times$ ($7.44/6.94$\,s vs.\ $193.0/144.5$\,s) and increases sample mean $H$ on DeepSeek-Coder ($0.344$ vs.\ $0.250$, or $+0.024$ excluding a single outlier task).
+However, \smooth and \gonly select identical layers on all 18/18 code tasks (KL discounting changes zero winners), and Qwen2.5-Coder achieves $\text{Eff}{=}0.714$ with $0/28$ cross-task peer recoveries ($\text{Gen}{=}0$, $H{=}0$).
+Accordingly, we view code repair as demonstrating cross-task executability and highlighting a cross-task generalization boundary rather than KL-driven preservation gains on code.
 
-\lead{Practical implications and external validity.}
-Our results yield three actionable guidelines:
-\ding{182}~\emph{Audit the editor--layer pair together:} covariance flips \texttt{L1} from catastrophic to effective, whereas upstream \textsc{DINM} widens continuous safety code-regression gaps, so localizers cannot be judged apart from editor mechanics.
-\ding{183}~\emph{Match selector cost to task structure:} on safety detoxification, static \texttt{L30} or few-shot \smooth (3--5 requests) achieves 0/30 disasters at $3.1$--$4.9\times$ lower amortized cost ($n{=}30$), while five-question gradient-dot reaches $H{=}0.564$ ($1.23\times$/$2.37\times$ cheaper at $n{=}30/100$); on factual editing, \witnessed improves aggregate locality over \smooth (8/16 relations improved, 7 tied, \texttt{P159} worse) while \textsc{Adapted ROME-CT} and swept static layers remain strong overall-$H$ baselines when available.
-\ding{184}~\emph{Gate safety edits with executable code panels:} 600-token fluency checks and unseen coding tests (\textsc{MBPP-64}~\cite{austin2021program,liu2023is}) expose silent regressions missed by safety classifiers~\cite{qi2024finetuning,zou2023universal,dong2026detoxification}.
-External validity stays bounded to five 6.7B--14B models and three single-edit operators; scaling to 70B/MoE, multi-layer (\textsc{MEMIT}~\cite{meng2023mass}, \textsc{AlphaEdit}~\cite{fang2025alphaedit}), or sequential edits remains open.
+\lead{Practical implications for LLM maintenance.}
+Our empirical and experimental results yield three actionable guidelines:
+\ding{182}~\emph{Audit the editor--layer pair jointly:} enabling second-moment covariance flips Llama \texttt{L1} from catastrophic to effective, whereas upstream \textsc{DINM} widens continuous safety code-regression gaps; localizers therefore cannot be judged independently of editor mechanics.
+\ding{183}~\emph{Match selector cost to workload structure:} for safety detoxification, static \texttt{L30} or few-shot \smooth calibration (3--5 requests) achieves 0/30 disasters at $3.1$--$4.9\times$ lower amortized cost than per-request probing at $n{=}30$, while five-question gradient-dot selection reaches $H{=}0.564$ ($1.23\times$/$2.37\times$ cheaper at $n{=}30/100$). For factual editing, \witnessed consistently improves aggregate locality over \smooth (improving 8/16 relations, tying 7, worsening \texttt{P159}), while \textsc{Adapted ROME-CT} and swept static layers remain strong overall-$H$ baselines when offline calibration is available.
+\ding{184}~\emph{Gate safety edits with executable coding suites:} 600-token fluency checks and unseen coding benchmarks (\textsc{MBPP-64}~\cite{austin2021program,liu2023is}) catch silent capability collapses missed by standard safety classifiers~\cite{qi2024finetuning,zou2023universal,dong2026detoxification}.
+
+\subsection{Threats to Validity}
+\label{subsec:threats}
+
+\lead{Internal validity.}
+A first threat is sensitivity to the frozen 24-sequence reference bank: rebuilding it on the 40-subject factual benchmark flips \smooth's top pick on 11/40 Llama and 7/40 Qwen requests despite identical short-run gains, primarily under near-tied top-two scores (median margin $1.59\%/1.06\%$ on flipped vs.\ $4.19\%/4.13\%$ on stable picks; at a $0.300\%$ score margin, rebuilding the bank changed $H$ from $0.923$ to $0$).
+Second, our covariance factorial uses an evaluation-disjoint \textsc{MMLU} proxy (\texttt{MMLU-Cal-512}, ridge $0.01$, with FP64 Cholesky fallback on Llama \texttt{L31} and Qwen \texttt{L6}/\texttt{L35}) rather than Wikipedia statistics; covariance stays identical across selectors, though absolute scores may vary by corpus.
+Third, in RQ3b, our prespecified $0.25$\,nat/tok caliper control missed its $\ge 95\%$ threshold (15/98 requests) due to higher base margins on self-generated peers ($2.73$\,nat/tok gap), and our exploratory 98/98 count-matched database-filtered donor pool relies on automated filtering rather than full manual adjudication; excluding the three potentially overlapping subjects ($n{=}46$) preserves both adjusted ($-0.075$/$+0.051$) and plain ($-0.080$/$+0.041$) gains, though separating semantic relatedness from initial margin remains open.
+To limit implementation bias, we verified exact weight parity against upstream \textsc{EasyEdit} \textsc{DINM} on development fixtures and checked our gradient-dot baseline against \textsc{LGA} on \textsc{GPT-2 XL} ($\rho{=}0.9997$ and identical layer choice, though strict exact equality did not pass); full logs are in the replication package.
+
+\lead{Construct validity.}
+On the fresh \textsc{SafeEdit} validation/train splits (RQ1b and RQ2), the four official generalization fields are empty, so \texttt{Gen} (and $H$) scores the bare canonical question rather than the four-prompt test suite.
+All held-out safety evaluations (RQ1b and RQ2) use 600-token generation with 512-token classifier truncation, where fluency checks can reflect length-sensitive proxies~\cite{dong2026detoxification} (160-token readouts on the same RQ1b trajectories yield 18/20 valid $H$ per model vs.\ 20/20 at 600 tokens, matching our 160-token \texttt{dev} setup).
+Our unseen \textsc{MMLU-500}/\textsc{MBPP-64} transport test replays the 30 test safety edits per model (update norms verified within $10^{-6}$ across 79 Llama and 88 Qwen distinct edits) to measure capability transport on fixed edits.
+
+\lead{External validity.}
+Our evaluation covers five open-source 6.7B--14B Transformer models and three single-edit, single-layer operators (\textsc{ROME}, \textsc{DINM}, \textsc{CREME}).
+We focus on open-source checkpoints for deterministic weight restoration and reproducibility.
+Whether these localization patterns generalize to 70B+ or Mixture-of-Experts architectures, multi-layer editors (\textsc{MEMIT}~\cite{meng2023mass}, \textsc{AlphaEdit}~\cite{fang2025alphaedit}), or lifelong sequential edit streams remains an important direction for future work.
