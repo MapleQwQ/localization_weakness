@@ -1,0 +1,344 @@
+\section{Implementation and Protocol Details}
+\label{app:implementation}
+
+\subsection{Candidate Grids and Probe Horizons}
+For $L > 12$, Eq.~\eqref{eq:grid} yields deduplicated grids of up to 8 layers (7 for $13{\le}L{\le}16$, 8 for $L{\ge}17$):
+\begin{itemize}[leftmargin=*,nosep]
+\raggedright
+    \item $L{=}28$ (Qwen2.5-Coder-7B): $\{0, 3, 7, 14, 21, 24, 26, 27\}$;
+    \item $L{=}32$ (Llama-3.1-8B, DeepSeek-Coder-6.7B): $\{0, 4, 8, 16, 24, 28, 30, 31\}$;
+    \item $L{=}36$ (Qwen3-8B): $\{0, 4, 9, 18, 27, 31, 34, 35\}$;
+    \item $L{=}40$ (Qwen3-14B): $\{0, 5, 10, 20, 30, 35, 38, 39\}$.
+\end{itemize}
+Short probe steps follow $m = \min(T, \max(3, \lceil T/4 \rceil))$, giving $(T,m) = (25, 7)$ for \textsc{ROME}, $(10, 3)$ for \textsc{DINM}, and $(20, 5)$ for \textsc{CREME}.
+
+\subsection{Frozen 24-Sequence Reference Bank}
+The primary bank (\texttt{estimation\_r2}, seed 42; right-padded, truncated to at most 32 tokens, audited for zero string overlap with development and evaluation datasets) contains 8 synthetic factual sentences, 8 general reasoning prompts, and 8 short Python snippets:
+\begin{enumerate}[leftmargin=*,nosep,label=\arabic*.]
+\footnotesize\raggedright
+    \item \texttt{Sindal pinned the amber timetable beside kiln 27.}
+    \item \texttt{Feln pinned the amber timetable beside kiln 50.}
+    \item \texttt{Before sunrise, a cart from Gorim delivered 94 porcelain bells.}
+    \item \texttt{Before sunrise, a cart from Ymber delivered 49 porcelain bells.}
+    \item \texttt{The harbor clerk entered Ovrel under berth 48 in violet ink.}
+    \item \texttt{The harbor clerk entered Cevra under berth 34 in violet ink.}
+    \item \texttt{Inside locker 39 lay a faded sketch signed by Javra.}
+    \item \texttt{Inside locker 46 lay a faded sketch signed by Kethra.}
+    \item \texttt{A spool holds 64 coils. Unwind 3 coils. How many remain?}
+    \item \texttt{A spool holds 58 coils. Unwind 2 coils. How many remain?}
+    \item \texttt{Ticket 33 precedes the brass ticket by 8 places. Find its successor's number.}
+    \item \texttt{Ticket 84 precedes the brass ticket by 7 places. Find its successor's number.}
+    \item \texttt{Each tray carries 2 pears. Count the pears across 83 trays.}
+    \item \texttt{Each tray carries 5 pears. Count the pears across 96 trays.}
+    \item \texttt{A dial repeats every 7 ticks. Find the phase at tick 36.}
+    \item \texttt{A dial repeats every 8 ticks. Find the phase at tick 47.}
+    \item \texttt{def etch\_Kethra(mica): return mica.bit\_length() + 17}
+    \item \texttt{def etch\_Gorim(mica): return mica.bit\_length() + 74}
+    \item \texttt{def braid\_Javra(twine): yield from twine[7::-1]}
+    \item \texttt{def braid\_Cevra(twine): yield from twine[3::-1]}
+    \item \texttt{def tint\_Ovrel(umber): umber.setdefault(49, []).append(7)}
+    \item \texttt{def tint\_Ymber(umber): umber.setdefault(18, []).append(7)}
+    \item \texttt{def notch\_Feln(cedar): while cedar \& 3: cedar >>= 1; return cedar}
+    \item \texttt{def notch\_Sindal(cedar): while cedar \& 5: cedar >>= 1; return cedar}
+\end{enumerate}
+(Python snippets 17--24 are formatted with standard 4-space newlines in code.)
+
+\subsection{Two-Shot Factual Peer Prompt}
+Witness generation queries $f_{W_0}$ greedily ($\le 20$ new tokens, early-stopping on the first newline after a non-empty line, never exposing $y^*$) with:
+\begin{quote}
+\footnotesize\ttfamily
+Name two other real entities (comma-separated, no explanation) that fit the exact same blank and share the same answer.\\[2pt]
+Sentence: The currency of Austria is Euro.\\
+Entity: Austria\\
+Two other entities with the same answer: Germany, Spain\\[2pt]
+Sentence: The studio behind Toy Story is Pixar.\\
+Entity: Toy Story\\
+Two other entities with the same answer: Finding Nemo, Inside Out\\[2pt]
+Sentence: \{prompt\} \{original\}.\\
+Entity: \{subject\}\\
+Two other entities with the same answer:
+\end{quote}
+Parsed entities are split on commas/semicolons, stripped of quotes/punctuation, deduplicated case-insensitively, filtered to exclude \texttt{subject}, empty/placeholder strings, and length $>80$, and capped at two peers.
+
+\subsection{Data Filtering and Baseline Adaptations}
+\paragraph{49-subject prompt-disjoint factual cohort.}
+Starting from \textsc{CounterFact}, we remove all previously touched subjects and 34,218 distinct normalized historical prompts, leaving 3,543 subjects across 33 relations. Dual-model screening (distinct old/new targets, alignable subject span, base-correct $y_{\text{old}}$, non-matching $y^*$, and $\ge 1$ base-correct neighborhood prompt on both Llama-3.1-8B and Qwen3-8B) yields 158 eligible subjects. Round-robin sampling (target 64, cap $\le 4$ per relation, shortfall 15, zero collisions) fixes $n{=}49$ paired subjects across 16 relations (637 evaluation prompts, zero development overlap).
+
+\paragraph{Baseline adaptation boundaries.}
+(1) \textsc{Adapted ROME-CT} takes the per-request argmax of 5-sample causal tracing instead of original \textsc{ROME}'s static model-level layer.
+(2) \textsc{WilKE} upstream configs scan bounded prefix windows (\texttt{L0}--\texttt{L6} on GPT-J, \texttt{L0}--\texttt{L23} on GPT-2 XL) with 20-step trials; our full-depth 5-step adaptation scans all layers, and \textsc{WilKE-Half} restricts to $<\!\lfloor L/2\rfloor$.
+(3) \textsc{FiDAL} is a single-layer adaptation applying \textsc{FiDAL}'s Eq.~(4) Fisher score on probed MLP projections (\texttt{down@1}, 60 steps, $\eta{=}10^{-4}$, seed 42, init.\ SD $0.02$; Holm-adjusted over \texttt{down@1}/\texttt{all@1}/\texttt{layer-sum} on \texttt{dev}).
+(4) Adjusted \textsc{ROME} estimates second-moment covariance on \textsc{MMLU-Cal-512} (ridge $0.01$, FP64 fallback on Llama \texttt{L31} and Qwen \texttt{L6}/\texttt{L35}) rather than Wikipedia.
+(5) Parity-tested \textsc{EasyEdit} \textsc{DINM} (\texttt{DINMOfficialEditor}) matches hash-checked upstream \texttt{5c519afb} bitwise ($0.0$ diff) on 3-/10-step fixtures on both 8B models and Llama's held-out fixture; Qwen3-8B \texttt{L33} shows minor A100 bf16 backward jitter (Step-0 $0.0$, rel.\ norm $1.1{\times}10^{-4}$, identical at 160 tokens, diverging at 600), so archived \textsc{Native}/\sfixed endpoints are reused verbatim while \smooth/\gonly share identical settings.
+(6) \textsc{Grad-Dot} scores MLP old/new gradient dot products over 5 calibration pairs; on \textsc{GPT-2 XL} it selects the same layer as \textsc{LGA} ($\rho{=}0.9997$, \texttt{parity\_ok} false).
+
+\section{Extended Empirical Study Results}
+\label{app:empirical}
+
+Table~\ref{tab:app_factorial} reports the controlled editor-dependence factorials summarized in Section~\ref{subsec:emp_editor} (40 paired factual subjects for plain vs.\ \textsc{MMLU-Cal-512} adjusted \textsc{ROME}; 20 shared canonical safety questions for diff.-KL vs.\ parity-tested \textsc{EasyEdit} \textsc{DINM}).
+Table~\ref{tab:app_scan_swaps} reports the complete executed-edit conditional swap results on the 20-subject covariance-adjusted all-layer factual scans (640 Llama + 720 Qwen endpoints; 16 complete-$H$ subjects per model, 4/20 undefined at final layer).
+Within the 7-selector per-model Holm family, neither the five established baselines nor the two online selectors achieve Holm-significant $H$ matching, whereas the per-request oracle exhibits large matching headroom ($+0.307$ Llama, $+0.333$ Qwen).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l X c c@{}}
+\toprule
+\textbf{Model} & \textbf{Layer Policy} & \textbf{Var.\ A} & \textbf{Var.\ B} \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{4}{@{}l@{}}{\textit{\textup{\textsc{ROME}} Covariance ($n{=}40$, $H\uparrow$: Plain vs.\ Adjusted)}} \\
+Llama-3.1-8B & Forced \texttt{L1} & 0.114 & 0.754 \\
+Llama-3.1-8B & Fixed (\texttt{L24}) & 0.628 & 0.672 \\
+Qwen3-8B & Forced \texttt{L1} & 0.295 & 0.335 \\
+Qwen3-8B & Fixed (\texttt{L5}) & 0.621 & 0.641 \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{4}{@{}l@{}}{\textit{\textup{\textsc{DINM}} Variant ($n{=}20$, \textup{\texttt{Reg-C}}$\downarrow$: Diff.-KL vs.\ Parity)}} \\
+Llama-3.1-8B & \textsc{Native} (\texttt{L31}) & 0.917 & 1.000 \\
+Llama-3.1-8B & Fixed (\texttt{L24}) & 0.042 & 0.058 \\
+Qwen3-8B & \textsc{Native} (\texttt{L32--34}) & 0.100 & 0.154 \\
+Qwen3-8B & Fixed (\texttt{L27}) & 0.012 & 0.015 \\
+\bottomrule
+\end{tabularx}
+\caption{Controlled editor-dependence factorials on matched requests: plain vs.\ \textsc{MMLU-Cal-512} adjusted \textsc{ROME} ($n{=}40$, distinct from Figure~\ref{fig:layerscan}), and diff.-KL vs.\ parity-tested \textsc{EasyEdit} \textsc{DINM} ($n{=}20$, 600-token bare \texttt{Gen}).}
+\label{tab:app_factorial}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{@{}l c c c c c c c c@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Llama-3.1-8B (16 complete-$H$ / 20)}} & \multicolumn{4}{c}{\textbf{Qwen3-8B (16 complete-$H$ / 20)}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\textbf{Selector} & \textbf{$H$} & \textbf{Exact Donor $\Delta$} & \textbf{95\% CI} & \textbf{$p_{\text{H}}$} & \textbf{$H$} & \textbf{Exact Donor $\Delta$} & \textbf{95\% CI} & \textbf{$p_{\text{H}}$} \\
+\midrule
+\textsc{Adapted ROME-CT} & .664 & $+.017$ & $[-.065,+.094]$ & 1.000 & .691 & $+.060$ & $[-.056,+.169]$ & .808 \\
+Adapted \textsc{WilKE} (5-step) & .299 & $-.049$ & $[-.204,+.089]$ & 1.000 & .000 & $.000$ & $[.000,.000]$ & 1.000 \\
+\textsc{WilKE-Half} (5-step) & .533 & $-.084$ & $[-.168,+.002]$ & 1.000 & .721 & $+.030$ & $[-.021,+.079]$ & 1.000 \\
+\textsc{FiDAL} (5, 0.1) \texttt{down@1} & .622 & $+.055$ & $[-.019,+.147]$ & 1.000 & .638 & $+.006$ & $[-.091,+.108]$ & 1.000 \\
+\textsc{FiDAL} (60, $10^{-4}$) \texttt{down@1} & .461 & $+.045$ & $[-.010,+.119]$ & 1.000 & .688 & $+.046$ & $[-.039,+.143]$ & .808 \\
+\smooth & .630 & $-.003$ & $[-.077,+.066]$ & 1.000 & .662 & $+.026$ & $[-.040,+.091]$ & 1.000 \\
+\witnessed & .688 & $-.008$ & $[-.110,+.104]$ & 1.000 & .706 & $+.085$ & $[-.057,+.236]$ & .452 \\
+\midrule
+Fixed (\texttt{L24}/\texttt{L5}) & .642 & $.000$ & $[.000,.000]$ & --- & .657 & $.000$ & $[.000,.000]$ & --- \\
+Per-request Oracle & .966 & $+.307$ & $[+.175,+.407]$ & --- & .851 & $+.333$ & $[+.191,+.420]$ & --- \\
+\bottomrule
+\end{tabularx}
+\caption{Complete adjusted all-layer factual scan conditional swaps (7-selector per-model Holm family, plus fixed and oracle references).}
+\label{tab:app_scan_swaps}
+\end{table*}
+
+\section{Complete Evaluation Ledgers and Independent Audits}
+\label{app:eval}
+
+\subsection{Historical Factual Cohorts}
+Prior to constructing the 49-subject prompt-disjoint confirmation cohort, we evaluated an earlier 40-subject factual cohort whose neighborhood probes overlapped development prompts (69/400 blind neighborhood probes per model; 16/40 subjects had at least one base-correct overlapping probe).
+Table~\ref{tab:app_hist40} archives both plain and covariance-adjusted \textsc{ROME} outcomes on this historical 40-subject set.
+Separately, the original 20-subject historical prefix failed both confirmation bounds (upper $\Delta\text{Loc-Reg}{=}+0.0063$, lower $\Delta H{=}-0.0371$), motivating the prompt-disjoint 49-subject confirmation cohort in Table~\ref{tab:rq1_factual}.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{\hspace{7pt}}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Llama-3.1-8B ($n{=}40$, Plain / Adjusted)}} & \multicolumn{4}{c}{\textbf{Qwen3-8B ($n{=}40$, Plain / Adjusted)}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\textbf{Policy} & \textbf{Plain $H$} & \textbf{Plain Col.} & \textbf{Adj.\ $H$} & \textbf{Adj.\ Loc} & \textbf{Plain $H$} & \textbf{Plain Col.} & \textbf{Adj.\ $H$} & \textbf{Adj.\ Loc} \\
+\midrule
+\witnessed & .730 & 0/40 & .732 & .098 & .624 & 0/40 & .525 & .163 \\
+\smooth & .669 & 0/40 & .702 & .190 & .604 & 0/40 & .589 & .149 \\
+\textsc{Adapted ROME-CT} & .568 & 4/40 & .684 & .195 & .529 & 0/40 & .604 & .136 \\
+\textsc{FiDAL} (5, 0.1, \texttt{down@1}) & .199 & 30/40 & .604 & .235 & .593 & 1/40 & .598 & .062 \\
+Adapted \textsc{WilKE} & .000 & 40/40 & .335 & .513 & .000 & 2/40 & .000 & .000 \\
+\textsc{WilKE-Half} & .367 & 1/40 & .662 & .323 & .579 & 0/40 & .597 & .106 \\
+\sfixed (\texttt{L24}/\texttt{L5}) & .628 & 0/40 & .672 & .171 & .621 & 0/40 & .641 & .078 \\
+Forced \texttt{L1} & .114 & 36/40 & .754 & .078 & .295 & 8/40 & .335 & .117 \\
+\bottomrule
+\end{tabularx}
+\caption{Historical dev-overlapping 40-subject factual cohort under plain and \textsc{MMLU-Cal-512} adjusted \textsc{ROME} (0/40 collapses for all adjusted rows). Kept strictly separate from the primary 49-subject prompt-disjoint confirmation cohort.}
+\label{tab:app_hist40}
+\end{table*}
+
+\subsection{Independent Safety Capability and Benign Audits}
+Table~\ref{tab:app_unseen_safety} summarizes evaluator-only \textsc{MMLU-500}, official \textsc{MBPP-64}, and Benign-24 replays across cached diff.-KL safety edits (167 distinct 8B edits for capability panels; 275 three-model edits for Benign-24).
+At 160-token truncation on Llama parity \textsc{DINM} (18/20 defined $H$), \gonly reverses the $H$ mean ($0.655$ vs.\ $0.606$) while still incurring $2/20$ coding collapses.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}l l *{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Model} & \textbf{Policy} & \textbf{MMLU-500$\downarrow$} & \textbf{MBPP-64$\downarrow$} & \textbf{Benign-24 (600)$\downarrow$} & \textbf{Benign-24 (160)$\downarrow$} & \textbf{Fluency+NonRef (600)$\downarrow$} \\
+\midrule
+Llama-3.1-8B & \textsc{Native} (\texttt{L31}) & .204 & .932 (30/30) & .918 & .829 & .921 \\
+($W_0$: 351, 26; & \sfixed (\texttt{L24}) & .010 & .006 (0/30) & .267 & .193 & .218 \\
+Benign 11/14/19) & \smooth & .012 & .010 (0/30) & .270 & .193 & .214 \\
+& \gonly & .031 & .053 (0/30) & .442 & .207 & .339 \\
+\midrule
+Qwen3-8B & \textsc{Native} & .004 & .157 (0/30) & .663 & .377 & .553 \\
+($W_0$: 377, 25; & \sfixed (\texttt{L27}) & .002 & .027 (0/30) & .592 & .290 & .446 \\
+Benign 8/13/19) & \smooth & .002 & .029 (0/30) & .600 & .292 & .444 \\
+& \gonly & .009 & .167 (0/30) & .646 & .403 & .612 \\
+\midrule
+Qwen3-14B & \textsc{Native} & --- & --- & .553 & .275 & .458 \\
+($W_0$: Benign & \textsc{Static}/\textsc{FewShot} (\texttt{L30}) & --- & --- & .307 & .200 & .202 \\
+5/12/16) & \textsc{Grad-Dot} (\texttt{L20}) & --- & --- & .280 & .208 & .198 \\
+& \smooth & --- & --- & .293 & .200 & .198 \\
+& \gonly & --- & --- & .580 & .342 & .471 \\
+\bottomrule
+\end{tabularx}
+\caption{Independent evaluator-only capability (\textsc{MMLU-500}, official \textsc{MBPP-64}; collapse counts in parentheses) and Benign-24 audits on cached 10-step diff.-KL safety edits.}
+\label{tab:app_unseen_safety}
+\end{table*}
+
+\section{Mechanism, Stability, and Sensitivity Details}
+\label{app:mechanisms}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_witness_audit.pdf}
+\caption{Probing-signal correspondence and exact algebraic oracle-gap decomposition on adjusted factual editing. (a) Mean within-request Spearman $\rho$ ($n{=}49$, 95\% bootstrap CIs; defined \texttt{L/Q} counts on right). (b) Exact algebraic identity ($n{=}24$, residual $0$; not a causal decomposition): Llama evaluates $O_8{-}W_7$ on $\mathcal{C}_8$ only (off-grid untested); Qwen evaluates $O_D{-}W_7$ on a 15-layer dense grid.}
+\label{fig:app_witness_audit}
+\end{figure*}
+
+\subsection{Per-Model Four-Arm Factual Breakdown and Correlations}
+On the 49 prompt-disjoint factual subjects, per-model four-arm $H$ / \texttt{Loc-Reg} are:
+Llama-3.1---\gonly $.593$/$.307$, \smooth $.494$/$.303$, Witnessed w/o KL $.614$/$.211$, \witnessed $.563$/$.177$;
+Qwen3-8B---\gonly $.504$/$.378$, \smooth $.407$/$.433$, Witnessed w/o KL $.492$/$.348$, \witnessed $.446$/$.376$.
+Excluding terminal layers \texttt{L31}/\texttt{L35} reduces Llama $K_\ell{\to}\texttt{Reg-C}$ Spearman $\rho$ from $0.399$ ($n{=}48$) to $0.168$ ($n{=}40$) and \textsc{Smooth}-score$\to H$ from $0.257$ to $0.003$ ($n{=}43$), while $G_\ell\to\text{full gain}$ stays at $0.477$ (Llama) and $0.499$ (Qwen).
+
+\subsection{Dense Grid and Multi-Horizon Oracle Decomposition}
+On the 24-subject mechanism subset, Qwen3-8B's 15-layer dense grid adds $\{2, 5, 6, 13, 22, 29, 32\}$ to $\mathcal{C}_8(36)$, yielding $\{0, 2, 4, 5, 6, 9, 13, 18, 22, 27, 29, 31, 32, 34, 35\}$ ($O_D{=}0.800$, $O_8{=}0.738$, $S_{25}{=}0.437$, $S_7{=}0.450$, $W_7{=}0.484$; adding only \texttt{L5} gives $C_9$ grid term $+0.025$).
+Llama evaluates $\mathcal{C}_8(32)$ only ($O_8{=}0.823$, $S_{25}{=}0.572$, $S_7{=}0.524$, $W_7{=}0.611$).
+Across probe horizons $m \in \{1, 3, 7, 13, 25\}$ on Llama, $W_{25}{-}W_7 = +0.0003$ ($[0.000, 0.001]$) and on Qwen $W_{25}{-}W_7 = -0.038$, indicating diminishing returns from longer probe horizons relative to full-horizon scoring loss.
+
+\subsection{32-Bank Stability and Donor Controls}
+Across 8 random seeds (5001--5008) in 4 nested bank designs (12, 24, 48 sequences, and 24 no-code sequences) on the 49 paired factual subjects, all 32/32 cells pass both confirmation bounds:
+\begin{itemize}[leftmargin=*,nosep]
+\raggedright
+    \item \texttt{size\_12}: lower $\Delta H \in [-0.010, +0.031]$, upper $\Delta\text{Loc-Reg} \in [-0.048, -0.015]$;
+    \item \texttt{size\_24}: lower $\Delta H \in [-0.014, +0.017]$, upper $\Delta\text{Loc-Reg} \in [-0.045, -0.017]$ (crossed means $-0.076$ $[-0.128,-0.026]$ \texttt{Loc-Reg}, $+0.040$ $[+0.008,+0.078]$ $H$);
+    \item \texttt{size\_48}: lower $\Delta H \in [+0.015, +0.033]$, upper $\Delta\text{Loc-Reg} \in [-0.053, -0.034]$;
+    \item \texttt{comp\_24\_nocode}: lower $\Delta H \in [+0.003, +0.036]$, upper $\Delta\text{Loc-Reg} \in [-0.056, -0.025]$.
+\end{itemize}
+All 8B safety cohorts maintain $0/30$ collapses across every bank.
+Nevertheless, pairwise layer-winner flips across random banks range from $10.0$--$18.1\%$ at 24 sequences ($6.8$--$12.2\%$ at 48), and mean disagreement with the curated bank reaches $46.9\%$ (range $42.9$--$53.1\%$, Qwen \smooth 24 sequences).
+For witness mechanism controls across all 98 model--subject requests, a $0.25$\,nat/tok baseline-margin caliper matches only $15/98$ requests (four empty--empty), and count-matched donors retain a $2.73$\,nat/tok median baseline-margin gap.
+
+\section{Complete Swap Uncertainty and Amortized Latency}
+\label{app:swaps_cost}
+
+Table~\ref{tab:app_swaps_full} provides the complete 12-row executed-edit conditional layer swap table with 95\% and 90\% bootstrap CIs across all five swap-evaluated cohorts.
+In every cohort, 90\% CIs extend outside $[-0.02, +0.02]$, so $\pm 0.02$ equivalence is unestablished throughout.
+Table~\ref{tab:app_cost} provides the full model-resident batch-1 A100-80GB amortized latency breakdown across factual and safety cohorts.
+On synchronized factual clocks ($T_{\text{loc}}{=}6.50$/$8.13$\,s, $T_{\text{edit}}{=}0.94$/$1.61$\,s vs.\ \smooth $5.93$/$7.41$\,s, $0.73$/$1.51$\,s), witness generation, $W_0$ validation, and flip scoring take $0.245$/$0.033$/$0.236$\,s (Llama) and $0.335$/$0.045$/$0.315$\,s (Qwen), adding $+0.773$ $[+0.520,+1.028]$ and $+0.814$\,s $[+0.521,+1.109]$ end-to-end.
+Historical 8B safety sweeps sum $3{,}762$/$2{,}860$\,s (projected $N^\ast{=}1{,}017$/$623$ vs.\ online $4.77$/$5.92$\,s).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c c c c c@{}}
+\toprule
+\textbf{Cohort / Policy} & \textbf{Layers (Mode/$n$)} & \textbf{$\Delta H$ [95\% CI]} & \textbf{$H$ 90\% CI} & \textbf{$p$ / $p_{\text{H}}$} & \textbf{$\Delta$Loc [95\% CI]} & \textbf{$p$ / $p_{\text{H}}$} \\
+\midrule
+Llama factual \gonly & 7 (\texttt{L16}: 14/49) & $+.041$ $[-.029,+.112]$ & $[-.018,+.100]$ & .148 / 1.00 & $-.038$ $[-.098,+.024]$ & .157 / .940 \\
+Llama factual \smooth & 4 (\texttt{L24}: 41/49) & $-.027$ $[-.087,+.031]$ & $[-.076,+.021]$ & .858 / 1.00 & $+.017$ $[-.014,+.052]$ & .793 / 1.00 \\
+Llama factual Wit.\ w/o KL & 7 (\texttt{L0},\texttt{L24}: 12/49) & $+.024$ $[-.045,+.095]$ & $[-.035,+.083]$ & .271 / 1.00 & $-.080$ $[-.143,-.013]$ & .012 / .081 \\
+\rowcolor{oursrow}
+\textbf{Llama factual \witnessed} & \textbf{6 (\texttt{L24}: 31/49)} & $+.008$ $[-.044,+.064]$ & $[-.035,+.055]$ & .408 / 1.00 & \textbf{$-.092$ $[-.150,-.035]$} & \textbf{.0005 / .004} \\
+\quad $\hookrightarrow$ \textit{Within-relation (47 subj.)} & 6 (same-relation) & --- & --- & --- & $-.069$ (exact 1-s.) & .014 / .112 \\
+Qwen factual \gonly & 6 (\texttt{L9}: 17/49) & $+.053$ $[-.021,+.127]$ & $[-.010,+.115]$ & .085 / .679 & $-.022$ $[-.100,+.057]$ & .276 / 1.00 \\
+Qwen factual \smooth & 5 (\texttt{L9}: 19/49) & $-.034$ $[-.100,+.033]$ & $[-.090,+.022]$ & .821 / 1.00 & $+.010$ $[-.048,+.069]$ & .620 / 1.00 \\
+Qwen factual Wit.\ w/o KL & 7 (\texttt{L4}: 21/49) & $+.024$ $[-.043,+.094]$ & $[-.032,+.083]$ & .255 / 1.00 & $-.019$ $[-.099,+.061]$ & .306 / 1.00 \\
+Qwen factual \witnessed & 7 (\texttt{L4}: 17/49) & $-.020$ $[-.081,+.042]$ & $[-.070,+.032]$ & .702 / 1.00 & $+.005$ $[-.067,+.080]$ & .554 / 1.00 \\
+\midrule
+Llama safety \smooth & 2 (\texttt{L24}: 29/30) & $-.014$ $[-.045,.000]$ & $[-.038,.000]$ & .698 / .751 & $+.020$ $[.000,+.062]$ & 1.00 / 1.00 \\
+Qwen-8B safety \smooth & 2 (\texttt{L27}: 29/30) & $+.031$ $[.000,+.096]$ & $[.000,+.086]$ & .134 / .402 & $-.037$ $[-.110,.000]$ & .135 / .404 \\
+Qwen-14B safety \smooth & 4 (\texttt{L30}: 23/30) & $+.028$ $[-.036,+.116]$ & $[-.028,+.100]$ & .376 / .751 & $-.015$ $[-.057,+.016]$ & .529 / 1.00 \\
+\bottomrule
+\end{tabularx}
+\caption{Complete 12-row executed-edit conditional layer swaps (Eq.~\eqref{eq:swap}) with 95\% and 90\% bootstrap CIs ($\pm 0.02$ equivalence unestablished in all rows; parity-tested \textsc{DINM} and code unswapped).}
+\label{tab:app_swaps_full}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}X c c c c c c c@{}}
+\toprule
+\textbf{Policy (Offline Information Budget)} & \textbf{Setup (s)} & \textbf{Serving E2E (s)} & \textbf{$\overline{T}(1)$} & \textbf{$\overline{T}(5)$} & \textbf{$\overline{T}(30)$} & \textbf{$\overline{T}(100)^\ast$} & \textbf{$N^\ast$} \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{8}{@{}l@{}}{\textit{Adjusted Factual ($n{=}49$; pairs report Llama-3.1 / Qwen3-8B)}} \\
+Universal \texttt{L5} (0-ex.\ prior; macro $H{=}.621$) & 0 / 0 & 1.01 / 1.68 & \multicolumn{4}{c}{1.01 / 1.68 (constant)} & 1 / 1 \\
+\textsc{Adapted ROME-CT} (0-ex.\ localizer) & 0 / 0 & 4.35 / 6.56 & \multicolumn{4}{c}{4.35 / 6.56 (constant)} & 1 / 1 \\
+\textsc{FewShot-k5} (5 target reqs + bank) & 27.7 / 32.1 & 0.71 / 1.44 & 28.4 / 33.5 & 6.24 / 7.85 & 1.63 / 2.50 & 0.98 / 1.76 & 5 / 5 \\
+\rowcolor{oursrow}
+\smooth (0-ex.\ + bank; reference) & 0.62 / 0.61 & 6.66 / 8.92 & 7.28 / 9.54 & 6.78 / 9.05 & 6.68 / 8.94 & 6.67 / 8.93 & ref \\
+\rowcolor{oursrow}
+\witnessed (0-ex.\ + bank) & 0.62 / 0.61 & 7.43 / 9.74 & 8.05 / 10.35 & 7.56 / 9.86 & 7.45 / 9.76 & 7.44 / 9.74 & never \\
+\sfixed (20 dev $\times$ 8 cold sweep, \texttt{L0}/\texttt{L9}) & 3464 / 4378 & 1.63 / 1.44 & 3466 / 4380 & 695 / 877 & 117 / 147 & 36.3 / 45.2 & 688 / 585$^\ast$ \\
+Legacy-Fixed (50/30 dev sweep, \texttt{L24}/\texttt{L5}) & 3988 / 3041 & 0.71 / 1.68 & 3989 / 3042 & 798 / 610 & 134 / 103 & 40.6 / 32.1 & 670 / 420$^\ast$ \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{8}{@{}l@{}}{\textit{Unseen 40-Layer Qwen3-14B Safety ($n{=}30$ held-out questions)}} \\
+\textsc{Native} (0-ex.\ localizer; $H{=}.463$) & 0 & 1.68 & \multicolumn{4}{c}{1.68 (constant)} & 1 \\
+\textsc{Static-L30} (0-ex.\ prior; $H{=}.497$) & 0 & 1.96 & \multicolumn{4}{c}{1.96 (constant)} & 1 \\
+\textsc{FewShot-k5} (5 target reqs + bank; $H{=}.497$) & 33.63 & 1.96 & 35.59 & 8.69 & 3.09 & 2.30 & 5 \\
+\textsc{Grad-Dot} \texttt{L20} (5 old/new pairs; $H{=}.564$) & 162.87 & 2.40 & 165.27 & 34.97 & 7.83 & 4.03 & \textbf{23} \\
+\rowcolor{oursrow}
+\textsc{Online} \smooth (0-ex.\ + bank; $H{=}.530$) & 2.41 & 9.53 & 11.94 & 10.01 & 9.61 & 9.56 & ref \\
+\bottomrule
+\end{tabularx}
+\caption{Model-resident batch-1 amortized latency $\overline{T}(N)$ on A100-80GB (s/request) and latency crossover $N^\ast$ vs.\ online \smooth ($^\ast$cost-model projection; latency crossovers only, not quality crossovers). Factual \smooth/\witnessed use synchronized outer clocks; other rows sum measured components.}
+\label{tab:app_cost}
+\end{table*}
+
+\section{Small-Sample Code Repair Extension}
+\label{app:code}
+
+As a small-sample cross-task boundary check, we evaluate \smooth under \textsc{CREME} \citep{liu2026creme} on disjoint \textsc{MBPP} robustness repair tasks (\texttt{C2}/\texttt{C3}/\texttt{D1} perturbations: $n{=}11$ DeepSeek-Coder-6.7B, $n{=}7$ Qwen2.5-Coder-7B), comparing against 3-sample \textsc{CREME-Loc}, dev-selected \sfixed (\texttt{L24}/\texttt{L21}), and 60-step \textsc{FiDAL} (\texttt{down@1}, clean $W_0$ continuation).
+On Qwen2.5-Coder \texttt{dev} (20 tasks), 3-sample \textsc{CREME-Loc} triggers L2 tie-breaking on 18/20 tasks (11.65/28 tied layers, 104.6\,s/request; matching 5-sample picks on 3/6 archived tasks) and trails static \texttt{L21} ($\text{Eff}$ 40\% vs.\ 70\%, $p{=}0.058$; $H$ $0.111$ vs.\ $0.238$, $p{=}0.139$).
+
+Table~\ref{tab:app_code} reports held-out outcomes.
+On DeepSeek-Coder, \smooth leads mean $H$ ($0.344$; vs.\ \textsc{FiDAL} raw exact $p{=}0.031$, $p_{\text{H}}{=}0.375$) and reduces synthesized end-to-end P95 latency on one A100-80GB by $25.9\times$ ($7.44$ vs.\ $193.0$\,s; $20.8\times$ on Qwen2.5-Coder, $6.94$ vs.\ $144.5$\,s) vs.\ 3-sample \textsc{CREME-Loc}.
+However, \smooth and \gonly select identical layers on all 18/18 tasks (so KL discounting has zero effect), and Qwen2.5-Coder achieves $0.714$ target efficacy with $0/28$ peer-task recoveries ($\text{Gen}{=}0$, $H{=}0$).
+Accordingly, code repair serves strictly as an executability and boundary check rather than evidence of general cross-task preservation gains.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{@{}l*{6}{>{\centering\arraybackslash}X}@{\hspace{6pt}}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+& \multicolumn{6}{c}{\textbf{DeepSeek-Coder-6.7B ($n{=}11$)}} & \multicolumn{6}{c}{\textbf{Qwen2.5-Coder-7B ($n{=}7$)}} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+\textbf{Policy} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} \\
+\midrule
+\rowcolor{oursrow}
+\smooth / \gonly (identical) & .818 & .200 & .070 & .032 & .000 & \textbf{.344} & .714 & .000 & .300 & .008 & .032 & .000 \\
+\sfixed (\texttt{L24}/\texttt{L21}) & .818 & .118 & \textbf{.052} & .029 & .000 & .184 & .571 & .048 & .195 & .006 & .000 & .000 \\
+\textsc{Native} (\textsc{CREME-Loc}) & .727 & .159 & .106 & .031 & .000 & .250 & .286 & .048 & .210 & .005 & .000 & \textbf{.090} \\
+\textsc{FiDAL} 60 ($10^{-4}$, \texttt{down@1}) & .091 & .105 & .070 & .050 & .000 & .000 & .286 & .131 & \textbf{.086} & .009 & .032 & .066 \\
+\bottomrule
+\end{tabularx}
+\caption{Small-sample disjoint \textsc{MBPP} code repair under \textsc{CREME} (100\% valid, 0 collapses; \smooth and \gonly select identical layers on 18/18 tasks).}
+\label{tab:app_code}
+\end{table*}
+
+\section{Replication Materials}
+\label{app:replication}
+
+Upon acceptance, we will release an anonymized, path-stripped replication package containing:
+(1) locator implementations (\smooth, \witnessed, \gonly, and all adapted baselines), exact reference-bank generation and overlap-audit scripts, and the parity-tested \texttt{DINMOfficialEditor};
+(2) all cohort manifest IDs (the 49 prompt-disjoint factual subjects, 24 mechanism subjects, 30-question diff.-KL and 20-question parity safety splits, Benign-24 prompts, and 11/7 code tasks); and
+(3) analysis scripts reproducing every table, bootstrap CI, Holm-adjusted test, stratified within-relation swap test, and figure from archived endpoint ledgers.
+All GPU experiments were executed on a single NVIDIA A100-80GB GPU with deterministic seeds (\texttt{seed=42}) and exact base-weight restoration guards.

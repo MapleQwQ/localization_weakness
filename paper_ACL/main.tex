@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+
+% Official ACL review style (anonymous, line numbers, page numbers)
+\usepackage[review]{acl}
+
+% Standard ACL packages
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+% Additional math and table packages
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{xspace}
+
+% Subtle table tints harmonized with Figures 1-3
+\definecolor{tblhdr}{HTML}{F2F5F9}
+\definecolor{oursrow}{HTML}{EDF4FA}
+
+% Consistent method macros
+\newcommand{\smooth}{\textsc{Smooth F-PER}\xspace}
+\newcommand{\witnessed}{\textsc{Witnessed Smooth F-PER}\xspace}
+\newcommand{\gonly}{\textsc{Smooth-G-only}\xspace}
+\newcommand{\sfixed}{\textsc{Strong-Fixed}\xspace}
+
+\title{When Does Layer Selection Help Language Model Editing?}
+
+\author{First Author \\
+  Affiliation / Address line 1 \\
+  \texttt{email@domain} \\\And
+  Second Author \\
+  Affiliation / Address line 1 \\
+  \texttt{email@domain} \\}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+\input{sections/intro}
+
+\section{Problem Formulation and Scope}
+\label{sec:formulation}
+\input{sections/formulation}
+
+\section{Empirical Study of Layer Selection}
+\label{sec:empirical}
+\input{sections/empirical}
+
+\section{Method: Probing Editability and Preservation}
+\label{sec:method}
+\input{sections/method}
+
+\section{Evaluation}
+\label{sec:evaluation}
+\input{sections/evaluation}
+
+\section{Discussion}
+\label{sec:discussion}
+\input{sections/discussion}
+
+\section{Related Work}
+\label{sec:related}
+\input{sections/related}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{sections/conclusion}
+
+\section*{Limitations}
+\input{sections/limitations}
+
+\section*{Ethical Considerations}
+\input{sections/ethics}
+
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

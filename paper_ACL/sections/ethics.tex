@@ -1,0 +1,4 @@
+Our safety-editing experiments use established detoxification benchmarks (\textsc{SafeEdit}) containing harmful prompts strictly to evaluate whether localized weight edits remove unsafe generations without silently degrading benign responsiveness or general capabilities.
+As our unseen capability and Benign-24 audits show, poorly localized safety edits can cause severe collateral damage (such as complete loss of coding capability or high benign refusal rates), while even well-localized edits exhibit sensitivity to evaluation criteria and do not provide formal safety guarantees.
+Accordingly, we frame \smooth as an empirical risk-reduction diagnostic rather than a safety certification mechanism, and we recommend independent external and human audits before deploying edited models in user-facing systems.
+All experiments use publicly available open-weight models and standard research benchmarks; no human subjects or private user data were collected.

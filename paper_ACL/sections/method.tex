@@ -1,0 +1,71 @@
+Following Section~\ref{subsec:emp_implications}, we present one framework with two variants: base \textbf{\smooth} (\emph{Fast Probe-Edit-Restore}) and factual-only \textbf{\witnessed} (Figure~\ref{fig:workflow}).
+\emph{Calibration-free} means strictly no target-side offline layer-selection sweep; the framework still uses a frozen bank, fixed hyperparameters ($\tau_K{=}0.02$, plateau $0.5$), editor statistics (e.g., covariance), and one-time bank caching per model, acting as an empirically motivated rule rather than a theoretical optimum or safety guarantee.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_workflow.pdf}
+\caption{Overview of \smooth and factual-only \witnessed (adjusted Llama-3.1 case~9910). Stage~1 loads $W_0$, the cached 24-sequence bank, and optional $W_0$-generated peers validated by preferring $y_{\text{old}}$ over $y^*$. Stage~2 runs $m$-step probes across $\mathcal{C}_8$, scoring $G_\ell$, exact full-vocabulary KL $K_\ell$, and peer flips before byte-restoring $W_0$. Stage~3 ranks by $S_\ell$, abstains if $\max S_\ell \le 10^{-6}$, and commits directly (\smooth) or via safe-plateau vetting (\witnessed; empty plateau retains top) from restored $W_0$.}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Probing Candidate Layers}
+\label{subsec:method_probe}
+
+To bound cost across early, middle, late, and boundary depths, \smooth probes a deduplicated grid of at most eight layers for $L > 12$ (all $L$ layers for $L \le 12$):
+\begin{equation}
+\begin{aligned}
+    \mathcal{C}_8(L) = \operatorname{sorted}\!\big(\{&0, \lfloor L/8\rfloor, \lfloor L/4\rfloor, \lfloor L/2\rfloor, \\
+    &\lfloor 3L/4\rfloor, \lfloor 7L/8\rfloor, L{-}2, L{-}1\}\big),
+\end{aligned}
+\label{eq:grid}
+\end{equation}
+giving 8 layers for all studied depths $L{\in}\{28,32,36,40\}$ (Appendix~\ref{app:implementation}), retaining boundaries so drift signals reject damaging endpoints dynamically.
+
+At each $\ell \in \mathcal{C}_8(L)$, from byte-restored $W_0$, we run $m = \min(T, \max(3, \lceil T/4 \rceil))$ steps of $\mathcal{E}$---yielding $(T, m) = (25, 7)$ for factual \textsc{ROME}, $(10, 3)$ for safety \textsc{DINM}, and $(20, 5)$ for code \textsc{CREME}---to obtain $W_\ell^{(m)}$.
+Target gain is the NLL reduction
+$G_\ell = \operatorname{NLL}(y_{\text{beh}} \mid x_{\text{beh}}; W_0) - \operatorname{NLL}(y_{\text{beh}} \mid x_{\text{beh}}; W_\ell^{(m)})$
+(target answer on factual/safety; clean $W_0$ continuation on code; no evaluator-only labels), restoring $W_0$ identically before each probe and final edit.
+
+\subsection{Ranking with a Preservation Signal}
+\label{subsec:method_kl}
+
+Once per model, we cache FP32 base log-probabilities on a frozen 24-sequence synthetic reference bank $\mathcal{B}_{\text{ref}}$ (8 factual, 8 general, 8 Python; $\le 32$ tokens; zero overlap; Appendix~\ref{app:implementation}).
+Each probe computes exact full-vocabulary forward KL averaged equally across domains, sequences, and tokens:
+\begin{equation}
+\begin{aligned}
+    K_\ell = \max\!\Bigg(0,\; \frac{1}{3}\sum_{d=1}^{3} \frac{1}{|\mathcal{B}_d|} \sum_{s \in \mathcal{B}_d} \frac{1}{|s|-1} \quad& \\
+    \times \sum_{t=1}^{|s|-1} D_{\text{KL}}\!\big(P_{W_0}(\cdot{\mid}s_{\le t}) \,\|\, P_{W_\ell^{(m)}}(\cdot{\mid}s_{\le t})\big)&\Bigg).
+\end{aligned}
+\label{eq:kl}
+\end{equation}
+Positive target gain is discounted by global output drift,
+\begin{equation}
+    S_\ell = \frac{\max(G_\ell, 0)}{1 + K_\ell / 0.02},
+    \label{eq:score}
+\end{equation}
+where $0.02$ is a soft scale rather than a hard threshold in the base selector.
+Candidates rank by $(-S_\ell, K_\ell, \ell)$ to give $\ell_1, \ell_2, \dots$; the selector abstains at $W_0$ iff $\max_{\ell \in \mathcal{C}_8} S_\ell \le 10^{-6}$.
+Base \smooth commits at $\ell^* = \ell_1$; omitting KL gives \gonly, ranking by $(-\max(G_\ell, 0), \ell)$.
+
+\subsection{Factual Witnesses}
+\label{subsec:method_witness}
+
+For factual editing only, \witnessed checks local interference via up to two $W_0$-generated peers from a two-shot prompt given only $(x_{\text{edit}}, s, y_{\text{old}})$---blind to $y^*$ (greedy, $\le 20$ tokens, deduplicated, excluding $s$; Appendix~\ref{app:implementation}).
+Replacing $s$ with peer $w$ forms $x_w$; using mean per-token log-probability $\bar{\ell}(y \mid x_w; W) = \frac{1}{|y|}\sum_{j=1}^{|y|} \log P_W(y_j \mid x_w, y_{<j})$, $w$ enters $\mathcal{W}_r$ ($|\mathcal{W}_r| \le 2$) under $W_0$ (comparing $y_{\text{old}}$ vs.\ $y^*$) iff
+\begin{equation}
+    \bar{\ell}(y_{\text{old}} \mid x_w; W_0) \;>\; \bar{\ell}(y^* \mid x_w; W_0),
+    \label{eq:witness_valid}
+\end{equation}
+reflecting base-model preference rather than external truth.
+
+During each probe (before restoring $W_0$), $w$ is \emph{flipped} iff $\bar{\ell}(y^* \mid x_w; W_\ell^{(m)}) > \bar{\ell}(y_{\text{old}} \mid x_w; W_\ell^{(m)})$.
+If $\mathcal{W}_r = \emptyset$ or $\text{flips}_{\ell_1} = 0$, we keep $\ell^* = \ell_1$; otherwise we pick the top-ranked layer in the \emph{safe plateau}
+\begin{equation}
+\begin{aligned}
+    \mathcal{P} = \big\{\ell \in \mathcal{C}_8(L) :\;& K_\ell \le 0.02 \;\wedge\; S_\ell \ge 0.5\,S_{\ell_1} \\
+    &\wedge\; \text{flips}_\ell = 0\big\},
+\end{aligned}
+\label{eq:plateau}
+\end{equation}
+falling back to $\ell^* = \ell_1$ if $\mathcal{P} = \emptyset$ (retaining $\ell_1$ even if flipped, never abstaining on an empty plateau).
+In Section~\ref{subsec:rq2}, \emph{Witnessed without KL} removes $K_\ell$ from scoring, tie-breaking, and Eq.~\eqref{eq:plateau} ($\mathcal{P}_{\text{noKL}} = \{\ell : G_\ell \ge 0.5\,G_{\ell_1} \wedge \text{flips}_\ell = 0\}$), distinct from dropping only $K_\ell \le 0.02$.

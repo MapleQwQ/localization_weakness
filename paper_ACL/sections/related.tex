@@ -1,0 +1,11 @@
+\paragraph{Layer localization and editing.}
+Model editing uses memories (\textsc{SERAC}, \citealp{mitchell2022memory}; \textsc{GRACE}, \citealp{hartvigsen2023aging}; \textsc{IKE}, \citealp{zheng2023can}; \textsc{WISE}, \citealp{wang2024wise}), hypernetworks (\textsc{KE}, \citealp{de2021editing}; \textsc{MEND}, \citealp{mitchell2022fast}), neuron patching (\textsc{T-Patcher}, \citealp{huang2023transformer}), or MLP updates \citep{yao2023editing,zhang2024comprehensive,geva2021transformer,geva2022transformer}: \textsc{ROME} \citep{meng2022locating}, \textsc{MEMIT} \citep{meng2023mass}, \textsc{PMET} \citep{li2024pmet}, \textsc{EMMET} \citep{gupta2024unified}, \textsc{AlphaEdit} \citep{fang2025alphaedit}, \textsc{DINM} \citep{wang2024detoxifying} (cf.\ \citealp{arditi2024refusal}), and \textsc{CREME} \citep{liu2026creme}.
+
+\paragraph{Knowledge and capability preservation.}
+Edits can harm multi-hop reasoning (\textsc{MQuAKE}, \citealp{zhong2023mquake}), ripple effects \citep{cohen2024evaluating}, general skills \citep{gu2024model,gupta2024model}, or safety/coding via alignment erosion, backdoors, or regressions \citep{wei2023jailbroken,zou2023universal,qi2024finetuning,li2024badedit,dong2026detoxification,wang2023recode,li2025modelediting,austin2021program,liu2023is}.
+Unlike operator-level regularizers \citep{gu2024model,fang2025alphaedit}, our selector is orthogonal, serving operators with probing, logits, and restoration.
+
+\paragraph{Static vs.\ dynamic selection.}
+Localizers score relevance via tracing \citep{meng2022locating}, integrated gradients (\textsc{KN}, \citealp{dai2022knowledge}), hidden separation (\textsc{DINM-Loc}, \citealp{wang2024detoxifying}), Fisher sensitivity (\textsc{FiDAL}, \citealp{xu2026fidal}), salience (\textsc{SaLEM}, \citealp{mishra2024salem}), or update norms (\textsc{WilKE}, \citealp{hu2024wilke}).
+\citet{hase2023does} showed tracing peaks need not predict edit layers, and \citet{datta2026golden} studied static gradient selection (\textsc{LGA}).
+Building on them without claiming first discovery, we quantify operator-driven viability shifts, benchmark probing against static, tracing, adapted dynamic (not full upstream reproductions), and gradient baselines, and isolate matching via swaps.

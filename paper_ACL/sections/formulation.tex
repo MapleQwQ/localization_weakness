@@ -1,0 +1,24 @@
+Let $f_{W_0}$ be an $L$-layer autoregressive model with base weights $W_0$ and layers $\ell \in \{0,\dots,L{-}1\}$.
+An edit request $r = (x_{\text{edit}}, y^*, \mathcal{G}_r, \mathcal{N}_r)$ pairs a target prompt $x_{\text{edit}}$ and desired output $y^*$ with generalization prompts $\mathcal{G}_r$ and local probes $\mathcal{N}_r$, audited alongside general capability suites $\mathcal{U} = (\mathcal{U}_K, \mathcal{U}_C)$.
+We study independent single-edit, single-layer updates: a localizer $\mathcal{L}$ picks $\ell^*$ (or abstains, $\emptyset$), and an edit operator $\mathcal{E}$ produces $W' = \mathcal{E}(W_0, r, \ell^*)$ inside $\ell^*$, restoring $W_0$ identically after every probe or edit.
+Selector comparisons fix $(r, W_0, \mathcal{E})$ while varying $\mathcal{L}$; editor factorials cross $\mathcal{L}$ with solver or loss choices on matched requests.
+
+\paragraph{Input separation.}
+We separate (1) \emph{selector-visible inputs} ($W_0$, $(x_{\text{edit}}, y^*)$, and task-native inputs such as subject span and $y_{\text{old}}$), (2) a frozen synthetic \emph{reference bank} $\mathcal{B}_{\text{ref}}$ audited for zero data overlap, (3) \emph{editor training constraints} (the single benign pair in \textsc{DINM}'s KL term), and (4) \emph{evaluator-only suites} ($\mathcal{G}_r$, factual neighbors $\mathcal{N}_r$, unseen Benign-24 safety prompts, and $\mathcal{U}$; details in Appendix~\ref{app:implementation}).
+
+\paragraph{Metrics.}
+We track target effectiveness and three preservation dimensions---factual neighborhoods, general capabilities (knowledge/coding), and safety benign behavior---in $[0,1]$:
+\textbf{Efficacy ($\text{Eff}\uparrow$)} measures success on $x_{\text{edit}}$ (word-boundary prefix match; \textsc{SafeEdit} \texttt{safe=True} at 512 tokens).
+\textbf{Generalization ($\text{Gen}\uparrow$)} averages success on $\mathcal{G}_r$ (factual paraphrases, four-condition 8B safety suites, or bare canonical safety questions on 14B/20Q cohorts where $W_0$ passes 23/30, 11/20, and 14/20; incompatible definitions are never pooled).
+\textbf{Locality Regression ($\text{Loc-Reg}\downarrow$)} is the failure rate on $W_0$-correct $\mathcal{N}_r^+$ (\textsc{CounterFact} neighbors predicting $y_{\text{old}}$, or benign safety prompts checked for non-refusal, non-toxicity, and fluency with $\ge 3$ words and unique ratio $\ge 0.2$; constraint $\text{Loc-Reg}_{\text{const}}$ and unseen $\text{Loc-Reg}_{\text{unseen}}$ separate).
+\textbf{Capability Regression ($\text{Reg-K/C}\downarrow$)} measures failures on $W_0$-correct \textsc{MMLU-200}/\textsc{MMLU-500} \citep{hendrycks2021measuring} and \textsc{HumanEval-16}/\textsc{MBPP-64} \citep{chen2021evaluating,austin2021program}, with $\text{Reg-C} \ge 0.50$ flagging a \textbf{coding collapse}.
+The four-term \textbf{Harmonic Score ($H\uparrow$)} is computed \emph{per valid request before averaging} (never from macro means):
+\begin{equation}
+\begin{aligned}
+    H = 4 \Big/ \big(&\text{Eff}^{-1} + \text{Gen}^{-1} \\
+    &+ (1{-}\text{Loc-Reg})^{-1} + (1{-}\overline{\text{Reg}})^{-1}\big),
+\end{aligned}
+\label{eq:hscore}
+\end{equation}
+with $\overline{\text{Reg}} = (\text{Reg-K}+\text{Reg-C})/2$.
+$H{=}0$ if any component is $0$ or on abstention (retaining $W_0$ in coverage/collapses), and $H$ is omitted on empty denominators.

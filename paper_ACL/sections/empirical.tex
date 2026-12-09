@@ -1,0 +1,36 @@
+We diagnose established localizers on Llama-3.1-8B-Instruct ($L{=}32$) and Qwen3-8B ($L{=}36$) across factual (\textsc{CounterFact}, \textsc{ROME}; \citealp{meng2022locating}) and safety (\textsc{SafeEdit}, \textsc{DINM}; \citealp{wang2024detoxifying}) editing:
+\textbf{Adapted \textsc{ROME-CT}} \citep{meng2022locating} (per-request argmax over 5 noise samples vs.\ original static tracing), \textsc{DINM-Loc} \citep{wang2024detoxifying} (hidden L2 distance), single-layer 60-step \textbf{\textsc{FiDAL}} \citep{xu2026fidal} (Eq.~(4), $\eta{=}10^{-4}$, \texttt{down@1}), full-depth 5-step \textbf{\textsc{WilKE}} \citep{hu2024wilke} (upstream scans \texttt{L0}--\texttt{L6} on GPT-J and \texttt{L0}--\texttt{L23} on GPT-2 XL for 20 steps; we add \textsc{WilKE-Half} on $<\!\lfloor L/2\rfloor$), and \textsc{KN} \citep{dai2022knowledge} (2,462\,s/req on safety, 0\% efficacy in a 5-request check, so we test native localizers in-task and adapted \textsc{FiDAL} across tasks).
+
+\subsection{Relevance Proxies and Editing Outcomes}
+\label{subsec:emp_proxies}
+
+Relevance proxies diverge from editing outcomes under both unadjusted and covariance-adjusted editors.
+On unadjusted \texttt{dev}, 60-step \textsc{FiDAL} places 48/50 factual and 45/50 safety picks on Llama boundaries $\{0,1,L{-}1\}$ (41/50 and 35/50 collapses), trailing \texttt{L24} by $-0.554$ ($p_{\text{H}}{=}5.38{\times}10^{-6}$, 43/50 valid) on factual and $-0.359$ ($p_{\text{H}}{=}0.188$) on 160-token safety; on Qwen3-8B it avoids boundaries (2/30, 0/30) yet trails fixed layers ($-0.079$/$-0.092$, $p_{\text{H}}{\ge}0.315$).
+Full-depth 5-step \textsc{WilKE} picks boundaries on 50/50 Llama factual \texttt{dev} subjects ($-0.659$, $p_{\text{H}}{=}4.21{\times}10^{-6}$), while \textsc{DINM-Loc} picks \texttt{L31} on 50/50 safety prompts ($-0.596$, $p{=}0.0625$; hidden-norm alignment $\rho{=}1.000$).
+
+Failures persist under \textsc{MMLU-Cal-512} adjusted \textsc{ROME}: on 20-subject all-layer scans (640 Llama + 720 Qwen endpoints; 16 complete-$H$ subjects/model, 4/20 undefined at final layers), 60-step \textsc{FiDAL} still puts 20/20 Llama picks on boundaries (\texttt{L31}$\times$11; $H{=}0.461$ vs.\ fixed $0.642$), and full-depth \textsc{WilKE} picks terminal layers on 9/20 Llama ($H{=}0.299$) and 20/20 Qwen ($H{=}0.000$), whereas \textsc{WilKE-Half} recovers ($H{=}0.533$/$0.721$).
+Executed swaps on these scans (7-selector Holm family, Appendix~\ref{app:empirical}) detect no significant per-request $H$ matching for any of the five established baselines (all $p_{\text{H}}{\ge}0.808$; all 95\% CIs include zero), despite $+0.307$/$+0.333$ oracle matching headroom ($H{=}0.966$/$0.851$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig_layer_scan.pdf}
+\caption{Covariance-adjusted all-layer factual scans (640 Llama + 720 Qwen endpoints). Top: mean $H$ over 16 complete-$H$ subjects/model (dashed: matched plain Llama, \texttt{L1} rescue $0.057{\to}0.816$). Bottom: 60-step \textsc{FiDAL} (\texttt{down@1}) picks over 20 subjects/model (Llama: 20/20 boundary, \texttt{L31}$\times$11; Qwen: 1/20).}
+\label{fig:layerscan}
+\end{figure*}
+
+\subsection{How the Editor Changes Layer Viability}
+\label{subsec:emp_editor}
+
+Controlled factorials (Appendix~\ref{app:empirical}) and Figure~\ref{fig:layerscan} show edit operators directly govern layer viability.
+On 40 paired factual subjects (distinct from Figure~\ref{fig:layerscan}'s 20-subject scan), enabling \textsc{MMLU-Cal-512} covariance lifts Llama forced-\texttt{L1} $H$ $0.114{\to}0.754$ (vs.\ fixed \texttt{L24} $0.628{\to}0.672$), cuts \texttt{Reg-C} $0.900{\to}0.021$, and removes collapses ($36/40{\to}0/40$; Qwen \texttt{L1} $H$ $0.295{\to}0.335$, collapses $8/40{\to}0/40$; interaction $+0.308$ $[+0.238,+0.378]$).
+In Figure~\ref{fig:layerscan}, covariance rescues Llama \texttt{L1} ($0.057{\to}0.816$) and lifts its \texttt{L0} peak to $0.874$ (Qwen peaks at \texttt{L7}, $0.726$), refuting blanket penalties on early layers.
+Conversely, final layers (\texttt{L31}/\texttt{L35}) remain at $0\%$ factual efficacy on 20/20 subjects/model ($H{=}0.000$ on 16 complete-$H$), consistent with subject-last-token \textsc{ROME} updates lacking downstream blocks.
+On safety ($n{=}20$ canonical questions, 160 runs), switching from diff.-KL to parity-tested \textsc{EasyEdit} \textsc{DINM} (\texttt{5c519afb}; \citealp{wang2024easyedit}) widens the \textsc{Native}-vs.-fixed \texttt{Reg-C} gap (Llama \texttt{L31} $0.917{\to}1.000$ vs.\ \texttt{L24} $0.042{\to}0.058$, collapses 20/20 vs.\ 0/20; Qwen \textsc{Native} $0.100{\to}0.154$ vs.\ \texttt{L27} $0.012{\to}0.015$; interaction $+0.058$ $[+0.034,+0.084]$), while safety $H$ interaction is inconclusive ($-0.165$ $[-0.364,+0.039]$).
+
+\subsection{Design Implications}
+\label{subsec:emp_implications}
+
+These findings motivate three requirements:
+(1)~\emph{probe the target edit operator} to reflect solver covariance and loss mechanics;
+(2)~\emph{balance target gain against non-target drift}; and
+(3)~\emph{test whether local factual peer checks add protection} beyond global drift (tested with limits in Section~\ref{sec:evaluation}).
