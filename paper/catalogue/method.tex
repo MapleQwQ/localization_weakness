@@ -1,14 +1,14 @@
 \subsection{Overview}
 \label{subsec:overview}
 
-Building on Section~\ref{sec:empirical}, edit operators govern layer viability while relevance proxies neither stop boundary collapse nor detectably match requests.
+Building on Findings~1--4 (Section~\ref{sec:empirical}), edit operators govern layer viability while relevance proxies neither stop boundary collapse nor detectably match requests.
 We design \smooth (\emph{Fast Probe-Edit-Restore}), probing candidate layers directly with the target editor and discounting target progress by global output drift, plus factual-only peer vetting (\witnessed).
-Deployment on a new model or task requires no offline target sweeps: the grid rule, KL scale ($\tau_K{=}0.02$), and plateau ratio ($0.5$) stay frozen across all held-out cohorts.
+Deploying on a new model or task needs no offline sweeps: the grid rule, $\tau_K{=}0.02$, and plateau ratio $0.5$ stay frozen across all held-out cohorts.
 
 Figure~\ref{fig:workflow} traces all three stages on verified adjusted Llama-3.1 case~9910 (\emph{``Windows 2000, developed by''}: \texttt{Microsoft}$\to$\texttt{Sega}).
 In \ding{182}~\textbf{Prepare}, $W_0$ and the cached 24-sequence bank load; \witnessed generates candidate peers from $W_0$ using $(x_{\text{edit}}, s, y_{\text{old}})$ only (blind to $y^*$), then validates them under $W_0$, retaining up to two peers (\texttt{Windows 7}, \texttt{Windows 8}) where $W_0$ prefers \texttt{Microsoft} over \texttt{Sega}.
-In \ding{183}~\textbf{Probe and Restore}, each $\ell\in\mathcal{C}_8$ runs an $m$-step trial of $\mathcal{E}$ from $W_0$ to score gain $G_\ell$, bank KL $K_\ell$, and peer flips, then byte-restores $W_0$.
-In \ding{184}~\textbf{Rank and Decide}, \texttt{L31} scores $0.00$ and \texttt{L8} ranks first ($S_8{=}10.88$, chosen by \smooth); since \texttt{L8} and higher-ranked \texttt{L24}/\texttt{L28}/\texttt{L16} flip peers, safe-plateau vetoing selects \texttt{L4} ($S_4{=}10.81$, $K_4{=}0.0008$, zero flips) for one full edit from restored $W_0$.
+In \ding{183}~\textbf{Probe and Restore}, each $\ell\in\mathcal{C}_8$ runs $m$ steps of $\mathcal{E}$ from $W_0$ to score $G_\ell$, $K_\ell$, and peer flips, then byte-restores $W_0$.
+In \ding{184}~\textbf{Rank and Decide}, \texttt{L31} scores $0.00$ and \texttt{L8} ranks first ($S_8{=}10.88$, chosen by \smooth); since \texttt{L8}, \texttt{L24}, \texttt{L28}, and \texttt{L16} flip peers, safe-plateau vetoing selects \texttt{L4} ($S_4{=}10.81$, $K_4{=}0.0008$, zero flips) for one full edit from $W_0$.
 
 \subsection{Short-Run Probing and KL Discounting}
 \label{subsec:smooth_fper}
@@ -28,7 +28,7 @@ Retaining boundary layers lets collateral drift reject unsafe endpoints dynamica
 For each $\ell\in\mathcal{C}_8(L)$, starting from restored $W_0$, we run up to $m=\min(T,\max(3,\lceil T/4\rceil))$ steps of target editor $\mathcal{E}$---matching covariance or parity-tested \textsc{DINM} semantics, giving $(T,m)=(25,7)$ for factual \textsc{ROME}, $(10,3)$ for safety \textsc{DINM}, and $(20,5)$ for code \textsc{CREME}---to form temporary weights $W_\ell^{(m)}$.
 Target progress is the negative log-likelihood reduction
 $G_\ell = \text{NLL}(y_{\text{beh}}\mid x_{\text{beh}}; W_0) - \text{NLL}(y_{\text{beh}}\mid x_{\text{beh}}; W_\ell^{(m)})$
-(target answer on factual/safety; clean base continuation on code), after which $W_0$ is byte-restored before the next probe.
+(target answer on factual/safety; clean base continuation on code), then byte-restoring $W_0$.
 
 \lead{Exact full-vocabulary KL discounting.}
 Once per model deployment, we cache FP32 base log-probabilities on a frozen 24-sequence synthetic reference bank $\mathcal{B}_{\text{ref}}$ across three domains (8 factual, 8 general, 8 Python; $\le 32$ tokens; audited for zero overlap with evaluation and \texttt{dev} splits).
@@ -47,7 +47,7 @@ We discount positive target progress by global output drift,
 \end{equation}
 rank candidates by $(-S_\ell, K_\ell, \ell)$, and abstain at $W_0$ if $\max_{\ell\in\mathcal{C}_8} S_\ell \le 10^{-6}$.
 Letting $\ell_1,\ell_2,\dots$ denote this order, safety and code editing commit one full edit from restored $W_0$ at $\ell^*=\ell_1$.
-Removing KL gives the gain-only ablation \gonly, ranking strictly by $(-\max(G_\ell,0), \ell)$.
+\gonly omits KL, ranking strictly by $(-\max(G_\ell,0), \ell)$.
 
 \subsection{Factual Peer Vetting}
 \label{subsec:witnessed}
@@ -67,4 +67,4 @@ If $\mathcal{W}_r=\emptyset$ or $\text{flips}_{\ell_1}=0$, we keep $\ell^*=\ell_
     \label{eq:safe_plateau}
 \end{equation}
 retaining $\ell^*=\ell_1$ if $\mathcal{P}=\emptyset$ (even though it flipped) and always committing from restored $W_0$.
-In Section~\ref{subsec:rq2}, we ablate both \emph{Witnessed without KL} (removing $K_\ell$ from scoring, tie-breaking, and Eq.~\eqref{eq:safe_plateau}: $\mathcal{P}_{\text{noKL}} = \{\ell : G_\ell \ge 0.5\,G_{\ell_1} \wedge \text{flips}_\ell = 0\}$) and removing only the absolute $K_\ell \le 0.02$ cutoff while keeping $S_\ell$ ranking fixed.
+In Section~\ref{subsec:rq2}, we ablate \emph{Witnessed without KL} (removing $K_\ell$ from scoring, tie-breaking, and Eq.~\eqref{eq:safe_plateau}: $\mathcal{P}_{\text{noKL}} = \{\ell : G_\ell \ge 0.5\,G_{\ell_1} \wedge \text{flips}_\ell = 0\}$) and dropping only the $K_\ell \le 0.02$ cutoff with $S_\ell$ ranking fixed.

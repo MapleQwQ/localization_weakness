@@ -7,7 +7,7 @@ We evaluate our framework along a three-step chain:
     \item \textbf{RQ2 (Component Contributions and Mechanisms):} How do short-run gain, KL discounting, and peer vetting affect layer choice, signal fidelity, and failure modes?
     \item \textbf{RQ3 (Value and Cost of Online Selection):} Does online selection match individual requests beyond marginal frequencies, and when does its runtime pay off?
 \end{itemize}
-Peer vetting is factual-only, so \witnessed is primary on factual editing (alongside \smooth) and \smooth is primary on safety and code.
+Peer vetting is factual-only: \witnessed is primary on factual (with \smooth), \smooth on safety/code.
 
 \begin{table*}[t]
 \centering
@@ -81,7 +81,7 @@ All held-out runs use pinned snapshots, exact $W_0$ restoration after every prob
 \end{itemize}
 
 \lead{Offline information budgets.}
-Policies are grouped by pre-serving budget: \emph{static zero-example priors} (universal \texttt{L5}, $3L/4$, \textsc{Static-L30}); \emph{zero-example request-dependent localizers} (\textsc{Native}, \textsc{Adapted ROME-CT}, adapted \textsc{WilKE}, \textsc{FiDAL}); \emph{cross-family transfer} (relative-depth $\lfloor \ell_{\text{src}}L_{\text{tgt}}/L_{\text{src}}\rfloor$ and literal transfer; zero target-side setup given a source sweep); \emph{calibration-free online} (\smooth, \witnessed: zero target examples + cached 24-seq bank); \emph{five-request calibration} (\textsc{FewShot-k5}: 5 target requests + bank; 5-Q MLP old/new \textsc{Grad-Dot}~\cite{datta2026golden}: 5 old/new pairs; neither uses full-edit outcome labels); and \emph{dev-swept \sfixed} (adjusted $\mathcal{C}_8$ \texttt{dev} \texttt{L0}/\texttt{L9}: 160 edits/model; legacy sweeps \texttt{L24}/\texttt{L5} factual and \texttt{L24}/\texttt{L27} 8B safety).
+Policies are grouped by pre-serving budget: \emph{static zero-example priors} (universal \texttt{L5}, $3L/4$, \textsc{Static-L30}); \emph{zero-example request-dependent localizers} (\textsc{Native}, \textsc{Adapted ROME-CT}, adapted \textsc{WilKE}, \textsc{FiDAL}); \emph{cross-family transfer} (relative-depth $\lfloor \ell_{\text{src}}L_{\text{tgt}}/L_{\text{src}}\rfloor$ and literal transfer; zero target-side setup given a source sweep); \emph{calibration-free online} (\smooth, \witnessed: zero target examples + cached 24-seq bank); \emph{five-request calibration} (\textsc{FewShot-k5}: 5 target requests + bank; 5-Q MLP old/new \textsc{Grad-Dot}~\cite{datta2026golden}: 5 old/new pairs; neither uses full-edit outcome labels); and \emph{dev-swept \sfixed} (adj.\ $\mathcal{C}_8$ \texttt{dev} \texttt{L0}/\texttt{L9}: 160 edits/model; legacy \texttt{L24}/\texttt{L5} factual, \texttt{L24}/\texttt{L27} 8B safety).
 
 \lead{Statistical inference and cost accounting.}
 Paired contrasts report 10,000-draw percentile bootstrap 95\% CIs (seed 42) and Holm-adjusted $p$-values ($p_{\text{H}}$) within declared families (RQ1 primary factual: 7 contrasts $\times$ 3 endpoints/model; RQ2 equal-model factual factorial: 5 $\times$ 7; full tables will be archived in the replication package).
