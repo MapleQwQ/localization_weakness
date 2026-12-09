@@ -12,7 +12,7 @@ Shifting those edits to dev-selected \texttt{L24} or our online selector \smooth
 \centering
 \includegraphics[width=\linewidth]{figure/fig1_safety_layers.pdf}
 \caption{Same 30 held-out Llama-3.1-8B safety edits (10-step diff.-KL \textsc{DINM}) under three selectors on \textsc{HumanEval-16}, unseen official \textsc{MBPP-64}, and 600-token evaluator-only Benign-24. Moving off \texttt{L31} eliminates \textsc{MBPP-64} coding disasters (Native $30/30$ edits vs.\ Fixed and \smooth $0/30$, exact paired McNemar $p{=}1.9{\times}10^{-9}$).}
-\Description{Single-column grouped bar chart comparing Native L31 (coral), Fixed L24 (hatched sky blue), and Smooth F-PER (steel blue) on 30 Llama-3.1 safety edits across HumanEval-16 (90.3 vs 5.3 and 5.6 percent), Unseen MBPP-64 (93.2 vs 0.6 and 1.0 percent, with an inline badge reporting coding disasters in edit counts: Native 30/30, Fixed 0/30, Smooth 0/30), and Benign-24 at 600 tokens (91.8 vs 26.7 and 27.0 percent).}
+\Description{Single-column grouped bar chart comparing Native L31 (coral), Fixed L24 (hatched sky blue), and Smooth F-PER (steel blue) on 30 Llama-3.1 safety edits across HumanEval-16 (90.3 vs 5.3 and 5.6 percent), Unseen MBPP-64 (93.2 vs 0.6 and 1.0 percent), and Benign-24 at 600 tokens (91.8 vs 26.7 and 27.0 percent), with a pill strip beneath the legend reporting MBPP-64 coding disasters in edit counts: Native 30/30, Fixed 0/30, Smooth 0/30.}
 \label{fig:motivation}
 \end{figure}
 

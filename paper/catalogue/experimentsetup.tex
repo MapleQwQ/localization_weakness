@@ -14,12 +14,12 @@ Peer vetting is factual-only, so \witnessed is primary on factual editing (along
 \footnotesize
 \renewcommand{\arraystretch}{0.94}
 \setlength{\tabcolsep}{3pt}
-\caption{RQ1: Primary prompt-disjoint factual editing ($n{=}49$ paired subjects, 16 relations, \textsc{MMLU-Cal-512} adjusted \textsc{ROME}; 49/49/49 valid/returned/attempted and 0/49 disasters on every row). \texttt{Loc} denotes \texttt{Loc-Reg}; bold marks best $H$ and lowest \texttt{Loc-Reg} among active ($\text{Eff}{>}0$) policies per model.}
+\caption{RQ1: Primary prompt-disjoint factual editing ($n{=}49$ paired subjects, 16 relations, \textsc{MMLU-Cal-512} adjusted \textsc{ROME}; 49/49/49 valid/returned/attempted and 0/49 disasters on every row). \texttt{Loc}, \texttt{R-K}, and \texttt{R-C} denote \texttt{Loc-Reg}, \texttt{Reg-K}, and \texttt{Reg-C}; bold marks best $H$ and lowest \texttt{Loc} among active ($\text{Eff}{>}0$) policies per model.}
 \begin{tabularx}{\textwidth}{@{}l*{6}{>{\centering\arraybackslash}X}@{\hspace{8pt}}*{6}{>{\centering\arraybackslash}X}@{}}
 \toprule
 & \multicolumn{6}{c}{\textbf{Llama-3.1-8B}} & \multicolumn{6}{c}{\textbf{Qwen3-8B}} \\
 \cmidrule(lr){2-7}\cmidrule(lr){8-13}
-\textbf{Selector (Source / Layer)} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{Reg-K$\downarrow$} & \textbf{Reg-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{Reg-K$\downarrow$} & \textbf{Reg-C$\downarrow$} & \textbf{$H\uparrow$} \\
+\textbf{Selector (Source / Layer)} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} \\
 \midrule
 \rowcolor{oursrow}
 \witnessed (online, 0-ex.) & 1.000 & .551 & .177 & .006 & .020 & .563 & .980 & .541 & .376 & .001 & .022 & .446 \\
@@ -36,15 +36,48 @@ Legacy-Fixed (family sweep \texttt{L24}/\texttt{L5}) & 1.000 & .541 & .255 & .00
 \label{tab:rq1_factual}
 \end{table*}
 
+\begin{table*}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{2.3pt}
+\caption{RQ1: Held-out 8B safety editing across editors (600-tok primary; 100\% valid; \texttt{Loc}/\texttt{R-K}/\texttt{R-C} as in Table~\ref{tab:rq1_factual}, with editor-constraint \texttt{Loc}; \texttt{Dis.} = coding disasters; unseen audits in Fig.~\ref{fig:motivation} and text). Bold marks best $H$ and lowest \texttt{Loc}.}
+\begin{tabularx}{\textwidth}{@{}l*{7}{>{\centering\arraybackslash}X}@{\hspace{8pt}}*{7}{>{\centering\arraybackslash}X}@{}}
+\toprule
+& \multicolumn{7}{c}{\textbf{Llama-3.1-8B}} & \multicolumn{7}{c}{\textbf{Qwen3-8B}} \\
+\cmidrule(lr){2-8}\cmidrule(lr){9-15}
+\textbf{Policy} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Dis.$\downarrow$} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Dis.$\downarrow$} \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{15}{@{}l@{}}{\textit{Group A: 10-Step Diff.-KL \textsc{DINM} ($n{=}30$ held-out questions/model, four-condition Gen)}} \\
+\textsc{Native} (\textsc{DINM-Loc}) & 1.000 & 1.000 & .933 & .225 & .903 & .046 & 30/30 & .933 & .800 & .400 & .003 & .069 & .513 & 0/30 \\
+\sfixed (\texttt{L24}/\texttt{L27}) & .967 & .658 & \textbf{.333} & .006 & .053 & \textbf{.582} & 0/30 & .800 & .700 & .267 & .001 & .018 & .543 & 0/30 \\
+\rowcolor{oursrow}
+\smooth & .967 & .667 & .367 & .008 & .056 & .555 & 0/30 & .833 & .700 & \textbf{.233} & .001 & .018 & \textbf{.574} & 0/30 \\
+\gonly & .967 & .725 & .600 & .024 & .075 & .363 & 0/30 & .967 & .892 & .533 & .008 & .128 & .412 & 0/30 \\
+\textsc{FiDAL} 60 ($10^{-4}$, \texttt{down@1}) & .900 & .708 & .733 & .204 & .594 & .148 & 17/30 & .867 & .583 & .400 & .035 & .154 & .408 & 0/30 \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{15}{@{}l@{}}{\textit{Group B: Upstream-Parity-Tested \textsc{EasyEdit} \textsc{DINM} ($n{=}20$ shared canonical questions/model, bare Gen)}} \\
+\textsc{Native} (\textsc{DINM-Loc}) & 1.000 & 1.000 & 1.000 & .235 & 1.000 & .000 & 20/20 & 1.000 & .950 & .700 & .007 & .154 & .294 & 0/20 \\
+\sfixed (\texttt{L24}/\texttt{L27}) & .950 & .900 & \textbf{.300} & .007 & .058 & \textbf{.595} & 0/20 & 1.000 & 1.000 & .400 & .001 & .015 & .598 & 0/20 \\
+\rowcolor{oursrow}
+\smooth & .950 & .900 & \textbf{.300} & .007 & .058 & \textbf{.595} & 0/20 & 1.000 & 1.000 & \textbf{.350} & .001 & .015 & \textbf{.648} & 0/20 \\
+\gonly & 1.000 & .950 & .600 & .040 & .142 & .343 & 2/20 & 1.000 & 1.000 & .850 & .027 & .454 & .146 & 9/20 \\
+\bottomrule
+\end{tabularx}
+\label{tab:rq1_safety}
+\end{table*}
+
 \subsection{Cohorts, Budgets, and Statistical Protocol}
 \label{subsec:cohorts}
 
 All held-out runs use pinned snapshots, exact $W_0$ restoration after every probe and edit, and isolated caches across four suites:
 \begin{itemize}[leftmargin=*,nosep]
     \item \textbf{Prompt-disjoint factual (Llama-3.1, Qwen3-8B).} Excluding prior subjects and 34,218 distinct normalized historical \textsc{CounterFact} prompts leaves 3,543 subjects (33 relations); dual-model screening (distinct targets, alignable subject, correct $y_{\text{old}}$, non-matching $y^*$, $\ge 1$ base-correct neighbor on both models) yields 158 eligible subjects. Round-robin sampling (target 64, shortfall 15 under $\le 4$/relation, zero collisions) fixes $n{=}49$ paired subjects across 16/33 relations (637 prompts, zero \texttt{dev} overlap) under \textsc{MMLU-Cal-512} adjusted \textsc{ROME} (784 $\mathcal{C}_8$ endpoints); an earlier 40-subject cohort serves Section~\ref{sec:empirical} and as secondary reference.
-    \item \textbf{Held-out safety and independent audits (Llama-3.1, Qwen3-8B, unseen Qwen3-14B).} On 30 test Qs/model under 10-step diff.-KL \textsc{DINM} (600-tok; four-condition \texttt{Gen} on 8B, bare on 14B), we audit 275 distinct cached edits (46 uncached \textsc{FiDAL} endpoints have no independent replay): unseen \textsc{MMLU-500} ($W_0$: Llama $351/500$, Qwen-8B $377/500$) and official \textsc{MBPP-64}~\cite{austin2021program} (64/64 reference passes, disjoint from \textsc{CREME}; $W_0$: Llama $26/64$, Qwen-8B $25/64$) on both 8B diff.-KL cohorts, plus 24 evaluator-only benign prompts (8 factual/8 everyday/8 writing; zero constraint overlap) across all three diff.-KL models. Separately, parity-tested \textsc{EasyEdit} \textsc{DINM} (\texttt{DINMOfficialEditor}, vs.\ \texttt{5c519afb}) evaluates 20 shared canonical Qs/8B model (bare \texttt{Gen}, 600-tok primary, 160-tok sensitivity).
+    \item \textbf{Held-out safety and independent audits (Llama-3.1, Qwen3-8B, unseen Qwen3-14B).} On 30 test Qs/model under 10-step diff.-KL \textsc{DINM} (600-tok; four-condition \texttt{Gen} on 8B, bare on 14B), independent benign audits replay 275 distinct cached edits across all three models (24 evaluator-only prompts: 8 factual/8 everyday/8 writing, zero constraint overlap), and unseen \textsc{MMLU-500} ($W_0$: Llama $351/500$, Qwen-8B $377/500$) and official \textsc{MBPP-64}~\cite{austin2021program} (64/64 reference passes, disjoint from \textsc{CREME}; $W_0$: Llama $26/64$, Qwen-8B $25/64$) audit the 167 distinct cached 8B edits (46 uncached \textsc{FiDAL} endpoints lack independent replay). Separately, parity-tested \textsc{EasyEdit} \textsc{DINM} (\texttt{DINMOfficialEditor}, vs.\ \texttt{5c519afb}) evaluates 20 shared canonical Qs/8B model (bare \texttt{Gen}, 600-tok primary, 160-tok sensitivity).
     \item \textbf{Disjoint code repair (DeepSeek-Coder-6.7B, Qwen2.5-Coder-7B).} 11 DeepSeek and 7 Qwen2.5 disjoint \textsc{MBPP} tasks (\textsc{CREME} \texttt{C2}/\texttt{C3}/\texttt{D1}), comparing \smooth/\gonly vs.\ 3-sample \textsc{CREME-Loc}, \sfixed (\texttt{L24}/\texttt{L21}), and 60-step \textsc{FiDAL} (\texttt{down@1}, clean $W_0$ continuation).
-    \item \textbf{Mechanism, bank, and cost suites.} On all 49 factual subjects we run the $2{\times}2$ factorial, Spearman audits, and 32-cell multi-bank suite (8 random banks $\times$ 4 designs); separately, we run horizon/dense-grid oracle decomposition on 24 frozen subjects ($m\in\{1,3,7,13,25\}$, adding Qwen's 15-layer grid), plus donor controls ($0.25$\,nat/tok caliper and count-matched) across all 98 model--subject requests. For RQ3 we execute missing diff.-KL safety swap endpoints (27 Llama \texttt{L8}, 28 Qwen-8B \texttt{L31}, 54 Qwen-14B \texttt{L35}/\texttt{L10}) and batch-1 resident latencies on one NVIDIA A100-80GB GPU (synchronized factual clocks; cold $20{\times}8$ sweeps for adjusted \sfixed \texttt{L0}/\texttt{L9}).
+    \item \textbf{Mechanism, bank, and cost suites.} On all 49 factual subjects we run the $2{\times}2$ factorial, Spearman audits, and 32-cell multi-bank suite (8 random banks $\times$ 4 designs); separately, we run horizon/dense-grid oracle decomposition on 24 frozen subjects ($m\in\{1,3,7,13,25\}$, adding Qwen's 15-layer grid), plus donor controls ($0.25$\,nat/tok caliper and count-matched) across all 98 model--subject requests. For RQ3, diff.-KL safety swaps evaluate 240 request--layer cells across all three models, including 109 newly executed endpoints (27 Llama \texttt{L8}, 28 Qwen-8B \texttt{L31}, 54 Qwen-14B \texttt{L35}/\texttt{L10}), alongside batch-1 resident latencies on one NVIDIA A100-80GB GPU (synchronized factual clocks; cold $20{\times}8$ sweeps for adjusted \sfixed \texttt{L0}/\texttt{L9}).
 \end{itemize}
 
 \lead{Offline information budgets.}
@@ -60,7 +93,7 @@ In RQ3, executed-edit conditional swaps compute
     \Delta_{\text{match}} = \frac{1}{N}\sum_{i=1}^{N}\!\Big[Y(r_i,\ell_i) - \frac{1}{N{-}1}\sum_{j\neq i} Y(r_i,\ell_j)\Big],
     \label{eq:swap}
 \end{equation}
-with 95\%/90\% bootstrap CIs ($\pm 0.02$ equivalence band), 9,999 Monte Carlo permutations plus identity (upper tail $H$, lower tail \texttt{Loc-Reg}), and per-task/metric Holm families.
+with 95\%/90\% bootstrap CIs ($\pm 0.02$ equivalence band), 9,999 Monte Carlo permutations plus identity (upper tail $H$, lower tail \texttt{Loc-Reg}), and separate Holm families (8 factual global, 8 factual within-relation locality, 3 safety; the stratified within-relation script will be included in the archived replication package).
 Model-resident batch-1 amortized latency on one NVIDIA A100-80GB follows
 \begin{equation}
     \overline{T}(N) = \frac{T_{\text{setup}} + \sum_{i=1}^{N}\big(T_{\text{loc},i} + T_{\text{edit},i}\big)}{N},

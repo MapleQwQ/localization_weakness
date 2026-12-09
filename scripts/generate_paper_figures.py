@@ -128,8 +128,8 @@ def make_fig1() -> None:
     disasters = [mbpp["methods"][m]["disasters"] for m in methods]
     assert disasters == [30, 0, 0]
 
-    fig, ax = plt.subplots(figsize=(3.35, 1.92))
-    fig.subplots_adjust(left=0.145, right=0.985, bottom=0.22, top=0.79)
+    fig, ax = plt.subplots(figsize=(3.35, 2.02))
+    fig.subplots_adjust(left=0.145, right=0.985, bottom=0.205, top=0.715)
 
     x = np.arange(3)
     w = 0.255
@@ -140,35 +140,31 @@ def make_fig1() -> None:
         ("Smooth F-PER", STEEL, STEEL_DARK, None),
     ]
 
+    all_bars = []
     for j, (label, fc, ec, hatch) in enumerate(bar_styles):
         bars = ax.bar(
             x + offsets[j], vals[:, j], width=w,
             color=fc, edgecolor=ec, linewidth=0.65, hatch=hatch, label=label, zorder=3,
         )
+        all_bars.extend(bars)
         for bar, v in zip(bars, vals[:, j]):
             ax.annotate(
                 f"{v:.1f}",
                 (bar.get_x() + bar.get_width() / 2.0, v),
-                xytext=(0, 2.2), textcoords="offset points",
+                xytext=(0, 2.0), textcoords="offset points",
                 ha="center", va="bottom", fontsize=7.0, color=INK,
             )
 
-    # Compact inline disaster callout floating cleanly inside the white valley (x=0.86..1.60)
-    ax.annotate(
-        f"Disasters (edits):\n"
-        f"Native: {disasters[0]}/{cases}\n"
-        f"Fixed: {disasters[1]}/{cases}\n"
-        f"Smooth: {disasters[2]}/{cases}",
-        xy=(1 + offsets[0] + 0.125, vals[1, 0] - 12),
-        xytext=(1.23, 52),
-        ha="center", va="center", fontsize=5.15, color=CORAL_DARK, weight="bold",
-        linespacing=1.18,
-        bbox=dict(boxstyle="round,pad=0.15", fc=CORAL_BG, ec=CORAL, lw=0.6),
-        arrowprops=dict(arrowstyle="-|>", color=CORAL_DARK, lw=0.65, connectionstyle="arc3,rad=-0.16"),
-        zorder=5,
+    # Explicit per-policy coding-disaster counts placed cleanly beneath legend (zero overlap or clip)
+    badge = fig.text(
+        0.545, 0.818,
+        f"MBPP-64 disasters (edits): Native {disasters[0]}/{cases} · "
+        f"Fixed {disasters[1]}/{cases} · Smooth {disasters[2]}/{cases}",
+        ha="center", va="center", fontsize=5.65, color=CORAL_DARK, weight="bold",
+        bbox=dict(boxstyle="round,pad=0.24", fc=CORAL_BG, ec=CORAL, lw=0.6),
     )
 
-    ax.set_ylim(0, 112)
+    ax.set_ylim(0, 114)
     ax.set_xlim(-0.52, 2.52)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("Regression (%) ↓", labelpad=3)
@@ -185,9 +181,21 @@ def make_fig1() -> None:
         Patch(facecolor=fc, edgecolor=ec, linewidth=0.65, hatch=h, label=lbl)
         for lbl, fc, ec, h in bar_styles
     ]
-    fig.legend(
-        handles=handles, loc="upper center", bbox_to_anchor=(0.54, 0.985),
+    leg = fig.legend(
+        handles=handles, loc="upper center", bbox_to_anchor=(0.545, 0.985),
         ncol=3, handlelength=1.15, handletextpad=0.35, columnspacing=0.95, borderaxespad=0,
+    )
+    # Programmatically assert zero overlap with axes/legend and positive horizontal margin
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    badge_bb = badge.get_window_extent(renderer=renderer)
+    axes_bb = ax.get_window_extent(renderer=renderer)
+    leg_bb = leg.get_window_extent(renderer=renderer)
+    fig_bb = fig.bbox
+    assert badge_bb.y0 > axes_bb.y1 + 2.0, f"Badge too close to axes: {badge_bb.y0} vs {axes_bb.y1}"
+    assert badge_bb.y1 < leg_bb.y0 - 2.0, f"Badge too close to legend: {badge_bb.y1} vs {leg_bb.y0}"
+    assert badge_bb.x0 > fig_bb.x0 + 3.0 and badge_bb.x1 < fig_bb.x1 - 3.0, (
+        f"Badge clipped horizontally: {badge_bb.x0}..{badge_bb.x1} in {fig_bb.x0}..{fig_bb.x1}"
     )
     save_fig(fig, "fig1_safety_layers")
 
