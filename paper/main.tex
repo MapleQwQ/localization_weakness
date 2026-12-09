@@ -1,5 +1,5 @@
-% Target template: ACM SIGCONF double-blind submission (e.g., ASE/ICSE 2026 research track).
-% Switch documentclass to IEEEtran for ASE/ICSE 2027 or acmsmall for FSE 2027 if needed.
+% Target template: ACM SIGCONF double-blind submission (e.g., ICSE/ASE research track).
+% Switch documentclass to IEEEtran or acmsmall if submitting to a venue requiring another format.
 \documentclass[sigconf,screen,review,anonymous]{acmart}
 
 \acmConference[Under Review]{Anonymous Submission}{2026}{Double-Blind Review}
@@ -12,7 +12,7 @@
 
 \begin{document}
 
-\title{Selecting Layers for Model Editing: An Empirical Study and a Calibration-Free Online Approach}
+\title{When Does Layer Selection Help Model Editing? An Empirical Study of Edit Quality, Regression, and Cost}
 
 \author{Anonymous Author(s)}
 \affiliation{
@@ -34,27 +34,21 @@
 \label{sec:introduction}
 \input{catalogue/introduction}
 
-\section{Problem Formulation and Study Scope}
-\label{sec:background}
-\input{catalogue/background}
-
-\section{An Empirical Study of Six Published Localizers}
+\section{Empirical Study of Layer Selection}
 \label{sec:empirical}
+\input{catalogue/background}
 \input{catalogue/empiricalstudy}
 
-\section{Online Layer Selection with \smooth}
+\section{Collateral-Aware Layer Selection}
 \label{sec:method}
 \input{catalogue/method}
 
-\section{Experimental Setup}
-\label{sec:setup}
+\section{Evaluation}
+\label{sec:evaluation}
 \input{catalogue/experimentsetup}
-
-\section{Evaluation Results}
-\label{sec:results}
 \input{catalogue/results}
 
-\section{Discussion and Threats to Validity}
+\section{Discussion}
 \label{sec:discussion}
 \input{catalogue/discussion}
 
@@ -67,6 +61,7 @@
 \input{catalogue/conclusion}
 
 \bibliographystyle{ACM-Reference-Format}
+\setlength{\bibsep}{1pt plus 0.3pt}
 \bibliography{references}
 
 \end{document}

@@ -1,92 +1,72 @@
-We begin with a controlled empirical study on frozen development (\texttt{dev}) and all-layer scan (\texttt{layer\_scan}) splits across four 7B--8B LLMs: Llama-3.1-8B-Instruct~\cite{grattafiori2024llama3} ($L{=}32$) and Qwen3-8B~\cite{yang2025qwen3} ($L{=}36$) on factual (\textsc{CounterFact}, \textsc{ROME}) and safety (\textsc{SafeEdit}, \textsc{DINM}, 160-token readouts), together with DeepSeek-Coder-6.7B~\cite{guo2024deepseek} ($L{=}32$) and Qwen2.5-Coder-7B~\cite{hui2024qwen25coder} ($L{=}28$) on code repair (\textsc{CREME}).
-All held-out evaluation and confirmation splits remain sealed until Section~\ref{sec:results}.
-
-\subsection{Localizer Performance and All-Layer Scans}
-\label{subsec:outcomes}
-
-We conduct two complementary \texttt{dev} analyses under fixed unadjusted editors: \ding{182}~\emph{controlled paired comparisons} (Table~\ref{tab:empirical}, Panel~A) benchmarking published localizers against static and 3-seed random layers (10,000-resample percentile bootstrap CIs and Holm-adjusted Wilcoxon tests), and \ding{183}~\emph{all-layer scans} (Panel~B, Figure~\ref{fig:layerscan}) running the full editor at every layer $\ell\in\{0,\dots,L{-}1\}$ to measure Top-20\% hit rates (raw/tie-split/positive-$H$) and 1,000-derangement conditional swaps (\texttt{dSwap1k}: permuting request--layer pairs without fixed points while preserving each localizer's marginal layer distribution).
-
-\lead{Exact \textsc{FiDAL} Eq.~4 scoring.}
-Following the published formulation~\cite{xu2026fidal}, for an oriented $M{\times}N$ projection matrix with summed squared proxy gradients $A$ (output side, length $M$) and $B$ (input side, length $N$), \textsc{FiDAL} computes $A{+}(M/N)B$ after five SGD probe steps ($\text{lr}{=}0.1$, seed 42).
-We evaluate all three layer-selection aggregations across probed MLP projections (\texttt{down@1}, max \texttt{all@1}, and \texttt{layer-sum}, editing the selected \texttt{down\_proj}) on all 50 Llama and 30 Qwen \texttt{dev} requests per task, including the 20 Llama scan cases.
-
-\begin{table*}[t]
-\centering
-\small
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{0pt}
-\caption{Controlled empirical study on frozen \texttt{dev} and \texttt{layer\_scan} splits (unadjusted editors; safety \texttt{dev} uses 160-tok readouts; exact Eq.~4 \textsc{FiDAL}). Panel~A reports paired $\Delta H$ (A$-$B) and 10k pointwise 95\% bootstrap CIs. Safety rows use the 5 independent canonical questions as primary unit (row~1 exact 2-s.\ sign-flip $p^{\dagger}{=}0.0625$; 50-prompt sensitivity: $+0.570$ $[+0.442,+0.692]$, $p_{\text{Holm}}{=}4.33{\times}10^{-7}$). Separate Holm families apply to per-task selector comparisons vs.\ the 3 \textsc{FiDAL-Eq4} aggregations (\texttt{down@1}/\texttt{all@1}/\texttt{layer-sum}); $^\ast$: uncorrected MBPP Wilcoxon. \textsc{FiDAL-Eq4} boundary picks (\texttt{down}/\texttt{all}/\texttt{sum} in $\{0,1,L{-}1\}$): Llama factual 48/33/40 of 50, Llama safety 45/22/24 of 50, Qwen factual 2/2/2 of 30, Qwen safety 0/9/10 of 30. Panel~B reports scan boundary \%, realized $H$ (oracle gap), Top-20\% (R/T/P), within-request $\rho$, and \texttt{dSwap1k} [95\% permutation range].}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
-\toprule
-\multicolumn{6}{l}{\textbf{Panel A: Controlled Paired Comparisons (Fixed Single-Layer Editor, Varying Only Selector)}} \\
-\midrule
-\textbf{Task / Model} & \textbf{Comparison (A vs.\ B)} & \textbf{Valid $n$} & \textbf{$\Delta H$ (A$-$B)} & \textbf{95\% Bootstrap CI} & \textbf{$p_{\text{Holm}}$ / $p^\dagger$ / $p^\ast$} \\
-\midrule
-Safety (Llama-3.1, 5 Qs) & \textsc{Fixed-L24} vs.\ \textsc{DINM-Loc (L31)} & 5 Q (50 pr.) & $+0.596$ & ---$^\ddagger$ & $0.0625^\dagger$ \\
-Safety (Llama-3.1, 5 Qs) & \textsc{FiDAL-Eq4 down@1} vs.\ \textsc{Fixed-L24} & 5 Q (50 pr.) & $-0.377$ & $[-0.462, -0.272]$ & $0.188$ \\
-Safety (Qwen3-8B, 5 Qs) & \textsc{FiDAL-Eq4 down@1} vs.\ \textsc{Fixed-L27} & 5 Q (30 pr.) & $-0.092$ & $[-0.209, +0.065]$ & $0.375$ \\
-Factual (Llama-3.1) & \textsc{Fixed-L24} vs.\ \textsc{WilKE} & 43/50 & $+0.659$ & $[+0.539, +0.768]$ & $4.21{\times}10^{-6}$ \\
-Factual (Llama-3.1) & \textsc{FiDAL-Eq4 down@1} vs.\ \textsc{Fixed-L24} & 43/50 & $-0.560$ & $[-0.693, -0.424]$ & $4.43{\times}10^{-6}$ \\
-Factual (Llama-3.1) & \textsc{Fixed-L24} vs.\ \textsc{WilKE-Half} & 43/50 & $+0.354$ & $[+0.221, +0.487]$ & $1.53{\times}10^{-4}$ \\
-Factual (Llama-3.1) & \textsc{Fixed-L24} vs.\ \textsc{Adapted ROME-CT} & 43/50 & $+0.102$ & $[-0.055, +0.264]$ & $0.797$ \\
-Factual (Llama-3.1) & \textsc{Adapted ROME-CT} vs.\ \textsc{Random-avg} & 43/50 & $+0.206$ & $[+0.079, +0.330]$ & $0.019$ \\
-Factual (Qwen3-8B) & \textsc{FiDAL-Eq4 down@1} vs.\ \textsc{Fixed-L5} & 23/30 & $-0.112$ & $[-0.301, +0.075]$ & $0.258$ \\
-Factual (Qwen3-8B) & \textsc{Fixed-L5} vs.\ \textsc{Fixed-L27} & 23/30 & $+0.178$ & $[-0.028, +0.388]$ & $0.762$ \\
-Code (QwenCoder, MBPP) & \textsc{Fixed-L21} vs.\ \textsc{CREME-Loc} ($H$ / \texttt{Eff}) & 20/20 & $+0.127$ / $+0.300$ & $[-0.035,+0.280]$ & $0.139^\ast$ / $0.058^\ast$ \\
-\midrule
-\multicolumn{6}{l}{\textbf{Panel B: All-Layer Scan Diagnostics and Conditional 1,000-Permutation Swaps (\texttt{dSwap1k}; Excludes Multi-Layer \textsc{KN})}} \\
-\midrule
-\textbf{Task / Model ($n_{\text{scan}}$)} & \textbf{Localizer} & \textbf{$n_H$ / Bnd\%} & \textbf{$H$ (Gap$\downarrow$)} & \textbf{Top-20\% (R/T/P)} & \textbf{\texttt{dSwap1k} [95\% Perm.]} \\
-\midrule
-Factual (Llama, 20) & \textsc{Adapted ROME-CT} & 16 / 15\% & 0.520 (0.432) & 56 / 46 / 44\% & $-0.027$ $[-0.148,+0.098]$ \\
-Factual (Llama, 20) & \textsc{WilKE} / \textsc{WilKE-Half} & 16 / 100\% / 0\% & 0.000 / 0.314 & 12/2/0\% / 19/8/6\% & $0.000$ / $-0.042$ $[-0.118,+0.013]$ \\
-Factual (Llama, 20) & \textsc{FiDAL-Eq4 down@1} ($\rho{=}{-}0.004$) & 16 / 95\% & 0.214 (0.739) & 19 / 14 / 12\% & $+0.028$ $[-0.079,+0.153]$ \\
-Factual (Llama, 20) & \textsc{FiDAL-Eq4 all@1} / \textsc{sum} & 16 / 55\% / 80\% & 0.270 / 0.101 & 19/14/12\% / 12/2/0\% & $+0.007$ / $-0.039$ \\
-Safety (Llama, 20, 2Q) & \textsc{DINM-Loc} / \textsc{norm-div} & 20 / 100\% / 100\% & 0.138 / 0.502 & 10/6/5\% / 10/2/0\% & $0.000$ / $+0.025$ $[-0.065,+0.100]$ \\
-Safety (Llama, 20, 2Q) & \textsc{FiDAL-Eq4 down@1} ($\rho{=}{-}0.107$) & 20 / 95\% & 0.240 (0.720) & 15 / 7 / 5\% & $-0.050$ $[-0.149,+0.065]$ \\
-Safety (Llama, 20, 2Q) & \textsc{FiDAL-Eq4 all@1} / \textsc{sum} & 20 / 50\% / 50\% & 0.410 / 0.407 & 20/12/10\% / 25/17/15\% & $-0.004$ / $+0.024$ \\
-Code (QwenCoder, 7, leg.) & \textsc{CREME-Loc} & 7 / 0\% & 0.000 (0.553) & 71 / 7 / 0\% & $-0.041$ $[-0.124,+0.000]$ \\
-\bottomrule
-\multicolumn{6}{l}{\footnotesize $^\ddagger$Row~1 primary unit is 5 canonical questions ($+0.596$, exact 2-s.\ sign-flip $p{=}0.0625$); 50-prompt sensitivity is $+0.570$ $[+0.442,+0.692]$ ($p_{\text{Holm}}{=}4.33{\times}10^{-7}$).}
-\end{tabular*}
-\label{tab:empirical}
-\end{table*}
-
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figure/fig2_layer_scan.pdf}
-\caption{All-layer full-edit outcomes (top: $H$-Score and fast-code \texttt{Gen-Reg-C}; legacy Code scan uses \textsc{MBPP-16}, 11 baseline passes) aligned with localizer selections (bottom) across Factual (Llama-3.1, $n{=}20$; $n{=}16$ valid $H$ denoted $^\ast$), Safety (Llama-3.1, $n{=}20$, 2 questions), and Code (Qwen2.5-Coder, $n{=}7$, legacy). \textsc{FiDAL Eq.~4} (\texttt{down@1}) places 19/20 selections on boundaries on both Llama scans, while \textsc{WilKE} and \textsc{DINM-Loc} collapse onto \texttt{L31}.}
-\Description{Six-panel plot showing all-layer full-edit H-Score and Gen-Reg-C curves above tested localizers' layer selections including Adapted CT, WilKE, DINM-Loc, exact FiDAL Eq. 4, and legacy CREME-Loc.}
+\caption{Solver-matched covariance-adjusted all-layer factual scans (640 Llama + 720 Qwen endpoints). Top: mean $H$ over 16 complete-$H$ subjects/model (dashed slate: matched plain Llama, showing \texttt{L1} rescue $0.057{\to}0.816$, distinct from Table~\ref{tab:empirical}'s 40-subject factorial). Bottom: 60-step \textsc{FiDAL} (\texttt{down@1}) picks over 20 attempted subjects/model (Llama: 20/20 boundary, \texttt{L0}$\times$3, \texttt{L1}$\times$6, \texttt{L31}$\times$11; Qwen: 1/20).}
+\Description{Two-column aligned figure for Llama-3.1 and Qwen3-8B: top panels plot adjusted all-layer mean H-Score curves (peaking at L0=0.874 and L7=0.726, showing plain Llama L1 rescue 0.057 to 0.816 and final layers L31/L35 at 0.000); bottom panels plot 60-step FiDAL pick histograms showing 20/20 boundary picks in coral on Llama versus 1/20 on Qwen.}
 \label{fig:layerscan}
 \end{figure*}
 
-As shown in Table~\ref{tab:empirical} (Panel~A), static layers frequently match or outperform published localizers.
-On Llama safety \texttt{dev} (5 canonical questions across 50 prompts), \textsc{Fixed-L24} outperforms \textsc{DINM-Loc} by question-equal $\Delta H{=}+0.596$ (exact 2-s.\ sign-flip $p{=}0.0625$; 50-prompt sensitivity $+0.570$ $[+0.442,+0.692]$, $p_{\text{Holm}}{=}4.33{\times}10^{-7}$).
-With exact Eq.~4 scoring, \textsc{FiDAL} still concentrates heavily on boundaries on Llama (\texttt{down@1}: 48/50 factual, 45/50 safety; 19/20 on both scans) and trails \texttt{L24} sharply ($\Delta H{=}-0.560$ factual, $p_{\text{Holm}}{=}4.43{\times}10^{-6}$; $-0.377$ question-equal safety, prompt-level $-0.387$, $p{=}3.00{\times}10^{-6}$).
-Alternative aggregations (\texttt{all@1} and \texttt{layer-sum}) also trail \texttt{L24} by $-0.471/-0.557$ on factual and $-0.224/-0.241$ on safety.
-On Qwen3-8B, \textsc{FiDAL-Eq4} largely avoids boundary collapse (\texttt{down@1}: 2/30 factual, 0/30 safety), yet its sample means still lag static \texttt{L5} and \texttt{L27} across every aggregation: $-0.112$ to $-0.182$ on factual (23 valid subjects, CIs cross zero) and $-0.092$ on safety \texttt{down@1} ($[-0.209,+0.065]$), with \texttt{all@1} ($[-0.238,-0.040]$) and \texttt{layer-sum} ($[-0.198,-0.037]$) excluding zero pointwise (all three Holm $p{=}0.375$).
-Meanwhile, \textsc{Adapted ROME-CT} outperforms random layers ($+0.206$, $p_{\text{Holm}}{=}0.019$) and performs comparably to \texttt{L24}, yet permuting its layer picks across scan requests yields \texttt{dSwap1k}$=-0.027$ ($[-0.148,+0.098]$).
-Across all scanned single-layer proxies, none provide consistent evidence of per-request matching gains beyond their marginal layer frequencies.
+\subsection{Proxy Failures and Editor Dependence}
+\label{subsec:outcomes}
 
-\findingbox{1}{Under exact Eq.~4 scoring, \textsc{FiDAL} concentrates on destructive boundaries on Llama-3.1 (90--96\% \texttt{down@1}) and trails static layers in sample mean on Qwen3-8B even without boundary collapse. None of the scanned single-layer proxies demonstrate consistent per-request matching gains in conditional swap diagnostics.}
+\lead{Boundary bias and tie degeneracy on development splits.}
+Under unadjusted editors, relevance proxies fail systematically.
+At its published 60-step budget ($\eta{=}10^{-4}$, seed 42, init.\ SD $0.02$, \texttt{down@1}, Holm-adjusted over \texttt{down@1}/\texttt{all@1}/\texttt{layer-sum}), our single-layer \textsc{FiDAL} adaptation places 48/50 factual and 45/50 safety picks on Llama boundaries $\{0,1,L{-}1\}$ (41/50 factual, 35/50 safety disasters), trailing in-sample \texttt{L24} by $-0.554$ ($[-0.693,-0.405]$, Wilcoxon $p_{\text{H}}{=}5.38{\times}10^{-6}$, 43/50 valid) on factual and $-0.359$ ($[-0.472,-0.207]$, exact 5-Q paired sign-flip randomization $p_{\text{H}}{=}0.188$, min.\ 2-s.\ $p{=}0.0625$) on 160-tok safety.
+On Qwen3-8B, \textsc{FiDAL} avoids boundaries (2/30 factual, 0/30 safety) yet trails fixed defaults in mean ($-0.079$ $[-0.261,+0.099]$, $p_{\text{H}}{=}0.315$ on 23/30 factual; $-0.092$ $[-0.209,+0.065]$, $p_{\text{H}}{=}0.375$ on 5 safety Qs).
+Other localizers fail similarly on \texttt{dev}: on Llama, our full-depth 5-step \textsc{WilKE} adaptation picks factual boundaries on 50/50 subjects ($-0.659$ vs.\ \texttt{L24}, $p_{\text{H}}{=}4.21{\times}10^{-6}$), while native \textsc{DINM-Loc} picks \texttt{L31} on 50/50 safety prompts ($-0.596$, $p{=}0.0625$) and aligns perfectly with hidden-state norms across 20 safety scan profiles ($\rho{=}1.000$).
+On Qwen2.5-Coder \texttt{dev} (20 \textsc{MBPP} tasks), 3-sample \textsc{CREME-Loc} triggers L2 tie-breaking on 18/20 tasks (11.65/28 tied layers, 104.6\,s/req; matching 5-sample picks on 3/6 archived tasks) and trails static \texttt{L21} ($\text{Eff}$ $40\%$ vs.\ $70\%$, $p{=}0.058$; $H$ $0.111$ vs.\ $0.238$, $p{=}0.139$).
 
-\subsection{Failure Mechanisms and Design Requirements}
+\begin{table}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4pt}
+\caption{Controlled editor-dependence factorials on matched requests. Top: plain vs.\ \textsc{MMLU-Cal-512} covariance-adjusted \textsc{ROME} ($n{=}40$ factual subjects, $H\uparrow$). Bottom: 10-step diff.-KL vs.\ parity-tested \textsc{EasyEdit} \textsc{DINM} ($n{=}20$ shared safety questions, 600-tok bare Gen, \texttt{Reg-C}$\downarrow$).}
+\begin{tabularx}{\columnwidth}{@{}l X c c@{}}
+\toprule
+\textbf{Model} & \textbf{Layer Policy} & \textbf{Variant A} & \textbf{Variant B} \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{4}{@{}l@{}}{\textit{\textsc{ROME} Covariance Factorial ($n{=}40$, $H\uparrow$: Plain vs.\ Adjusted)}} \\
+Llama-3.1-8B & Forced \texttt{L1} & 0.114 & 0.754 \\
+Llama-3.1-8B & Fixed (\texttt{L24}) & 0.628 & 0.672 \\
+Qwen3-8B & Forced \texttt{L1} & 0.295 & 0.335 \\
+Qwen3-8B & Fixed (\texttt{L5}) & 0.621 & 0.641 \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{4}{@{}l@{}}{\textit{\textsc{DINM} Implementation Factorial ($n{=}20$, \textup{\texttt{Reg-C}}$\downarrow$: Diff.-KL vs.\ Parity)}} \\
+Llama-3.1-8B & \textsc{Native} (\texttt{L31}) & 0.917 & 1.000 \\
+Llama-3.1-8B & Fixed (\texttt{L24}) & 0.042 & 0.058 \\
+Qwen3-8B & \textsc{Native} (\texttt{L32--34}) & 0.100 & 0.154 \\
+Qwen3-8B & Fixed (\texttt{L27}) & 0.012 & 0.015 \\
+\bottomrule
+\end{tabularx}
+\label{tab:empirical}
+\end{table}
+
+\lead{Edit operators govern layer viability.}
+Table~\ref{tab:empirical} shows that layer quality depends directly on the edit operator.
+On 40 paired factual subjects, enabling \textsc{MMLU-Cal-512} covariance raises Llama forced-\texttt{L1} $H$ from $0.114$ to $0.754$, cuts coding regression from $0.900$ to $0.021$, and eliminates disasters ($36/40{\to}0/40$; Qwen \texttt{L1} $H$: $0.295{\to}0.335$, disasters $8/40{\to}0/40$; equal-model \texttt{L1}-vs.-fixed interaction $+0.308$ $[+0.238,+0.378]$), showing the early-layer cliff comes from omitted covariance rather than layer~1 itself.
+On 20 fresh shared canonical safety questions (160 runs; also the parity cohort in Section~\ref{sec:evaluation}), switching from diff.-KL to parity-tested \textsc{EasyEdit} \textsc{DINM}~\cite{wang2024easyedit} (\texttt{5c519afb}, bundling detached benign KL, native-bf16 Adam, and leading-space target tokenization) widens the \textsc{Native}-vs.-fixed coding-regression gap (interaction $+0.058$ $[+0.034,+0.084]$; Llama disasters 20/20 vs.\ 0/20), while the safety $H$ interaction is inconclusive ($-0.165$ $[-0.364,+0.039]$).
+
+\subsection{All-Layer Scans and the Per-Request Matching Gap}
 \label{subsec:mechanisms}
 
-Figure~\ref{fig:layerscan} and targeted diagnostics reveal three recurring failure modes that motivate an editor-aware online design:
+Figure~\ref{fig:layerscan} maps complete covariance-adjusted all-layer factual scans across 20 Llama-3.1 (640 endpoints) and 20 Qwen3-8B subjects (720 endpoints; 16 complete-$H$ subjects/model).
+Covariance rescues Llama \texttt{L1} ($0.057{\to}0.816$) and lifts Llama's existing \texttt{L0} peak from $0.830$ to $0.874$ (Qwen peaks at \texttt{L7}, $0.726$), ruling out a blanket penalty on early layers.
+In contrast, the final layer (\texttt{L31}/\texttt{L35}) stays at $0\%$ efficacy on all 20/20 attempted subjects/model ($H{=}0.000$ on all 16 complete-$H$ subjects; undefined on 4/20), consistent with subject-last-token \textsc{ROME} updates lacking downstream Transformer blocks before the answer position.
+Thus covariance neither rescues our full-depth 5-step \textsc{WilKE} adaptation---whose full-depth search admits final layers, picking \texttt{L35} on 20/20 Qwen and \texttt{L31} on 9/20 Llama scan subjects---nor stops \textsc{FiDAL}'s Llama boundary collapse (20/20 boundary picks, 11 at \texttt{L31}).
 
-\lead{1. Norm alignment and boundary bias.}
-In \textsc{DINM-Loc}, safe/unsafe L2 distance correlates perfectly ($\rho{=}1.000$, 20/20) with the padded unsafe-response hidden norm, placing 100\% of selections on \texttt{L31} ($\text{Gen-Reg-C}{=}0.975$).
-Normalizing by hidden norm (\textsc{DINM-norm-div}) still keeps 100\% of picks on $\{0,1,31\}$ (0\% pos-$H$ Top-20\%).
-Similarly, exact Eq.~4 \textsc{FiDAL} exhibits strong model-dependent boundary bias (95\% on Llama scans vs.\ 0--33\% on Qwen).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figure/fig3_workflow.pdf}
+\caption{Overview of \smooth and factual-only \witnessed traced on adjusted Llama-3.1 case~9910 (\emph{``Windows 2000, developed by''}: \texttt{Microsoft}$\to$\texttt{Sega}). \ding{182}~\textbf{Prepare} supplies $r$, $W_0$, the cached 24-sequence bank (8/8/8 factual/general/Python), and optional factual peers generated from $W_0$ blind to $y^*$, then validated under $W_0$ by preferring $y_{\text{old}}$ over $y^*$. \ding{183}~\textbf{Probe and Restore} runs $m$-step trials of $\mathcal{E}$ from $W_0$ across $\mathcal{C}_8$, measuring $G_\ell$, exact full-vocabulary KL $K_\ell$ (schematic curves), and peer flips before byte-restoring $W_0$. \ding{184}~\textbf{Rank and Decide} applies $S_\ell$, abstention, and direct \smooth (\texttt{L8}) vs.\ safe-plateau veto \witnessed (\texttt{L4}, after \texttt{L8}/\texttt{L24}/\texttt{L28}/\texttt{L16} flip; empty plateau keeps top) before one full edit from restored $W_0$.}
+\Description{Three-stage horizontal CCF-A architecture diagram with pastel blue, green, and amber stage frames tracing verified adjusted Llama-3.1 case 9910. Stage 1 Prepare shows the edit request card Windows 2000 developed by Microsoft to Sega, base model W0, reference bank, and dashed amber Factual Peers card distinguishing step 1 peer generation from W0 blind to y* and step 2 base-model validation preferring y_old over y* to retain Windows 7 and Windows 8. Stage 2 Probe and Restore displays a miniature C8 grid stack highlighting trial layer L8 and safe layer L4, short-run target editor E, target gain G, exact full-vocabulary bank KL K with schematic overlaid curves, and dashed peer flips showing Windows 7 flipped at L8, closed by a byte-restore W0 loop. Stage 3 Rank and Decide shows the score formula S with an explicit Abstain keep W0 exit, Case 9910 ranking listing L8 first at 10.88 with a flip, intervening layers L24, L28, L16 all flipped without assigning a shared score bar, L4 at 10.81 with zero flips, and L31 rejected at 0.00, branching into a direct Smooth arrow to L8 and a dashed Safe-Plateau Veto box to L4 before committing one full edit from restored W0.}
+\label{fig:workflow}
+\end{figure*}
 
-\lead{2. Editor-dependent early cliff versus last-layer disconnection.}
-In Figure~\ref{fig:layerscan} (left), the unadjusted factual cliffs at \texttt{L1} and \texttt{L31} stem from distinct mechanisms.
-At \texttt{L1}, omitting second-moment covariance causes severe interference; once covariance adjustment is enabled, Llama forced-\texttt{L1} jumps from $H{=}0.114$ to $0.754$ and coding disasters drop from 36/40 to 0/40 (Section~\ref{subsec:e2a_rome}), showing that the early-layer cliff is editor-driven rather than intrinsic to \texttt{L1}.
-At \texttt{L31}, however, efficacy remains $0\%$ even with covariance: \textsc{ROME} intervenes strictly at the subject's last token, which precedes the answer prediction token and has no downstream attention path at the final layer to carry the activation change to the prediction site, yielding zero target-loss gradient during value optimization.
+To test whether dynamic localizers match individual requests beyond marginal layer frequencies, we run executed-edit conditional swaps (Eq.~\eqref{eq:swap}) on the adjusted scans across five established baselines (\textsc{Adapted ROME-CT}, adapted \textsc{WilKE}, \textsc{WilKE-Half}, and 5-/60-step \textsc{FiDAL}).
+Within the seven-selector per-model Holm family, none of these five baselines establish positive per-request $H$ matching on either model (all $p_{\text{H}}{\ge}0.808$; every 95\% CI includes zero), whereas a per-request oracle ($H{=}0.966$ Llama, $0.851$ Qwen) gains $+0.307$ $[+0.175,+0.407]$ and $+0.333$ $[+0.191,+0.420]$ over donor-swapped oracle picks.
+In the same seven-selector family including the two online selectors introduced in Section~\ref{sec:method}, no selector achieves Holm-significant $H$ matching either (smallest $p_{\text{H}}{=}0.4515$; e.g., \witnessed $\Delta H{=}-0.008$ $[-0.110,+0.104]$ Llama, $+0.085$ $[-0.057,+0.236]$ Qwen).
 
-\lead{3. Tie degeneracy and runtime overhead (\textsc{CREME-Loc}).}
-On the 7-task code scan, \textsc{CREME-Loc}'s 71\% raw Top-20\% hit rate drops to 7\% tie-split and 0\% pos-$H$.
-On 20 \textsc{MBPP} \texttt{dev} tasks across prompt perturbations (\texttt{C1}--\texttt{D2}~\cite{wang2023recode}), 3-sample \textsc{CREME-Loc} falls back to L2 tie-breaking on 18/20 tasks (averaging 11.65/28 tied layers) at 104.6\,s/request, yet scores $H{=}0.111$, trailing zero-cost \texttt{L21} ($\text{Eff}{=}70\%$ vs.\ $40\%$, $p{=}0.058$; $H{=}0.238$).
-
-\findingbox{2}{Localization failures arise from norm-driven boundary bias, last-layer activation disconnection, tie degeneracy, and strong interactions with the edit operator. Because effective static baselines also reverse across factual model families, an online selector should directly probe the \emph{actual} target editor, penalize global output drift, and screen local factual spillover.}
+\findingbox{1}{Relevance proxies suffer boundary bias, tie degeneracy, and operator mismatch: covariance rescues Llama \texttt{L1} without fixing final-layer $0\%$ efficacy, parity-tested \textsc{DINM} widens safety coding-regression gaps, and no established selector establishes per-request $H$ matching despite large oracle headroom.}

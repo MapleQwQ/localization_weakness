@@ -100,8 +100,10 @@ class FPERLocator(BaseLocator):
                  score_mode: str = "sqrt", search_mode: str = "coarse_to_fine",
                  accelerate: bool = False, kl_chunk_size: int = 4, creme_response_tokens: int = 32,
                  candidates_override: tuple[int, ...] | None = None):
-        if editor.name not in ("ROME", "DINM", "CREME"):
+        if editor.name not in ("ROME", "DINM", "DINM-Official", "CREME"):
             raise ValueError(f"未知编辑器 {editor.name}")
+        if editor.name == "DINM-Official" and accelerate:
+            raise ValueError("DINM-Official probes require accelerate=False")
         if not (0 < tau < math.inf and 0 < horizon_ratio <= 1 and min_steps >= 1
                 and 0 <= eps < math.inf and 1 <= creme_response_tokens <= 32):
             raise ValueError("步数、预算、阈值或续写长度无效")
@@ -122,6 +124,8 @@ class FPERLocator(BaseLocator):
     def _short_editor(self):
         if self.editor.name == "ROME":
             return type(self.editor)(replace(self.editor.hparams, v_num_grad_steps=self.m_steps))
+        if self.editor.name == "DINM-Official":
+            return type(self.editor)(steps=self.m_steps)
         return type(self.editor)(**{**self.editor.options, "steps": self.m_steps})
 
     def target_inputs(self, model, tokenizer, request):
@@ -177,6 +181,8 @@ class FPERLocator(BaseLocator):
                 if str(exc).startswith("Expected a finite, nonzero edit"):
                     raise FloatingPointError("实际写入范数非有限") from exc
                 raise
+        if not rec.weight_restored:
+            raise RuntimeError("Probe did not restore W0")
         primary = next((name for name, cache in caches.items() if cache is self.kl_cache), None)
         if primary is None:
             primary = "estimation" if "estimation" in drift else next(iter(drift))

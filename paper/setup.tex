@@ -5,28 +5,40 @@
 \usepackage{enumitem}
 \usepackage{xspace}
 \usepackage{tabularx}
+\usepackage{colortbl}
+
+% Unified subtle CCF-A table tints matching Figures 1-4
+\definecolor{tblhdr}{HTML}{F2F5F9}
+\definecolor{oursrow}{HTML}{EDF4FA}
+\definecolor{accentbar}{HTML}{4E79A7}
 
 % Consistent method macros
 \newcommand{\smooth}{\textsc{Smooth F-PER}\xspace}
 \newcommand{\witnessed}{\textsc{Witnessed Smooth F-PER}\xspace}
 \newcommand{\gonly}{\textsc{Smooth-G-only}\xspace}
-\newcommand{\wctrl}{\textsc{Witnessed-Control}\xspace}
 \newcommand{\sfixed}{\textsc{Strong-Fixed}\xspace}
-\newcommand{\perone}{\textsc{PER-R1}\xspace}
+
+% Balanced float spacing with readable typography
+\setlength{\textfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{4.5pt plus 1.5pt minus 1.5pt}
+\setlength{\dblfloatsep}{4.5pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
 
 % Visual lead-in and normal-size (9pt) full-column summary boxes
 \newcommand{\lead}[1]{\noindent\faHandORight~\textbf{#1}}
 \newcommand{\findingbox}[2]{%
-\par\addvspace{4pt}
-\noindent\begin{tabularx}{\columnwidth}{@{}c!{\vrule width 1pt}X@{}}
-{\large \faLightbulbO} & \normalsize\textbf{Finding #1:} #2 \\
+\par\addvspace{2.5pt}
+\noindent\begin{tabularx}{\columnwidth}{@{}c!{\color{accentbar}\vrule width 1.2pt}X@{}}
+{\large \color{accentbar}\faLightbulbO} & \normalsize\textbf{Finding #1:} #2 \\
 \end{tabularx}
-\par\addvspace{4pt}
+\par\addvspace{2.5pt}
 }
 \newcommand{\rqbox}[2]{%
-\par\addvspace{4pt}
-\noindent\begin{tabularx}{\columnwidth}{@{}c!{\vrule width 1pt}X@{}}
-{\large \faLightbulbO} & \normalsize\textbf{Answer to #1:} #2 \\
+\par\addvspace{2.5pt}
+\noindent\begin{tabularx}{\columnwidth}{@{}c!{\color{accentbar}\vrule width 1.2pt}X@{}}
+{\large \color{accentbar}\faLightbulbO} & \normalsize\textbf{Answer to #1:} #2 \\
 \end{tabularx}
-\par\addvspace{4pt}
+\par\addvspace{2.5pt}
 }

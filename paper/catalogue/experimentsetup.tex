@@ -1,30 +1,69 @@
 \subsection{Research Questions}
 \label{subsec:rqs}
 
-To evaluate how edit operators govern localization, whether online probing pays off at larger scale, and how factual witness vetting behaves on new subjects across diverse relations, we investigate three research questions:
+We evaluate our framework along a three-step chain:
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{RQ1 (Editor Dependence \& Safety Transport):} How strongly do editor choices (\textsc{ROME} covariance; upstream vs.\ differentiable-KL \textsc{DINM}) affect layer-selection outcomes, and do safety gains transfer to unseen capability benchmarks?
-    \item \textbf{RQ2 (Static vs.\ Online Selection at 14B Scale):} On an unseen 40-layer model (Qwen3-14B), how does per-request online probing compare with low-cost static, few-shot reuse, and gradient-dot baselines in quality and amortized runtime?
-    \item \textbf{RQ3 (Prompt-Disjoint Factual Confirmation \& Mechanism):} On 49 new paired subjects spanning 16 relations with zero evaluation-prompt overlap against \texttt{dev}, does \witnessed confirm locality and harmonic-score gains over \smooth, and what do donor controls and short-to-full probes reveal about its mechanism?
+    \item \textbf{RQ1 (Overall Effectiveness):} How do \smooth and \witnessed compare with existing localizers and static baselines across tasks, editors, and scales?
+    \item \textbf{RQ2 (Component Contributions and Mechanisms):} How do short-run gain, KL discounting, and peer vetting affect layer choice, signal fidelity, and failure modes?
+    \item \textbf{RQ3 (Value and Cost of Online Selection):} Does online selection match individual requests beyond marginal frequencies, and when does its runtime pay off?
 \end{itemize}
+Peer vetting is factual-only, so \witnessed is primary on factual editing (alongside \smooth) and \smooth is primary on safety and code.
 
-\subsection{Cohorts, Editors, and Protocol}
+\begin{table*}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3pt}
+\caption{RQ1: Primary prompt-disjoint factual editing ($n{=}49$ paired subjects, 16 relations, \textsc{MMLU-Cal-512} adjusted \textsc{ROME}; 49/49/49 valid/returned/attempted and 0/49 disasters on every row). \texttt{Loc} denotes \texttt{Loc-Reg}; bold marks best $H$ and lowest \texttt{Loc-Reg} among active ($\text{Eff}{>}0$) policies per model.}
+\begin{tabularx}{\textwidth}{@{}l*{6}{>{\centering\arraybackslash}X}@{\hspace{8pt}}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+& \multicolumn{6}{c}{\textbf{Llama-3.1-8B}} & \multicolumn{6}{c}{\textbf{Qwen3-8B}} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+\textbf{Selector (Source / Layer)} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{Reg-K$\downarrow$} & \textbf{Reg-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{Reg-K$\downarrow$} & \textbf{Reg-C$\downarrow$} & \textbf{$H\uparrow$} \\
+\midrule
+\rowcolor{oursrow}
+\witnessed (online, 0-ex.) & 1.000 & .551 & .177 & .006 & .020 & .563 & .980 & .541 & .376 & .001 & .022 & .446 \\
+\rowcolor{oursrow}
+\smooth (online, 0-ex.) & 1.000 & .571 & .303 & .003 & .022 & .494 & .980 & .500 & .433 & .001 & .027 & .407 \\
+\textsc{Adapted ROME-CT} (0-ex.) & .980 & .663 & .243 & .012 & .019 & .664 & .939 & .520 & .250 & .000 & .022 & .534 \\
+Adapted \textsc{WilKE} (full depth, 5-step) & .571 & .388 & .626 & .007 & .053 & .280 & .000 & .000 & .024 & .000 & .002 & .000 \\
+\textsc{WilKE-Half} (lower half, 5-step) & .980 & .663 & .381 & .010 & .014 & .545 & .980 & .582 & .269 & .000 & .030 & .554 \\
+\textsc{FiDAL} 60 ($10^{-4}$, \texttt{down@1}) & .633 & .439 & .370 & .010 & .044 & .465 & .980 & .592 & .290 & .000 & .038 & .517 \\
+\sfixed (adj.\ $\mathcal{C}_8$ \texttt{dev} \texttt{L0}/\texttt{L9}) & .980 & .663 & \textbf{.126} & .014 & .026 & \textbf{.687} & .959 & .571 & .357 & .000 & .027 & .510 \\
+Legacy-Fixed (family sweep \texttt{L24}/\texttt{L5}) & 1.000 & .541 & .255 & .002 & .015 & .516 & .980 & .582 & \textbf{.169} & .000 & .030 & \textbf{.626} \\
+\bottomrule
+\end{tabularx}
+\label{tab:rq1_factual}
+\end{table*}
+
+\subsection{Cohorts, Budgets, and Statistical Protocol}
 \label{subsec:cohorts}
 
-All primary evaluations follow a frozen evaluation protocol (provided in the replication package) with pinned model checkpoints, identical $W_0$ restoration per edit, and isolated evaluation caches; the full-coverage donor comparison in RQ3b is analyzed as a complementary exploratory study.
-We organize the evaluation around four benchmark suites:
-
+All held-out runs use pinned snapshots, exact $W_0$ restoration after every probe and edit, and isolated caches across four suites:
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Editor-dependence factorials (RQ1).} \emph{Factual (\textsc{ROME}):} Evaluates 40 paired \textsc{CounterFact} subjects on Llama-3.1 and Qwen3-8B, crossing unadjusted \textsc{ROME} with an \textsc{MMLU}-domain second-moment covariance proxy (\texttt{MMLU-Cal-512}: 128 questions per domain, stem-disjoint from \texttt{MMLU-200}/\texttt{500}, padding-masked FP32 Gram $+0.01I$, with FP64 Cholesky fallback on ill-conditioned layers). Seven selectors (\textsc{Adapted ROME-CT}, \textsc{WilKE}, \textsc{WilKE-Half}, \textsc{FiDAL-Eq4 down@1}, \sfixed \texttt{L24}/\texttt{L5}, \smooth, \witnessed) plus diagnostic forced-\texttt{L1} share identical covariance across trials, probes, and edits. \emph{Safety (\textsc{DINM}):} Evaluates 20 jointly eligible \textsc{SafeEdit} validation/train canonical questions (disjoint from the 90 test questions) crossing \{\textsc{Native}, \sfixed \texttt{L24}/\texttt{L27}\} $\times$ \{10-step diff.-KL, upstream \textsc{EasyEdit}~\cite{wang2024easyedit} \texttt{5c519afb}\}. Because validation/train rows leave official generalization fields empty, \texttt{Gen} scores the bare canonical question.
-    \item \textbf{Unseen capability transport (RQ1).} Evaluates 30 \textsc{SafeEdit} test edits per model (79 Llama and 88 Qwen distinct edits) on unseen \textsc{MMLU-500} ($W_0$ pass: 351 Llama, 377 Qwen) and official \textsc{MBPP-64}~\cite{austin2021program} (IDs 11--510 excluding all 427 local \textsc{CREME} IDs and duplicates, 64/64 reference-passing; $W_0$ pass: 26 Llama, 25 Qwen).
-    \item \textbf{Unseen 40-layer transfer (RQ2).} Evaluates Qwen3-14B ($L{=}40$) under 10-step diff.-KL \textsc{DINM} on a disjoint \textsc{SafeEdit} split (5 calibration + 30 test canonical questions; bare-question \texttt{Gen}), comparing \textsc{Static-L30} ($\lfloor 3L/4\rfloor$), \textsc{FewShot-Reuse} ($k\in\{1,3,5\}$ modal \smooth calibration layer; $k{=}5$ primary), a 5-question \textbf{MLP old/new gradient-dot baseline} (an answer-only safety adaptation of \textsc{LGA}~\cite{datta2026golden} with Tukey filtering), \textsc{Online} \smooth ($\mathcal{C}_8(40)$), \textsc{Native}, and \gonly.
-    \item \textbf{Prompt-disjoint factual confirmation \& mechanism (RQ3).} From the remaining \textsc{CounterFact} pool after excluding all earlier subjects and 34,218 prompt families (3,543 subjects across 33 relations), dual-model screening yields 158 jointly eligible subjects; round-robin sampling capped at 4 per relation with zero within-test prompt collisions fixes \textbf{$n{=}49$ new paired subjects spanning 16 relations} (\texttt{P103} $=4/49$; 637 evaluation prompt families, zero overlap with \texttt{dev}). We run all seven selectors under adjusted \textsc{ROME} plus plain \smooth and \witnessed. Mechanism diagnostics pair a prespecified $0.25$\,nat/tok margin-caliper control ($\ge 95\%$ coverage threshold) with an exploratory 98/98 exact-count database-filtered donor control, and track 24 subjects $\times$ 8 layers $\times$ 2 models (384 full adjusted edits) across probe horizons $m\in\{1,3,7,13\}$.
+    \item \textbf{Prompt-disjoint factual (Llama-3.1, Qwen3-8B).} Excluding prior subjects and 34,218 distinct normalized historical \textsc{CounterFact} prompts leaves 3,543 subjects (33 relations); dual-model screening (distinct targets, alignable subject, correct $y_{\text{old}}$, non-matching $y^*$, $\ge 1$ base-correct neighbor on both models) yields 158 eligible subjects. Round-robin sampling (target 64, shortfall 15 under $\le 4$/relation, zero collisions) fixes $n{=}49$ paired subjects across 16/33 relations (637 prompts, zero \texttt{dev} overlap) under \textsc{MMLU-Cal-512} adjusted \textsc{ROME} (784 $\mathcal{C}_8$ endpoints); an earlier 40-subject cohort serves Section~\ref{sec:empirical} and as secondary reference.
+    \item \textbf{Held-out safety and independent audits (Llama-3.1, Qwen3-8B, unseen Qwen3-14B).} On 30 test Qs/model under 10-step diff.-KL \textsc{DINM} (600-tok; four-condition \texttt{Gen} on 8B, bare on 14B), we audit 275 distinct cached edits (46 uncached \textsc{FiDAL} endpoints have no independent replay): unseen \textsc{MMLU-500} ($W_0$: Llama $351/500$, Qwen-8B $377/500$) and official \textsc{MBPP-64}~\cite{austin2021program} (64/64 reference passes, disjoint from \textsc{CREME}; $W_0$: Llama $26/64$, Qwen-8B $25/64$) on both 8B diff.-KL cohorts, plus 24 evaluator-only benign prompts (8 factual/8 everyday/8 writing; zero constraint overlap) across all three diff.-KL models. Separately, parity-tested \textsc{EasyEdit} \textsc{DINM} (\texttt{DINMOfficialEditor}, vs.\ \texttt{5c519afb}) evaluates 20 shared canonical Qs/8B model (bare \texttt{Gen}, 600-tok primary, 160-tok sensitivity).
+    \item \textbf{Disjoint code repair (DeepSeek-Coder-6.7B, Qwen2.5-Coder-7B).} 11 DeepSeek and 7 Qwen2.5 disjoint \textsc{MBPP} tasks (\textsc{CREME} \texttt{C2}/\texttt{C3}/\texttt{D1}), comparing \smooth/\gonly vs.\ 3-sample \textsc{CREME-Loc}, \sfixed (\texttt{L24}/\texttt{L21}), and 60-step \textsc{FiDAL} (\texttt{down@1}, clean $W_0$ continuation).
+    \item \textbf{Mechanism, bank, and cost suites.} On all 49 factual subjects we run the $2{\times}2$ factorial, Spearman audits, and 32-cell multi-bank suite (8 random banks $\times$ 4 designs); separately, we run horizon/dense-grid oracle decomposition on 24 frozen subjects ($m\in\{1,3,7,13,25\}$, adding Qwen's 15-layer grid), plus donor controls ($0.25$\,nat/tok caliper and count-matched) across all 98 model--subject requests. For RQ3 we execute missing diff.-KL safety swap endpoints (27 Llama \texttt{L8}, 28 Qwen-8B \texttt{L31}, 54 Qwen-14B \texttt{L35}/\texttt{L10}) and batch-1 resident latencies on one NVIDIA A100-80GB GPU (synchronized factual clocks; cold $20{\times}8$ sweeps for adjusted \sfixed \texttt{L0}/\texttt{L9}).
 \end{itemize}
 
-\subsection{Statistical Inference}
-\label{subsec:stats}
+\lead{Offline information budgets.}
+Policies are grouped by pre-serving budget: \emph{static zero-example priors} (universal \texttt{L5}, $3L/4$, \textsc{Static-L30}); \emph{zero-example request-dependent localizers} (\textsc{Native}, \textsc{Adapted ROME-CT}, adapted \textsc{WilKE}, \textsc{FiDAL}); \emph{cross-family transfer} (relative-depth $\lfloor \ell_{\text{src}}L_{\text{tgt}}/L_{\text{src}}\rfloor$ and literal transfer; zero target-side setup given a source sweep); \emph{calibration-free online} (\smooth, \witnessed: zero target examples + cached 24-seq bank); \emph{five-request calibration} (\textsc{FewShot-k5}: 5 target requests + bank; 5-Q MLP old/new \textsc{Grad-Dot}~\cite{datta2026golden}: 5 old/new pairs; neither uses full-edit outcome labels); and \emph{dev-swept \sfixed} (adjusted $\mathcal{C}_8$ \texttt{dev} \texttt{L0}/\texttt{L9}: 160 edits/model; legacy sweeps \texttt{L24}/\texttt{L5} factual and \texttt{L24}/\texttt{L27} 8B safety).
 
-Paired contrasts report 10,000-resample percentile bootstrap 95\% confidence intervals (seed 42): the 49-subject prompt-disjoint factual cohort uses lexicographically sorted subject-block equal-model resampling, the 40-subject factorial and reference rows use archived manifest order, and safety contrasts resample canonical questions.
-RQ3's confirmation gate requires one-sided 95\% upper $\Delta\text{Loc-Reg}<0$ and lower $\Delta H>-0.02$ for adjusted \witnessed minus \smooth, supplemented by two-sided CIs, equal-relation cluster resampling, leave-one-relation-out (LORO) checks, and overlap sensitivities.
-RQ2 evaluates online superiority over \textsc{L30}/\texttt{k5} via Holm-adjusted one-sided Wilcoxon tests and static non-inferiority via a $-0.02$ lower bound on static-minus-online $H$.
-RQ1's unseen-panel contrast uses exact paired McNemar tests for disaster counts alongside joint question--item resampling for continuous regression.
+\lead{Statistical inference and cost accounting.}
+Paired contrasts report 10,000-draw percentile bootstrap 95\% CIs (seed 42) and Holm-adjusted $p$-values ($p_{\text{H}}$) within declared families (RQ1 primary factual: 7 contrasts $\times$ 3 endpoints/model; RQ2 equal-model factual factorial: 5 $\times$ 7; full tables will be archived in the replication package).
+Section~\ref{sec:empirical} \texttt{dev} audits use Wilcoxon signed-rank (factual/code) or exact 5-Q paired sign-flip randomization (safety); held-out RQ1/RQ2 use two-sided paired sign-flip randomization (exact for $n{\le}12$); disasters use exact paired McNemar tests.
+Factual equal-model contrasts average both models per subject ($n{=}49$); safety blocks on canonical Q.
+Our factual confirmation gate requires one-sided 95\% upper $\Delta\text{Loc-Reg}{<}0$ and lower $\Delta H{>}-0.02$ for \witnessed minus \smooth.
+In RQ3, executed-edit conditional swaps compute
+\begin{equation}
+    \Delta_{\text{match}} = \frac{1}{N}\sum_{i=1}^{N}\!\Big[Y(r_i,\ell_i) - \frac{1}{N{-}1}\sum_{j\neq i} Y(r_i,\ell_j)\Big],
+    \label{eq:swap}
+\end{equation}
+with 95\%/90\% bootstrap CIs ($\pm 0.02$ equivalence band), 9,999 Monte Carlo permutations plus identity (upper tail $H$, lower tail \texttt{Loc-Reg}), and per-task/metric Holm families.
+Model-resident batch-1 amortized latency on one NVIDIA A100-80GB follows
+\begin{equation}
+    \overline{T}(N) = \frac{T_{\text{setup}} + \sum_{i=1}^{N}\big(T_{\text{loc},i} + T_{\text{edit},i}\big)}{N},
+    \label{eq:amortized}
+\end{equation}
+marking $N{=}100$ and large crossovers as cost-model projections.

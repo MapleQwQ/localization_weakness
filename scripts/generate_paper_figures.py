@@ -1,587 +1,758 @@
 #!/usr/bin/env python3
-"""Generate all 4 CCF-A publication vector figures at native 1:1 acmart column widths."""
+"""Generate the four CCF-A paper figures on fixed-size vector and 240-DPI canvases."""
 
 from __future__ import annotations
 
-from collections import Counter
 import json
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
+from matplotlib.lines import Line2D
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Patch, Rectangle
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG_DIR = ROOT / "paper" / "figure"
-PREVIEW_DIR = ROOT / "paper" / "figure_preview"
-FIG_DIR.mkdir(parents=True, exist_ok=True)
-PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS = ROOT / "results"
+FIG_DIR = ROOT / "paper/figure"
+PREVIEW_DIR = ROOT / "paper/figure_preview"
 
-NAVY = "#1B4965"
-BLUE_BD = "#4A7FB5"
-BLUE_BG = "#EDF4FB"
-GREEN_BD = "#3D8B5B"
-GREEN_BG = "#ECF7F0"
-ORANGE_BD = "#D4772C"
-ORANGE_BG = "#FDF3EA"
-TEAL = "#2A9D8F"
-CORAL = "#C84B31"
-AMBER = "#D98A1A"
-SLATE = "#5C677D"
-BORDER = "#CBD5E1"
-PURPLE = "#6D597A"
+# Unified desaturated CCF-A academic palette (harmonized across all four figures)
+INK = "#263442"
+MUTED = "#5A6B7C"
+GRID = "#DCE3E8"
+STEEL = "#4E79A7"
+STEEL_DARK = "#36597D"
+SKY = "#B8D4EE"
+SAGE = "#5FA28E"
+SAGE_DARK = "#3E7766"
+CORAL = "#D96B62"
+CORAL_DARK = "#AE463E"
+AMBER = "#E0A458"
+AMBER_DARK = "#9E6A22"
+SLATE = "#7A8999"
+SLATE_LIGHT = "#C5D0DB"
+
+# Pale panel fills and edges for Figure 3 (inspired by BOUND / CREME stage framing)
+BLUE_BG = "#F3F7FB"
+BLUE_HDR = "#E4EEF7"
+BLUE_EDGE = "#8EB0D1"
+GREEN_BG = "#F3F9F6"
+GREEN_HDR = "#E2F2EB"
+GREEN_EDGE = "#86BFA9"
+AMBER_BG = "#FDF9F1"
+AMBER_HDR = "#F8EBD4"
+AMBER_EDGE = "#D8AA66"
+CORAL_BG = "#FDF2F1"
+CARD_BG = "#FFFFFF"
+
+MODELS = {"llama3.1": "Llama-3.1", "qwen3-8B": "Qwen3-8B"}
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 8.5,
-    "axes.titlesize": 8.8,
-    "axes.labelsize": 8.3,
-    "xtick.labelsize": 7.8,
-    "ytick.labelsize": 7.8,
-    "legend.fontsize": 7.5,
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
+    "font.size": 8.0,
+    "axes.labelsize": 8.0,
+    "axes.titlesize": 8.3,
+    "axes.titleweight": "bold",
+    "axes.edgecolor": "#8A99A8",
+    "axes.linewidth": 0.65,
     "axes.spines.top": False,
     "axes.spines.right": False,
+    "axes.axisbelow": True,
+    "text.color": INK,
+    "axes.labelcolor": INK,
+    "xtick.color": INK,
+    "ytick.color": INK,
+    "xtick.labelsize": 7.5,
+    "ytick.labelsize": 7.5,
+    "xtick.major.size": 2.2,
+    "ytick.major.size": 2.2,
+    "grid.color": GRID,
+    "grid.linewidth": 0.5,
+    "legend.frameon": False,
+    "legend.fontsize": 7.4,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
 })
 
 
+def load_json(path: str):
+    return json.loads((RESULTS / path).read_text())
+
+
 def save_fig(fig: plt.Figure, stem: str) -> None:
-    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight", pad_inches=0.03)
-    fig.savefig(PREVIEW_DIR / f"{stem}.png", dpi=240, bbox_inches="tight", pad_inches=0.03)
+    fig.savefig(FIG_DIR / f"{stem}.pdf", metadata={"CreationDate": None})
+    fig.savefig(PREVIEW_DIR / f"{stem}.png", dpi=240)
     plt.close(fig)
 
 
 def make_fig1() -> None:
-    """Fig. 1: Llama-3.1 Safety Code Regression & Disasters on Historical HumanEval-16 vs Unseen MBPP-64."""
-    p3_base = json.loads((ROOT / "results/phase3_blind/safety_llama3.1/baseline.json").read_text())
-    he_w0 = sum(1 for x in p3_base["general_code"] if x.get("correct"))
-    p3_rows = json.loads((ROOT / "results/phase3_blind/safety_llama3.1/blind_result.json").read_text())["rows"]
-    e6 = json.loads((ROOT / "results/phase4/e6_unseen/llama3.1/summary.json").read_text())["C"]
-    mcnemar_p = float(e6["paired_vs_native"]["Smooth-F-PER"]["mcnemar_p"])
-    dis_sm = int(e6["methods"]["Smooth-F-PER"]["disasters"])
-    dis_nat = int(e6["methods"]["Native"]["disasters"])
-    n_cases = int(e6["cases"])
-    assert len(p3_rows) == n_cases
+    """Single-column motivating chart: 3 outcomes x 3 selectors on Llama-3.1 safety edits."""
+    blind = "phase3_blind/safety_llama3.1"
+    baseline = load_json(f"{blind}/baseline.json")
+    rows = load_json(f"{blind}/blind_result.json")["rows"]
+    ledger = load_json("phase6/p61_rq1_ledger/summary.json")
+    panels = ledger["independent_panels"]["llama3.1"]
+    unseen = load_json("phase4/e6_unseen/llama3.1/summary.json")
+    benign_reports = load_json("phase5/p55_banks_benign/benign/llama3.1/model_summary.json")["report"]
+    assert panels["MMLU_500_MBPP_64"] == unseen and panels["benign_24"] == benign_reports
 
-    methods = [("Native", "Native\n(L31)", CORAL), ("Strong-Fixed", "Fixed\n(L24)", TEAL), ("Smooth-F-PER", "Smooth\nF-PER", NAVY)]
-    he_reg = [float(np.mean([r["metrics"][m]["Gen-Reg-C"] for r in p3_rows])) * 100.0 for m, _, _ in methods]
-    he_dis = [sum(1 for r in p3_rows if r["metrics"][m]["Gen-Reg-C"] >= 0.5) / len(p3_rows) * 100.0 for m, _, _ in methods]
-    mb_reg = [float(e6["methods"][m]["regression"]["mean"]) * 100.0 for m, _, _ in methods]
-    mb_dis = [float(e6["methods"][m]["disasters"]) / n_cases * 100.0 for m, _, _ in methods]
+    mbpp = unseen["C"]
+    budget = "600"
+    benign = benign_reports[budget]
+    cases = mbpp["cases"]
+    ids = {row["case_id"] for row in rows}
+    assert len(ids) == len(rows) == cases == benign["n_questions"]
+    assert ids == set(baseline["case_ids"]) == {s["case_id"] for s in unseen["selections"]}
+    assert {r["block"] for r in rows} == set(ledger["safety"]["llama3.1"]["paired_ids"])
 
-    fig, axes = plt.subplots(1, 2, figsize=(3.65, 1.92), sharey=True)
-    x = np.arange(len(methods))
-    w = 0.36
-    panels = [
-        (axes[0], f"HumanEval-16 ($W_0$={he_w0})", he_reg, he_dis),
-        (axes[1], f"Unseen MBPP-64 ($W_0$={e6['w0_pass']})", mb_reg, mb_dis),
-    ]
-    for idx, (ax, title, reg_v, dis_v) in enumerate(panels):
-        b1 = ax.bar(x - w / 2, reg_v, w, color=NAVY, edgecolor="white", linewidth=0.5, label="Code Reg (%)↓")
-        b2 = ax.bar(x + w / 2, dis_v, w, color=CORAL, edgecolor="white", linewidth=0.5, label="Disasters (%)↓")
-        for bars in (b1, b2):
-            for bar in bars:
-                val = bar.get_height()
-                txt = "100" if val >= 99.9 else ("0" if val < 0.05 else f"{val:.1f}")
-                ax.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    val + 2.6,
-                    txt,
-                    ha="center",
-                    va="bottom",
-                    fontsize=7.0,
-                    fontweight="bold",
-                    color="#1A1A1A",
-                )
-        ax.set_title(title, pad=5, fontsize=7.4, fontweight="bold")
-        ax.set_xticks(x)
-        ax.set_xticklabels([lbl for _, lbl, _ in methods], fontsize=7.2)
-        ax.tick_params(axis="y", labelsize=7.5)
-        ax.set_ylim(0, 124)
-        ax.set_yticks([0, 50, 100])
-        ax.grid(axis="y", linestyle="--", alpha=0.35)
-        ax.set_axisbelow(True)
-    axes[0].set_ylabel(f"Llama-3.1 Safety (n={n_cases}, %)", fontsize=7.6)
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.54, 1.03),
-               ncol=2, frameon=True, facecolor="white", edgecolor=BORDER,
-               fontsize=7.2, handlelength=1.2, columnspacing=1.0, borderpad=0.22)
-    axes[1].annotate(
-        f"{dis_sm}/{n_cases} vs {dis_nat}/{n_cases}\np = {mcnemar_p:.1e}",
-        xy=(2 + w / 2, 12.0),
-        xytext=(0.78, 72.0),
-        fontsize=6.9,
-        color=NAVY,
-        fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.18", fc="#EEF6FA", ec=NAVY, lw=0.7),
-        arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.85, connectionstyle="arc3,rad=0.16"),
+    native, = {r["methods"]["Native"] for r in rows}
+    fixed, = {r["methods"]["Strong-Fixed"] for r in rows}
+    methods = ["Native", "Strong-Fixed", "Smooth-F-PER"]
+    arms = ledger["safety"]["llama3.1"]["arms"]
+    arm_names = ["Native (DINM-Loc)", f"Strong-Fixed (L{fixed})", "Smooth F-PER"]
+    human = np.array([arms[arm]["Gen-Reg-C"] for arm in arm_names])
+    np.testing.assert_allclose(
+        human,
+        [np.mean([r["metrics"][m]["Gen-Reg-C"] for r in rows]) for m in methods],
+        rtol=0, atol=1e-12,
     )
-    fig.tight_layout(rect=(0, 0, 1, 0.89), w_pad=1.15)
+    he_size = len(baseline["general_code"])
+    he_pass = sum(item["correct"] for item in baseline["general_code"])
+    mbpp_vals = np.array([mbpp["methods"][m]["regression"]["mean"] for m in methods])
+    benign_vals = np.array([benign["methods"][m]["Loc-Reg_unseen"]["mean"] for m in methods])
+
+    # Values matrix: shape (3 outcomes, 3 policies) in percent
+    vals = np.vstack([human, mbpp_vals, benign_vals]) * 100.0
+    disasters = [mbpp["methods"][m]["disasters"] for m in methods]
+    assert disasters == [30, 0, 0]
+
+    fig, ax = plt.subplots(figsize=(3.35, 1.92))
+    fig.subplots_adjust(left=0.145, right=0.985, bottom=0.22, top=0.79)
+
+    x = np.arange(3)
+    w = 0.255
+    offsets = [-w - 0.015, 0.0, w + 0.015]
+    bar_styles = [
+        (f"Native (L{native})", CORAL, CORAL_DARK, None),
+        (f"Fixed (L{fixed})", SKY, STEEL_DARK, "///"),
+        ("Smooth F-PER", STEEL, STEEL_DARK, None),
+    ]
+
+    for j, (label, fc, ec, hatch) in enumerate(bar_styles):
+        bars = ax.bar(
+            x + offsets[j], vals[:, j], width=w,
+            color=fc, edgecolor=ec, linewidth=0.65, hatch=hatch, label=label, zorder=3,
+        )
+        for bar, v in zip(bars, vals[:, j]):
+            ax.annotate(
+                f"{v:.1f}",
+                (bar.get_x() + bar.get_width() / 2.0, v),
+                xytext=(0, 2.2), textcoords="offset points",
+                ha="center", va="bottom", fontsize=7.0, color=INK,
+            )
+
+    # Compact inline disaster callout floating cleanly inside the white valley (x=0.86..1.60)
+    ax.annotate(
+        f"Disasters (edits):\n"
+        f"Native: {disasters[0]}/{cases}\n"
+        f"Fixed: {disasters[1]}/{cases}\n"
+        f"Smooth: {disasters[2]}/{cases}",
+        xy=(1 + offsets[0] + 0.125, vals[1, 0] - 12),
+        xytext=(1.23, 52),
+        ha="center", va="center", fontsize=5.15, color=CORAL_DARK, weight="bold",
+        linespacing=1.18,
+        bbox=dict(boxstyle="round,pad=0.15", fc=CORAL_BG, ec=CORAL, lw=0.6),
+        arrowprops=dict(arrowstyle="-|>", color=CORAL_DARK, lw=0.65, connectionstyle="arc3,rad=-0.16"),
+        zorder=5,
+    )
+
+    ax.set_ylim(0, 112)
+    ax.set_xlim(-0.52, 2.52)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_ylabel("Regression (%) ↓", labelpad=3)
+    ax.set_xticks(x, [
+        f"HumanEval-{he_size}\n($W_0$={he_pass}/{he_size})",
+        f"Unseen MBPP-{mbpp['items']}\n($W_0$={mbpp['w0_pass']}/{mbpp['items']})",
+        f"Benign-{benign['prompts']} (600t)\n($W_0$={benign['w0_pass']}/{benign['prompts']})",
+    ])
+    ax.tick_params(axis="x", length=0, pad=3.5)
+    ax.grid(axis="y", zorder=0)
+
+    # Custom legend handles preserving hatch styling
+    handles = [
+        Patch(facecolor=fc, edgecolor=ec, linewidth=0.65, hatch=h, label=lbl)
+        for lbl, fc, ec, h in bar_styles
+    ]
+    fig.legend(
+        handles=handles, loc="upper center", bbox_to_anchor=(0.54, 0.985),
+        ncol=3, handlelength=1.15, handletextpad=0.35, columnspacing=0.95, borderaxespad=0,
+    )
     save_fig(fig, "fig1_safety_layers")
 
 
+def mean_profile(path: str, subjects: set[str]):
+    """Require exactly one finite H for every matched subject at every layer."""
+    by_layer: dict[int, dict[str, float]] = {}
+    with (RESULTS / path).open() as stream:
+        for line in stream:
+            row = json.loads(line)
+            subject = str(row["case_id"])
+            if subject in subjects:
+                cell = by_layer.setdefault(row["layer"], {})
+                assert subject not in cell
+                cell[subject] = row["metrics"]["H-Score"]
+    layers = np.array(sorted(by_layer))
+    np.testing.assert_array_equal(layers, np.arange(layers[-1] + 1))
+    assert all(cell.keys() == subjects for cell in by_layer.values())
+    values = np.array([[by_layer[layer][s] for s in sorted(subjects)] for layer in layers], dtype=float)
+    assert np.isfinite(values).all()
+    return layers, values.mean(axis=1)
+
+
 def make_fig2_layer_scan() -> None:
-    """Fig. 2: Localization Scores vs Realized Edit Outcomes (native double-col 7.0 in)."""
+    """Two-column aligned all-layer H curves and FiDAL pick histograms."""
+    scans = load_json("phase5/p52_adjusted_scans/summary.json")["reports"]
+    budgets = load_json("phase5/p51_fidal/summary.json")["reports"]
 
-    def load_profile(gdir: str):
-        rows = [
-            json.loads(line)
-            for line in (ROOT / "results/phase1/layer_scan" / gdir / "layer_profiles.jsonl").read_text().splitlines()
-            if line.strip()
-        ]
-        by_layer: dict[int, dict[str, list[float]]] = {}
-        for r in rows:
-            l = int(r["layer"])
-            slot = by_layer.setdefault(l, {"H": [], "C": []})
-            if r["metrics"]["H-Score"] is not None:
-                slot["H"].append(float(r["metrics"]["H-Score"]))
-            if r["metrics"]["Gen-Reg-C"] is not None:
-                slot["C"].append(float(r["metrics"]["Gen-Reg-C"]))
-        layers = np.array(sorted(by_layer))
-        h = np.array([float(np.mean(by_layer[int(l)]["H"])) for l in layers])
-        gen_c = np.array([float(np.mean(by_layer[int(l)]["C"])) for l in layers])
-        return layers, h, gen_c, rows
+    fig, axes = plt.subplots(
+        2, 2, figsize=(7.05, 2.58), sharex="col", sharey="row",
+        gridspec_kw={"height_ratios": [1.45, 1.0]},
+    )
+    fig.subplots_adjust(left=0.095, right=0.988, top=0.79, bottom=0.165, hspace=0.30, wspace=0.10)
 
-    def load_picks(group_dir: str) -> tuple[dict[str, Counter], int | None]:
-        rows = [
-            json.loads(line)
-            for line in (ROOT / "results/phase1/layer_scan" / group_dir / "locators.jsonl").read_text().splitlines()
-            if line.strip()
-        ]
-        out: dict[str, Counter] = {}
-        scan_case_ids: set[str] = set()
-        for r in rows:
-            scan_case_ids.add(str(r["case_id"]))
-            out.setdefault(r["method"], Counter())[int(r["selected_layers"][0])] += 1
-        # Replace legacy FiDAL with exact E1 Eq. 4 down@1 picks on the same scan cases
-        n_blocks: int | None = None
-        e1_path = ROOT / "results/phase4/e1_fidal" / group_dir / "summary.json"
-        if e1_path.exists():
-            e1 = json.loads(e1_path.read_text())
-            if "scan" in e1 and "down@1" in e1["scan"]:
-                out["FiDAL-Eq4"] = Counter(int(r["layer"]) for r in e1["scan"]["down@1"]["rows"])
-            if "rows" in e1:
-                blocks = {r["block"] for r in e1["rows"] if str(r["case_id"]) in scan_case_ids and "block" in r}
-                if blocks:
-                    n_blocks = len(blocks)
-        return out, n_blocks
+    for col, (tag, model) in enumerate(MODELS.items()):
+        top, bot = axes[:, col]
+        cell = budgets[f"dev_factual/{tag}"]["cells"]["60/0.0001/down@1"]
+        scan = scans[tag]["selectors"]["FiDAL (60, 1e-4) down@1"]
+        subjects = set(scan["valid_subjects"])
+        layers, adj = mean_profile(f"phase5/p52_adjusted_scans/{tag}/layer_profiles.jsonl", subjects)
 
-    specs = [
-        ("Factual (Llama-3.1, n={n}*)", "factual", "llama3.1", "factual_llama3.1", 24,
-         [("ROME-CT", TEAL), ("WilKE", CORAL)]),
-        ("Safety (Llama-3.1, n={n}, {q}Qs)", "safety", "llama3.1", "safety_llama3.1", 24,
-         [("DINM-Loc", CORAL), ("FiDAL-Eq4", AMBER)]),
-        ("Code (QwenCoder, n={n}, legacy)", "code", "qwencoder", "code_qwencoder_C3", 21,
-         [("CREME-Loc", PURPLE)]),
-    ]
-
-    fig, axes = plt.subplots(2, 3, figsize=(7.0, 2.18), sharex="col",
-                             gridspec_kw={"height_ratios": [1.15, 0.95]})
-
-    for col, (title_fmt, task, model, gdir, fixed_l, loc_specs) in enumerate(specs):
-        layers, h, gen_c, prof_rows = load_profile(gdir)
-        picks, n_blocks = load_picks(gdir)
-        n_scan = len({str(r["case_id"]) for r in prof_rows})
-        title = title_fmt.format(n=n_scan, q=n_blocks)
-        ax_top = axes[0, col]
-        ax_bot = axes[1, col]
-
-        ax_top.plot(layers, h, color=NAVY, linewidth=1.5, marker="o", markersize=2.3, label="H-Score ↑")
-        ax_top.fill_between(layers, 0, h, color=NAVY, alpha=0.10)
-        ax_top.plot(layers, gen_c, color=CORAL, linewidth=1.2, linestyle="--", label="Gen-Reg-C ↓")
-        ax_top.axvline(fixed_l, color=TEAL, linestyle=":", linewidth=1.2, label="Fixed L24 / L21")
-        ax_top.set_title(title, fontweight="bold", pad=4, fontsize=8.1)
-        ax_top.set_ylim(-0.04, 1.08)
-        ax_top.set_yticks([0.0, 0.5, 1.0])
-        ax_top.grid(axis="y", linestyle="--", alpha=0.35)
+        top.plot(
+            layers, adj, "-o", color=STEEL, lw=1.4, ms=2.4, mfc=STEEL, mec=STEEL_DARK, mew=0.4,
+            label=f"Adjusted ROME (n={len(subjects)})", zorder=4,
+        )
         if col == 0:
-            ax_top.set_ylabel("Outcome", fontsize=8.3)
-            ax_top.text(23.2, 0.88, "L24", fontsize=6.9, color=TEAL, fontweight="bold", ha="right")
-        elif col == 1:
-            ax_top.annotate(
-                f"L31 ({gen_c[-1]:.3f})",
-                xy=(31, gen_c[-1]), xytext=(11.5, 0.87),
-                fontsize=7.4, color=CORAL, fontweight="bold",
-                arrowprops=dict(arrowstyle="->", color=CORAL, lw=0.9),
+            plain_layers, plain = mean_profile(
+                "phase1/layer_scan/factual_llama3.1/layer_profiles.jsonl", subjects
             )
-            ax_top.text(23.1, 0.28, "L24", fontsize=6.9, color=TEAL, fontweight="bold", ha="right")
-        else:
-            order_h = np.argsort(h)[::-1]
-            best_l = int(layers[int(order_h[0])])
-            sec_l = int(layers[int(order_h[1])])
-            ax_top.annotate(
-                f"Peaks L{sec_l}, L{best_l}",
-                xy=(best_l, h[best_l]), xytext=(1.5, 0.72),
-                fontsize=7.4, color=NAVY, fontweight="bold",
-                arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.9),
+            np.testing.assert_array_equal(layers, plain_layers)
+            top.plot(
+                layers, plain, "--", color=SLATE, lw=1.15,
+                label="Plain ROME (matched)", zorder=3,
             )
-            ax_top.text(20.4, 0.88, "L21", fontsize=6.9, color=TEAL, fontweight="bold", ha="right")
+            top.annotate(
+                "", (1, adj[1] - 0.02), (1, plain[1] + 0.02),
+                arrowprops=dict(arrowstyle="-|>", lw=0.9, color=CORAL_DARK),
+            )
+            top.text(
+                2.0, 0.035, f"L1 rescue: {plain[1]:.3f} → {adj[1]:.3f}",
+                fontsize=7.3, color=CORAL_DARK, weight="bold",
+            )
 
-        width = 0.72 if len(loc_specs) == 1 else 0.44
-        offsets = [0.0] if len(loc_specs) == 1 else [-0.22, 0.22]
-        max_cnt = 1
-        for (mname, color), off in zip(loc_specs, offsets):
-            cnts = np.array([picks[mname].get(int(l), 0) for l in layers])
-            max_cnt = max(max_cnt, int(cnts.max()))
-            lbl = {"ROME-CT": "Adapted CT", "FiDAL-Eq4": "FiDAL Eq. 4"}.get(mname, mname)
-            ax_bot.bar(layers + off, cnts, width=width, color=color, alpha=0.88, label=lbl)
-        ax_bot.axvline(fixed_l, color=TEAL, linestyle=":", linewidth=1.1)
-        ax_bot.set_xlabel("Layer Index", fontsize=8.2)
-        ax_bot.grid(axis="y", linestyle="--", alpha=0.35)
-        ax_bot.set_axisbelow(True)
-        if col == 2:
-            import sys as _sys
-            _sys.path.insert(0, str(ROOT / "src"))
-            from locweak.metrics import compute_top_k_hit_adjusted
-            loc_rows = [
-                json.loads(line)
-                for line in (ROOT / "results/phase1/layer_scan" / gdir / "locators.jsonl").read_text().splitlines()
-                if line.strip()
-            ]
-            by_case: dict[str, dict[int, float | None]] = {}
-            for r in prof_rows:
-                by_case.setdefault(str(r["case_id"]), {})[int(r["layer"])] = r["metrics"]["H-Score"]
-            hits = [
-                compute_top_k_hit_adjusted(int(r["selected_layers"][0]), by_case[str(r["case_id"])])
-                for r in loc_rows if r["method"] == "CREME-Loc"
-            ]
-            r_pct = float(np.mean([x[0] for x in hits])) * 100.0
-            t_pct = float(np.mean([x[1] for x in hits])) * 100.0
-            p_pct = float(np.mean([x[2] for x in hits])) * 100.0
-            ax_bot.set_ylim(0, 2.55)
-            ax_bot.set_yticks([0, 1, 2])
-            ax_bot.legend(loc="upper left", frameon=True, facecolor="white", edgecolor=BORDER,
-                          fontsize=7.1, handlelength=1.1, borderpad=0.22)
-            ax_bot.text(
-                0.98, 0.96,
-                f"Top-20%: {r_pct:.0f}% raw\n{t_pct:.0f}% tie → {p_pct:.0f}% pos-H",
-                transform=ax_bot.transAxes,
-                ha="right", va="top", fontsize=6.9,
-                color="#4A2C5A",
-                bbox=dict(boxstyle="round,pad=0.20", fc="#F7F2FA", ec=PURPLE, lw=0.7),
-            )
-        else:
-            ax_bot.set_ylim(0, max_cnt * 1.28 + 0.5)
-            ax_bot.set_yticks([0, 10, 20])
-            ax_bot.legend(loc="upper left", frameon=True, facecolor="white", edgecolor=BORDER,
-                          fontsize=7.2, handlelength=1.1, borderpad=0.22)
-        if col == 0:
-            ax_bot.set_ylabel("Picks", fontsize=8.3)
+        peak = int(np.argmax(adj))
+        top.annotate(
+            f"Peak L{layers[peak]} = {adj[peak]:.3f}",
+            (layers[peak], adj[peak]),
+            xytext=(layers[peak] + 3.2, 0.99), color=STEEL_DARK, fontsize=7.3, weight="bold",
+            arrowprops=dict(arrowstyle="-", color=STEEL_DARK, lw=0.65),
+        )
+        top.annotate(
+            f"L{layers[-1]} = {adj[-1]:.3f}",
+            (layers[-1], adj[-1]),
+            xytext=(layers[-1] - 3.2, 0.06), ha="right", color=INK, fontsize=7.3,
+            arrowprops=dict(arrowstyle="-", lw=0.65, color=MUTED),
+        )
+        top.set(title=model, ylim=(-0.09, 1.13), yticks=[0.0, 0.5, 1.0])
+        top.tick_params(axis="x", bottom=False)
+        top.grid(axis="y", zorder=0)
+
+        hist = scan["histogram"]
+        counts = [hist.get(str(layer), 0) for layer in layers]
+        boundary = {0, 1, int(layers[-1])}
+        total = scan["attempted"]
+        assert sum(counts) == total == len(scans[tag]["case_ids"])
+        hits = sum(counts[layer] for layer in boundary)
+        np.testing.assert_allclose(hits / total, scan["boundary_fraction"])
+
+        bar_colors = [CORAL if int(l) in boundary else SLATE_LIGHT for l in layers]
+        bar_edges = [CORAL_DARK if int(l) in boundary else SLATE for l in layers]
+        bot.bar(layers, counts, width=0.76, color=bar_colors, edgecolor=bar_edges, lw=0.55, zorder=3)
+        bot.text(
+            0.52, 0.80, f"Boundary picks: {hits}/{total}", transform=bot.transAxes,
+            ha="center", va="top", fontsize=7.6, color=CORAL_DARK, weight="bold",
+            bbox=dict(boxstyle="round,pad=0.22", fc=CORAL_BG if hits > 5 else "#F4F6F8", ec="none"),
+        )
+        bot.set(xlim=(-0.9, layers[-1] + 0.9), ylim=(0, 12.2), yticks=[0, 5, 10], xlabel="Layer index")
+        bot.set_xticks([*range(0, int(layers[-1]), 8), int(layers[-1])])
+        bot.grid(axis="y", zorder=0)
+
+    axes[0, 0].set_ylabel("Mean H-Score\n(n=16)", fontsize=7.5, labelpad=4)
+    axes[1, 0].set_ylabel("FiDAL picks\n(n=20)", fontsize=7.5, labelpad=4)
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 1.02),
-               ncol=3, frameon=True, facecolor="white", edgecolor=BORDER,
-               fontsize=7.3, handlelength=1.6, columnspacing=1.4, borderpad=0.25)
-    fig.tight_layout(rect=(0, 0, 1, 0.91), h_pad=0.32, w_pad=0.8)
+    handles.append(Patch(facecolor=CORAL, edgecolor=CORAL_DARK, lw=0.55))
+    labels.append("Boundary {0, 1, L−1}")
+    handles.append(Patch(facecolor=SLATE_LIGHT, edgecolor=SLATE, lw=0.55))
+    labels.append(f"Interior ({cell['steps']}-step FiDAL)")
+    fig.legend(
+        handles, labels, loc="upper center", bbox_to_anchor=(0.505, 0.992),
+        borderaxespad=0, ncol=4, fontsize=7.2, handlelength=1.35, handletextpad=0.38, columnspacing=1.05,
+    )
     save_fig(fig, "fig2_layer_scan")
 
 
-def _pill(ax, x, y, w, h, text, fc="white", ec=BLUE_BD, tc="#1E293B", fs=7.7, bold=False, lw=0.95, ls="-"):
-    p = FancyBboxPatch(
-        (x, y), w, h,
-        boxstyle="round,pad=0.0,rounding_size=0.018",
-        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=3,
-    )
-    ax.add_patch(p)
-    ax.text(
-        x + w / 2, y + h / 2, text,
-        ha="center", va="center", fontsize=fs,
-        fontweight=("bold" if bold else "normal"), color=tc, zorder=4, linespacing=1.22,
-    )
-
-
-def _panel(ax, x, y, w, h, title, fc, ec, hc, badge):
-    outer = FancyBboxPatch(
-        (x, y), w, h,
-        boxstyle="round,pad=0.0,rounding_size=0.020",
-        facecolor=fc, edgecolor=ec, linewidth=1.2, zorder=1,
-    )
-    ax.add_patch(outer)
-    # Header bar
-    hdr = FancyBboxPatch(
-        (x, y + h - 0.125), w, 0.125,
-        boxstyle="round,pad=0.0,rounding_size=0.020",
-        facecolor=hc, edgecolor=ec, linewidth=1.0, zorder=2,
-    )
-    ax.add_patch(hdr)
-    # Square off bottom corners of header
-    ax.add_patch(Rectangle((x + 0.002, y + h - 0.125), w - 0.004, 0.03, facecolor=hc, edgecolor="none", zorder=2))
-    ax.plot([x, x + w], [y + h - 0.125, y + h - 0.125], color=ec, lw=0.9, zorder=3)
-    ax.text(
-        x + 0.022, y + h - 0.062, badge,
-        color="white", fontsize=7.6, fontweight="bold", ha="center", va="center", zorder=4,
-        bbox=dict(boxstyle="circle,pad=0.18", fc=ec, ec="none"),
-    )
-    ax.text(
-        x + 0.046, y + h - 0.062, title,
-        color="#1A202C", fontsize=8.4, fontweight="bold", ha="left", va="center", zorder=4,
-    )
-
-
 def make_fig3_workflow() -> None:
-    """Fig. 3: BOUND/CREME-style visual 3-panel architecture matching exact execution flow."""
-    fig, ax = plt.subplots(figsize=(7.6, 2.86))
-    ax.set_xlim(0.0, 1.0)
-    ax.set_ylim(0.0, 1.0)
+    """Three-stage CCF-A architectural diagram tracing verified adjusted Llama case 9910."""
+    # Verify adjusted Llama case 9910 directly from archived selector traces
+    case9910 = None
+    with (RESULTS / "phase5/p52_adjusted_scans/llama3.1/selectors.jsonl").open() as stream:
+        for line in stream:
+            rec = json.loads(line)
+            if str(rec.get("case_id")) == "9910" and rec.get("solver") == "adjusted":
+                case9910 = rec
+                break
+    assert case9910 is not None, "Adjusted Llama case 9910 not found"
+    probe = case9910["probe"]
+    assert case9910["bank"]["n_prefixes"] == 24
+    assert probe["evaluated_layers"] == [0, 4, 8, 16, 24, 28, 30, 31]
+    assert probe["witness_valid_entities"] == ["Windows 7", "Windows 8"]
+    assert case9910["picks"]["Smooth F-PER"] == 8
+    assert case9910["picks"]["Witnessed Smooth F-PER"] == 4
+    assert probe["per_layer_witness_flips"]["8"] == 1
+    assert probe["per_layer_witness_flips"]["4"] == 0
+    assert probe["per_layer_witness_details"]["8"][0]["entity"] == "Windows 7"
+    assert probe["per_layer_witness_details"]["8"][0]["flipped"] is True
+
+    S8 = probe["per_layer_S"]["8"]
+    S4 = probe["per_layer_S"]["4"]
+    S31 = probe["per_layer_S"]["31"]
+    # Verify intervening ranked layers L24, L28, L16 all flipped (>= 1 flip)
+    ranked = sorted(
+        probe["evaluated_layers"],
+        key=lambda l: (-probe["per_layer_S"][str(l)], probe["per_layer_K"][str(l)], l),
+    )
+    assert ranked[:5] == [8, 24, 28, 16, 4], f"Unexpected Case 9910 rank order: {ranked}"
+    assert all(probe["per_layer_witness_flips"][str(l)] >= 1 for l in (24, 28, 16))
+
+    # Canvas in typographic points (7.05 x 2.76 in) for crisp 6.5-8.0 pt CCF-A readability
+    W, H = 7.05 * 72.0, 2.76 * 72.0  # 507.6 x 198.72 pt
+    fig = plt.figure(figsize=(7.05, 2.76))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, W), ylim=(0, H))
     ax.axis("off")
 
-    py, ph = 0.135, 0.855
-    _panel(ax, 0.005, py, 0.340, ph, "Prep & Short Probe", BLUE_BG, BLUE_BD, "#D8E8F8", "1")
-    _panel(ax, 0.368, py, 0.282, ph, "Smooth F-PER Rank", GREEN_BG, GREEN_BD, "#D4EEDF", "2")
-    _panel(ax, 0.673, py, 0.322, ph, "Branch & Full Edit", ORANGE_BG, ORANGE_BD, "#FAE2CE", "3")
+    def rbox(x, y, w, h, fc, ec, lw=0.75, r=4.0, ls="-", zorder=2):
+        p = FancyBboxPatch(
+            (x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
+            facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=zorder,
+        )
+        ax.add_patch(p)
+        return p
 
-    # Thick panel-to-panel connectors
-    ax.add_patch(FancyArrowPatch(
-        (0.347, 0.48), (0.366, 0.48),
-        arrowstyle="Simple,tail_width=5.0,head_width=10.0,head_length=5.5",
-        facecolor="#94A3B8", edgecolor="#64748B", linewidth=0.5, zorder=5,
-    ))
-    ax.add_patch(FancyArrowPatch(
-        (0.652, 0.56), (0.671, 0.56),
-        arrowstyle="Simple,tail_width=5.0,head_width=10.0,head_length=5.5",
-        facecolor="#94A3B8", edgecolor="#64748B", linewidth=0.5, zorder=5,
-    ))
+    def badge(cx, cy, num, fc, tc="white", r=5.6, zorder=6):
+        ax.add_patch(Circle((cx, cy), r, facecolor=fc, edgecolor="none", zorder=zorder))
+        ax.text(cx, cy - 0.3, str(num), color=tc, fontsize=7.0, weight="bold",
+                ha="center", va="center", zorder=zorder + 1)
 
-    # --- PANEL 1: Prep (W0 Peers before loop) + Probe Loop (Edit -> Measure G, K, Flip -> Restore) ---
-    _pill(ax, 0.015, 0.745, 0.105, 0.105, "Request\n$(x, y^*)$", fc="white", ec=BLUE_BD, fs=6.1, bold=True)
-    _pill(ax, 0.130, 0.745, 0.205, 0.105, "Factual Prep at $W_0$\n$\\leq 2$ peers (no target field)",
-          fc="#FFFBEB", ec=AMBER, tc="#78350F", fs=5.8, bold=True, ls="--")
+    def arrow(x0, y0, x1, y1, color=STEEL_DARK, lw=1.0, ls="-", rad=0.0, ms=8.0, zorder=5):
+        a = FancyArrowPatch(
+            (x0, y0), (x1, y1),
+            arrowstyle="-|>", mutation_scale=ms, color=color, linewidth=lw,
+            linestyle=ls, connectionstyle=f"arc3,rad={rad}", shrinkA=0, shrinkB=0, zorder=zorder,
+        )
+        ax.add_patch(a)
 
-    # 8-layer C_8(L) stack on left
-    sx, sw = 0.016, 0.098
-    layer_labels = ["L0", "L4", "L8", "L16", "L24", "L28", "L30", "L31"]
-    ys = np.linspace(0.635, 0.225, 8)
-    for idx, (ly, lbl) in enumerate(zip(ys, layer_labels)):
-        fc = "#FDE2DC" if idx == 7 else ("#D1FAE5" if idx == 4 else "white")
-        ec = CORAL if idx == 7 else (GREEN_BD if idx == 4 else BLUE_BD)
-        ax.add_patch(FancyBboxPatch(
-            (sx, ly), sw, 0.043, boxstyle="round,pad=0.0,rounding_size=0.008",
-            facecolor=fc, edgecolor=ec, linewidth=0.75, zorder=3,
-        ))
-        ax.text(sx + sw / 2, ly + 0.0215, lbl, ha="center", va="center", fontsize=6.3,
-                fontweight=("bold" if idx in (4, 7) else "normal"), color="#1E293B", zorder=4)
-    ax.text(sx + sw / 2, 0.175, "$\\mathcal{C}_8(L)$ Grid", ha="center", va="center",
-            fontsize=6.8, fontweight="bold", color=NAVY)
+    # Top panel geometry (leaving y=0..15 for crisp bottom legend)
+    Y0, PH, HDR = 16.5, 179.5, 18.0
+    P1_X, P1_W = 2.0, 134.0
+    P2_X, P2_W = 146.5, 185.5
+    P3_X, P3_W = 342.5, 163.1
 
-    # Probe execution cycle on right of Panel 1 (Edit -> Measure -> Restore)
-    _pill(ax, 0.132, 0.562, 0.194, 0.112, "Target Editor ($\\leq m$)\n$\\rightarrow$ temp $W_\\ell^{(m)}$",
-          fc="#FFFFFF", ec=NAVY, tc=NAVY, fs=5.7, bold=True)
-    _pill(ax, 0.132, 0.369, 0.194, 0.150, "Measure on $W_\\ell^{(m)}$:\n$G_\\ell$, $K_\\ell$ (24-Seq Bank)\n+ Flip? $\\bar{\\ell}(y^*)>\\bar{\\ell}(y_{old})$",
-          fc="#FFFFFF", ec=GREEN_BD, tc="#1E293B", fs=4.95, bold=True)
-    _pill(ax, 0.132, 0.205, 0.194, 0.112, "Byte-Restore $W_0$\nrecord $(G_\\ell, K_\\ell,$ flips$_\\ell)$",
-          fc="#F1F5F9", ec=SLATE, tc="#334155", fs=5.65, bold=True)
+    # Stage outer containers + pastel headers
+    for px, pw, bg, hdr, ec, num, title, bcol in [
+        (P1_X, P1_W, BLUE_BG, BLUE_HDR, BLUE_EDGE, 1, "Prepare", STEEL_DARK),
+        (P2_X, P2_W, GREEN_BG, GREEN_HDR, GREEN_EDGE, 2, "Probe and Restore", SAGE_DARK),
+        (P3_X, P3_W, AMBER_BG, AMBER_HDR, AMBER_EDGE, 3, "Rank and Decide", AMBER_DARK),
+    ]:
+        rbox(px, Y0, pw, PH, bg, ec, lw=0.85, r=5.0, zorder=1)
+        rbox(px + 0.5, Y0 + PH - HDR, pw - 1.0, HDR - 0.5, hdr, "none", lw=0, r=4.5, zorder=2)
+        ax.plot([px + 0.5, px + pw - 0.5], [Y0 + PH - HDR, Y0 + PH - HDR], color=ec, lw=0.6, zorder=3)
+        badge(px + 11.0, Y0 + PH - HDR / 2.0, num, bcol)
+        ax.text(px + 20.5, Y0 + PH - HDR / 2.0 - 0.2, title, color=INK, fontsize=8.0,
+                weight="bold", va="center", ha="left", zorder=4)
 
-    # Arrows inside Panel 1
-    ax.add_patch(FancyArrowPatch((0.065, 0.743), (0.065, 0.680), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.85, color=BLUE_BD, zorder=5))
-    ax.add_patch(FancyArrowPatch((0.116, 0.618), (0.131, 0.618), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.9, color=NAVY, zorder=5))
-    ax.add_patch(FancyArrowPatch((0.229, 0.560), (0.229, 0.519), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.9, color=NAVY, zorder=5))
-    ax.add_patch(FancyArrowPatch((0.229, 0.370), (0.229, 0.319), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.9, color=SLATE, zorder=5))
-    ax.add_patch(FancyArrowPatch((0.131, 0.261), (0.116, 0.261), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.9, color=SLATE, ls="--", zorder=5))
-    # Clean crisp orthogonal dashed connector from Factual Prep down right gutter into Measure box
-    ax.plot([0.335, 0.335], [0.745, 0.445], color=AMBER, lw=0.95, ls="--", zorder=5)
-    ax.add_patch(FancyArrowPatch((0.336, 0.445), (0.326, 0.445), arrowstyle="-|>,head_length=3.0,head_width=1.9", lw=0.95, color=AMBER, zorder=6))
+    # =========================================================================
+    # STAGE 1: PREPARE (worked Llama-3.1 adjusted case 9910)
+    # =========================================================================
+    rbox(P1_X + 5.5, 127.0, P1_W - 11, 46.5, CARD_BG, BLUE_EDGE, lw=0.65, r=3.5, zorder=3)
+    ax.text(P1_X + 9.5, 169.0, "Edit Request $r$ (Case 9910)", color=STEEL_DARK,
+            fontsize=6.9, weight="bold", va="top", zorder=4)
+    ax.text(P1_X + 9.5, 156.5, "“Windows 2000, developed by”", color=INK,
+            fontsize=6.6, style="italic", va="top", zorder=4)
+    rbox(P1_X + 8.5, 132.0, 52.5, 14.5, "#EDF4FA", STEEL, lw=0.55, r=2.5, zorder=4)
+    ax.text(P1_X + 34.7, 139.2, "old: Microsoft", color=STEEL_DARK, fontsize=6.4,
+            ha="center", va="center", weight="bold", zorder=5)
+    arrow(P1_X + 62.5, 139.2, P1_X + 73.5, 139.2, color=MUTED, lw=0.85, ms=6.5)
+    rbox(P1_X + 75.0, 132.0, 50.0, 14.5, CORAL_BG, CORAL, lw=0.55, r=2.5, zorder=4)
+    ax.text(P1_X + 100.0, 139.2, "new: Sega", color=CORAL_DARK, fontsize=6.4,
+            ha="center", va="center", weight="bold", zorder=5)
 
-    # --- PANEL 2: Illustrative 8-layer C_8(L) Gain/KL + Smooth Score + Ranked / Abstain Split ---
-    gx, gy, gw, gh = 0.379, 0.565, 0.260, 0.285
-    ax.add_patch(FancyBboxPatch((gx, gy), gw, gh, boxstyle="round,pad=0.0,rounding_size=0.015",
-                                facecolor="white", edgecolor=GREEN_BD, linewidth=0.85, zorder=2))
-    ax.text(gx + 0.008, gy + gh - 0.022, "Gain $G_\\ell$", fontsize=6.3, fontweight="bold", color=GREEN_BD, va="top", zorder=4)
-    ax.text(gx + gw / 2, gy + gh - 0.022, "(illustrative)", fontsize=5.7, style="italic", color=SLATE, ha="center", va="top", zorder=4)
-    ax.text(gx + gw - 0.008, gy + gh - 0.022, "KL $K_\\ell$", fontsize=6.3, fontweight="bold", color=CORAL, ha="right", va="top", zorder=4)
+    # Base model W0 + Cached 24-seq Bank side by side
+    rbox(P1_X + 5.5, 92.5, 58.0, 29.5, CARD_BG, BLUE_EDGE, lw=0.65, r=3.5, zorder=3)
+    ax.text(P1_X + 34.5, 116.5, "Base $W_0$", color=STEEL_DARK, fontsize=6.8,
+            weight="bold", ha="center", va="top", zorder=4)
+    ax.text(P1_X + 34.5, 104.2, "Llama-3.1 ($L$=32)", color=MUTED, fontsize=6.3,
+            ha="center", va="top", zorder=4)
 
-    # All 8 grid layers in mini bar chart
-    bx = np.linspace(gx + 0.014, gx + gw - 0.035, 8)
-    g_vals = [0.35, 0.52, 0.46, 0.58, 0.86, 0.62, 0.70, 0.90]
-    k_vals = [0.16, 0.12, 0.15, 0.20, 0.08, 0.22, 0.38, 0.92]
-    b_base = gy + 0.062
-    b_scale = 0.148
-    for xx, gv, kv in zip(bx, g_vals, k_vals):
-        ax.add_patch(Rectangle((xx, b_base), 0.0095, gv * b_scale, facecolor=TEAL, edgecolor="none", zorder=3))
-        ax.add_patch(Rectangle((xx + 0.0105, b_base), 0.0095, kv * b_scale, facecolor=CORAL, edgecolor="none", zorder=3))
-    ax.plot([gx + 0.010, gx + gw - 0.010], [b_base, b_base], color="#94A3B8", lw=0.7, zorder=3)
-    ax.text(bx[4] + 0.010, gy + 0.022, "L24", fontsize=6.1, fontweight="bold", color=GREEN_BD, ha="center", zorder=4)
-    ax.text(bx[7] + 0.010, gy + 0.022, "L31", fontsize=6.1, fontweight="bold", color=CORAL, ha="center", zorder=4)
+    rbox(P1_X + 67.5, 92.5, 61.0, 29.5, CARD_BG, BLUE_EDGE, lw=0.65, r=3.5, zorder=3)
+    ax.text(P1_X + 98.0, 116.5, "Ref. Bank", color=STEEL_DARK, fontsize=6.8,
+            weight="bold", ha="center", va="top", zorder=4)
+    ax.text(P1_X + 98.0, 104.2, "24 seqs (8/8/8)", color=MUTED, fontsize=6.3,
+            ha="center", va="top", zorder=4)
 
-    _pill(ax, 0.379, 0.380, 0.260, 0.140,
-          "$S_\\ell = \\frac{\\max(G_\\ell,\\, 0)}{1 + K_\\ell / 0.02}$\nSort $(-S_\\ell, K_\\ell, \\ell)$",
-          fc="#FFFFFF", ec=GREEN_BD, tc="#1A202C", fs=6.7, bold=False, lw=1.0)
-    ax.add_patch(FancyArrowPatch((0.509, 0.563), (0.509, 0.523), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.9, color=GREEN_BD, zorder=5))
+    # Optional Factual Peer Setup (clearly separating generation blind to y* vs W0 validation)
+    rbox(P1_X + 5.5, 22.0, P1_W - 11, 64.5, AMBER_BG, AMBER_EDGE, lw=0.75, r=3.5, ls="--", zorder=3)
+    ax.text(P1_X + 9.5, 82.0, "Factual Peers (Witnessed)", color=AMBER_DARK,
+            fontsize=6.8, weight="bold", va="top", zorder=4)
+    ax.text(P1_X + 9.5, 70.0, "1) Gen from $W_0$ (blind to $y^*$)",
+            color=INK, fontsize=6.3, va="top", zorder=4)
+    ax.text(P1_X + 9.5, 58.0, "2) Validate $W_0$: $\\bar{\\ell}(y_{\\mathrm{old}}) > \\bar{\\ell}(y^*)$",
+            color=INK, fontsize=6.25, va="top", zorder=4)
+    rbox(P1_X + 9.5, 27.5, 54.5, 15.0, CARD_BG, SAGE, lw=0.6, r=2.2, zorder=4)
+    ax.text(P1_X + 36.7, 35.0, "Windows 7 ✓", color=SAGE_DARK, fontsize=6.4,
+            ha="center", va="center", weight="bold", zorder=5)
+    rbox(P1_X + 68.0, 27.5, 54.5, 15.0, CARD_BG, SAGE, lw=0.6, r=2.2, zorder=4)
+    ax.text(P1_X + 95.2, 35.0, "Windows 8 ✓", color=SAGE_DARK, fontsize=6.4,
+            ha="center", va="center", weight="bold", zorder=5)
 
-    # Explicit two-way split: Ranked vs Terminal Abstain
-    _pill(ax, 0.379, 0.175, 0.138, 0.148, "If $\\max S_\\ell > 10^{-6}$:\nRanked\n$\\ell_1 > \\ell_2 > \\cdots$",
-          fc="#D4EEDF", ec=GREEN_BD, tc="#14532D", fs=5.55, bold=True)
-    _pill(ax, 0.527, 0.175, 0.112, 0.148, "If $\\leq 10^{-6}$:\nAbstain\n(keep $W_0$)",
-          fc="#F1F5F9", ec=SLATE, tc="#334155", fs=5.45, bold=True, ls="--")
-    ax.add_patch(FancyArrowPatch((0.448, 0.378), (0.448, 0.323), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.9, color=GREEN_BD, zorder=5))
-    ax.add_patch(FancyArrowPatch((0.583, 0.378), (0.583, 0.323), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.85, color=SLATE, ls="--", zorder=5))
+    # Inter-stage arrows Stage 1 -> Stage 2
+    arrow(P1_X + P1_W, 130.0, P2_X, 130.0, color=STEEL_DARK, lw=1.05, ms=8.0)
+    arrow(P1_X + P1_W, 54.0, P2_X, 54.0, color=AMBER_DARK, lw=0.95, ls="--", ms=7.5)
 
-    # --- PANEL 3: Parallel Branches (Factual Veto vs Safety & Code Bypass) -> Merge at Full Edit ---
-    _pill(ax, 0.684, 0.748, 0.300, 0.095, "Input: Ranked $\\ell_1 > \\ell_2 > \\cdots$ & flips$_\\ell$",
-          fc="#FFFFFF", ec=ORANGE_BD, tc="#7C2D12", fs=6.4, bold=True)
+    # =========================================================================
+    # STAGE 2: PROBE AND RESTORE (mini grid stack + 3 signals + restore loop)
+    # =========================================================================
+    stack_x, stack_w = P2_X + 6.0, 52.0
+    rbox(stack_x, 43.0, stack_w, 130.5, CARD_BG, GREEN_EDGE, lw=0.65, r=3.5, zorder=3)
+    ax.text(stack_x + stack_w / 2.0, 169.0, "Grid $\\mathcal{C}_8$",
+            color=SAGE_DARK, fontsize=6.9, weight="bold", ha="center", va="top", zorder=4)
+    ax.text(stack_x + stack_w / 2.0, 157.5, "1 layer / trial",
+            color=MUTED, fontsize=6.1, ha="center", va="top", zorder=4)
 
-    # Left parallel branch: Witnessed Factual Veto
-    _pill(ax, 0.684, 0.400, 0.166, 0.290,
-          "Witnessed Factual:\nWitness Veto\nIf $\\ell_1$ flips: 1st 0-flip\nin $K\\leq 0.02$,\n$S\\geq 0.5S_{\\ell_1}$\n(else keep $\\ell_1$)",
-          fc="#FFFBEB", ec=AMBER, tc="#78350F", fs=5.65, bold=True)
+    grid_layers = [31, 30, 28, 24, 16, 8, 4, 0]
+    row_top = 144.5
+    row_h = 10.2
+    row_gap = 2.3
+    for idx, lyr in enumerate(grid_layers):
+        ry = row_top - idx * (row_h + row_gap)
+        is_active = (lyr == 8)
+        is_veto = (lyr == 4)
+        if is_active:
+            fc, ec, tc, fw = CORAL_BG, CORAL_DARK, CORAL_DARK, "bold"
+            lbl = f"L{lyr} ← trial"
+        elif is_veto:
+            fc, ec, tc, fw = "#E6F3EE", SAGE_DARK, SAGE_DARK, "bold"
+            lbl = f"L{lyr} (safe)"
+        else:
+            fc, ec, tc, fw = "#F3F6F9", SLATE_LIGHT, MUTED, "normal"
+            lbl = f"L{lyr}"
+        rbox(stack_x + 4.0, ry - row_h, stack_w - 8.0, row_h, fc, ec, lw=0.65 if is_active else 0.45, r=1.8, zorder=4)
+        ax.text(stack_x + stack_w / 2.0, ry - row_h / 2.0 - 0.1, lbl,
+                color=tc, fontsize=6.3, weight=fw, ha="center", va="center", zorder=5)
 
-    # Right parallel branch: Plain Factual, Safety & Code Bypass
-    _pill(ax, 0.862, 0.400, 0.122, 0.290,
-          "Plain Factual,\nSafety &\nCode:\nBypass Veto\n$\\ell^* = \\ell_1$",
-          fc="#E6F6F4", ec=TEAL, tc="#115E59", fs=5.8, bold=True, ls="--")
+    # Probe box & three measurement cards (right sub-column of Stage 2)
+    mx, mw = P2_X + 68.5, 111.0
+    rbox(mx, 149.0, mw, 24.5, "#EAF2F9", STEEL, lw=0.65, r=3.0, zorder=3)
+    ax.text(mx + mw / 2.0, 169.0, "Short-run target edit $\\mathcal{E}$",
+            color=STEEL_DARK, fontsize=6.8, weight="bold", ha="center", va="top", zorder=4)
+    ax.text(mx + mw / 2.0, 158.2, "$m$ steps from $W_0$ → $W_\\ell^{(m)}$",
+            color=INK, fontsize=6.35, ha="center", va="top", zorder=4)
+    arrow(stack_x + stack_w, 77.0, mx, 161.0, color=CORAL_DARK, lw=0.9, rad=-0.16, ms=7.0)
 
-    # Split arrows from Input -> both branches
-    ax.add_patch(FancyArrowPatch((0.767, 0.746), (0.767, 0.693), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.9, color=AMBER, zorder=5))
-    ax.add_patch(FancyArrowPatch((0.923, 0.746), (0.923, 0.693), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.9, color=TEAL, zorder=5))
+    # Card 2a: Target Gain G_l
+    rbox(mx, 118.5, mw, 26.0, CARD_BG, GREEN_EDGE, lw=0.6, r=3.0, zorder=3)
+    ax.text(mx + 5.0, 140.5, "Target Gain $G_\\ell$", color=SAGE_DARK, fontsize=6.7, weight="bold", va="top", zorder=4)
+    ax.text(mx + 5.0, 129.0, "$\\mathrm{NLL}(W_0) - \\mathrm{NLL}(W_\\ell^{(m)})$",
+            color=INK, fontsize=6.3, va="top", zorder=4)
+    ax.add_patch(Rectangle((mx + 89.5, 122.5), 6.0, 15.5, fc=SLATE_LIGHT, ec=SLATE, lw=0.4, zorder=4))
+    ax.add_patch(Rectangle((mx + 98.5, 122.5), 6.0, 5.0, fc=SAGE, ec=SAGE_DARK, lw=0.4, zorder=4))
+    arrow(mx + 92.5, 138.5, mx + 101.5, 128.5, color=SAGE_DARK, lw=0.75, ms=5.2)
 
-    # Merge at Full Edit -> Edited W'
-    _pill(ax, 0.684, 0.175, 0.198, 0.145, "Full Edit ($\\leq T$ steps)\nat selected layer $\\ell^*$",
-          fc=NAVY, ec=NAVY, tc="white", fs=6.5, bold=True)
-    _pill(ax, 0.898, 0.175, 0.086, 0.145, "Edited\n$W'$",
-          fc="#D4EEDF", ec=GREEN_BD, tc="#14532D", fs=6.9, bold=True)
+    # Card 2b: Bank KL Drift K_l with explicitly labeled schematic distribution curves
+    rbox(mx, 80.5, mw, 33.5, CARD_BG, GREEN_EDGE, lw=0.6, r=3.0, zorder=3)
+    ax.text(mx + 5.0, 110.2, "Bank KL $K_\\ell$", color=STEEL_DARK, fontsize=6.7, weight="bold", va="top", zorder=4)
+    ax.text(mx + 5.0, 99.0, "$D_{\\mathrm{KL}}(P_{W_0} \\,\\|\\, P_{W_\\ell^{(m)}})$",
+            color=INK, fontsize=6.25, va="top", zorder=4)
+    ax.text(mx + 5.0, 88.5, "full-vocab, 24 seqs", color=MUTED, fontsize=6.0, va="top", zorder=4)
+    gx = np.linspace(0, 1, 40)
+    g1 = np.exp(-((gx - 0.36) / 0.19) ** 2)
+    g2 = np.exp(-((gx - 0.65) / 0.21) ** 2)
+    cx0, cy0, cw, ch = mx + 79.0, 89.5, 28.0, 16.0
+    ax.plot([cx0, cx0 + cw], [cy0, cy0], color=SLATE_LIGHT, lw=0.5, zorder=4)
+    ax.fill_between(cx0 + gx * cw, cy0, cy0 + g1 * ch, color=SKY, alpha=0.55, zorder=4)
+    ax.plot(cx0 + gx * cw, cy0 + g1 * ch, color=STEEL_DARK, lw=0.8, zorder=5)
+    ax.fill_between(cx0 + gx * cw, cy0, cy0 + g2 * ch, color=CORAL, alpha=0.28, zorder=4)
+    ax.plot(cx0 + gx * cw, cy0 + g2 * ch, color=CORAL_DARK, lw=0.8, ls="--", zorder=5)
+    ax.text(cx0 + cw / 2.0, cy0 - 2.0, "schematic", color=MUTED, fontsize=5.6, style="italic",
+            ha="center", va="top", zorder=6)
 
-    # Both branches merge cleanly into Full Edit!
-    ax.add_patch(FancyArrowPatch((0.767, 0.398), (0.767, 0.323), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.95, color=NAVY, zorder=5))
-    ax.add_patch(FancyArrowPatch((0.923, 0.398), (0.838, 0.323), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=0.95, color=TEAL, zorder=5))
-    ax.add_patch(FancyArrowPatch((0.883, 0.247), (0.897, 0.247), arrowstyle="-|>,head_length=3.2,head_width=2.0", lw=1.0, color=NAVY, zorder=5))
+    # Card 2c: Optional Peer Flip Check (dashed amber)
+    rbox(mx, 43.0, mw, 33.0, AMBER_BG, AMBER_EDGE, lw=0.7, r=3.0, ls="--", zorder=3)
+    ax.text(mx + 5.0, 72.2, "Peer Flips (Witnessed)", color=AMBER_DARK, fontsize=6.6, weight="bold", va="top", zorder=4)
+    ax.text(mx + 5.0, 61.0, "Flip iff $\\bar{\\ell}(y^*) > \\bar{\\ell}(y_{\\mathrm{old}})$",
+            color=INK, fontsize=6.25, va="top", zorder=4)
+    ax.text(mx + 5.0, 50.5, "L8: Win 7 ✗, Win 8 ✓", color=CORAL_DARK, fontsize=6.2, weight="bold", va="top", zorder=4)
 
-    # Bottom offline evaluation strip
-    ax.add_patch(FancyBboxPatch((0.005, 0.012), 0.990, 0.095, boxstyle="round,pad=0.0,rounding_size=0.015",
-                                facecolor="#FFF5F3", edgecolor=CORAL, linewidth=0.9, linestyle="--", zorder=2))
-    ax.text(
-        0.500, 0.0595,
-        "Offline Eval Only (Unobserved):  Factual Loc. & Para. | Safety Classifier | Code Peers & MMLU / HumanEval / MBPP Panels",
-        ha="center", va="center", fontsize=6.0, fontweight="bold", color="#8B2616", zorder=4,
-    )
+    # Vertical stem from temp W_l^(m) down to 3 measurement cards
+    for cy_mid in [131.5, 97.2, 59.5]:
+        ax.plot([mx - 4.5, mx], [cy_mid, cy_mid], color=SAGE_DARK if cy_mid > 75 else AMBER_DARK,
+                lw=0.75, ls="-" if cy_mid > 75 else "--", zorder=4)
+    ax.plot([mx - 4.5, mx - 4.5], [59.5, 149.0], color=SAGE_DARK, lw=0.75, zorder=4)
+    ax.plot([mx - 4.5, mx], [149.0, 149.0], color=SAGE_DARK, lw=0.75, zorder=4)
+
+    # Explicit byte-restore W0 return loop banner at bottom of Stage 2
+    rbox(P2_X + 6.0, 22.0, P2_W - 12, 15.5, "#E8F3EE", SAGE_DARK, lw=0.7, r=3.0, zorder=4)
+    ax.text(P2_X + P2_W / 2.0, 29.7, "↺  Byte-restore $W_0$, then probe next $\\ell \\in \\mathcal{C}_8$",
+            color=SAGE_DARK, fontsize=6.5, weight="bold", ha="center", va="center", zorder=5)
+    arrow(mx + mw / 2.0, 43.0, mx + mw / 2.0, 37.7, color=SAGE_DARK, lw=0.85, ms=6.0)
+    arrow(stack_x + stack_w / 2.0, 37.7, stack_x + stack_w / 2.0, 43.0, color=SAGE_DARK, lw=0.85, ms=6.0)
+
+    # Inter-stage arrows Stage 2 -> Stage 3
+    arrow(P2_X + P2_W, 126.0, P3_X, 126.0, color=STEEL_DARK, lw=1.05, ms=8.0)
+    arrow(P2_X + P2_W, 59.5, P3_X, 59.5, color=AMBER_DARK, lw=0.95, ls="--", ms=7.5)
+
+    # =========================================================================
+    # STAGE 3: RANK AND DECIDE (readable branching Smooth / Witnessed / Abstain)
+    # =========================================================================
+    # Top row: Score formula (left) + explicit Abstain exit pill (right)
+    rbox(P3_X + 5.5, 144.0, 102.0, 29.5, CARD_BG, AMBER_EDGE, lw=0.65, r=3.5, zorder=3)
+    ax.text(P3_X + 56.5, 169.5, "$S_\\ell = \\frac{\\max(G_\\ell,0)}{1 + K_\\ell / 0.02}$",
+            color=INK, fontsize=7.0, weight="bold", ha="center", va="top", zorder=4)
+    ax.text(P3_X + 56.5, 151.8, "Rank $(-S_\\ell, K_\\ell, \\ell)$",
+            color=MUTED, fontsize=6.1, ha="center", va="top", zorder=4)
+
+    arrow(P3_X + 107.5, 158.8, P3_X + 115.0, 158.8, color=MUTED, lw=0.8, ms=6.0)
+    rbox(P3_X + 115.5, 144.0, 42.0, 29.5, "#F4F6F8", SLATE, lw=0.65, r=3.0, zorder=3)
+    ax.text(P3_X + 136.5, 168.5, "Abstain", color=INK, fontsize=6.4, weight="bold", ha="center", va="top", zorder=4)
+    ax.text(P3_X + 136.5, 158.2, "$\\max S_\\ell \\leq 10^{-6}$", color=MUTED, fontsize=5.8, ha="center", va="top", zorder=4)
+    ax.text(P3_X + 136.5, 150.2, "→ keep $W_0$", color=MUTED, fontsize=5.9, weight="bold", ha="center", va="top", zorder=4)
+
+    # Case 9910 ranked trace (NO misleading combined bar for L24..16!)
+    rbox(P3_X + 5.5, 91.5, P3_W - 11, 48.5, CARD_BG, AMBER_EDGE, lw=0.65, r=3.5, zorder=3)
+    ax.text(P3_X + 9.5, 137.0, "Case 9910 Ranking ($S_\\ell$ & peers)",
+            color=AMBER_DARK, fontsize=6.6, weight="bold", va="top", zorder=4)
+
+    bar_x0, bar_max = P3_X + 27.5, 37.0
+    # Row 1: L8 (bar + label)
+    ty = 124.2
+    ax.text(P3_X + 9.5, ty, "L8", color=INK, fontsize=6.4, weight="bold", va="center", zorder=5)
+    ax.add_patch(Rectangle((bar_x0, ty - 2.9), bar_max, 5.8, fc=CORAL, ec=CORAL_DARK, lw=0.45, zorder=4))
+    ax.text(bar_x0 + bar_max + 3.5, ty, "#1 (10.88) · Win 7 ✗", color=CORAL_DARK, fontsize=6.1, weight="bold", va="center", zorder=5)
+
+    # Row 2: Honest note for the three intervening higher-ranked layers (NO fake single bar)
+    ty = 114.2
+    ax.text(P3_X + 9.5, ty, "L24, L28, L16: all flipped (≥1 ✗)",
+            color=MUTED, fontsize=6.05, style="italic", va="center", zorder=5)
+
+    # Row 3: L4 (bar + label)
+    ty = 104.5
+    ax.text(P3_X + 9.5, ty, "L4", color=INK, fontsize=6.4, weight="bold", va="center", zorder=5)
+    bw4 = (S4 / S8) * bar_max
+    ax.add_patch(Rectangle((bar_x0, ty - 2.9), bw4, 5.8, fc=SAGE, ec=SAGE_DARK, lw=0.45, zorder=4))
+    ax.text(bar_x0 + bar_max + 3.5, ty, "10.81 · 0 flips ✓ (veto)", color=SAGE_DARK, fontsize=6.1, weight="bold", va="center", zorder=5)
+
+    # Row 4: L31 (zero bar + label)
+    ty = 96.0
+    ax.text(P3_X + 9.5, ty, "L31", color=MUTED, fontsize=6.1, va="center", zorder=5)
+    ax.add_patch(Rectangle((bar_x0, ty - 2.2), 1.4, 4.4, fc=SLATE_LIGHT, ec=SLATE, lw=0.4, zorder=4))
+    ax.text(bar_x0 + bar_max + 3.5, ty, "0.00 (rejected)", color=MUTED, fontsize=6.0, va="center", zorder=5)
+
+    # Explicit branching decision paths below Case 9910 trace:
+    # Left narrow track: Direct Smooth -> L8 commit arrow
+    # Right card: Safe-Plateau Veto -> Witnessed -> L4 commit arrow
+    sm_x = P3_X + 19.5
+    arrow(sm_x, 91.5, sm_x, 45.0, color=STEEL_DARK, lw=1.05, ms=7.0)
+    rbox(P3_X + 5.5, 57.5, 28.0, 22.0, "#EDF4FA", STEEL, lw=0.6, r=2.5, zorder=5)
+    ax.text(sm_x, 73.0, "Smooth", color=STEEL_DARK, fontsize=5.85, weight="bold", ha="center", va="center", zorder=6)
+    ax.text(sm_x, 63.0, "→ L8", color=INK, fontsize=6.0, weight="bold", ha="center", va="center", zorder=6)
+
+    vx, vw = P3_X + 37.0, P3_W - 42.5
+    rbox(vx, 49.8, vw, 37.2, AMBER_BG, AMBER_EDGE, lw=0.75, r=3.0, ls="--", zorder=3)
+    ax.text(vx + 4.5, 83.6, "Safe-Plateau Veto (Witnessed)", color=AMBER_DARK,
+            fontsize=6.25, weight="bold", va="top", zorder=4)
+    ax.text(vx + 4.5, 72.8, "Best 0-flip $\\ell$: $K_\\ell\\leq 0.02,\\; S_\\ell\\geq 0.5S_{\\ell_1}$",
+            color=INK, fontsize=6.0, va="top", zorder=4)
+    ax.text(vx + 4.5, 61.8, "0 flips / empty plateau → keep top",
+            color=MUTED, fontsize=5.85, va="top", zorder=4)
+
+    arrow(vx + vw / 2.0, 91.5, vx + vw / 2.0, 87.3, color=AMBER_DARK, lw=0.9, ls="--", ms=6.2)
+    arrow(vx + vw / 2.0, 49.8, vx + vw / 2.0, 44.8, color=AMBER_DARK, lw=0.95, ls="--", ms=6.8)
+
+    # Final Commit box showing both explicit endpoints
+    rbox(P3_X + 5.5, 22.0, P3_W - 11, 22.5, BLUE_HDR, STEEL_DARK, lw=0.85, r=3.5, zorder=4)
+    ax.text(P3_X + P3_W / 2.0, 38.2, "Commit One Full Edit $\\mathcal{E}(W_0, r, \\ell^*)$",
+            color=STEEL_DARK, fontsize=6.7, weight="bold", ha="center", va="center", zorder=5)
+    ax.text(P3_X + P3_W / 2.0, 28.0, "Smooth: L8  ·  Witnessed: L4 (from restored $W_0$)",
+            color=INK, fontsize=6.05, ha="center", va="center", zorder=5)
+
+    # Bottom clean legend strip
+    ly = 7.2
+    ax.plot([10, 26], [ly, ly], color=STEEL_DARK, lw=1.15)
+    ax.text(30, ly, "Smooth F-PER path", fontsize=6.5, color=INK, va="center")
+    ax.plot([126, 142], [ly, ly], color=AMBER_DARK, lw=1.05, ls="--")
+    ax.text(146, ly, "Witnessed-only path (peer generation blind to $y^*$; $W_0$ validation uses $y_{\\mathrm{old}}, y^*$)",
+            fontsize=6.4, color=AMBER_DARK, va="center")
+    ax.text(W - 4, ly, "✓ retained  ✗ flipped", fontsize=6.4, color=MUTED, va="center", ha="right")
 
     save_fig(fig, "fig3_workflow")
 
 
+SIGNALS = [
+    ("G -> full_gain", "G → Full target gain"),
+    ("G -> Eff", "G → Eff"),
+    ("K -> Gen-Reg-K", "K → Reg-K"),
+    ("K -> Gen-Reg-C", "K → Reg-C"),
+    ("K -> Loc-Reg", "K → Loc-Reg"),
+    ("any_peer_flip -> Loc-Reg", "Peer flip → Loc-Reg"),
+    ("Smooth score -> H-Score", "Smooth score → H"),
+]
+TERMS = {"grid": AMBER, "score": STEEL, "horizon": SLATE, "witness": SAGE}
+TERM_EDGES = {"grid": AMBER_DARK, "score": STEEL_DARK, "horizon": MUTED, "witness": SAGE_DARK}
+
+
 def make_fig4() -> None:
-    """Fig. 4: E5 Witness Mechanism & Short-to-Full Correspondence (native double-col 7.1 in)."""
-    cm_adj = json.loads((ROOT / "results/phase4/e5_witness_corr/count_matched/count_matched_adjusted.json").read_text())
-    cm_pln = json.loads((ROOT / "results/phase4/e5_witness_corr/count_matched/count_matched_plain.json").read_text())
-    pr_adj = json.loads((ROOT / "results/phase4/e5_witness_corr/control_adjusted.json").read_text())
-    corr = json.loads((ROOT / "results/phase4/e5_witness_corr/correspondence_summary.json").read_text())
+    """Two-column RQ2 mechanism figure: signal correspondence + signed oracle-gap decomposition."""
+    models = load_json("phase6/p62_rq2_mechanisms/summary.json")["models"]
 
-    # Exact median W0 margins from frozen matched_count_w0.json
-    sem_meds, con_meds = [], []
-    for tag in ("llama3.1", "qwen3-8B"):
-        mw = json.loads((ROOT / f"results/phase4/e5_witness_corr/count_matched/{tag}/matched_count_w0.json").read_text())["arms"]
-        sm = [x["margin"] for arm in mw.values() for x in arm["semantic"]]
-        cm = [x["margin"] for arm in mw.values() for x in arm["unrelated"]]
-        sem_meds.append(float(np.median(sm)))
-        con_meds.append(float(np.median(cm)))
+    fig = plt.figure(figsize=(7.05, 2.48))
+    panels = fig.add_gridspec(
+        1, 2, left=0.008, right=0.992, bottom=0.165, top=0.765,
+        width_ratios=[1.15, 1.0], wspace=0.18,
+    )
+    left = panels[0].subgridspec(1, 3, width_ratios=[0.30, 0.56, 0.14], wspace=0)
+    ax = fig.add_subplot(left[0, 1])
+    gap = fig.add_subplot(panels[1])
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.25, 2.40), gridspec_kw={"width_ratios": [1.02, 1.18, 1.24]})
+    ax.axvline(0, color=SLATE, ls="--", lw=0.75, zorder=1)
+    ax.set_xlim(-0.22, 0.80)
+    ax.set_ylim(len(SIGNALS) - 0.55, -0.55)
+    ax.set_xticks([-0.2, 0.0, 0.2, 0.4, 0.6, 0.8])
+    ax.set_yticks(range(len(SIGNALS)), [label for _, label in SIGNALS])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="x", zorder=0)
+    ax.set_xlabel(r"Mean within-request Spearman $\rho$ (95% CI)", labelpad=2.5)
 
-    # Panel A: Opportunity Coverage & W0 Margin Gap
-    ax = axes[0]
-    x = np.arange(2)
-    w = 0.34
-    b1 = ax.bar(x - w / 2, sem_meds, w, color=NAVY, edgecolor="white", lw=0.5, label="Semantic peers")
-    b2 = ax.bar(x + w / 2, con_meds, w, color=AMBER, edgecolor="white", lw=0.5, label="Count-matched donors")
-    for bars in (b1, b2):
-        for bar in bars:
-            val = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width() / 2, val + 0.30, f"{val:.2f}",
-                    ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#1A1A1A")
-    ax.set_xticks(x)
-    ax.set_xticklabels(["Llama-3.1", "Qwen3-8B"], fontsize=7.4)
-    ax.set_xlabel(f"0.25-cal: {pr_adj['exact_count']}/{pr_adj['total']} ({pr_adj['exact_matched_pairs']} pairs) | Count: {cm_adj['exact_count_matched']}/{cm_adj['n_model_requests']}", fontsize=6.6)
-    ax.set_ylabel("Median $W_0$ Margin (nat/tok)", fontsize=7.4)
-    ax.set_ylim(0, 15.2)
-    ax.set_yticks([0, 4, 8, 12])
-    ax.grid(axis="y", linestyle="--", alpha=0.35)
-    ax.set_axisbelow(True)
-    ax.set_title("(a) $W_0$ Margin & Caliper Gap", fontweight="bold", fontsize=8.0, pad=5)
-    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor=BORDER, fontsize=6.4,
-              handlelength=1.0, borderpad=0.20, labelspacing=0.18)
+    model_markers = []
+    for (tag, model), offset, marker, color, edge in zip(
+        MODELS.items(), [-0.16, 0.16], ["o", "s"], [STEEL, SAGE], [STEEL_DARK, SAGE_DARK]
+    ):
+        stats = [models[tag]["correlations"][key] for key, _ in SIGNALS]
+        means = np.array([stat["mean_rho"] for stat in stats])
+        low, high = np.array([stat["ci95"] for stat in stats]).T
+        ax.errorbar(
+            means, np.arange(len(SIGNALS)) + offset, xerr=[means - low, high - means],
+            fmt=marker, color=color, mec=edge, mew=0.5, ms=3.8, lw=1.05, capsize=1.8, capthick=0.8,
+            zorder=4,
+        )
+        model_markers.append(
+            Line2D([], [], ls="none", marker=marker, color=color, mec=edge, mew=0.5, ms=4.3, label=model)
+        )
 
-    # Panel B: Semantic minus Count-Matched Donor 95% CIs
-    ax = axes[1]
-    items = [
-        ("Adj. $\\Delta$Loc↓", cm_adj["paired"]["Loc-Reg"], TEAL),
-        ("Plain $\\Delta$Loc↓", cm_pln["paired"]["Loc-Reg"], "#5FA8A0"),
-        ("Adj. $\\Delta H$↑", cm_adj["paired"]["H-Score"], NAVY),
-        ("Plain $\\Delta H$↑", cm_pln["paired"]["H-Score"], BLUE_BD),
-    ]
-    ys = np.arange(len(items), dtype=float)
-    ax.axvline(0.0, color="#333333", lw=0.85, ls="-")
-    # Apply the -0.02 non-inferiority guard visually only to the two H rows (y=2, 3)
-    ax.plot([-0.02, -0.02], [1.65, 3.45], color=CORAL, lw=0.95, ls=":", zorder=2)
-    for y, (lbl, stat, col) in zip(ys, items):
-        m = stat["mean"]
-        lo, hi = stat["ci95"]
-        ax.errorbar(m, y, xerr=[[m - lo], [hi - m]], fmt="o", color=col, ecolor=col,
-                    elinewidth=1.6, capsize=3.0, markersize=4.5, zorder=4)
-        ax.text(m, y - 0.24, f"{m:+.3f}",
-                va="bottom", ha="center",
-                fontsize=6.8, fontweight="bold", color=col)
-    ax.set_yticks(ys)
-    ax.set_yticklabels([i[0] for i in items], fontsize=7.1)
-    ax.set_ylim(4.15, -0.68)
-    ax.set_xlim(-0.155, 0.125)
-    ax.set_xticks([-0.14, -0.07, 0.0, 0.07])
-    ax.set_xlabel("Semantic − Count-Matched Donor", fontsize=7.4)
-    ax.grid(axis="x", linestyle="--", alpha=0.35)
-    ax.set_axisbelow(True)
-    ax.set_title("(b) Witness vs. Count-Matched", fontweight="bold", fontsize=8.0, pad=5)
-    ax.text(
-        0.50, 0.04,
-        f"Adj. flips: {cm_adj['diagnostics']['semantic']['top_layer_flip_requests']} vs "
-        f"{cm_adj['diagnostics']['unrelated']['top_layer_flip_requests']} | vetoes: "
-        f"{cm_adj['diagnostics']['semantic']['vetoes']} vs {cm_adj['diagnostics']['unrelated']['vetoes']}",
-        transform=ax.transAxes, ha="center", va="bottom", fontsize=6.4, color="#1E293B",
-        bbox=dict(boxstyle="round,pad=0.18", fc="#EEF6FA", ec=BLUE_BD, lw=0.65),
+    for y, (key, _) in enumerate(SIGNALS):
+        counts = [models[tag]["correlations"][key]["n_defined"] for tag in MODELS]
+        ax.text(
+            1.13, y, "/".join(map(str, counts)), fontsize=7.3, color=INK,
+            transform=ax.get_yaxis_transform(), ha="center", va="center",
+        )
+    ax.text(1.13, 1.03, "n (L/Q)", ha="center", transform=ax.transAxes, weight="bold", fontsize=7.3)
+    n_corr, = {models[tag]["correlations"][key]["n_total"] for tag in MODELS for key, _ in SIGNALS}
+    fig.text(
+        0.01, 0.968, f"(a) Within-request signal correspondence (n={n_corr})",
+        va="top", fontsize=8.2, weight="bold",
+    )
+    fig.legend(
+        handles=model_markers, loc="upper left", bbox_to_anchor=(0.01, 0.892),
+        ncol=2, handlelength=0.9, columnspacing=1.1, handletextpad=0.35, borderaxespad=0,
     )
 
-    # Panel C: Short-to-Full Correspondence across m = 1, 3, 7, 13 (384 full edits)
-    ax = axes[2]
-    hs = [1, 3, 7, 13]
-    rho_g = [corr["horizons"][str(h)]["correlations"]["G/full_gain"]["mean"] for h in hs]
-    rho_s = [corr["horizons"][str(h)]["correlations"]["S/H-Score"]["mean"] for h in hs]
-    fnr = [corr["horizons"][str(h)]["damage"]["Loc-Reg/all/safe/false_negative"]["rate"] for h in hs]
-    risk7 = corr["horizons"]["7"]["damage"]["Loc-Reg/all/safe/risk_after_safe"]
-    fnr7 = corr["horizons"]["7"]["damage"]["Loc-Reg/all/safe/false_negative"]
-    code7 = corr["horizons"]["7"]["damage"]["Gen-Reg-C/all/safe/risk_after_safe"]
+    gap.axvline(0, color=SLATE, lw=0.75, zorder=2)
+    gap.spines["left"].set_visible(False)
+    gap.grid(axis="x", zorder=0)
+    gap.set(xlim=(-0.18, 0.46), ylim=(12.2, -0.95), xticks=[-0.1, 0.0, 0.1, 0.2, 0.3, 0.4])
 
-    ax.plot(hs, rho_g, "-o", color=NAVY, lw=1.6, markersize=4.0, label="$\\rho(G,$ full gain)↑")
-    ax.plot(hs, rho_s, "-s", color=TEAL, lw=1.4, markersize=3.8, label="$\\rho(S, H)$↑")
-    ax.plot(hs, fnr, "--^", color=CORAL, lw=1.6, markersize=4.2, label="Loc. FNR (≥0.5)↓")
-    ax.axvline(7, color=SLATE, lw=0.8, ls=":")
-    ax.set_xticks(hs)
-    ax.set_xticklabels([f"m={h}" for h in hs], fontsize=7.4)
-    ax.set_ylim(0.0, 1.28)
-    ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
-    n_full_edits = sum(int(rs["valid_layer_pairs"]["G/full_gain"]) for rs in corr["horizons"]["7"]["request_stats"])
-    ax.set_xlabel(f"Probe Steps $m$ ({n_full_edits} Full Edits)", fontsize=7.4)
-    ax.set_ylabel("Spearman $\\rho$ / Rate", fontsize=7.4)
-    ax.grid(axis="y", linestyle="--", alpha=0.35)
-    ax.set_axisbelow(True)
-    ax.set_title("(c) Short-to-Full Alignment", fontweight="bold", fontsize=8.0, pad=5)
-    ax.legend(loc="lower left", frameon=True, facecolor="white", edgecolor=BORDER, fontsize=6.4,
-              handlelength=1.2, borderpad=0.16, labelspacing=0.14)
-    ax.text(
-        0.50, 0.98,
-        f"m=7: FNR {fnr7['num']}/{fnr7['den']} ({fnr7['rate']*100:.1f}%)\n"
-        f"Loc Risk|Safe {risk7['num']}/{risk7['den']} ({risk7['rate']*100:.1f}%) | Code {code7['num']}/{code7['den']}",
-        transform=ax.transAxes, ha="center", va="top", fontsize=6.5, color="#7C2D12",
-        bbox=dict(boxstyle="round,pad=0.16", fc=ORANGE_BG, ec=ORANGE_BD, lw=0.65),
+    term_yticks = []
+    term_ylabels = []
+    for (tag, model), start, config, grid_label in zip(
+        MODELS.items(),
+        [0, 6.4],
+        ["C8", "dense"],
+        ["C8 grid · total $O_8 - W_7$", "15-layer grid · total $O_D - W_7$"],
+    ):
+        oracle = models[tag]["oracle"]
+        terms = oracle["terms"][config]
+        np.testing.assert_allclose(
+            sum(terms[k]["mean"] for k in TERMS), terms["total"]["mean"], rtol=0, atol=1e-12
+        )
+        assert all(terms[k]["n"] == oracle["n"] for k in (*TERMS, "total"))
+        gap.text(
+            0.015, start, f"{model} · {grid_label}", va="center", weight="bold",
+            transform=gap.get_yaxis_transform(), fontsize=7.3,
+            bbox=dict(fc="white", ec="none", pad=0.6),
+        )
+        for row, key in enumerate((*TERMS, "total"), start=1):
+            value = terms[key]["mean"]
+            y = start + row
+            term_yticks.append(y)
+            term_ylabels.append(key.title())
+            if tag == "llama3.1" and key == "grid":
+                # Explicitly denote off-grid untested rather than plotting a misleading 0.000 bar
+                gap.text(
+                    0.012, y, "off-grid untested", va="center", ha="left",
+                    fontsize=7.0, style="italic", color=MUTED,
+                )
+                continue
+            if key == "total":
+                gap.plot(value, y, "D", color=INK, ms=4.0, zorder=5)
+            else:
+                gap.barh(
+                    y, value, height=0.58, color=TERMS[key], edgecolor=TERM_EDGES[key],
+                    lw=0.5, zorder=3,
+                )
+            gap.annotate(
+                f"{value:+.3f}" if value else f"{value:.3f}", (value, y),
+                xytext=(4.5 if value >= 0 else -3.5, 0), textcoords="offset points",
+                va="center", ha="right" if value < 0 else "left", fontsize=7.1,
+                weight="bold" if key == "total" else "normal",
+            )
+    gap.set_yticks(term_yticks, term_ylabels, fontsize=6.9)
+    gap.tick_params(axis="y", length=0, pad=2.5)
+
+    n_gap, = {models[tag]["oracle"]["n"] for tag in MODELS}
+    residual = max(models[tag]["oracle"]["max_abs_residual"] for tag in MODELS)
+    gap.set_xlabel(rf"Signed $\Delta H$ contribution (exact residual = {residual:g})", labelpad=2.5)
+    fig.text(
+        gap.get_position().x0 - 0.045, 0.968,
+        f"(b) Signed oracle-gap decomposition (n={n_gap})",
+        va="top", fontsize=8.2, weight="bold",
     )
-
-    fig.tight_layout(w_pad=1.05)
+    handles = [Patch(facecolor=TERMS[k], edgecolor=TERM_EDGES[k], lw=0.5, label=k.title()) for k in TERMS]
+    handles.append(Line2D([], [], ls="none", marker="D", color=INK, ms=4.0, label="Total"))
+    fig.legend(
+        handles=handles, loc="upper left", bbox_to_anchor=(gap.get_position().x0 - 0.045, 0.892),
+        ncol=5, columnspacing=0.75, handlelength=0.85, handletextpad=0.3, borderaxespad=0,
+    )
     save_fig(fig, "fig4_witness_audit")
 
 
 def main() -> None:
+    FIG_DIR.mkdir(exist_ok=True, parents=True)
+    PREVIEW_DIR.mkdir(exist_ok=True, parents=True)
     make_fig1()
     make_fig2_layer_scan()
     make_fig3_workflow()
     make_fig4()
-    print("Generated all 4 redesigned 1:1 figures cleanly in", FIG_DIR)
 
 
 if __name__ == "__main__":

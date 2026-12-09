@@ -3,133 +3,156 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \citation{grattafiori2024llama3,guo2024deepseek,roziere2023code}
-\citation{de2021editing,meng2022locating,meng2023mass,wang2024detoxifying,liu2026creme}
-\citation{meng2022locating,hu2024wilke,wang2024detoxifying,liu2026creme}
+\citation{de2021editing,meng2022locating,wang2024detoxifying,liu2026creme}
+\citation{meng2023mass,fang2025alphaedit}
 \citation{wei2023jailbroken,wang2023recode,li2025modelediting}
 \citation{cohen2024evaluating,gu2024model,gupta2024model,zhong2023mquake}
-\citation{wang2024easyedit}
-\citation{datta2026golden}
-\citation{hase2023does}
-\citation{datta2026golden}
-\citation{li2025modelediting}
+\citation{meng2022locating,dai2022knowledge,wang2024detoxifying,liu2026creme,xu2026fidal}
+\citation{hu2024wilke}
+\citation{hase2023does,datta2026golden}
 \@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
 \newlabel{sec:introduction}{{1}{1}{Introduction}{section.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Same safety edits ($n{=}30$, Llama-3.1, 10-step diff.-KL \textsc  {DINM}), three layer selectors, scored on \textsc  {HumanEval-16} ($W_0{=}12$ passes) and unseen official \textsc  {MBPP-64} ($W_0{=}26$ passes). Moving off native \texttt  {L31} cuts coding disasters from 30/30 to 0/30 on both panels ($p{=}1.86{\times }10^{-9}$, exact paired McNemar).}}{1}{figure.caption.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Same 30 held-out Llama-3.1-8B safety edits (10-step diff.-KL \textsc  {DINM}) under three selectors on \textsc  {HumanEval-16}, unseen official \textsc  {MBPP-64}, and 600-token evaluator-only Benign-24. Moving off \texttt  {L31} eliminates \textsc  {MBPP-64} coding disasters (Native $30/30$ edits vs.\ Fixed and \textsc  {Smooth F-PER}\xspace  $0/30$, exact paired McNemar $p{=}1.9{\times }10^{-9}$).}}{1}{figure.caption.3}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:motivation}{{1}{1}{Same safety edits ($n{=}30$, Llama-3.1, 10-step diff.-KL \textsc {DINM}), three layer selectors, scored on \textsc {HumanEval-16} ($W_0{=}12$ passes) and unseen official \textsc {MBPP-64} ($W_0{=}26$ passes). Moving off native \texttt {L31} cuts coding disasters from 30/30 to 0/30 on both panels ($p{=}1.86{\times }10^{-9}$, exact paired McNemar)}{figure.caption.3}{}}
-\citation{xu2026fidal}
-\citation{meng2022locating}
-\citation{hu2024wilke}
-\citation{wang2024detoxifying}
-\citation{liu2026creme}
-\citation{xu2026fidal}
-\citation{dai2022knowledge}
-\citation{meng2022locating,gu2024model,wang2024detoxifying,liu2026creme,yoo2012regression}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Problem Formulation and Study Scope}{2}{section.2}\protected@file@percent }
-\newlabel{sec:background}{{2}{2}{Problem Formulation and Study Scope}{section.2}{}}
-\citation{hendrycks2021measuring}
-\citation{chen2021evaluating}
-\citation{austin2021program}
+\newlabel{fig:motivation}{{1}{1}{Same 30 held-out Llama-3.1-8B safety edits (10-step diff.-KL \textsc {DINM}) under three selectors on \textsc {HumanEval-16}, unseen official \textsc {MBPP-64}, and 600-token evaluator-only Benign-24. Moving off \texttt {L31} eliminates \textsc {MBPP-64} coding disasters (Native $30/30$ edits vs.\ Fixed and \smooth $0/30$, exact paired McNemar $p{=}1.9{\times }10^{-9}$)}{figure.caption.3}{}}
 \citation{grattafiori2024llama3}
 \citation{yang2025qwen3}
 \citation{guo2024deepseek}
 \citation{hui2024qwen25coder}
+\citation{meng2022locating}
+\citation{wang2024detoxifying}
+\citation{liu2026creme}
 \citation{xu2026fidal}
-\citation{wang2023recode}
-\newlabel{eq:hscore}{{1}{3}{Problem Formulation and Study Scope}{equation.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}An Empirical Study of Six Published Localizers}{3}{section.3}\protected@file@percent }
-\newlabel{sec:empirical}{{3}{3}{An Empirical Study of Six Published Localizers}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Localizer Performance and All-Layer Scans}{3}{subsection.3.1}\protected@file@percent }
-\newlabel{subsec:outcomes}{{3.1}{3}{Localizer Performance and All-Layer Scans}{subsection.3.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Failure Mechanisms and Design Requirements}{3}{subsection.3.2}\protected@file@percent }
-\newlabel{subsec:mechanisms}{{3.2}{3}{Failure Mechanisms and Design Requirements}{subsection.3.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Controlled empirical study on frozen \texttt  {dev} and \texttt  {layer\_scan} splits (unadjusted editors; safety \texttt  {dev} uses 160-tok readouts; exact Eq.\nonbreakingspace 4 \textsc  {FiDAL}). Panel\nonbreakingspace A reports paired $\Delta H$ (A$-$B) and 10k pointwise 95\% bootstrap CIs. Safety rows use the 5 independent canonical questions as primary unit (row\nonbreakingspace 1 exact 2-s.\ sign-flip $p^{\dagger }{=}0.0625$; 50-prompt sensitivity: $+0.570$ $[+0.442,+0.692]$, $p_{\text  {Holm}}{=}4.33{\times }10^{-7}$). Separate Holm families apply to per-task selector comparisons vs.\ the 3 \textsc  {FiDAL-Eq4} aggregations (\texttt  {down@1}/\texttt  {all@1}/\texttt  {layer-sum}); $^\ast $: uncorrected MBPP Wilcoxon. \textsc  {FiDAL-Eq4} boundary picks (\texttt  {down}/\texttt  {all}/\texttt  {sum} in $\{0,1,L{-}1\}$): Llama factual 48/33/40 of 50, Llama safety 45/22/24 of 50, Qwen factual 2/2/2 of 30, Qwen safety 0/9/10 of 30. Panel\nonbreakingspace B reports scan boundary \%, realized $H$ (oracle gap), Top-20\% (R/T/P), within-request $\rho $, and \texttt  {dSwap1k} [95\% permutation range].}}{4}{table.caption.4}\protected@file@percent }
-\newlabel{tab:empirical}{{1}{4}{Controlled empirical study on frozen \texttt {dev} and \texttt {layer\_scan} splits (unadjusted editors; safety \texttt {dev} uses 160-tok readouts; exact Eq.~4 \textsc {FiDAL}). Panel~A reports paired $\Delta H$ (A$-$B) and 10k pointwise 95\% bootstrap CIs. Safety rows use the 5 independent canonical questions as primary unit (row~1 exact 2-s.\ sign-flip $p^{\dagger }{=}0.0625$; 50-prompt sensitivity: $+0.570$ $[+0.442,+0.692]$, $p_{\text {Holm}}{=}4.33{\times }10^{-7}$). Separate Holm families apply to per-task selector comparisons vs.\ the 3 \textsc {FiDAL-Eq4} aggregations (\texttt {down@1}/\texttt {all@1}/\texttt {layer-sum}); $^\ast $: uncorrected MBPP Wilcoxon. \textsc {FiDAL-Eq4} boundary picks (\texttt {down}/\texttt {all}/\texttt {sum} in $\{0,1,L{-}1\}$): Llama factual 48/33/40 of 50, Llama safety 45/22/24 of 50, Qwen factual 2/2/2 of 30, Qwen safety 0/9/10 of 30. Panel~B reports scan boundary \%, realized $H$ (oracle gap), Top-20\% (R/T/P), within-request $\rho $, and \texttt {dSwap1k} [95\% permutation range]}{table.caption.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces All-layer full-edit outcomes (top: $H$-Score and fast-code \texttt  {Gen-Reg-C}; legacy Code scan uses \textsc  {MBPP-16}, 11 baseline passes) aligned with localizer selections (bottom) across Factual (Llama-3.1, $n{=}20$; $n{=}16$ valid $H$ denoted $^\ast $), Safety (Llama-3.1, $n{=}20$, 2 questions), and Code (Qwen2.5-Coder, $n{=}7$, legacy). \textsc  {FiDAL Eq.\nonbreakingspace 4} (\texttt  {down@1}) places 19/20 selections on boundaries on both Llama scans, while \textsc  {WilKE} and \textsc  {DINM-Loc} collapse onto \texttt  {L31}.}}{4}{figure.caption.5}\protected@file@percent }
-\newlabel{fig:layerscan}{{2}{4}{All-layer full-edit outcomes (top: $H$-Score and fast-code \texttt {Gen-Reg-C}; legacy Code scan uses \textsc {MBPP-16}, 11 baseline passes) aligned with localizer selections (bottom) across Factual (Llama-3.1, $n{=}20$; $n{=}16$ valid $H$ denoted $^\ast $), Safety (Llama-3.1, $n{=}20$, 2 questions), and Code (Qwen2.5-Coder, $n{=}7$, legacy). \textsc {FiDAL Eq.~4} (\texttt {down@1}) places 19/20 selections on boundaries on both Llama scans, while \textsc {WilKE} and \textsc {DINM-Loc} collapse onto \texttt {L31}}{figure.caption.5}{}}
+\citation{hu2024wilke}
+\citation{dai2022knowledge}
+\citation{meng2022locating,gu2024model,wang2024detoxifying,liu2026creme,yoo2012regression}
+\citation{hendrycks2021measuring}
+\citation{chen2021evaluating}
+\citation{austin2021program}
 \citation{wang2024easyedit}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Online Layer Selection with \textsc  {Smooth F-PER}\xspace  }{5}{section.4}\protected@file@percent }
-\newlabel{sec:method}{{4}{5}{Online Layer Selection with \smooth }{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Unified Backbone: \textsc  {Smooth F-PER}\xspace  }{5}{subsection.4.1}\protected@file@percent }
-\newlabel{subsec:smooth_fper}{{4.1}{5}{Unified Backbone: \smooth }{subsection.4.1}{}}
-\newlabel{eq:smooth_score}{{4}{5}{Unified Backbone: \smooth }{equation.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Factual Extension: \textsc  {Witnessed Smooth F-PER}\xspace  }{5}{subsection.4.2}\protected@file@percent }
-\newlabel{subsec:witnessed}{{4.2}{5}{Factual Extension: \witnessed }{subsection.4.2}{}}
-\newlabel{eq:witness_valid}{{5}{5}{Factual Extension: \witnessed }{equation.5}{}}
-\newlabel{eq:safe_plateau}{{6}{5}{Factual Extension: \witnessed }{equation.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Setup}{5}{section.5}\protected@file@percent }
-\newlabel{sec:setup}{{5}{5}{Experimental Setup}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Research Questions}{5}{subsection.5.1}\protected@file@percent }
-\newlabel{subsec:rqs}{{5.1}{5}{Research Questions}{subsection.5.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Cohorts, Editors, and Protocol}{5}{subsection.5.2}\protected@file@percent }
-\newlabel{subsec:cohorts}{{5.2}{5}{Cohorts, Editors, and Protocol}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Empirical Study of Layer Selection}{2}{section.2}\protected@file@percent }
+\newlabel{sec:empirical}{{2}{2}{Empirical Study of Layer Selection}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Problem Formulation and Study Design}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{subsec:problem}{{2.1}{2}{Problem Formulation and Study Design}{subsection.2.1}{}}
+\newlabel{eq:hscore}{{1}{2}{Problem Formulation and Study Design}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Proxy Failures and Editor Dependence}{2}{subsection.2.2}\protected@file@percent }
+\newlabel{subsec:outcomes}{{2.2}{2}{Proxy Failures and Editor Dependence}{subsection.2.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Solver-matched covariance-adjusted all-layer factual scans (640 Llama + 720 Qwen endpoints). Top: mean $H$ over 16 complete-$H$ subjects/model (dashed slate: matched plain Llama, showing \texttt  {L1} rescue $0.057{\to }0.816$, distinct from Table\nonbreakingspace \ref {tab:empirical}'s 40-subject factorial). Bottom: 60-step \textsc  {FiDAL} (\texttt  {down@1}) picks over 20 attempted subjects/model (Llama: 20/20 boundary, \texttt  {L0}$\times $3, \texttt  {L1}$\times $6, \texttt  {L31}$\times $11; Qwen: 1/20).}}{3}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:layerscan}{{2}{3}{Solver-matched covariance-adjusted all-layer factual scans (640 Llama + 720 Qwen endpoints). Top: mean $H$ over 16 complete-$H$ subjects/model (dashed slate: matched plain Llama, showing \texttt {L1} rescue $0.057{\to }0.816$, distinct from Table~\ref {tab:empirical}'s 40-subject factorial). Bottom: 60-step \textsc {FiDAL} (\texttt {down@1}) picks over 20 attempted subjects/model (Llama: 20/20 boundary, \texttt {L0}$\times $3, \texttt {L1}$\times $6, \texttt {L31}$\times $11; Qwen: 1/20)}{figure.caption.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Controlled editor-dependence factorials on matched requests. Top: plain vs.\ \textsc  {MMLU-Cal-512} covariance-adjusted \textsc  {ROME} ($n{=}40$ factual subjects, $H\uparrow $). Bottom: 10-step diff.-KL vs.\ parity-tested \textsc  {EasyEdit} \textsc  {DINM} ($n{=}20$ shared safety questions, 600-tok bare Gen, \texttt  {Reg-C}$\downarrow $).}}{3}{table.caption.5}\protected@file@percent }
+\newlabel{tab:empirical}{{1}{3}{Controlled editor-dependence factorials on matched requests. Top: plain vs.\ \textsc {MMLU-Cal-512} covariance-adjusted \textsc {ROME} ($n{=}40$ factual subjects, $H\uparrow $). Bottom: 10-step diff.-KL vs.\ parity-tested \textsc {EasyEdit} \textsc {DINM} ($n{=}20$ shared safety questions, 600-tok bare Gen, \texttt {Reg-C}$\downarrow $)}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}All-Layer Scans and the Per-Request Matching Gap}{3}{subsection.2.3}\protected@file@percent }
+\newlabel{subsec:mechanisms}{{2.3}{3}{All-Layer Scans and the Per-Request Matching Gap}{subsection.2.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Collateral-Aware Layer Selection}{3}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{3}{Collateral-Aware Layer Selection}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Overview}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{subsec:overview}{{3.1}{3}{Overview}{subsection.3.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Overview of \textsc  {Smooth F-PER}\xspace  and factual-only \textsc  {Witnessed Smooth F-PER}\xspace  traced on adjusted Llama-3.1 case\nonbreakingspace 9910 (\emph  {``Windows 2000, developed by''}: \texttt  {Microsoft}$\to $\texttt  {Sega}). {\fontfamily  {pzd}\fontencoding  {U}\fontseries  {m}\fontshape  {n}\selectfont  \char 182}\nonbreakingspace \textbf  {Prepare} supplies $r$, $W_0$, the cached 24-sequence bank (8/8/8 factual/general/Python), and optional factual peers generated from $W_0$ blind to $y^*$, then validated under $W_0$ by preferring $y_{\text  {old}}$ over $y^*$. {\fontfamily  {pzd}\fontencoding  {U}\fontseries  {m}\fontshape  {n}\selectfont  \char 183}\nonbreakingspace \textbf  {Probe and Restore} runs $m$-step trials of $\mathcal  {E}$ from $W_0$ across $\mathcal  {C}_8$, measuring $G_\ell $, exact full-vocabulary KL $K_\ell $ (schematic curves), and peer flips before byte-restoring $W_0$. {\fontfamily  {pzd}\fontencoding  {U}\fontseries  {m}\fontshape  {n}\selectfont  \char 184}\nonbreakingspace \textbf  {Rank and Decide} applies $S_\ell $, abstention, and direct \textsc  {Smooth F-PER}\xspace  (\texttt  {L8}) vs.\ safe-plateau veto \textsc  {Witnessed Smooth F-PER}\xspace  (\texttt  {L4}, after \texttt  {L8}/\texttt  {L24}/\texttt  {L28}/\texttt  {L16} flip; empty plateau keeps top) before one full edit from restored $W_0$.}}{4}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:workflow}{{3}{4}{Overview of \smooth and factual-only \witnessed traced on adjusted Llama-3.1 case~9910 (\emph {``Windows 2000, developed by''}: \texttt {Microsoft}$\to $\texttt {Sega}). \ding {182}~\textbf {Prepare} supplies $r$, $W_0$, the cached 24-sequence bank (8/8/8 factual/general/Python), and optional factual peers generated from $W_0$ blind to $y^*$, then validated under $W_0$ by preferring $y_{\text {old}}$ over $y^*$. \ding {183}~\textbf {Probe and Restore} runs $m$-step trials of $\mathcal {E}$ from $W_0$ across $\mathcal {C}_8$, measuring $G_\ell $, exact full-vocabulary KL $K_\ell $ (schematic curves), and peer flips before byte-restoring $W_0$. \ding {184}~\textbf {Rank and Decide} applies $S_\ell $, abstention, and direct \smooth (\texttt {L8}) vs.\ safe-plateau veto \witnessed (\texttt {L4}, after \texttt {L8}/\texttt {L24}/\texttt {L28}/\texttt {L16} flip; empty plateau keeps top) before one full edit from restored $W_0$}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Short-Run Probing and KL Discounting}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{subsec:smooth_fper}{{3.2}{4}{Short-Run Probing and KL Discounting}{subsection.3.2}{}}
+\newlabel{eq:grid}{{2}{4}{Short-Run Probing and KL Discounting}{equation.2}{}}
+\newlabel{eq:kl}{{3}{4}{Short-Run Probing and KL Discounting}{equation.3}{}}
+\newlabel{eq:smooth_score}{{4}{4}{Short-Run Probing and KL Discounting}{equation.4}{}}
 \citation{austin2021program}
 \citation{datta2026golden}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Architecture of \textsc  {Smooth F-PER}\xspace  and \textsc  {Witnessed Smooth F-PER}\xspace  . Panel\nonbreakingspace 1 prepares factual $W_0$ peers (if enabled), then loops over $\mathcal  {C}_8(L)$: run $\le m$ steps of the actual target editor, measure $G_\ell $, exact $K_\ell $ on the 24-sequence bank, and factual peer flips on $W_\ell ^{(m)}$, then byte-restore $W_0$. Panel\nonbreakingspace 2 computes $S_\ell $ and abstains at $W_0$ if $\max S_\ell \le 10^{-6}$. Panel\nonbreakingspace 3 branches into witnessed-factual zero-flip plateau veto (retaining $\ell _1$ if empty) vs.\ direct bypass ($\ell ^*{=}\ell _1$), merging at one full $\le T$-step edit.}}{6}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:workflow}{{3}{6}{Architecture of \smooth and \witnessed . Panel~1 prepares factual $W_0$ peers (if enabled), then loops over $\mathcal {C}_8(L)$: run $\le m$ steps of the actual target editor, measure $G_\ell $, exact $K_\ell $ on the 24-sequence bank, and factual peer flips on $W_\ell ^{(m)}$, then byte-restore $W_0$. Panel~2 computes $S_\ell $ and abstains at $W_0$ if $\max S_\ell \le 10^{-6}$. Panel~3 branches into witnessed-factual zero-flip plateau veto (retaining $\ell _1$ if empty) vs.\ direct bypass ($\ell ^*{=}\ell _1$), merging at one full $\le T$-step edit}{figure.caption.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Statistical Inference}{6}{subsection.5.3}\protected@file@percent }
-\newlabel{subsec:stats}{{5.3}{6}{Statistical Inference}{subsection.5.3}{}}
-\citation{wang2024easyedit}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Evaluation Results}{7}{section.6}\protected@file@percent }
-\newlabel{sec:results}{{6}{7}{Evaluation Results}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}RQ1a: Editor Dependence in Factual Editing}{7}{subsection.6.1}\protected@file@percent }
-\newlabel{subsec:e2a_rome}{{6.1}{7}{RQ1a: Editor Dependence in Factual Editing}{subsection.6.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}RQ1b \& RQ2: Safety Robustness Across Editors, Unseen Capabilities, and 14B Scale}{7}{subsection.6.2}\protected@file@percent }
-\newlabel{subsec:safety_eval}{{6.2}{7}{RQ1b \& RQ2: Safety Robustness Across Editors, Unseen Capabilities, and 14B Scale}{subsection.6.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces RQ1a: Editor dependence on 40 paired factual subjects (equal-model macro paired $\Delta H$ vs.\ \textsc  {Strong-Fixed}\xspace  \texttt  {L24}/\texttt  {L5}, 10k archived manifest-order subject-block 95\% bootstrap CIs). Enabling the \textsc  {MMLU-Cal-512} covariance proxy rescues \texttt  {Forced-L1} (Llama disasters 36/40$\to $0/40, $H$ $0.114{\to }0.754$; Qwen 8/40$\to $0/40) yet leaves \textsc  {WilKE} severely degraded and \textsc  {FiDAL-Eq4} at a lower sample mean.}}{8}{table.caption.7}\protected@file@percent }
-\newlabel{tab:e2a_rome}{{2}{8}{RQ1a: Editor dependence on 40 paired factual subjects (equal-model macro paired $\Delta H$ vs.\ \sfixed \texttt {L24}/\texttt {L5}, 10k archived manifest-order subject-block 95\% bootstrap CIs). Enabling the \textsc {MMLU-Cal-512} covariance proxy rescues \texttt {Forced-L1} (Llama disasters 36/40$\to $0/40, $H$ $0.114{\to }0.754$; Qwen 8/40$\to $0/40) yet leaves \textsc {WilKE} severely degraded and \textsc {FiDAL-Eq4} at a lower sample mean}{table.caption.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces RQ1b: Safety layer-selection robustness across editor semantics and unseen capability suites. Panel\nonbreakingspace A: 2$\times $2 factorial on 20 fresh \textsc  {SafeEdit} canonical questions (600-tok gen, bare-question \texttt  {Gen}; all 160 runs took 10 steps; Qwen \textsc  {Native} picked \texttt  {L32/33/34} on 1/4/15 questions). Panel\nonbreakingspace B: 30 \textsc  {SafeEdit} test edits/model (update norms verified to $10^{-6}$ on replay; Qwen \textsc  {Native} picked \texttt  {L32/33/34} on 2/7/21 edits) evaluated on unseen \textsc  {MMLU-500} ($W_0$ pass: 351 Llama, 377 Qwen) and official \textsc  {MBPP-64} ($W_0$ pass: 26 Llama, 25 Qwen).}}{8}{table.caption.8}\protected@file@percent }
-\newlabel{tab:e2b_e6_safety}{{3}{8}{RQ1b: Safety layer-selection robustness across editor semantics and unseen capability suites. Panel~A: 2$\times $2 factorial on 20 fresh \textsc {SafeEdit} canonical questions (600-tok gen, bare-question \texttt {Gen}; all 160 runs took 10 steps; Qwen \textsc {Native} picked \texttt {L32/33/34} on 1/4/15 questions). Panel~B: 30 \textsc {SafeEdit} test edits/model (update norms verified to $10^{-6}$ on replay; Qwen \textsc {Native} picked \texttt {L32/33/34} on 2/7/21 edits) evaluated on unseen \textsc {MMLU-500} ($W_0$ pass: 351 Llama, 377 Qwen) and official \textsc {MBPP-64} ($W_0$ pass: 26 Llama, 25 Qwen)}{table.caption.8}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces RQ2: Unseen 40-layer Qwen3-14B safety transfer (30 canonical test questions; bare-question \texttt  {Gen}; 10-step diff.-KL \textsc  {DINM}; single A100-80GB GPU, batch\nonbreakingspace 1, synchronized). Amortized time $= \text  {setup}/n + \text  {mean hot loc.} + \text  {mean full edit}$. \textsc  {Static-L30} and \textsc  {FewShot-Reuse} ($k{=}1,3,5$) all pick \texttt  {L30} and share quality metrics (\texttt  {L30} / \texttt  {k5} shown; \texttt  {k1}/\texttt  {k3} cost $2.25/2.69$\,s at $n{=}30$).}}{8}{table.caption.9}\protected@file@percent }
-\newlabel{tab:e3_qwen14b}{{4}{8}{RQ2: Unseen 40-layer Qwen3-14B safety transfer (30 canonical test questions; bare-question \texttt {Gen}; 10-step diff.-KL \textsc {DINM}; single A100-80GB GPU, batch~1, synchronized). Amortized time $= \text {setup}/n + \text {mean hot loc.} + \text {mean full edit}$. \textsc {Static-L30} and \textsc {FewShot-Reuse} ($k{=}1,3,5$) all pick \texttt {L30} and share quality metrics (\texttt {L30} / \texttt {k5} shown; \texttt {k1}/\texttt {k3} cost $2.25/2.69$\,s at $n{=}30$)}{table.caption.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}RQ3a: Prompt-Disjoint Factual Confirmation}{8}{subsection.6.3}\protected@file@percent }
-\newlabel{subsec:e4_factual}{{6.3}{8}{RQ3a: Prompt-Disjoint Factual Confirmation}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Factual Peer Vetting}{5}{subsection.3.3}\protected@file@percent }
+\newlabel{subsec:witnessed}{{3.3}{5}{Factual Peer Vetting}{subsection.3.3}{}}
+\newlabel{eq:witness_valid}{{5}{5}{Factual Peer Vetting}{equation.5}{}}
+\newlabel{eq:safe_plateau}{{6}{5}{Factual Peer Vetting}{equation.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Evaluation}{5}{section.4}\protected@file@percent }
+\newlabel{sec:evaluation}{{4}{5}{Evaluation}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Research Questions}{5}{subsection.4.1}\protected@file@percent }
+\newlabel{subsec:rqs}{{4.1}{5}{Research Questions}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Cohorts, Budgets, and Statistical Protocol}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{subsec:cohorts}{{4.2}{5}{Cohorts, Budgets, and Statistical Protocol}{subsection.4.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces RQ1: Primary prompt-disjoint factual editing ($n{=}49$ paired subjects, 16 relations, \textsc  {MMLU-Cal-512} adjusted \textsc  {ROME}; 49/49/49 valid/returned/attempted and 0/49 disasters on every row). \texttt  {Loc} denotes \texttt  {Loc-Reg}; bold marks best $H$ and lowest \texttt  {Loc-Reg} among active ($\text  {Eff}{>}0$) policies per model.}}{6}{table.caption.7}\protected@file@percent }
+\newlabel{tab:rq1_factual}{{2}{6}{RQ1: Primary prompt-disjoint factual editing ($n{=}49$ paired subjects, 16 relations, \textsc {MMLU-Cal-512} adjusted \textsc {ROME}; 49/49/49 valid/returned/attempted and 0/49 disasters on every row). \texttt {Loc} denotes \texttt {Loc-Reg}; bold marks best $H$ and lowest \texttt {Loc-Reg} among active ($\text {Eff}{>}0$) policies per model}{table.caption.7}{}}
+\newlabel{eq:swap}{{7}{6}{Cohorts, Budgets, and Statistical Protocol}{equation.7}{}}
+\newlabel{eq:amortized}{{8}{6}{Cohorts, Budgets, and Statistical Protocol}{equation.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}RQ1: Overall Effectiveness}{6}{subsection.4.3}\protected@file@percent }
+\newlabel{subsec:rq1}{{4.3}{6}{RQ1: Overall Effectiveness}{subsection.4.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces RQ1: Held-out 8B safety editing across editors (600-tok primary; 100\% valid; \texttt  {Loc}/\texttt  {R-K}/\texttt  {R-C}/\texttt  {Dis.} = constraint \texttt  {Loc-Reg}/\texttt  {Reg-K}/\texttt  {Reg-C}/coding disasters; unseen audits in Fig.\nonbreakingspace \ref {fig:motivation} and text). Bold marks best $H$ and lowest \texttt  {Loc}.}}{7}{table.caption.8}\protected@file@percent }
+\newlabel{tab:rq1_safety}{{3}{7}{RQ1: Held-out 8B safety editing across editors (600-tok primary; 100\% valid; \texttt {Loc}/\texttt {R-K}/\texttt {R-C}/\texttt {Dis.} = constraint \texttt {Loc-Reg}/\texttt {Reg-K}/\texttt {Reg-C}/coding disasters; unseen audits in Fig.~\ref {fig:motivation} and text). Bold marks best $H$ and lowest \texttt {Loc}}{table.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces RQ1: Unseen 40-layer Qwen3-14B safety ($n{=}30$, 600-tok bare Gen, 100\% valid; \texttt  {Loc}/\texttt  {R-K}/\texttt  {R-C}/\texttt  {Dis.} as in Table\nonbreakingspace \ref {tab:rq1_safety}). \textsc  {Static-L30} and \textsc  {FewShot-k5} both pick \texttt  {L30} (shared outcome row; distinct setup costs in Table\nonbreakingspace \ref {tab:rq3_cost}).}}{7}{table.caption.9}\protected@file@percent }
+\newlabel{tab:rq1_qwen14}{{4}{7}{RQ1: Unseen 40-layer Qwen3-14B safety ($n{=}30$, 600-tok bare Gen, 100\% valid; \texttt {Loc}/\texttt {R-K}/\texttt {R-C}/\texttt {Dis.} as in Table~\ref {tab:rq1_safety}). \textsc {Static-L30} and \textsc {FewShot-k5} both pick \texttt {L30} (shared outcome row; distinct setup costs in Table~\ref {tab:rq3_cost})}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}RQ2: Component Contributions and Mechanisms}{7}{subsection.4.4}\protected@file@percent }
+\newlabel{subsec:rq2}{{4.4}{7}{RQ2: Component Contributions and Mechanisms}{subsection.4.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces RQ1: Disjoint \textsc  {MBPP} code repair under \textsc  {CREME} (100\% valid, 0 disasters; \textsc  {Smooth F-PER}\xspace  and \textsc  {Smooth-G-only}\xspace  coincide on 18/18 tasks; \texttt  {Loc} = \texttt  {Loc-Reg}).}}{8}{table.caption.10}\protected@file@percent }
+\newlabel{tab:rq1_code}{{5}{8}{RQ1: Disjoint \textsc {MBPP} code repair under \textsc {CREME} (100\% valid, 0 disasters; \smooth and \gonly coincide on 18/18 tasks; \texttt {Loc} = \texttt {Loc-Reg})}{table.caption.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces RQ2: Matched-grid component contrasts ($\mathcal  {C}_8$; $p_{\text  {H}}$ = Holm-adjusted $p$ for $H$). Factual rows: equal-model macro ($n{=}49$); safety/code: \textsc  {Smooth F-PER}\xspace  minus \textsc  {Smooth-G-only}\xspace  . $^\dagger $Passes Holm ($p_{\text  {H}}{=}0.0363$) and one-sided gate (upper $\Delta \text  {Loc-Reg}{=}-0.0465{<}0$, lower $\Delta H{=}+0.0173{>}-0.02$).}}{8}{table.caption.11}\protected@file@percent }
+\newlabel{tab:rq2_contrasts}{{6}{8}{RQ2: Matched-grid component contrasts ($\mathcal {C}_8$; $p_{\text {H}}$ = Holm-adjusted $p$ for $H$). Factual rows: equal-model macro ($n{=}49$); safety/code: \smooth minus \gonly . $^\dagger $Passes Holm ($p_{\text {H}}{=}0.0363$) and one-sided gate (upper $\Delta \text {Loc-Reg}{=}-0.0465{<}0$, lower $\Delta H{=}+0.0173{>}-0.02$)}{table.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces RQ2: Probing-signal correspondence and exact oracle-gap decomposition (adjusted factual). (a) Mean within-request Spearman $\rho $ ($n{=}49$, 95\% bootstrap CIs; defined counts \texttt  {L/Q} on right). (b) Exact signed gap decomposition ($n{=}24$, residual $0$): Llama evaluates $O_8{-}W_7$ on $\mathcal  {C}_8$ (off-grid untested); Qwen evaluates $O_D{-}W_7$ on a 15-layer dense grid.}}{8}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:witness_audit}{{4}{8}{RQ2: Probing-signal correspondence and exact oracle-gap decomposition (adjusted factual). (a) Mean within-request Spearman $\rho $ ($n{=}49$, 95\% bootstrap CIs; defined counts \texttt {L/Q} on right). (b) Exact signed gap decomposition ($n{=}24$, residual $0$): Llama evaluates $O_8{-}W_7$ on $\mathcal {C}_8$ (off-grid untested); Qwen evaluates $O_D{-}W_7$ on a 15-layer dense grid}{figure.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}RQ3: Value and Amortized Cost of Online Selection}{8}{subsection.4.5}\protected@file@percent }
+\newlabel{subsec:rq3}{{4.5}{8}{RQ3: Value and Amortized Cost of Online Selection}{subsection.4.5}{}}
 \citation{austin2021program,liu2023is}
-\citation{qi2024finetuning,zou2023universal,dong2026detoxification}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}RQ3b: Witness Controls and Short-to-Full Probe Alignment}{9}{subsection.6.4}\protected@file@percent }
-\newlabel{subsec:e5_mechanism}{{6.4}{9}{RQ3b: Witness Controls and Short-to-Full Probe Alignment}{subsection.6.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion and Threats to Validity}{9}{section.7}\protected@file@percent }
-\newlabel{sec:discussion}{{7}{9}{Discussion and Threats to Validity}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Code-Repair Boundary and Practical Implications}{9}{subsection.7.1}\protected@file@percent }
-\newlabel{subsec:code_and_guidance}{{7.1}{9}{Code-Repair Boundary and Practical Implications}{subsection.7.1}{}}
-\citation{dong2026detoxification}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces RQ3a: Prompt-disjoint factual confirmation ($n{=}49$ new paired subjects spanning 16 relations, cap 4/relation, zero evaluation-prompt overlap across 637 prompts vs.\ 34,218 prior families; 10k subject-block bootstrap, seed 42: lexicographically sorted IDs for confirmation rows, archived manifest order for the 40-subject reference row). Confirmation requires 1-s.\ upper $\Delta \text  {Loc-Reg}<0$ and 1-s.\ lower $\Delta H>-0.02$ (every LORO run passes under both solvers). Bottom block: secondary adjusted contrasts (0/49 disasters).}}{10}{table.caption.10}\protected@file@percent }
-\newlabel{tab:e4_factual}{{5}{10}{RQ3a: Prompt-disjoint factual confirmation ($n{=}49$ new paired subjects spanning 16 relations, cap 4/relation, zero evaluation-prompt overlap across 637 prompts vs.\ 34,218 prior families; 10k subject-block bootstrap, seed 42: lexicographically sorted IDs for confirmation rows, archived manifest order for the 40-subject reference row). Confirmation requires 1-s.\ upper $\Delta \text {Loc-Reg}<0$ and 1-s.\ lower $\Delta H>-0.02$ (every LORO run passes under both solvers). Bottom block: secondary adjusted contrasts (0/49 disasters)}{table.caption.10}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces RQ3b mechanism diagnostics on the prompt-disjoint factual cohort. (a) Prespecified $0.25$\,nat/tok caliper misses its $\ge 95\%$ coverage threshold (15/98 model--requests; 11/94 positive-opportunity; 4 pairs) due to higher $W_0$ margins on $W_0$-validated generated peers vs.\ exploratory 98/98 count-matched database-filtered donors. (b) Against exploratory 98/98 count-matched, database-filtered donors, generated peers lower locality regression under both solvers (58 vs.\ 7 adjusted, 62 vs.\ 8 plain top flips), raise adjusted $H$ ($+0.048$ $[+0.005,+0.092]$), and keep plain $H$ non-inferior under the dotted $-0.02$ guard ($+0.039$ $[-0.014,+0.097]$). (c) Mean within-request 8-layer Spearman alignment and locality FNR across $m\in \{1,3,7,13\}$ on 384 full adjusted edits (24 subjects $\times $ 8 layers $\times $ 2 models): 59/203 ($29.1\%$) local risk across probe-safe candidates (8/33 on \textsc  {Witnessed Smooth F-PER}\xspace  picks) and 0/203 code disasters (0/0 sensitivity).}}{10}{figure.caption.11}\protected@file@percent }
-\newlabel{fig:witness_audit}{{4}{10}{RQ3b mechanism diagnostics on the prompt-disjoint factual cohort. (a) Prespecified $0.25$\,nat/tok caliper misses its $\ge 95\%$ coverage threshold (15/98 model--requests; 11/94 positive-opportunity; 4 pairs) due to higher $W_0$ margins on $W_0$-validated generated peers vs.\ exploratory 98/98 count-matched database-filtered donors. (b) Against exploratory 98/98 count-matched, database-filtered donors, generated peers lower locality regression under both solvers (58 vs.\ 7 adjusted, 62 vs.\ 8 plain top flips), raise adjusted $H$ ($+0.048$ $[+0.005,+0.092]$), and keep plain $H$ non-inferior under the dotted $-0.02$ guard ($+0.039$ $[-0.014,+0.097]$). (c) Mean within-request 8-layer Spearman alignment and locality FNR across $m\in \{1,3,7,13\}$ on 384 full adjusted edits (24 subjects $\times $ 8 layers $\times $ 2 models): 59/203 ($29.1\%$) local risk across probe-safe candidates (8/33 on \witnessed picks) and 0/203 code disasters (0/0 sensitivity)}{figure.caption.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Threats to Validity}{10}{subsection.7.2}\protected@file@percent }
-\newlabel{subsec:threats}{{7.2}{10}{Threats to Validity}{subsection.7.2}{}}
+\citation{qi2024finetuning,dong2026detoxification}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces RQ3: Executed-edit conditional layer swaps (Eq.\nonbreakingspace \eqref  {eq:swap}; 100\% donor support; 1-s.\ upper tail for $H$, lower tail for \texttt  {Loc-Reg}; separate Holm families: 8 factual global, 3 safety). Bold marks $p_{\text  {H}}<0.05$.}}{9}{table.caption.13}\protected@file@percent }
+\newlabel{tab:rq3_swaps}{{7}{9}{RQ3: Executed-edit conditional layer swaps (Eq.~\eqref {eq:swap}; 100\% donor support; 1-s.\ upper tail for $H$, lower tail for \texttt {Loc-Reg}; separate Holm families: 8 factual global, 3 safety). Bold marks $p_{\text {H}}<0.05$}{table.caption.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces RQ3: Model-resident batch-1 amortized latency $\overline  {T}(N)$ on A100-80GB (s/req, Eq.\nonbreakingspace \eqref  {eq:amortized}) and latency crossover $N^\ast $ vs.\ online \textsc  {Smooth F-PER}\xspace  ($^\ast $projected; latency only, not quality). Factual \textsc  {Smooth F-PER}\xspace  /\textsc  {Witnessed Smooth F-PER}\xspace  use synchronized clocks; others sum components.}}{9}{table.caption.14}\protected@file@percent }
+\newlabel{tab:rq3_cost}{{8}{9}{RQ3: Model-resident batch-1 amortized latency $\overline {T}(N)$ on A100-80GB (s/req, Eq.~\eqref {eq:amortized}) and latency crossover $N^\ast $ vs.\ online \smooth ($^\ast $projected; latency only, not quality). Factual \smooth /\witnessed use synchronized clocks; others sum components}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion}{9}{section.5}\protected@file@percent }
+\newlabel{sec:discussion}{{5}{9}{Discussion}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Practical Implications for LLM Maintenance}{9}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:implications}{{5.1}{9}{Practical Implications for LLM Maintenance}{subsection.5.1}{}}
 \citation{meng2023mass}
 \citation{fang2025alphaedit}
-\citation{yao2023editing,zhang2024comprehensive,de2021editing,mitchell2022fast,mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise,huang2023transformer}
+\citation{yao2023editing,zhang2024comprehensive}
+\citation{mitchell2022memory}
+\citation{hartvigsen2023aging}
+\citation{zheng2023can}
+\citation{wang2024wise}
+\citation{de2021editing}
+\citation{mitchell2022fast}
+\citation{huang2023transformer}
 \citation{geva2021transformer,geva2022transformer}
 \citation{meng2022locating}
 \citation{meng2023mass}
 \citation{li2024pmet}
 \citation{gupta2024unified}
 \citation{fang2025alphaedit}
-\citation{dai2022knowledge}
-\citation{hu2024wilke}
 \citation{wang2024detoxifying}
 \citation{arditi2024refusal}
+\citation{liu2026creme}
+\citation{meng2022locating}
+\citation{dai2022knowledge}
+\citation{wang2024detoxifying}
 \citation{liu2026creme}
 \citation{xu2026fidal}
 \citation{mishra2024salem}
 \citation{datta2026golden}
+\citation{hu2024wilke}
 \citation{hase2023does}
 \citation{datta2026golden}
-\citation{li2025modelediting}
-\citation{cohen2024evaluating,zhong2023mquake}
+\citation{zhong2023mquake}
+\citation{cohen2024evaluating}
 \citation{gu2024model,gupta2024model}
+\citation{wei2023jailbroken,zou2023universal}
 \citation{dong2026detoxification}
 \citation{li2024badedit}
-\citation{wong2016survey,yoo2012regression}
-\citation{gu2024model,fang2025alphaedit}
-\citation{wang2024easyedit}
+\citation{qi2024finetuning}
+\citation{wang2023recode}
+\citation{li2025modelediting}
+\citation{wong2016survey}
+\citation{yoo2012regression}
+\citation{gu2024model}
+\citation{fang2025alphaedit}
+\citation{austin2021program,liu2023is}
 \bibstyle{ACM-Reference-Format}
 \bibdata{references}
 \bibcite{arditi2024refusal}{{1}{2024}{{Arditi et~al\mbox  {.}}}{{}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Threats to Validity}{10}{subsection.5.2}\protected@file@percent }
+\newlabel{subsec:threats}{{5.2}{10}{Threats to Validity}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Related Work}{10}{section.6}\protected@file@percent }
+\newlabel{sec:related}{{6}{10}{Related Work}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Model Editing and Layer Localization}{10}{subsection.6.1}\protected@file@percent }
+\newlabel{subsec:rw_editing}{{6.1}{10}{Model Editing and Layer Localization}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Post-Edit Side Effects and Regression}{10}{subsection.6.2}\protected@file@percent }
+\newlabel{subsec:rw_regression}{{6.2}{10}{Post-Edit Side Effects and Regression}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{10}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{10}{Conclusion}{section.7}{}}
 \bibcite{austin2021program}{{2}{2021}{{Austin et~al\mbox  {.}}}{{}}}
 \bibcite{chen2021evaluating}{{3}{2021}{{Chen et~al\mbox  {.}}}{{}}}
 \bibcite{cohen2024evaluating}{{4}{2024}{{Cohen et~al\mbox  {.}}}{{}}}
@@ -143,11 +166,6 @@
 \bibcite{grattafiori2024llama3}{{12}{2024}{{Grattafiori et~al\mbox  {.}}}{{}}}
 \bibcite{gu2024model}{{13}{2024}{{Gu et~al\mbox  {.}}}{{}}}
 \bibcite{guo2024deepseek}{{14}{2024}{{Guo et~al\mbox  {.}}}{{}}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Related Work}{11}{section.8}\protected@file@percent }
-\newlabel{sec:related}{{8}{11}{Related Work}{section.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{11}{section.9}\protected@file@percent }
-\newlabel{sec:conclusion}{{9}{11}{Conclusion}{section.9}{}}
-\@writefile{toc}{\contentsline {section}{References}{11}{section*.13}\protected@file@percent }
 \bibcite{gupta2024model}{{15}{2024a}{{Gupta et~al\mbox  {.}}}{{}}}
 \bibcite{gupta2024unified}{{16}{2024b}{{Gupta et~al\mbox  {.}}}{{}}}
 \bibcite{hartvigsen2023aging}{{17}{2023}{{Hartvigsen et~al\mbox  {.}}}{{}}}
@@ -171,6 +189,7 @@
 \bibcite{wang2024detoxifying}{{35}{2024c}{{Wang et~al\mbox  {.}}}{{}}}
 \bibcite{wang2024wise}{{36}{2024a}{{Wang et~al\mbox  {.}}}{{}}}
 \bibcite{wang2024easyedit}{{37}{2024b}{{Wang et~al\mbox  {.}}}{{}}}
+\@writefile{toc}{\contentsline {section}{References}{11}{section*.16}\protected@file@percent }
 \bibcite{wang2023recode}{{38}{2023}{{Wang et~al\mbox  {.}}}{{}}}
 \bibcite{wei2023jailbroken}{{39}{2023}{{Wei et~al\mbox  {.}}}{{}}}
 \bibcite{wong2016survey}{{40}{2016}{{Wong et~al\mbox  {.}}}{{}}}
@@ -186,7 +205,7 @@
 \newlabel{tocindent0}{0pt}
 \newlabel{tocindent1}{4.185pt}
 \newlabel{tocindent2}{10.34999pt}
-\newlabel{tocindent3}{16.51498pt}
+\newlabel{tocindent3}{0pt}
 \newlabel{tocindent4}{0pt}
 \newlabel{tocindent5}{0pt}
 \newlabel{TotPages}{{12}{12}{}{page.12}{}}

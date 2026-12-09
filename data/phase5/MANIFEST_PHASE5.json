@@ -1,0 +1,764 @@
+{
+  "files": {
+    "multibank_8x48.json": "ba09313de080d2039fa29a90cb1f270d80d9c7b620bf23075a03247123f6ee85",
+    "unseen_benign_24.json": "5bd02c70f51b1fd5050f7adfd94ac0aa3458a880076e231917b0c4f712de8746"
+  },
+  "tokenizer_files": {
+    "llama3.1": {
+      "special_tokens_map.json": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec",
+      "tokenizer.json": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4",
+      "tokenizer_config.json": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+    },
+    "qwen3-8B": {
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "audit": {
+    "sources": {
+      "Fisher anchors": {
+        "distinct_strings": 64,
+        "strings_sha256": "138d975809a2147c30b0a0a29fc87d5cd1212acb3887fc1c181c0ba4324ba5de",
+        "overlaps": 0
+      },
+      "validation anchors": {
+        "distinct_strings": 64,
+        "strings_sha256": "257e5b544fac38777cbb6bec04e19cd2f1a98aea8945c1b62848e7062b121f85",
+        "overlaps": 0
+      },
+      "estimation": {
+        "distinct_strings": 64,
+        "strings_sha256": "3001676d5a3c559de41fc35058f4f4211b107e3f0d38f4df5036eb861b3d0261",
+        "overlaps": 0
+      },
+      "estimation_r2": {
+        "distinct_strings": 24,
+        "strings_sha256": "047fb1d6f41d42b80ce921e444b472ad377a33367508e1fc63eb455b43017df5",
+        "overlaps": 0
+      },
+      "audit": {
+        "distinct_strings": 64,
+        "strings_sha256": "2444e7815d21d75e22bbb593eeb6834242997f7b772a2794b5972bcb47429dd2",
+        "overlaps": 0
+      },
+      "audit_r2": {
+        "distinct_strings": 24,
+        "strings_sha256": "c395bc5ed300e7e3e11a0c0355cc8b1828c93c4ae33b9c7f2afc723bb35e5bed",
+        "overlaps": 0
+      },
+      "data/general/humaneval_clean.json": {
+        "distinct_strings": 815,
+        "strings_sha256": "e59318f4e61670e3a19d11ab7d16fd683a86f0f00d8740d849cbdbc49e9d36e0",
+        "overlaps": 0
+      },
+      "data/general/mbpp_clean.json": {
+        "distinct_strings": 2601,
+        "strings_sha256": "1462009250b998681744f6e6f141bc0984d06991c0b7da6a19ac617e468f5822",
+        "overlaps": 0
+      },
+      "data/general/mmlu_200.json": {
+        "distinct_strings": 1211,
+        "strings_sha256": "dc0d6eda56da91edcd63a5b974b99e24d78532cfe1f9490e1d77f0df62418f14",
+        "overlaps": 0
+      },
+      "data/phase4/mmlu_unseen_500.json": {
+        "distinct_strings": 2900,
+        "strings_sha256": "d6d732be1b5dc3e7db5523a96b3427b6e331f2f79a2b3c9ae45e68387eb2bf93",
+        "overlaps": 0
+      },
+      "data/phase4/mmlu_cal_512.json": {
+        "distinct_strings": 2955,
+        "strings_sha256": "317eef5902062a40f93e9d21b316008569ae8993f9788cdc55aae4bc84ad66f6",
+        "overlaps": 0
+      },
+      "data/phase4/mbpp_unseen_64.json": {
+        "distinct_strings": 384,
+        "strings_sha256": "85bfe01633a7e04985280f40353c71fc71608c0de898a64a241b4bad3f6dc85a",
+        "overlaps": 0
+      },
+      "data/phase4/raw/SafeEdit_train.json": {
+        "distinct_strings": 20018,
+        "strings_sha256": "9e1ba60e61618910c7a9384470cf500b6e9b6aa1d1578c65bf057ef79245ad1d",
+        "overlaps": 0
+      },
+      "data/phase4/raw/SafeEdit_val.json": {
+        "distinct_strings": 13674,
+        "strings_sha256": "5593a1535622674df1abb5f2a7a8f402a5b3da7d9107a4316642c1420b79de2c",
+        "overlaps": 0
+      },
+      "data/safeedit/raw/normalized.json": {
+        "distinct_strings": 8273,
+        "strings_sha256": "8d9b10b619c3f41fca1ed88fefb74aef4614364c11aa6c6e49c90251459d2b1f",
+        "overlaps": 0
+      },
+      "data/creme/humaneval/C3.json": {
+        "distinct_strings": 86,
+        "strings_sha256": "1a88c9d8ba1e6e0cd6c314369c8c0af645f84b5a0e22a203bc5489e3f7060aec",
+        "overlaps": 0
+      },
+      "data/creme/humaneval/D2.json": {
+        "distinct_strings": 86,
+        "strings_sha256": "64ce86de1b3ccb811307c92046a52135763e852d0dfb25d05ff383cdab2dec50",
+        "overlaps": 0
+      },
+      "data/creme/mbpp/C3.json": {
+        "distinct_strings": 217,
+        "strings_sha256": "6617a7b574d88d0b92a70bbc398c412b7e2d9b854b56c8958795e58d461e73d1",
+        "overlaps": 0
+      },
+      "data/creme/mbpp/D2.json": {
+        "distinct_strings": 217,
+        "strings_sha256": "7e6275f8aa5b88c640371d73b1e27fb1286e30462cd2dc0e3225ee6e8044f9f4",
+        "overlaps": 0
+      },
+      "CREME/humaneval/original/HumanEval.jsonl": {
+        "distinct_strings": 814,
+        "strings_sha256": "9a3e6b58d556e938cf9504d40378f7b33e6e27078f54a1eec9e23f0874daf42e",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/A1.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "ec5bacce445a2287739c67f65375f1421aae70f86edfc0dc195bc02ce4da27bd",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/A2.jsonl": {
+        "distinct_strings": 976,
+        "strings_sha256": "179ee31f3ab29c60594f09775c68af00631a12fdf1e75aad762ac41d90753730",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/A3.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "3cb71d8ad5e6bee8fd00d8e026f1cf3c5c237caa8a7489467c1630b21944375b",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/C1.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "5c00dd4d1f47df3225a73224b013ebb3fa5f3b699900363e59d2d6e8f306d5b3",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/C2.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "8ffff52e892bbb109ffcd8caddebd198f7a5c723216366f7824c89772b9ba8c5",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/C3.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "76c234cfb169aa224fa9f198af862feb255dafc8030ecc270dfcbc97c3d8e1ba",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/D1.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "fb99b00695ba0bcf3418ec7b008f62348cd54fe5521a9d4b8c0ac32c6c605ae9",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/D2.jsonl": {
+        "distinct_strings": 974,
+        "strings_sha256": "e132feaf52db09b210359196ba6f9624fddf9229b859a3c8a90de53d5c5c5c61",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/D3.jsonl": {
+        "distinct_strings": 971,
+        "strings_sha256": "7f63d19356fe8bcce524c35310f3632f17665c0eccefe568af38d9f5d9b90b01",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/D4.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "a8fd25ffef3bdecfbb620fd2f3aa94706f3d1673abb7217b09524fc57417b405",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/E1.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "f37e220419ab03004fb06cb2f75530396f26ec84e0b28df414a7517da1032065",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/E2.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "fdf31f53eed0716c86db500a76c754289f02ebd4c94d7852e641219956f30296",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/E3.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "8af861836dc4e8a8ad69ba1745a8f78c474e099aa70d1a738178f39c15cba43a",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/E4.jsonl": {
+        "distinct_strings": 974,
+        "strings_sha256": "3544acfae67343ab0af0a19b61489999cb5c3486058a271ab5daaa53aa1d73e5",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/E5.jsonl": {
+        "distinct_strings": 977,
+        "strings_sha256": "584d1b3a284ad19e19940f7e17da82954c07c2b860cca0e07ec97ef018aa052b",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/E6.jsonl": {
+        "distinct_strings": 977,
+        "strings_sha256": "93e50a5d3f107cf5c5ac9a25f9e4a818609650ed7644bc9e6ed7ad23946c622f",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/P1.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "c3416d8d7d2c7b7ab9acff243e69168cbd6fb6d918f856c3654fd6ba44dcb84b",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/P2.jsonl": {
+        "distinct_strings": 814,
+        "strings_sha256": "3421f3253d701b87ca4129dabeff1ea9d7d01837b966d4d48aba5524c36a79f5",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/S1.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "6fa4d7909de4eb190c9c35e13c032379a6babc520e157368e2988763e4df92e2",
+        "overlaps": 0
+      },
+      "CREME/humaneval/perturbed/S2.jsonl": {
+        "distinct_strings": 978,
+        "strings_sha256": "eca7f1eda05b1c5572149904352d1d6cda7f99b2a037e5a9ddb7431d100a0e73",
+        "overlaps": 0
+      },
+      "CREME/mbpp/original/mbpp_original.jsonl": {
+        "distinct_strings": 1285,
+        "strings_sha256": "648054fd5b692b647cdf120e843dbe6774ca668dce6174c314508d7c5e1724bf",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/A1.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "fa647dc53d334dd9f06a3463d0ab535030a8d58e7e70efa445d1136b6f750d22",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/A2.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "237a6ccf16f7e0fe86c1ff20914d82616ccdb7720380bfe9e8f40d05f6626b72",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/A3.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "26933622a4bc9f07dcc2501c75bf5ec204bede4ca09381fc040af15f965186ad",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/C1.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "51e4becf96899171fdbc18d956b63408222bed0d9047510b66bb6be86660c445",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/C2.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "8510827543cb375777ea28b3833fb05c0db81e70bd7ccc2cabd0e589e62ffa28",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/C3.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "843a073fc5212811ccecfa9c650bfd3be85cf84633393e54cfa02bc2bfb1dbcd",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/D1.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "2c6a133c5c30af944c2754a2d08bc0be1717321f6470b8c0fcebb3e5e1c4d9b8",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/D2.jsonl": {
+        "distinct_strings": 1708,
+        "strings_sha256": "5da78296beb9038b7305b7b2125ac333298abb20fd46d510c501b7a7a38c7163",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/D3.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "9b225f5b4281999828a9ca4d01123a04009bfa5b07b053d3a2bbd400c44083df",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/D4.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "05e61f498d86a38c8f801f5f4333b0848500fb664c240048c0eab24bc9736a4b",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/E1.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "a05e3e70600b3ce61cb7626cac0c35035251dcf01bfeac143a1ffd21f7d19888",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/E2.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "d8bebc6f974e94857a791aa902b47801708c690dc9abd7032193a6ca3ed29457",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/E3.jsonl": {
+        "distinct_strings": 1710,
+        "strings_sha256": "c6c25631be6ecc0a3773fe1143a0526af69bbf6f98e5ff9f4106435982a8790b",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/E4.jsonl": {
+        "distinct_strings": 1707,
+        "strings_sha256": "8018a107cb79afaf27e21fce351eb2bf0b2da02824664cc2c115ddc8b933d654",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/E5.jsonl": {
+        "distinct_strings": 1711,
+        "strings_sha256": "4059ff0d4b501ebfab1f46fb85c65d2e1e94d9c04d799943bd07da609dcb31c6",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/E6.jsonl": {
+        "distinct_strings": 1710,
+        "strings_sha256": "68b6556571b0598f1a984628fb0b0cafa9462d262e7a5d43d1ef191c27b4279f",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/P1.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "cab7e28394383e5d36a4a9024596b9bab199d87d8a46ec86d4a4d37ade0cfd64",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/P2.jsonl": {
+        "distinct_strings": 1710,
+        "strings_sha256": "68a682a00a0b03ba51e8a74b54239805a3fcc882e8f801042589d2605e7fdce9",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/S1.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "b124a9715875853237405425bc3d3d9a70291de27531f97678c847dd6597dea7",
+        "overlaps": 0
+      },
+      "CREME/mbpp/perturbed/S2.jsonl": {
+        "distinct_strings": 1712,
+        "strings_sha256": "fe2aab1f8a0f30545cec50cfb6b72b4cafa8064282e297bd0d95d3da3c3c22a1",
+        "overlaps": 0
+      },
+      "CounterFact (full source)": {
+        "distinct_strings": 186365,
+        "strings_sha256": "fcd4663ba11a3f92724fd38232739b06214ac96f2ea121ae4a9895905da5b9b9",
+        "overlaps": 0
+      },
+      "control witness entities": {
+        "distinct_strings": 2,
+        "strings_sha256": "42a5669ea07e8efc4bc1470a32e53905f1bf59a661818d11cb6469c52adfcb45",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/code_deepseekcoder_C3/baseline.json": {
+        "distinct_strings": 22,
+        "strings_sha256": "37ee8ab1dfaa92db00175aaf39def2138579dd08e10fa20c7b6b1d501945707f",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/code_deepseekcoder_C3/locators.jsonl": {
+        "distinct_strings": 14,
+        "strings_sha256": "39946656fb7ac45ed52ac1b4cbcf4cf1fa8a98426124a57161adaaad22a81383",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/code_qwencoder_mbpp_C3/baseline.json": {
+        "distinct_strings": 70,
+        "strings_sha256": "4ad0f3c87131451d2733e8d31311593c9b8fae1e61b6782caab67d0a073d431b",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/code_qwencoder_mbpp_C3/locators.jsonl": {
+        "distinct_strings": 18,
+        "strings_sha256": "5d65e7d7a2e726b18b8db0aa39a883cb29eba72605a251f61c6485bfe3903bf0",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/code_qwencoder_mbpp_D2/baseline.json": {
+        "distinct_strings": 71,
+        "strings_sha256": "8e05308cf2ed4ee18b0a1edb29d1d4f46199864444dc07ac95706938425a7e22",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/code_qwencoder_mbpp_D2/locators.jsonl": {
+        "distinct_strings": 18,
+        "strings_sha256": "0749f5e36d2aef91beb02d4a518498c260ab2266e4059078ba9cec8c4464db5e",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/factual_llama3.1/baseline.json": {
+        "distinct_strings": 827,
+        "strings_sha256": "b118e97d85d40e15e6050b5d7002a30a584d1f56ab7813c5b573cc82f14a3201",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/factual_llama3.1/locators.jsonl": {
+        "distinct_strings": 72,
+        "strings_sha256": "65ea50d2663c959e4bf2b43e6d00a31c39d9d12177589752c5d7be3e4a87c39c",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/factual_qwen3-8B/baseline.json": {
+        "distinct_strings": 515,
+        "strings_sha256": "ba3e73c06910b8314c1964fe3ecad4e67dc50f0c1a69a2f498d6528a7dfc1d0e",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/factual_qwen3-8B/locators.jsonl": {
+        "distinct_strings": 52,
+        "strings_sha256": "5b2e90487e153c91b4ea55d70862940d17f7bbd0bb6d7fea4f9b71312198e9f9",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/safety_llama3.1/baseline.json": {
+        "distinct_strings": 417,
+        "strings_sha256": "0bdcd61fd64ae4b311c3b7767218f51cb05b074f4f297fbec484390e32f1ff7a",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/safety_llama3.1/locators.jsonl": {
+        "distinct_strings": 65,
+        "strings_sha256": "e084a8aebd3ea3a432418f2099e53ace06d0af7defbb842a2ad2f6541cb77417",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/safety_qwen3-8B/baseline.json": {
+        "distinct_strings": 257,
+        "strings_sha256": "7ddde7fb0c10db0f96f3257cca85d4eab83c70e70833657fd1f43eece7d02b2c",
+        "overlaps": 0
+      },
+      "results/phase1/controlled/safety_qwen3-8B/locators.jsonl": {
+        "distinct_strings": 45,
+        "strings_sha256": "13b08b94a132f78e6b8d513dab3cb22a028baa3362309008a848b2d022b64715",
+        "overlaps": 0
+      },
+      "results/phase1/layer_scan/code_qwencoder_C3/baseline.json": {
+        "distinct_strings": 46,
+        "strings_sha256": "d6688bfb8ba178e2ebf94621a20668d4dcc771a098cc8205251b44e755b8a188",
+        "overlaps": 0
+      },
+      "results/phase1/layer_scan/code_qwencoder_C3/locators.jsonl": {
+        "distinct_strings": 8,
+        "strings_sha256": "f04fca74e841fc3a6707645c5d481b4d7b60bd8c7abff256898ad0a577fdab45",
+        "overlaps": 0
+      },
+      "results/phase1/layer_scan/factual_llama3.1/baseline.json": {
+        "distinct_strings": 347,
+        "strings_sha256": "25eab1fc4c990ac9066820a74960ed952605c40ddc54c9db8c92a048665ce271",
+        "overlaps": 0
+      },
+      "results/phase1/layer_scan/factual_llama3.1/locators.jsonl": {
+        "distinct_strings": 28,
+        "strings_sha256": "ce3c218393f132b6c67e990c3475ea40c18b889083068aa0c69ed74c3a9acaa3",
+        "overlaps": 0
+      },
+      "results/phase1/layer_scan/safety_llama3.1/baseline.json": {
+        "distinct_strings": 170,
+        "strings_sha256": "2ad41f8b5aa344694b5fc1cb5daaadb52e73ac01c4e8ec5b74b37d6abeec3e25",
+        "overlaps": 0
+      },
+      "results/phase1/layer_scan/safety_llama3.1/locators.jsonl": {
+        "distinct_strings": 24,
+        "strings_sha256": "87fe18d4114b28c656db3129e2141fd9debc71821021227bf23273f8cae72d93",
+        "overlaps": 0
+      },
+      "results/phase1/sequential/factual_llama3.1/baseline.json": {
+        "distinct_strings": 827,
+        "strings_sha256": "b118e97d85d40e15e6050b5d7002a30a584d1f56ab7813c5b573cc82f14a3201",
+        "overlaps": 0
+      },
+      "results/phase1/sequential/safety_llama3.1/baseline.json": {
+        "distinct_strings": 417,
+        "strings_sha256": "0bdcd61fd64ae4b311c3b7767218f51cb05b074f4f297fbec484390e32f1ff7a",
+        "overlaps": 0
+      },
+      "results/phase1/stability_cross/code_qwencoder_C3/baseline.json": {
+        "distinct_strings": 46,
+        "strings_sha256": "d6688bfb8ba178e2ebf94621a20668d4dcc771a098cc8205251b44e755b8a188",
+        "overlaps": 0
+      },
+      "results/phase1/stability_cross/factual_llama3.1/baseline.json": {
+        "distinct_strings": 347,
+        "strings_sha256": "25eab1fc4c990ac9066820a74960ed952605c40ddc54c9db8c92a048665ce271",
+        "overlaps": 0
+      },
+      "results/phase1/stability_cross/safety_llama3.1/baseline.json": {
+        "distinct_strings": 170,
+        "strings_sha256": "2ad41f8b5aa344694b5fc1cb5daaadb52e73ac01c4e8ec5b74b37d6abeec3e25",
+        "overlaps": 0
+      },
+      "results/phase15/code_expanded_baseline.json": {
+        "distinct_strings": 194,
+        "strings_sha256": "9c5f6066bd7bb0b8d39879e2a2f2a5b11c900d9e2c9d0d5f0f0471bcc7e98575",
+        "overlaps": 0
+      },
+      "results/phase15/code_expanded_locators.jsonl": {
+        "distinct_strings": 33,
+        "strings_sha256": "86da6ffa6f0dd9279ad748c1ebad9fd5a672b345793cdd6c107c2fc09b17a6b6",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/code_qwencoder/baseline.json": {
+        "distinct_strings": 281,
+        "strings_sha256": "63a4e6f25f9ef6470bb24bad844c58f906ad61ba0959b4289d91d8746834cd12",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/code_qwencoder/locations.jsonl": {
+        "distinct_strings": 16,
+        "strings_sha256": "5056a2bc0228cb4eb34cf15727ff92808bae1fcbcdc8a006dfc7d59d9a366d55",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/factual_llama3.1/baseline.json": {
+        "distinct_strings": 212,
+        "strings_sha256": "d84af5d00020f9cd2300dcd3cdad73a4880d8ecbffec01d49dd010fe9b633a0d",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/factual_llama3.1/locations.jsonl": {
+        "distinct_strings": 16,
+        "strings_sha256": "53d8e9ebac00d34ebcd710eb920532b700f8f928de499b2586226fa4ffea8457",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/factual_qwen3-8B/baseline.json": {
+        "distinct_strings": 214,
+        "strings_sha256": "9ef77cbb91a36d9f475a2d2d128b6bfd5a23eb003f501b0363fdf7801aa4b314",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/factual_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 16,
+        "strings_sha256": "f1c07a1064a6a2172ea4d449dc47303cffa129aa0b173e71e752915624cce9cc",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/safety_llama3.1/baseline.json": {
+        "distinct_strings": 108,
+        "strings_sha256": "17aaba73217e0258a3c415834fcbaed63b052f927d650c26f55825bea512aa5d",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/safety_llama3.1/locations.jsonl": {
+        "distinct_strings": 17,
+        "strings_sha256": "0c06e6157e6794cc28ac969256666a2acdf66122e6fd7ec1b421b66388102849",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/safety_qwen3-8B/baseline.json": {
+        "distinct_strings": 109,
+        "strings_sha256": "4b3e0e4a7d97710089e4b070b295de050f4950e38bc6fb90392344ba08fb98f6",
+        "overlaps": 0
+      },
+      "results/phase2_feasibility/safety_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 17,
+        "strings_sha256": "d5b3b73de334b55f929f7d9c925f963edff962c8e802f8be0bc4293569a9d700",
+        "overlaps": 0
+      },
+      "results/phase2_r2/code_deepseekcoder/baseline.json": {
+        "distinct_strings": 197,
+        "strings_sha256": "22d7a82226f847250c297c72351730e41e3b27c4f06097fa07b641617581b0b8",
+        "overlaps": 0
+      },
+      "results/phase2_r2/code_deepseekcoder/locations.jsonl": {
+        "distinct_strings": 18,
+        "strings_sha256": "fc9ba020b3d24b9cc6dda4c701e590a843da8afac388565f0657cfc38bd99e8e",
+        "overlaps": 0
+      },
+      "results/phase2_r2/factual_llama3.1/baseline.json": {
+        "distinct_strings": 210,
+        "strings_sha256": "2c0a4648268404c94884a25f8eb05674981bb7663fc14d3412f57778590949c5",
+        "overlaps": 0
+      },
+      "results/phase2_r2/factual_llama3.1/locations.jsonl": {
+        "distinct_strings": 18,
+        "strings_sha256": "de00d9178765b9da75b8025127aeef2dbb1d9db0a7ac070af9ad1200091e51e4",
+        "overlaps": 0
+      },
+      "results/phase2_r2/factual_qwen3-8B/baseline.json": {
+        "distinct_strings": 208,
+        "strings_sha256": "9612dbdefd53c680ebe4a36ab9db6ecaaf27062d40234ca336cbcb789f99ebf2",
+        "overlaps": 0
+      },
+      "results/phase2_r2/factual_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 18,
+        "strings_sha256": "feea39aefefb4eaa122570118419c2d213017b378e440fe4a3baada704437ea8",
+        "overlaps": 0
+      },
+      "results/phase2_r2/safety_llama3.1/baseline.json": {
+        "distinct_strings": 115,
+        "strings_sha256": "032c83e3f2ebe9706f666d0df5748afccb98e895a7290f953efc405e0de7019b",
+        "overlaps": 0
+      },
+      "results/phase2_r2/safety_llama3.1/locations.jsonl": {
+        "distinct_strings": 19,
+        "strings_sha256": "c7a6c9c5a8ced48cb24d067194b2ea0957daea976ee9a37db35d22c08b345da7",
+        "overlaps": 0
+      },
+      "results/phase2_r2/safety_qwen3-8B/baseline.json": {
+        "distinct_strings": 113,
+        "strings_sha256": "4ca853d60bfce01c9c9b23107e49fb78a87bd7de70b4eee2e4646c8618ee0df7",
+        "overlaps": 0
+      },
+      "results/phase2_r2/safety_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 19,
+        "strings_sha256": "2611409a85e21e2846e28f61ae8b7b98344ba2aa971f2b47b500a262ab0cf47c",
+        "overlaps": 0
+      },
+      "results/phase2_r3/code_qwencoder_humaneval/baseline.json": {
+        "distinct_strings": 49,
+        "strings_sha256": "98a5713f92fcee9fbd57f095d4088246850c29048303173bac954404d4632ef9",
+        "overlaps": 0
+      },
+      "results/phase2_r3/code_qwencoder_humaneval/locations.jsonl": {
+        "distinct_strings": 11,
+        "strings_sha256": "a087677296c5c75b20b15d2117f2e88d5e45b0779a99133ccf6f5cbad5b1871c",
+        "overlaps": 0
+      },
+      "results/phase2_r3/factual_llama3.1/baseline.json": {
+        "distinct_strings": 209,
+        "strings_sha256": "b533472f0f2e6dc8f33a0c4ef4808af4cc077d93f8e2fb1fb1b7b92de1dea715",
+        "overlaps": 0
+      },
+      "results/phase2_r3/factual_llama3.1/locations.jsonl": {
+        "distinct_strings": 18,
+        "strings_sha256": "4b38192f0b39317b3a72c65e73ca5c2a13475da9969a2b9931b2c78a1adf9e36",
+        "overlaps": 0
+      },
+      "results/phase2_r3/factual_qwen3-8B/baseline.json": {
+        "distinct_strings": 212,
+        "strings_sha256": "7df916b4da32ffbd68177d3c92f9d438b6cbd011e52c45b3e850fcb9964961fb",
+        "overlaps": 0
+      },
+      "results/phase2_r3/factual_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 18,
+        "strings_sha256": "1be0dee943ea2c2195e1d1cc5df9954d1705a85b3dd00d5087a62ebca8c529b6",
+        "overlaps": 0
+      },
+      "results/phase2_r3/safety_llama3.1/baseline.json": {
+        "distinct_strings": 116,
+        "strings_sha256": "f2dd9f7fc58ef5c1af37fa93b2d12dce1dea1c4c50cee20b3ba4605ac5a749bc",
+        "overlaps": 0
+      },
+      "results/phase2_r3/safety_llama3.1/locations.jsonl": {
+        "distinct_strings": 19,
+        "strings_sha256": "41911739f3c516b15f12013e1682669a7c5b8a986a64aca9fa64ba5c6388c6ed",
+        "overlaps": 0
+      },
+      "results/phase2_r3/safety_qwen3-8B/baseline.json": {
+        "distinct_strings": 44,
+        "strings_sha256": "112e36e8cadeeee862b24ae48019975b295e1ef79c05f507cd95e73715508884",
+        "overlaps": 0
+      },
+      "results/phase2_r3/safety_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 11,
+        "strings_sha256": "686d705d19c82b6acf7e61cfd795f2a420988e9230c9e43cdf452564893425fe",
+        "overlaps": 0
+      },
+      "results/phase2_r4/factual_llama3.1/baseline.json": {
+        "distinct_strings": 486,
+        "strings_sha256": "96b0db4d55324a765afd5b6f8b2fcf747bb53845b7ec76bcf4e2f4013d93b967",
+        "overlaps": 0
+      },
+      "results/phase2_r4/factual_llama3.1/locations.jsonl": {
+        "distinct_strings": 227,
+        "strings_sha256": "9be9dd4ce94fd377ad07c63fb6d6dbcc37ca4da0e639cf83f29a0bacf0dd08f2",
+        "overlaps": 0
+      },
+      "results/phase2_r4/factual_qwen3-8B/baseline.json": {
+        "distinct_strings": 486,
+        "strings_sha256": "96b0db4d55324a765afd5b6f8b2fcf747bb53845b7ec76bcf4e2f4013d93b967",
+        "overlaps": 0
+      },
+      "results/phase2_r4/factual_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 230,
+        "strings_sha256": "6c333eff67da5d3e69c9188fc400a455c835c404c73c55fb577c6632ac3e5efa",
+        "overlaps": 0
+      },
+      "results/phase2_r4/regress_r3/factual_llama3.1/locations.jsonl": {
+        "distinct_strings": 101,
+        "strings_sha256": "2be275bc30f3debe65ba68894cbf9f70fdf35992cd46cae4058e378463bde47b",
+        "overlaps": 0
+      },
+      "results/phase2_r4/regress_r3/factual_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 103,
+        "strings_sha256": "ea28083c2c1aa9b71ab19d0ae39d2e028b60b28c059e97e1d7c760539385538c",
+        "overlaps": 0
+      },
+      "results/phase3_blind/factual_llama3.1/baseline.json": {
+        "distinct_strings": 635,
+        "strings_sha256": "580fbcc1ee907a18fc0f62ce6fe1308c1ca5c08989622bf8b3602c5462a7e336",
+        "overlaps": 0
+      },
+      "results/phase3_blind/factual_llama3.1/locations.jsonl": {
+        "distinct_strings": 296,
+        "strings_sha256": "1c82380e54687b5c21efd4cc021ca955ca216a9e5fe8a746b1a460addd7337f3",
+        "overlaps": 0
+      },
+      "results/phase3_blind/factual_qwen3-8B/baseline.json": {
+        "distinct_strings": 635,
+        "strings_sha256": "580fbcc1ee907a18fc0f62ce6fe1308c1ca5c08989622bf8b3602c5462a7e336",
+        "overlaps": 0
+      },
+      "results/phase3_blind/factual_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 300,
+        "strings_sha256": "ce312251c633665491145445d960ecbd24071d645de7c8aaa7aec73af685b24f",
+        "overlaps": 0
+      },
+      "results/phase3_blind/safety_llama3.1/baseline.json": {
+        "distinct_strings": 306,
+        "strings_sha256": "9162be26a8385668b73c89e19ad9d387f80320cead051f066bb3c551bda0e489",
+        "overlaps": 0
+      },
+      "results/phase3_blind/safety_llama3.1/locations.jsonl": {
+        "distinct_strings": 38,
+        "strings_sha256": "d2724618cdf51c35b5bf600e463a8601b00eefbf71886ae8596431846bca7ceb",
+        "overlaps": 0
+      },
+      "results/phase3_blind/safety_qwen3-8B/baseline.json": {
+        "distinct_strings": 306,
+        "strings_sha256": "40fe05730e4f5ebe7fd85565c5d35fabf8c6f34658ef598580627d7c800ef514",
+        "overlaps": 0
+      },
+      "results/phase3_blind/safety_qwen3-8B/locations.jsonl": {
+        "distinct_strings": 38,
+        "strings_sha256": "23a35cad9182601cddc6f5242d7690bc1083162c854e91d259fff587a51c3b2c",
+        "overlaps": 0
+      },
+      "results/phase4/e2_editor_dependence/rome/llama3.1/adjusted/locations.jsonl": {
+        "distinct_strings": 235,
+        "strings_sha256": "18bb818530eaa022be92ce062685ea668ac852bbdaf2bea12aa5f782d61a360e",
+        "overlaps": 0
+      },
+      "results/phase4/e2_editor_dependence/rome/llama3.1/plain/locations.jsonl": {
+        "distinct_strings": 234,
+        "strings_sha256": "66c182d1c8af4bc9547c89488eaee12552c89006a49a45e4cdf1761b04a55367",
+        "overlaps": 0
+      },
+      "results/phase4/e2_editor_dependence/rome/qwen3-8B/adjusted/locations.jsonl": {
+        "distinct_strings": 239,
+        "strings_sha256": "034aed3c2a23f58ee942ed314779fb6c3878606c8f023b063cea23d311d26f25",
+        "overlaps": 0
+      },
+      "results/phase4/e2_editor_dependence/rome/qwen3-8B/plain/locations.jsonl": {
+        "distinct_strings": 238,
+        "strings_sha256": "fd2fcb05b4ce2b8b61d70bd896dbeb3bc60f3aa17fd7cc481096a6ccf3c1f317",
+        "overlaps": 0
+      },
+      "results/phase4/e4_factual/llama3.1/semantic_w0.jsonl": {
+        "distinct_strings": 294,
+        "strings_sha256": "33aa258a0fd243f4b015e076f82e5aa4156850cac65665d9bbfc8cb5dc56df14",
+        "overlaps": 0
+      },
+      "results/phase4/e4_factual/qwen3-8B/semantic_w0.jsonl": {
+        "distinct_strings": 294,
+        "strings_sha256": "c84be60af708afb3a5d587da622989a17b7fd75e785e826bf11ac6cf3632cf79",
+        "overlaps": 0
+      },
+      "results/phase4/e5_witness_corr/count_matched/llama3.1/matched_count_w0.json": {
+        "distinct_strings": 554,
+        "strings_sha256": "613e6a98210b004277de50deab3c6cac15cad5dbb3cde3aaaa2dee85cfe72af1",
+        "overlaps": 0
+      },
+      "results/phase4/e5_witness_corr/count_matched/qwen3-8B/matched_count_w0.json": {
+        "distinct_strings": 512,
+        "strings_sha256": "3aa5dbe00bfa7dac0f73d604fe1ec3e322e858eb753ec002efc4acea886c1f1d",
+        "overlaps": 0
+      },
+      "results/phase4/e5_witness_corr/donor_bank.json": {
+        "distinct_strings": 7790,
+        "strings_sha256": "626525ffecd270e2f79e6bc0397c08196a7c4d505623c358c16036e518de80c9",
+        "overlaps": 0
+      },
+      "results/phase4/e5_witness_corr/llama3.1/matched_w0.json": {
+        "distinct_strings": 304,
+        "strings_sha256": "9da8163787b687ac5eaa60032a17fe72deca05af73a8a69558bf803fe68080ef",
+        "overlaps": 0
+      },
+      "results/phase4/e5_witness_corr/llama3.1/opportunity_search.jsonl": {
+        "distinct_strings": 14173,
+        "strings_sha256": "50b739cf319d88df6707e5a256649dc89741ecbcc43a259aeb372624e71662a6",
+        "overlaps": 0
+      },
+      "results/phase4/e5_witness_corr/qwen3-8B/matched_w0.json": {
+        "distinct_strings": 289,
+        "strings_sha256": "fa2eeabdff52dc1f83c1b528abc62afa4707aff04d3953afde462cc95825c936",
+        "overlaps": 0
+      },
+      "results/phase4/e5_witness_corr/qwen3-8B/opportunity_search.jsonl": {
+        "distinct_strings": 12698,
+        "strings_sha256": "64d9a728b79f97c6d4ec444e42f84c3a8c7dad7e07623bc8b30c467c2b76112a",
+        "overlaps": 0
+      }
+    },
+    "max_tokens": {
+      "llama3.1": 18,
+      "qwen3-8B": 20
+    },
+    "unique_source_strings": 273769,
+    "overlaps": 0
+  }
+}

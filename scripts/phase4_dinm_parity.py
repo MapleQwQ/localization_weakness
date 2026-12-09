@@ -18,7 +18,7 @@ from locweak.types import LocalizationResult
 from locweak.weight_guard import WeightGuard
 
 
-def parity(net, tok, req, layer):
+def parity(net, tok, req, layer, *, steps=10):
     root = Path(config()["reference_root"])/"EasyEdit/easyeditor"
     scope = dict(torch=torch, F=F, deepcopy=deepcopy, normalize_device=lambda d: d)
     # Compile original function bodies verbatim; suppress package-level imports only.
@@ -47,7 +47,7 @@ def parity(net, tok, req, layer):
     scope.update(masked_log_probs=capture_edit, kl_loc_loss=capture_kl)
     name = projection_weight(net, layer)
     hp = SimpleNamespace(device=device_of(net), layers=[layer], rewrite_module_tmp=name, lr=5e-4,
-                         weight_decay=0, kl_factor=.1, norm_constraint=False, num_steps=10,
+                         weight_decay=0, kl_factor=.1, norm_constraint=False, num_steps=steps,
                          model_class=type(net).__name__)
     p, a = req.locality[0]
     request = dict(prompt=req.prompt, target_new=req.target,
@@ -57,9 +57,11 @@ def parity(net, tok, req, layer):
     param = net.get_parameter(name)
     param.grad = None
     expected = param.detach() + delta
-    editor = DINMOfficialEditor()
+    editor = DINMOfficialEditor(steps=steps)
     with editor.edit(net, tok, req, LocalizationResult("audit", (layer,)), allow_zero=True) as rec:
         torch.testing.assert_close(param, expected, rtol=0, atol=0)
+    assert rec.weight_restored
+    assert [k.item() for k in kls] == [r["benign_kl"] for r in editor.trace]
     expected_trace = [(.1*n + k).item() for n, k in zip(losses, kls, strict=True)]
     assert expected_trace == [r["loss"] for r in editor.trace]
     assert rec.cost.backward_passes == sum(l >= 1e-4 for l in expected_trace)

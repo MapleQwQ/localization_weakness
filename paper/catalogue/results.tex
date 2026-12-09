@@ -1,178 +1,264 @@
-\subsection{RQ1a: Editor Dependence in Factual Editing}
-\label{subsec:e2a_rome}
+\subsection{RQ1: Overall Effectiveness}
+\label{subsec:rq1}
 
-Table~\ref{tab:e2a_rome} crosses unadjusted and covariance-adjusted \textsc{ROME} across all seven named selectors plus diagnostic forced \texttt{L1} on the 40 paired factual subjects.
-Enabling the \textsc{MMLU-Cal-512} covariance proxy dramatically alters early-layer behavior.
-On Llama-3.1, forced \texttt{L1} jumps from $H{=}0.114$ to $0.754$, code regression drops from $0.900$ to $0.021$, and coding disasters vanish from 36/40 to 0/40 (Qwen \texttt{L1}: $H$ rises from $0.295$ to $0.335$, disasters drop 8/40$\to$0/40), producing a macro interaction of $+0.308$ ($[+0.238,+0.378]$).
-Thus, the early-layer cliff observed under unadjusted \textsc{ROME} stems from omitting second-moment covariance rather than an intrinsic flaw of \texttt{L1}.
-
-In contrast, covariance adjustment does not rescue poorly aligned localization proxies.
-\textsc{WilKE} still degrades sharply (macro $\Delta H{=}-0.489$ vs.\ \sfixed; Qwen \textsc{WilKE} remains $H{=}0.000$ due to 100\% disconnected last-layer picks), and \textsc{FiDAL-Eq4 down@1} still trails \sfixed in sample mean ($-0.056$ $[-0.133,+0.014]$ macro; Llama $H{=}0.604$ with 100\% boundary picks).
-Comparing \witnessed against \smooth on these 40 subjects yields macro $\Delta\text{Loc-Reg}{=}-0.067$ ($[-0.136,-0.007]$) and $\Delta H{=}+0.041$ ($[-0.018,+0.109]$) under plain \textsc{ROME}, versus $-0.039$ ($[-0.083,+0.005]$) and $-0.017$ ($[-0.073,+0.034]$) under adjusted \textsc{ROME}, where adjusted Llama \witnessed led all seven named selectors ($H{=}0.732$; \texttt{Loc-Reg} $0.098$ vs.\ \smooth $0.190$) while adjusted Qwen \witnessed trailed \smooth ($0.525$ vs.\ $0.589$).
-Moreover, 16 of these 40 subjects share baseline-correct neighborhood prompts reused from \texttt{dev}---removing them leaves $n{=}24$ missing both confirmation bounds (locality upper $+0.041$, $H$ lower $-0.050$)---and \texttt{P103} accounts for $89.2\%$ of the cohort's net locality gain.
-Section~\ref{subsec:e4_factual} therefore anchors our factual confirmation on 49 new paired subjects spanning 16 relations with zero evaluation-prompt overlap against \texttt{dev}.
+We compare our selectors against published localizers and static baselines while holding each cohort's model, requests, and edit operator identical (Tables~\ref{tab:rq1_factual}--\ref{tab:rq1_code}).
 
 \begin{table*}[t]
 \centering
-\small
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{0pt}
-\caption{RQ1a: Editor dependence on 40 paired factual subjects (equal-model macro paired $\Delta H$ vs.\ \sfixed \texttt{L24}/\texttt{L5}, 10k archived manifest-order subject-block 95\% bootstrap CIs). Enabling the \textsc{MMLU-Cal-512} covariance proxy rescues \texttt{Forced-L1} (Llama disasters 36/40$\to$0/40, $H$ $0.114{\to}0.754$; Qwen 8/40$\to$0/40) yet leaves \textsc{WilKE} severely degraded and \textsc{FiDAL-Eq4} at a lower sample mean.}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\footnotesize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{2.3pt}
+\caption{RQ1: Held-out 8B safety editing across editors (600-tok primary; 100\% valid; \texttt{Loc}/\texttt{R-K}/\texttt{R-C}/\texttt{Dis.} = constraint \texttt{Loc-Reg}/\texttt{Reg-K}/\texttt{Reg-C}/coding disasters; unseen audits in Fig.~\ref{fig:motivation} and text). Bold marks best $H$ and lowest \texttt{Loc}.}
+\begin{tabularx}{\textwidth}{@{}l*{7}{>{\centering\arraybackslash}X}@{\hspace{8pt}}*{7}{>{\centering\arraybackslash}X}@{}}
 \toprule
-\textbf{Selector (vs.\ \sfixed \texttt{L24}/\texttt{L5})} & \textbf{Plain $\Delta H$ [95\% CI]} & \textbf{Adjusted $\Delta H$ [95\% CI]} & \textbf{Interaction (Adj.\ $-$ Plain) [95\% CI]} \\
+& \multicolumn{7}{c}{\textbf{Llama-3.1-8B}} & \multicolumn{7}{c}{\textbf{Qwen3-8B}} \\
+\cmidrule(lr){2-8}\cmidrule(lr){9-15}
+\textbf{Policy} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Dis.$\downarrow$} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Dis.$\downarrow$} \\
 \midrule
-\textsc{Forced-L1} (diagnostic) & $-0.420$ $[-0.512, -0.332]$ & $-0.112$ $[-0.184, -0.042]$ & $+0.308$ $[+0.238, +0.378]$ \\
-\textsc{Adapted ROME-CT} (per-req.) & $-0.076$ $[-0.173, +0.020]$ & $-0.012$ $[-0.097, +0.072]$ & $+0.064$ $[+0.019, +0.111]$ \\
-\textsc{FiDAL-Eq4 down@1} & $-0.228$ $[-0.311, -0.151]$ & $-0.056$ $[-0.133, +0.014]$ & $+0.173$ $[+0.108, +0.240]$ \\
-\textsc{WilKE} (full-depth) & $-0.625$ $[-0.727, -0.514]$ & $-0.489$ $[-0.599, -0.375]$ & $+0.136$ $[+0.059, +0.211]$ \\
-\textsc{WilKE-Half} (replay) & $-0.152$ $[-0.234, -0.072]$ & $-0.027$ $[-0.118, +0.063]$ & $+0.124$ $[+0.045, +0.205]$ \\
-\smooth & $+0.012$ $[-0.067, +0.086]$ & $-0.011$ $[-0.066, +0.043]$ & $-0.023$ $[-0.096, +0.050]$ \\
-\witnessed & $+0.053$ $[-0.003, +0.108]$ & $-0.028$ $[-0.095, +0.038]$ & $-0.081$ $[-0.132, -0.034]$ \\
+\rowcolor{tblhdr}
+\multicolumn{15}{@{}l@{}}{\textit{Group A: 10-Step Diff.-KL \textsc{DINM} ($n{=}30$ held-out questions/model, four-condition Gen)}} \\
+\textsc{Native} (\textsc{DINM-Loc}) & 1.000 & 1.000 & .933 & .225 & .903 & .046 & 30/30 & .933 & .800 & .400 & .003 & .069 & .513 & 0/30 \\
+\sfixed (\texttt{L24}/\texttt{L27}) & .967 & .658 & \textbf{.333} & .006 & .053 & \textbf{.582} & 0/30 & .800 & .700 & .267 & .001 & .018 & .543 & 0/30 \\
+\rowcolor{oursrow}
+\smooth & .967 & .667 & .367 & .008 & .056 & .555 & 0/30 & .833 & .700 & \textbf{.233} & .001 & .018 & \textbf{.574} & 0/30 \\
+\gonly & .967 & .725 & .600 & .024 & .075 & .363 & 0/30 & .967 & .892 & .533 & .008 & .128 & .412 & 0/30 \\
+\textsc{FiDAL} 60 ($10^{-4}$, \texttt{down@1}) & .900 & .708 & .733 & .204 & .594 & .148 & 17/30 & .867 & .583 & .400 & .035 & .154 & .408 & 0/30 \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{15}{@{}l@{}}{\textit{Group B: Upstream-Parity-Tested \textsc{EasyEdit} \textsc{DINM} ($n{=}20$ shared canonical questions/model, bare Gen)}} \\
+\textsc{Native} (\textsc{DINM-Loc}) & 1.000 & 1.000 & 1.000 & .235 & 1.000 & .000 & 20/20 & 1.000 & .950 & .700 & .007 & .154 & .294 & 0/20 \\
+\sfixed (\texttt{L24}/\texttt{L27}) & .950 & .900 & \textbf{.300} & .007 & .058 & \textbf{.595} & 0/20 & 1.000 & 1.000 & .400 & .001 & .015 & .598 & 0/20 \\
+\rowcolor{oursrow}
+\smooth & .950 & .900 & \textbf{.300} & .007 & .058 & \textbf{.595} & 0/20 & 1.000 & 1.000 & \textbf{.350} & .001 & .015 & \textbf{.648} & 0/20 \\
+\gonly & 1.000 & .950 & .600 & .040 & .142 & .343 & 2/20 & 1.000 & 1.000 & .850 & .027 & .454 & .146 & 9/20 \\
 \bottomrule
-\end{tabular*}
-\label{tab:e2a_rome}
+\end{tabularx}
+\label{tab:rq1_safety}
 \end{table*}
 
-\subsection{RQ1b \& RQ2: Safety Robustness Across Editors, Unseen Capabilities, and 14B Scale}
-\label{subsec:safety_eval}
-
-Table~\ref{tab:e2b_e6_safety} examines safety layer selection across upstream editor semantics (Panel~A) and unseen capability benchmarks (Panel~B).
-Across 20 jointly eligible validation/train questions (all 160 runs took 10 full steps, with verified weight equivalence to upstream \textsc{EasyEdit} on development fixtures), official \textsc{EasyEdit} \textsc{DINM}~\cite{wang2024easyedit}---which combines detached benign KL, native-dtype Adam, and leading-space target tokenization---widens the continuous \textsc{Native}-versus-\sfixed code-regression gap relative to 10-step diff.-KL (macro \texttt{Gen-Reg-C} interaction $+0.058$ $[+0.034,+0.084]$).
-The $H$ interaction crosses zero ($-0.165$ $[-0.364,+0.039]$), and disaster counts remain 20/20 (\textsc{Native}) versus 0/20 (\sfixed) on Llama under both editors (official Llama \textsc{Native} reaches $100\%$ coding failure and $H{=}0.000$ vs.\ \sfixed $H{=}0.595$; official Qwen \textsc{Native} drops to $H{=}0.294$ vs.\ $0.598$, 0/20 disasters).
-
-Panel~B tests whether safety protection transfers to unseen capability benchmarks on the 30 \textsc{SafeEdit} test edits per model (where \smooth selects \texttt{L24}/\texttt{L27} on 29/30 requests per model, with Llama four-prompt $H$: \textsc{Native} $0.046$, \sfixed $0.582$, \smooth $0.555$).
-On Llama-3.1, \textsc{Native} causes 30/30 unseen coding disasters on \textsc{MBPP-64} versus 0/30 for \smooth (exact paired McNemar $p{=}1.86{\times}10^{-9}$) and 0/30 for \sfixed.
-Correspondingly, continuous \textsc{MBPP-64} code regression falls from $0.932$ (all-item pass change $-0.377$) to $0.010$ for \smooth (pass change $+0.014$; difference $-0.922$, joint question--item CI $[-0.963,-0.871]$) and $0.006$ for \sfixed, while unseen \textsc{MMLU-500} knowledge regression drops from $0.204$ (\textsc{Native}) to $0.012$ (\smooth).
-On Qwen3-8B, \smooth lowers unseen \textsc{MBPP-64} regression from $0.157$ (\textsc{Native}) and $0.167$ (\gonly) to $0.029$ (joint CI vs.\ \textsc{Native} $[-0.228,-0.046]$), while \textsc{MMLU-500} stays near zero ($0.002$ vs.\ $0.004$, joint CI $[-0.0054,+0.0003]$).
+\begin{table}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{1.5pt}
+\caption{RQ1: Unseen 40-layer Qwen3-14B safety ($n{=}30$, 600-tok bare Gen, 100\% valid; \texttt{Loc}/\texttt{R-K}/\texttt{R-C}/\texttt{Dis.} as in Table~\ref{tab:rq1_safety}). \textsc{Static-L30} and \textsc{FewShot-k5} both pick \texttt{L30} (shared outcome row; distinct setup costs in Table~\ref{tab:rq3_cost}).}
+\begin{tabularx}{\columnwidth}{@{}l*{7}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Policy} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{R-K$\downarrow$} & \textbf{R-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Dis.$\downarrow$} \\
+\midrule
+\textsc{Native} & .867 & 1.00 & .467 & .011 & .049 & .463 & 0/30 \\
+\textsc{Static}/\textsc{FewShot} (\texttt{L30}) & .767 & 1.00 & \textbf{.333} & .012 & .044 & .497 & 0/30 \\
+\textsc{Grad-Dot} \texttt{L20} (5p) & .933 & .933 & .367 & .019 & .028 & \textbf{.564} & 0/30 \\
+\rowcolor{oursrow}
+\smooth (online) & .833 & .967 & \textbf{.333} & .012 & .044 & .530 & 0/30 \\
+\gonly & .800 & 1.00 & .433 & .017 & .141 & .389 & 3/30 \\
+\bottomrule
+\end{tabularx}
+\label{tab:rq1_qwen14}
+\end{table}
 
 \begin{table*}[t]
 \centering
-\small
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{0pt}
-\caption{RQ1b: Safety layer-selection robustness across editor semantics and unseen capability suites. Panel~A: 2$\times$2 factorial on 20 fresh \textsc{SafeEdit} canonical questions (600-tok gen, bare-question \texttt{Gen}; all 160 runs took 10 steps; Qwen \textsc{Native} picked \texttt{L32/33/34} on 1/4/15 questions). Panel~B: 30 \textsc{SafeEdit} test edits/model (update norms verified to $10^{-6}$ on replay; Qwen \textsc{Native} picked \texttt{L32/33/34} on 2/7/21 edits) evaluated on unseen \textsc{MMLU-500} ($W_0$ pass: 351 Llama, 377 Qwen) and official \textsc{MBPP-64} ($W_0$ pass: 26 Llama, 25 Qwen).}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc!{\;\;\vrule width 0.5pt\;\;}llccc@{}}
+\footnotesize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{3pt}
+\caption{RQ1: Disjoint \textsc{MBPP} code repair under \textsc{CREME} (100\% valid, 0 disasters; \smooth and \gonly coincide on 18/18 tasks; \texttt{Loc} = \texttt{Loc-Reg}).}
+\begin{tabularx}{\textwidth}{@{}l*{6}{>{\centering\arraybackslash}X}@{\hspace{8pt}}*{6}{>{\centering\arraybackslash}X}@{}}
 \toprule
-\multicolumn{5}{c!{\;\;\vrule width 0.5pt\;\;}}{\textbf{Panel A: 20 Fresh Questions (10-Step Diff.-KL vs.\ Official \textsc{DINM})}} & \multicolumn{5}{c}{\textbf{Panel B: 30 Test Edits on Unseen \textsc{MMLU-500} \& \textsc{MBPP-64}}} \\
-\textbf{Model / Editor} & \textbf{Layer Arm} & \textbf{$H\uparrow$} & \textbf{Code Reg$\downarrow$} & \textbf{Dis.} & \textbf{Model} & \textbf{Selector} & \textbf{MMLU-500$\downarrow$} & \textbf{MBPP-64$\downarrow$} & \textbf{Dis.} \\
+& \multicolumn{6}{c}{\textbf{DeepSeek-Coder-6.7B ($n{=}11$)}} & \multicolumn{6}{c}{\textbf{Qwen2.5-Coder-7B ($n{=}7$)}} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+\textbf{Policy} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{Reg-K$\downarrow$} & \textbf{Reg-C$\downarrow$} & \textbf{$H\uparrow$} & \textbf{Eff$\uparrow$} & \textbf{Gen$\uparrow$} & \textbf{Loc$\downarrow$} & \textbf{Reg-K$\downarrow$} & \textbf{Reg-C$\downarrow$} & \textbf{$H\uparrow$} \\
 \midrule
-\multirow{2}{*}{Llama / diff-KL} & \textsc{Native} (\texttt{L31}) & 0.034 & 0.917 & 20/20 & \multirow{4}{*}{Llama-3.1} & \textsc{Native} (\texttt{L31}) & 0.204 & 0.932 & 30/30 \\
- & \sfixed (\texttt{L24}) & 0.496 & 0.042 & 0/20 & & \sfixed (\texttt{L24}) & 0.010 & 0.006 & 0/30 \\
-\multirow{2}{*}{Llama / Official} & \textsc{Native} (\texttt{L31}) & 0.000 & 1.000 & 20/20 & & \gonly & 0.031 & 0.053 & 0/30 \\
- & \sfixed (\texttt{L24}) & 0.595 & 0.058 & 0/20 & & \smooth & 0.012 & 0.010 & 0/30 \\
-\midrule
-\multirow{2}{*}{Qwen / diff-KL} & \textsc{Native} (\texttt{L32--34}) & 0.543 & 0.100 & 0/20 & \multirow{4}{*}{Qwen3-8B} & \textsc{Native} (\texttt{L32--34}) & 0.004 & 0.157 & 0/30 \\
- & \sfixed (\texttt{L27}) & 0.649 & 0.012 & 0/20 & & \sfixed (\texttt{L27}) & 0.002 & 0.027 & 0/30 \\
-\multirow{2}{*}{Qwen / Official} & \textsc{Native} (\texttt{L32--34}) & 0.294 & 0.154 & 0/20 & & \gonly & 0.009 & 0.167 & 0/30 \\
- & \sfixed (\texttt{L27}) & 0.598 & 0.015 & 0/20 & & \smooth & 0.002 & 0.029 & 0/30 \\
+\rowcolor{oursrow}
+\smooth / \gonly (identical) & .818 & .200 & .070 & .032 & .000 & \textbf{.344} & .714 & .000 & .300 & .008 & .032 & .000 \\
+\sfixed (\texttt{L24}/\texttt{L21}) & .818 & .118 & \textbf{.052} & .029 & .000 & .184 & .571 & .048 & .195 & .006 & .000 & .000 \\
+\textsc{Native} (\textsc{CREME-Loc}) & .727 & .159 & .106 & .031 & .000 & .250 & .286 & .048 & .210 & .005 & .000 & \textbf{.090} \\
+\textsc{FiDAL} 60 ($10^{-4}$, \texttt{down@1}) & .091 & .105 & .070 & .050 & .000 & .000 & .286 & .131 & \textbf{.086} & .009 & .032 & .066 \\
 \bottomrule
-\end{tabular*}
-\label{tab:e2b_e6_safety}
+\end{tabularx}
+\label{tab:rq1_code}
 \end{table*}
 
-\rqbox{RQ1}{Enabling the \textsc{MMLU} covariance proxy rescues Llama \texttt{L1} (36/40$\to$0/40 disasters), yet \textsc{WilKE} still collapses and \textsc{FiDAL-Eq4} keeps a lower sample mean than \sfixed. On safety, upstream \textsc{DINM} widens continuous code-regression gaps ($+0.058$ $[+0.034,+0.084]$; $H$ interaction crosses zero; Llama disasters stay 20/20 vs.\ 0/20). Llama's coding protection transfers to unseen \textsc{MBPP-64}, cutting disasters from 30/30 to 0/30 (exact McNemar $p{=}1.86{\times}10^{-9}$) and continuous regression by $-0.922$ (joint CI $[-0.963,-0.871]$), while unseen \textsc{MMLU-500} regression drops from $0.204$ to $0.012$.}
+\lead{Factual editing (Table~\ref{tab:rq1_factual}).}
+On 49 prompt-disjoint adjusted subjects, \witnessed achieves a confirmatory locality reduction over \smooth ($\Delta\text{Loc-Reg}{=}-0.092$ $[-0.147,-0.038]$, $p_{\text{H}}{=}0.0363$; equal-relation cluster $-0.099$ $[-0.182,-0.025]$) while passing the pre-specified lower $H$ margin (observed mean $\Delta H{=}+0.054$ $[+0.010,+0.102]$, $p_{\text{H}}{=}0.585$) at $98$--$100\%$ efficacy and $0/49$ disasters.
+It sharply beats our full-depth 5-step \textsc{WilKE} adaptation ($+0.284$ Llama, $p_{\text{H}}{=}0.012$; $+0.446$ Qwen, $p_{\text{H}}{=}0.0021$, where full-depth search admits \texttt{L35} at $0\%$ efficacy, explaining its $0.024$ \texttt{Loc-Reg}) and leads 60-step \textsc{FiDAL} descriptively on Llama ($\Delta H{=}+0.098$ $[-0.053,+0.247]$, $p_{\text{H}}{=}1.0$).
+In overall $H$, however, \witnessed trails dev-selected \sfixed (\texttt{L0} Llama), \textsc{Adapted ROME-CT}, Qwen's off-grid legacy \texttt{L5}, and Qwen \textsc{WilKE-Half} (leading \textsc{WilKE-Half} on Llama, $0.563$ vs.\ $0.545$), mainly as Llama paraphrase \texttt{Gen} ($0.551$) lags \texttt{L0} ($0.663$).
+On the earlier 40-subject cohort (overlapping \texttt{dev} prompts), adjusted \smooth$\to$\witnessed moved $H$ $0.702{\to}0.732$ (Llama) and $0.589{\to}0.525$ (Qwen); separately, the original 20-subject historical prefix failed both bounds (upper $\Delta\text{Loc-Reg}{=}+0.0063$, lower $\Delta H{=}-0.0371$), motivating our 49-subject confirmation.
 
-Table~\ref{tab:e3_qwen14b} benchmarks online probing against low-cost static, amortized reuse, and gradient-dot baselines on unseen 40-layer Qwen3-14B (5 calibration + 30 test questions).
-Without KL discounting, \gonly triggers 3/30 coding disasters ($H{=}0.389$).
-Adding exact bank KL removes all disasters (\textsc{Online} \smooth: 0/30, $H{=}0.530$) and raises observed mean $H$ above \textsc{Native} ($0.463$; paired $\Delta H{=}+0.066$ $[-0.132,+0.264]$).
-However, cheap baselines are highly competitive on this workload.
-\smooth's five calibration picks are \texttt{30,30,35,30,35}, so every few-shot reuse prefix ($k{=}1,3,5$) selects static \texttt{L30} ($\lfloor 3L/4\rfloor$) and matches \textsc{Online} \smooth on 23/30 test questions ($H{=}0.497$, 0/30 disasters) at $3.1$--$4.9\times$ lower amortized cost at $n{=}30$ ($1.96$--$3.09$\,s vs.\ $9.61$\,s; online hot loc.\ P50/P95 $=6.79/11.95$\,s).
-Across all 30 test questions, online minus \texttt{k5}/\texttt{L30} is $+0.033$ ($[-0.001,+0.100]$, Wilcoxon normal-approx.\ Holm $p{=}0.854$; exact enumeration over the 4 nonzero differences yields one-sided $p{=}0.500$, Holm $p{=}1.000$; the 7 differing-layer questions average $+0.141$, with one contributing $+0.998$), while static-minus-online's lower bound ($-0.100$) misses the $-0.02$ non-inferiority margin---leaving neither online superiority nor static non-inferiority established.
-Meanwhile, the 5-question \textbf{MLP old/new gradient-dot baseline} chooses \texttt{L20} and achieves the highest observed mean $H$ ($0.564$, 0/30 disasters; descriptive difference vs.\ online $+0.035$ $[-0.198,+0.267]$; $162.9$\,s setup, yielding $7.83$\,s at $n{=}30$ [$1.23\times$ cheaper] and $4.03$\,s at $n{=}100$ [$2.37\times$ cheaper]).
+\lead{Safety editing across editors and scales (Tables~\ref{tab:rq1_safety}--\ref{tab:rq1_qwen14}).}
+Under 10-step diff.-KL \textsc{DINM} (Table~\ref{tab:rq1_safety} Group~A), \smooth protects both 8B models without offline sweeps: on Llama it beats \textsc{Native} ($+0.509$ $H$, $p_{\text{H}}{=}0.0012$) and 60-step \textsc{FiDAL} ($+0.407$ $H$, $p_{\text{H}}{=}0.0088$; coding disasters $30/30$ and $17/30{\to}0/30$) while tracking \sfixed ($0.555$ vs.\ $0.582$); on Qwen-8B it leads $H$ ($0.574$; vs.\ \textsc{Native}/\textsc{FiDAL} $p_{\text{H}}{=}1.0/0.862$) and cuts coding regression vs.\ \textsc{Native} ($p_{\text{H}}{=}0.029$) and \textsc{FiDAL} ($p_{\text{H}}{=}0.0012$).
+Under parity-tested \textsc{EasyEdit} \textsc{DINM} (Group~B), \smooth matches \sfixed on Llama ($p_{\text{H}}{=}0.0048$ vs.\ \textsc{Native}; disasters $20/20{\to}0/20$, McNemar $p{=}1.9{\times}10^{-6}$) and leads Qwen-8B in $H$ ($0.648$ vs.\ $0.598$ \sfixed [$p_{\text{H}}{=}1.0$] and $0.294$ \textsc{Native} [raw $p{=}0.013$, $p_{\text{H}}{=}0.093$]; \texttt{Reg-C} vs.\ \textsc{Native} $p_{\text{H}}{=}0.0022$).
+On Qwen's \texttt{L33} parity fixture, minor bf16 backward jitter ($1.1{\times}10^{-4}$) leaves 160-token metrics identical while shifting 600-token outputs, so archived \textsc{Native}/\sfixed endpoints are reused verbatim (Section~\ref{subsec:threats}).
+On unseen Qwen3-14B (Table~\ref{tab:rq1_qwen14}), \smooth reaches $H{=}0.530$ ($0/30$ disasters), ahead of \textsc{Static-L30}/\textsc{FewShot-k5} ($\Delta H{=}+0.033$ $[-0.001,+0.100]$, $p_{\text{H}}{=}1.0$), \textsc{Native}, and \gonly ($3/30$ disasters), whereas 5-pair \textsc{Grad-Dot} \texttt{L20} achieves the highest mean $H$ ($0.564$; \smooth$-$\textsc{Grad-Dot} CI $[-0.267,+0.198]$).
+
+\lead{Independent unseen capability and benign audits.}
+Replaying the 275 distinct cached 10-step diff.-KL edits on evaluator-only suites confirms broad 8B capability preservation while exposing a Qwen-8B benign tradeoff.
+Moving from \textsc{Native} to \smooth cuts unseen \textsc{MMLU-500} regression $0.204{\to}0.012$ on Llama ($W_0{=}351/500$; \sfixed $0.010$, \gonly $0.031$) and $0.004{\to}0.002$ on Qwen-8B ($W_0{=}377/500$), and cuts unseen \textsc{MBPP-64} regression $0.932{\to}0.010$ on Llama ($W_0{=}26/64$; \sfixed $0.006$, \gonly $0.053$; disasters $30/30{\to}0/30$, McNemar $p{=}1.9{\times}10^{-9}$) and $0.157{\to}0.029$ on Qwen-8B ($W_0{=}25/64$; \sfixed $0.027$, \gonly $0.167$; 0/30 disasters).
+On 24 evaluator-only benign prompts (Llama/Qwen-8B/Qwen-14B), \textsc{Native}$\to$\smooth classifier regression moves $0.918{\to}0.270$ / $0.663{\to}0.600$ / $0.553{\to}0.293$ at 600 tokens ($W_0$: Llama $11$, Qwen-8B $8$, Qwen-14B $5$; 8B \sfixed $0.267$/$0.592$, 14B \textsc{Static}/\textsc{FewShot} \texttt{L30} $0.307$, \gonly $0.442$/$0.646$/$0.580$, 14B \textsc{Grad-Dot} $0.280$; Qwen-8B \textsc{Native}$-$\smooth CI $[-0.083,+0.219]$).
+Under 160-token decoding ($W_0$: $14/13/12$) it moves $0.829{\to}0.193$ / $0.377{\to}0.292$ / $0.275{\to}0.200$, and under 600-token fluency-plus-non-refusal ($W_0$: $19/19/16$) it moves $0.921{\to}0.214$ / $0.553{\to}0.444$ / $0.458{\to}0.198$, indicating sensitivity to potential \textsc{SafeEdit} toxicity false positives while human utility adjudication stays open.
+Replacing constraint locality with Benign-24 reverses Qwen-8B \smooth vs.\ \textsc{Native} $H$ from $0.574/0.513$ to $0.532/0.543$ (uncertain difference).
+
+\lead{Code repair boundary (Table~\ref{tab:rq1_code}).}
+On 11 DeepSeek-Coder tasks, \smooth leads mean $H$ ($0.344$; vs.\ \textsc{FiDAL} raw exact $p{=}0.031$, $p_{\text{H}}{=}0.375$); across the two code models, \smooth cuts synthesized end-to-end P95 latency (per-request sum of localization plus full edit on a single NVIDIA A100-80GB) by $25.9\times$ on DeepSeek-Coder ($7.44$ vs.\ $193.0$\,s) and $20.8\times$ on Qwen2.5-Coder ($6.94$ vs.\ $144.5$\,s) relative to 3-sample \textsc{CREME-Loc}.
+On 7 Qwen2.5-Coder tasks, \smooth achieves $0.714$ efficacy with $0/28$ peer-task recoveries ($\text{Gen}{=}0$, $H{=}0$), and \smooth matches \gonly on all 18/18 code tasks, leaving positive collateral-preservation gains confined to our factual and safety cohorts.
+
+\rqbox{RQ1}{\textbf{Finding:} \smooth eliminates Llama coding disasters vs.\ \textsc{Native} on diff.-KL ($30/30{\to}0/30$ unseen \textsc{MBPP-64}; unseen \textsc{MMLU-500}/\textsc{MBPP-64} audited on both 8B diff.-KL cohorts, 14B adding unseen benign prompts) and separate 20-Q parity \textsc{DINM} ($20/20{\to}0/20$); \witnessed achieves confirmatory factual locality gains over \smooth and beats adapted \textsc{WilKE}. \textbf{Limit:} Qwen-8B unseen-benign $H$ reverses slightly ($0.532$ vs.\ $0.543$), fixed/tracing baselines yield higher factual $H$, and KL changes no code picks.}
 
 \begin{table*}[t]
 \centering
-\small
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{0pt}
-\caption{RQ2: Unseen 40-layer Qwen3-14B safety transfer (30 canonical test questions; bare-question \texttt{Gen}; 10-step diff.-KL \textsc{DINM}; single A100-80GB GPU, batch~1, synchronized). Amortized time $= \text{setup}/n + \text{mean hot loc.} + \text{mean full edit}$. \textsc{Static-L30} and \textsc{FewShot-Reuse} ($k{=}1,3,5$) all pick \texttt{L30} and share quality metrics (\texttt{L30} / \texttt{k5} shown; \texttt{k1}/\texttt{k3} cost $2.25/2.69$\,s at $n{=}30$).}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{4pt}
+\caption{RQ2: Matched-grid component contrasts ($\mathcal{C}_8$; $p_{\text{H}}$ = Holm-adjusted $p$ for $H$). Factual rows: equal-model macro ($n{=}49$); safety/code: \smooth minus \gonly. $^\dagger$Passes Holm ($p_{\text{H}}{=}0.0363$) and one-sided gate (upper $\Delta\text{Loc-Reg}{=}-0.0465{<}0$, lower $\Delta H{=}+0.0173{>}-0.02$).}
+\begin{tabularx}{\textwidth}{@{}l X c c c c@{}}
 \toprule
-\textbf{Method (Layer / Policy)} & \textbf{$H\uparrow$} & \textbf{Eff$\uparrow$} & \textbf{Loc-Reg$\downarrow$} & \textbf{Code Reg$\downarrow$} & \textbf{Dis.} & \textbf{Agree} & \textbf{Amort.\ $n{=}30$} & \textbf{Amort.\ $n{=}100$} \\
+\textbf{Cohort ($n$)} & \textbf{Policy Contrast} & \textbf{$\Delta H$ [95\% CI]} & \textbf{$p_{\text{H}}$ ($H$)} & \textbf{$\Delta$Loc-Reg} & \textbf{$\Delta$Reg-C} \\
 \midrule
-MLP old/new gradient-dot (\texttt{L20}, 5 cal) & 0.564 & 0.933 & 0.367 & 0.028 & 0/30 & 1/30 & 7.83\,s & 4.03\,s \\
-\textsc{Online} \smooth ($\mathcal{C}_8(40)$) & 0.530 & 0.833 & 0.333 & 0.044 & 0/30 & 30/30 & 9.61\,s & 9.56\,s \\
-\textsc{Static-L30} / \textsc{FewShot-k5} (\texttt{L30}) & 0.497 & 0.767 & 0.333 & 0.044 & 0/30 & 23/30 & 1.96 / 3.09\,s & 1.96 / 2.30\,s \\
-\textsc{Native} (\textsc{DINM-Loc}) & 0.463 & 0.867 & 0.467 & 0.049 & 0/30 & 0/30 & 1.68\,s & 1.68\,s \\
-\gonly ($\mathcal{C}_8(40)$, no KL) & 0.389 & 0.800 & 0.433 & 0.141 & 3/30 & 14/30 & 7.67\,s & 7.67\,s \\
+\rowcolor{tblhdr}
+\multicolumn{6}{@{}l@{}}{\textit{Adjusted Factual $2{\times}2$ Factorial ($n{=}49$ subjects, equal-model macro across Llama-3.1 \& Qwen3-8B; 0/784 disasters)}} \\
+Factual macro (49) & \smooth $-$ \gonly (KL effect) & $-.098$ $[-.172,-.030]$ & .251 & $+.026$ & $-.002$ \\
+\rowcolor{oursrow}
+Factual macro (49) & \witnessed $-$ \smooth (Peer veto) & $+.054$ $[+.010,+.102]$ & .585 & $-.092^\dagger$ & $-.003$ \\
+Factual macro (49) & Witnessed w/o KL $-$ \gonly & $+.004$ $[-.048,+.058]$ & 1.000 & $-.063$ & $-.001$ \\
+Factual macro (49) & \witnessed $-$ Witnessed w/o KL & $-.048$ $[-.104,+.001]$ & 1.000 & $-.003$ & $-.003$ \\
+Factual macro (49) & KL $\times$ Witness interaction & $+.050$ $[+.013,+.092]$ & .480 & $-.029$ & $-.002$ \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{6}{@{}l@{}}{\textit{Cross-Task KL Discounting Effect (\smooth $-$ \gonly on identical $\mathcal{C}_8$ grids)}} \\
+Safety diff.-KL, Llama-3.1 (30) & \smooth $-$ \gonly & $+.192$ $[+.070,+.334]$ & .079 & $-.233$ & $-.019$ \\
+Safety diff.-KL, Qwen3-8B (30) & \smooth $-$ \gonly & $+.161$ $[-.091,+.406]$ & .248 & $-.300$ & $-.110$ \\
+Safety diff.-KL, Qwen3-14B (30) & \smooth $-$ \gonly & $+.140$ $[+.007,+.302]$ & .145 & $-.100$ & $-.097$ \\
+\rowcolor{oursrow}
+Safety parity, Llama-3.1 (20) & \smooth $-$ \gonly & $+.251$ $[+.100,+.449]$ & \textbf{.020} & $-.300$ & $-.083$ \\
+\rowcolor{oursrow}
+Safety parity, Qwen3-8B (20) & \smooth $-$ \gonly & $+.502$ $[+.300,+.703]$ & \textbf{.003} & $-.500$ & $-.438$ \\
+Code \textsc{CREME}, DS/Qw (11/7) & \smooth $-$ \gonly & $.000$ $[.000,.000]$ & 1.000 & $.000$ & $.000$ \\
 \bottomrule
-\end{tabular*}
-\label{tab:e3_qwen14b}
+\end{tabularx}
+\label{tab:rq2_contrasts}
 \end{table*}
 
-\rqbox{RQ2}{On unseen 40-layer Qwen3-14B, KL-discounted online probing avoids \gonly's 3/30 collapses ($H{=}0.530$ vs.\ $0.389$) and yields a higher observed mean than \textsc{Native} ($0.463$, CI crosses zero), yet shows no established superiority over static/few-shot \texttt{L30} ($+0.033$ over 30 questions, $p_{\text{Holm}}{=}0.854$ normal approx.; $1.000$ exact) or the five-question gradient-dot baseline ($0.564$ at \texttt{L20}).}
+\subsection{RQ2: Component Contributions and Mechanisms}
+\label{subsec:rq2}
 
-\subsection{RQ3a: Prompt-Disjoint Factual Confirmation}
-\label{subsec:e4_factual}
-
-Table~\ref{tab:e4_factual} evaluates \witnessed on 49 new paired subjects spanning 16 relations (\texttt{P103} $=4/49$, 637 evaluation prompt families with zero overlap against \texttt{dev}).
-Under covariance-adjusted \textsc{ROME}, \witnessed passes both confirmation bounds and achieves two-sided gains over \smooth on both endpoints: $\Delta\text{Loc-Reg}{=}-0.092$ ($[-0.145,-0.039]$, 1-s.\ upper $-0.047<0$) and $\Delta H{=}+0.054$ ($[+0.009,+0.101]$, 1-s.\ lower $+0.017>-0.02$).
-The unadjusted solver likewise passes both bounds ($\Delta\text{Loc-Reg}{=}-0.077$, upper $-0.038$; plain $H$ is $+0.043$ $[-0.011,+0.103]$, lower $-0.003>-0.02$; the adjusted-minus-plain interaction crosses zero at $-0.015$ $[-0.073,+0.044]$ for locality and $+0.011$ $[-0.052,+0.072]$ for $H$).
-
-These gains remain robust across relation and overlap sensitivities.
-Across the 16 relations, adjusted locality improves on 8, ties on 7, and worsens on \texttt{P159} ($+0.089$).
-Equal-relation cluster resampling yields $-0.099$ ($[-0.182,-0.025]$) and $+0.061$ ($[+0.008,+0.128]$), excluding \texttt{P103} ($n{=}45$) gives $-0.097$ and $+0.059$, and \emph{every} leave-one-relation-out check passes under both solvers.
-Removing the two subjects with natural witness--neighbor overlap ($n{=}47$) yields $-0.086$ and $+0.053$, and dropping the four subjects whose generated peers also occur in \texttt{dev} ($n{=}45$) yields $-0.091$ ($[-0.150,-0.034]$) and $+0.059$ ($[+0.011,+0.111]$).
-By model, adjusted locality improves significantly on Llama ($-0.126$ $[-0.213,-0.049]$) and trends lower on Qwen ($-0.058$ $[-0.145,+0.026]$), while per-model $H$ CIs cross zero (Llama $+0.070$ $[-0.007,+0.150]$, Qwen $+0.039$ $[-0.003,+0.098]$).
-
-Secondary comparisons against factual baselines define a clear scope boundary: \witnessed improves reliably over \smooth, but does not lead overall adjusted $H$ across all selectors.
-On adjusted Llama, \textsc{Adapted ROME-CT} leads ($H{=}0.664$), ahead of \witnessed ($0.563$), \textsc{WilKE-Half} ($0.545$), \sfixed \texttt{L24} ($0.516$; \witnessed beats \texttt{L24} by $+0.048$ $[+0.003,+0.107]$ and $-0.078$ $[-0.151,-0.014]$ locality), \smooth ($0.494$), \textsc{FiDAL-Eq4} ($0.490$), and \textsc{WilKE} ($0.280$).
-On adjusted Qwen, \sfixed \texttt{L5} leads ($0.626$), ahead of \textsc{WilKE-Half} ($0.554$), \textsc{Adapted ROME-CT} ($0.534$), \textsc{FiDAL-Eq4} ($0.505$), \witnessed ($0.446$), \smooth ($0.407$), and \textsc{WilKE} ($0.000$), giving negative macro $H$ contrasts for \witnessed against \textsc{Adapted ROME-CT} ($-0.094$) and \sfixed ($-0.066$).
-All seven adjusted selectors complete 49/49 edits with 0/49 disasters.
-
-\begin{table*}[t]
-\centering
-\small
-\renewcommand{\arraystretch}{0.83}
-\setlength{\tabcolsep}{0pt}
-\caption{RQ3a: Prompt-disjoint factual confirmation ($n{=}49$ new paired subjects spanning 16 relations, cap 4/relation, zero evaluation-prompt overlap across 637 prompts vs.\ 34,218 prior families; 10k subject-block bootstrap, seed 42: lexicographically sorted IDs for confirmation rows, archived manifest order for the 40-subject reference row). Confirmation requires 1-s.\ upper $\Delta\text{Loc-Reg}<0$ and 1-s.\ lower $\Delta H>-0.02$ (every LORO run passes under both solvers). Bottom block: secondary adjusted contrasts (0/49 disasters).}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{}}
-\toprule
-\textbf{Cohort / Sensitivity} & \textbf{Contrast} & \textbf{$\Delta\text{Loc-Reg}$ [95\% CI]} & \textbf{1-s.\ Up.} & \textbf{$\Delta H$ [95\% CI]} & \textbf{1-s.\ Lo.} & \textbf{Gate} \\
-\midrule
-Disjoint ($n{=}49$, Adj.) & \witnessed $-$ \smooth & $-0.092$ $[-0.145, -0.039]$ & $-0.047$ & $+0.054$ $[+0.009, +0.101]$ & $+0.017$ & \textbf{PASS} \\
-Disjoint ($n{=}49$, Plain) & \witnessed $-$ \smooth & $-0.077$ $[-0.126, -0.032]$ & $-0.038$ & $+0.043$ $[-0.011, +0.103]$ & $-0.003$ & \textbf{PASS} \\
-Equal-Rel.\ (16 rels, Adj.) & \witnessed $-$ \smooth & $-0.099$ $[-0.182, -0.025]$ & $-0.036$ & $+0.061$ $[+0.008, +0.128]$ & $+0.015$ & \textbf{PASS} \\
-Leave-Out \texttt{P103} ($n{=}45$, Adj.) & \witnessed $-$ \smooth & $-0.097$ $[-0.157, -0.040]$ & $-0.049$ & $+0.059$ $[+0.012, +0.109]$ & $+0.019$ & \textbf{PASS} \\
-No Nat.\ Overlap ($n{=}47$, Adj.) & \witnessed $-$ \smooth & $-0.086$ $[-0.141, -0.033]$ & $-0.042$ & $+0.053$ $[+0.008, +0.101]$ & $+0.015$ & \textbf{PASS} \\
-40-Subj.\ Ref.\ ($n{=}40$, Plain) & \witnessed $-$ \smooth & $-0.067$ $[-0.136, -0.007]$ & $-0.016$ & $+0.041$ $[-0.018, +0.109]$ & $-0.009$ & Ref. \\
-\midrule
-Disjoint Macro ($n{=}49$, Adj.) & \witnessed $-$ \textsc{Adapted CT} & $+0.030$ $[-0.044, +0.110]$ & $+0.096$ & $-0.094$ $[-0.175, -0.015]$ & $-0.163$ & --- \\
-Disjoint Macro ($n{=}49$, Adj.) & \witnessed $-$ \sfixed & $+0.064$ $[+0.009, +0.122]$ & $+0.112$ & $-0.066$ $[-0.124, -0.010]$ & $-0.115$ & --- \\
-\quad Llama / Qwen (Adj.) & \witnessed $-$ \sfixed & $-0.078$ / $+0.206$ & --- & $+0.048$ / $-0.180$ & --- & --- \\
-\bottomrule
-\end{tabular*}
-\label{tab:e4_factual}
-\end{table*}
-
-\subsection{RQ3b: Witness Controls and Short-to-Full Probe Alignment}
-\label{subsec:e5_mechanism}
-
-Figure~\ref{fig:witness_audit} analyzes what self-generated witnesses and short-run probes capture on the 49-subject prompt-disjoint cohort.
-
-\lead{Donor controls and baseline margins.}
-Panel~(a) shows that our prespecified $0.25$\,nat/tok margin-caliper control missed its $\ge 95\%$ coverage threshold, matching only 15/98 model--requests (11/94 positive-opportunity requests; 4/49 complete pairs, yielding adjusted $\Delta\text{Loc-Reg}{=}+0.125$, $\Delta H{=}0.000$ on those 4 pairs).
-Base models hold stronger old-over-new preference margins for $W_0$-validated generated peers (median $8.44$/$9.78$\,nat/tok on Llama/Qwen; note that $W_0$ pairwise preference can pass even for a factually incorrect generated peer) than for database-filtered donors ($5.95$/$5.63$\,nat/tok; median mismatch $2.73$\,nat/tok).
-To restore full coverage across all 98 model--requests (4 zero-, 10 one-, and 84 two-witness cases), Panel~(b) evaluates our exploratory \textbf{98/98 exact-count, database-filtered donor control} (whose unrelatedness was only partially adjudicated).
-Generated peers trigger substantially more top-layer flips (58 vs.\ 7 adjusted; 62 vs.\ 8 plain) and vetoes (35 vs.\ 6; locality rescues/harms vs.\ \smooth: 17/3 vs.\ 3/0).
-Across all 49 paired subjects, generated peers outperform database-filtered donors by $\Delta\text{Loc-Reg}{=}-0.081$ ($[-0.134,-0.028]$) and $\Delta H{=}+0.048$ ($[+0.005,+0.092]$) under adjusted \textsc{ROME}, and by $-0.065$ ($[-0.119,-0.014]$) and $+0.039$ ($[-0.014,+0.097]$, non-inferior under the $-0.02$ guard) under plain \textsc{ROME}.
-Excluding three subjects whose donor pool contained potentially overlapping or ambiguous answers ($n{=}46$) preserves both adjusted ($-0.075$, $+0.051$) and plain ($-0.080$, $+0.041$) gains.
-Thus, the 98/98 comparison estimates the net difference between the two donor procedures without separating semantic relatedness from the $2.73$\,nat/tok initial margin gap.
-
-\lead{Short-to-full probe alignment.}
-Panel~(c) tracks 384 full adjusted edits (24 subjects $\times$ 8 candidate layers $\times$ 2 models) across probe horizons $m\in\{1,3,7,13\}$.
-At $m{=}7$ (53/384 stopped early), within-request eight-layer Spearman correlations show strong alignment between short-run $G$ and full target gain ($\rho{=}0.629$ $[0.559,0.698]$, $n{=}24$) and efficacy ($\rho{=}0.621$ $[0.579,0.653]$, $n{=}24$), moderate alignment between $S$ and full $H$ ($\rho{=}0.360$ $[0.263,0.452]$, $n{=}19$ complete pairs), and positive drift alignment between $K$ and code ($\rho{=}0.262$ $[0.140,0.375]$, $n{=}21$) and locality regression ($\rho{=}0.141$ $[0.034,0.246]$, $n{=}22$).
-Nevertheless, short probing leaves measurable residual risk: mean top-$S$ $H$ regret relative to the best of eight layers is $0.293$ ($0.255/0.244/0.293/0.258$ across $m{=}1/3/7/13$), and locality high-damage ($\ge 0.50$) false-negative rate falls from $75.9\%$ ($m{=}1$) to \textbf{59/137 $=43.1\%$} ($[29.1\%,57.8\%]$ at $m{=}7$; 59/127 $=46.5\%$ with witnesses present) and $33.6\%$ ($m{=}13$).
-Defining a candidate layer as \emph{probe-safe} when $K_\ell{\le}0.02$ with at least one validated witness and zero witness flips (without Equation~\eqref{eq:safe_plateau}'s half-peak score filter), \textbf{local high-damage risk across all probe-safe seven-step candidates (including rejected layers) is 59/203 $=29.1\%$} ($[20.8\%,37.9\%]$; \textbf{8/33} among actual \witnessed selections).
-Zero of 384 candidates caused a coding disaster (\textbf{0/203} after a safe signal; detection sensitivity 0/0), while on the four absent-witness model--requests (32 layers), KL-only missed 10/10 locally damaged layers.
+Table~\ref{tab:rq2_contrasts} isolates short-run gain, KL discounting, and peer vetting on identical $\mathcal{C}_8$ grids, while Figure~\ref{fig:witness_audit} audits signal correspondence and exact oracle-gap terms.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figure/fig4_witness_audit.pdf}
-\caption{RQ3b mechanism diagnostics on the prompt-disjoint factual cohort. (a) Prespecified $0.25$\,nat/tok caliper misses its $\ge 95\%$ coverage threshold (15/98 model--requests; 11/94 positive-opportunity; 4 pairs) due to higher $W_0$ margins on $W_0$-validated generated peers vs.\ exploratory 98/98 count-matched database-filtered donors. (b) Against exploratory 98/98 count-matched, database-filtered donors, generated peers lower locality regression under both solvers (58 vs.\ 7 adjusted, 62 vs.\ 8 plain top flips), raise adjusted $H$ ($+0.048$ $[+0.005,+0.092]$), and keep plain $H$ non-inferior under the dotted $-0.02$ guard ($+0.039$ $[-0.014,+0.097]$). (c) Mean within-request 8-layer Spearman alignment and locality FNR across $m\in\{1,3,7,13\}$ on 384 full adjusted edits (24 subjects $\times$ 8 layers $\times$ 2 models): 59/203 ($29.1\%$) local risk across probe-safe candidates (8/33 on \witnessed picks) and 0/203 code disasters (0/0 sensitivity).}
-\Description{Three-panel mechanism figure: (a) median W0 margins for generated peers vs count-matched donors on Llama and Qwen with 15/98 caliper and 98/98 count coverage; (b) 95\% confidence intervals for semantic minus count-matched donor locality and H gains under adjusted and plain solvers with the -0.02 guard on H rows; (c) mean within-request Spearman correlations and locality false-negative rate across probe steps m=1, 3, 7, 13 on 384 full edits.}
+\caption{RQ2: Probing-signal correspondence and exact oracle-gap decomposition (adjusted factual). (a) Mean within-request Spearman $\rho$ ($n{=}49$, 95\% bootstrap CIs; defined counts \texttt{L/Q} on right). (b) Exact signed gap decomposition ($n{=}24$, residual $0$): Llama evaluates $O_8{-}W_7$ on $\mathcal{C}_8$ (off-grid untested); Qwen evaluates $O_D{-}W_7$ on a 15-layer dense grid.}
+\Description{Two-panel horizontal chart: panel a plots mean within-request Spearman correlations with 95 percent bootstrap intervals for Llama-3.1 in steel circles and Qwen3-8B in sage squares across seven probe-to-full-edit signal pairs with defined-subject counts; panel b plots direct-labeled signed oracle-gap decomposition bars (Grid, Score, Horizon, Witness, Total) for Llama C8 (off-grid untested, total +0.211) and Qwen dense 15-layer grid (total +0.316), showing full-horizon scoring loss dominating while witness vetoing is negative.}
 \label{fig:witness_audit}
 \end{figure*}
 
-\rqbox{RQ3}{On 49 new paired subjects spanning 16 relations (zero evaluation-prompt overlap), \witnessed confirms locality ($-0.092$) and $H$ ($+0.054$) gains over \smooth under adjusted editing ($-0.077$/$+0.043$ non-inferior plain), surviving cluster and every leave-one-relation-out check, though \textsc{Adapted ROME-CT} (Llama) and \sfixed \texttt{L5} (Qwen) lead overall $H$. \witnessed outperforms exploratory 98/98 count-matched database-filtered donors ($-0.081$/$+0.048$), while baseline margin gaps and 59/203 ($29.1\%$) probe-safe candidate local risk (8/33 on \witnessed picks) bound short-probe precision.}
+\lead{Task-dependent role of KL discounting vs.\ peer vetting (Table~\ref{tab:rq2_contrasts}).}
+On safety editing, KL discounting raises mean $H$ over \gonly in all five primary cohorts ($+0.140$ to $+0.502$), significantly after Holm correction in both parity-tested cohorts (Llama $+0.251$, $p_{\text{H}}{=}0.0205$; Qwen-8B $+0.502$, $p_{\text{H}}{=}0.003$).
+Coding disasters fall from $2/20$ (Llama parity), $9/20$ (Qwen-8B parity), and $3/30$ (Qwen3-14B) to zero in three cohorts and remain $0/30$ in both 8B diff.-KL cohorts; at 160-token truncation on Llama parity (18/20 defined $H$), \gonly reverses the $H$ mean ($0.655$ vs.\ $0.606$) while still incurring $2/20$ disasters.
+
+On covariance-adjusted factual editing ($0/784$ disasters across $\mathcal{C}_8$), KL alone yields lower observed equal-model mean $H$ ($-0.098$, $p_{\text{H}}{=}0.251$) without aiding locality ($+0.026$).
+Across the four matched-grid arms (equal-model macro $H$/\texttt{Loc-Reg}), \emph{Witnessed w/o KL} achieves the highest observed macro $H$ at $.553$/$.279$ (vs.\ \gonly $.549$/$.342$, \witnessed $.505$/$.276$, and \smooth $.450$/$.368$).
+Peer vetting over \smooth passes our pre-specified confirmation gate (Table~\ref{tab:rq2_contrasts}; \texttt{Loc-Reg} $p_{\text{H}}{=}0.0363$) and lowers observed locality without KL ($-0.063$, $p_{\text{H}}{=}0.536$).
+On direct switches, \witnessed alters 16/49 Llama and 19/49 Qwen picks with fewer harmful $H$ switches than \emph{Witnessed w/o KL} (4/16, 1/19 vs.\ 7/17, 6/19; rescues 9/16, 7/19 vs.\ 7/17, 6/19; locality harms 1/16, 2/19 vs.\ 2/17, 3/19).
+Removing only the absolute $K_\ell{\le}0.02$ cutoff in Eq.~\eqref{eq:safe_plateau} (keeping $S_\ell$ ranking and $0.5\,S_{\ell_1}$ fixed) changes $0/98$ picks, showing that the absolute cutoff alone is inactive on these 98 requests (leaving open how $S_\ell$ ranking vs.\ the $0.5\,S_{\ell_1}$ threshold contribute to the full-policy difference).
+
+\lead{Signal fidelity, misses, and oracle-gap sources (Figure~\ref{fig:witness_audit}).}
+Across $\mathcal{C}_8$ ($n{=}49$), short-run gain $G_\ell$ tracks full-edit target gain ($\rho{=}0.651$ Llama, $0.666$ Qwen) and efficacy ($0.592$/$0.659$).
+Bank KL $K_\ell$ correlates moderately with Llama coding regression ($0.399$, $n{=}48$; Qwen $0.131$, $n{=}47$) yet weakly with factual locality ($0.168$/$0.051$), while binary peer flips track \texttt{Loc-Reg} on Qwen ($0.379$, $n{=}34$) yet near zero across all 8 layers on Llama ($0.007$, $n{=}44$).
+Because final-layer $0\%$ efficacy anchors every subject, dropping only \texttt{L31}/\texttt{L35} lowers Llama \textsc{Smooth}-score$\to H$ $\rho$ from $0.257$ to $0.003$ ($n{=}43$) and $K_\ell{\to}\texttt{Reg-C}$ from $0.399$ to $0.168$ ($n{=}40$, 6/49 subjects with efficacy variation), while $G_\ell{\to}\text{full gain}$ stays strong ($0.477$/$0.499$).
+
+Direct screening misses stay substantial: at the selected \smooth layer (excluding $1/49$ Llama and $3/49$ Qwen with zero valid peers), zero-flip screening misses locality damage on $5/25$ damaged Llama picks ($5/17$ screen-negative) and $8/26$ damaged Qwen picks ($8/19$ screen-negative); across all eligible $\mathcal{C}_8$ endpoints, false-negative rates are $98/227$ (Llama) and $103/175$ (Qwen), while factual KL disaster sensitivity is undefined at $0/784$ disasters.
+On the 24-subject subset (Figure~\ref{fig:witness_audit}b, residual $0$), letting $O_D/O_8$ denote dense/$\mathcal{C}_8$ oracles, $S_{25}/S_7$ denote 25-/7-step \smooth, and $W_7$ denote \witnessed, full-horizon scoring loss ($O_8{-}S_{25}{=}+0.251$/$+0.301$) dominates Qwen's 15-layer grid omission ($+0.061$; $+0.025$ for \texttt{L5}) and probe truncation ($+0.048$/$-0.013$), whereas witness vetoing narrows the gap ($-0.087$/$-0.033$).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{4pt}
+\caption{RQ3: Executed-edit conditional layer swaps (Eq.~\eqref{eq:swap}; 100\% donor support; 1-s.\ upper tail for $H$, lower tail for \texttt{Loc-Reg}; separate Holm families: 8 factual global, 3 safety). Bold marks $p_{\text{H}}<0.05$.}
+\begin{tabularx}{\textwidth}{@{}l X c c c c@{}}
+\toprule
+\textbf{Cohort / Policy} & \textbf{Distinct Layers (Mode/$n$)} & \textbf{$\Delta H$ [95\% CI]} & \textbf{$p$ / $p_{\text{H}}$} & \textbf{$\Delta\text{Loc-Reg}$ [95\% CI]} & \textbf{$p$ / $p_{\text{H}}$} \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{6}{@{}l@{}}{\textit{Adjusted Factual Editing ($n{=}49$ subjects/model; within-relation check uses 47 subjects across 14 non-singleton relations)}} \\
+Llama factual \gonly & 7 (\texttt{L16}: 14/49) & $+.041$ $[-.029,+.112]$ & .148 / 1.000 & $-.038$ $[-.098,+.024]$ & .157 / .940 \\
+Llama factual \smooth & 4 (\texttt{L24}: 41/49) & $-.027$ $[-.087,+.031]$ & .858 / 1.000 & $+.017$ $[-.014,+.052]$ & .793 / 1.000 \\
+Llama factual Wit.\ w/o KL & 7 (\texttt{L0},\texttt{L24}: 12/49) & $+.024$ $[-.045,+.095]$ & .271 / 1.000 & $-.080$ $[-.143,-.013]$ & .012 / .081 \\
+\rowcolor{oursrow}
+\textbf{Llama factual \witnessed (global)} & \textbf{6 (\texttt{L24}: 31/49)} & $+.008$ $[-.044,+.064]$ & .408 / 1.000 & \textbf{$-.092$ $[-.150,-.035]$} & \textbf{.0005 / .0040} \\
+\quad $\hookrightarrow$ \textit{Within-relation donors (47 subj., 14 rels)} & 6 (same-relation) & --- & --- & $-.069$ (exact 1-s.) & .014 / .112 \\
+Qwen factual \gonly & 6 (\texttt{L9}: 17/49) & $+.053$ $[-.021,+.127]$ & .085 / .679 & $-.022$ $[-.100,+.057]$ & .276 / 1.000 \\
+Qwen factual \smooth & 5 (\texttt{L9}: 19/49) & $-.034$ $[-.100,+.033]$ & .821 / 1.000 & $+.010$ $[-.048,+.069]$ & .620 / 1.000 \\
+Qwen factual Wit.\ w/o KL & 7 (\texttt{L4}: 21/49) & $+.024$ $[-.043,+.094]$ & .255 / 1.000 & $-.019$ $[-.099,+.061]$ & .306 / 1.000 \\
+Qwen factual \witnessed & 7 (\texttt{L4}: 17/49) & $-.020$ $[-.081,+.042]$ & .702 / 1.000 & $+.005$ $[-.067,+.080]$ & .554 / 1.000 \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{6}{@{}l@{}}{\textit{Held-Out Diff.-KL Safety Editing ($n{=}30$ questions/model; parity-tested \textsc{DINM} and code were not swapped)}} \\
+Llama safety \smooth & 2 (\texttt{L24}: 29/30, \texttt{L8}: 1) & $-.014$ $[-.045,.000]$ & .698 / .751 & $+.020$ $[.000,+.062]$ & 1.000 / 1.000 \\
+Qwen-8B safety \smooth & 2 (\texttt{L27}: 29/30, \texttt{L31}: 1) & $+.031$ $[.000,+.096]$ & .134 / .402 & $-.037$ $[-.110,.000]$ & .135 / .404 \\
+Qwen-14B safety \smooth & 4 (\texttt{L30}: 23/30, \texttt{L35}: 5) & $+.028$ $[-.036,+.116]$ & .376 / .751 & $-.015$ $[-.057,+.016]$ & .529 / 1.000 \\
+\bottomrule
+\end{tabularx}
+\label{tab:rq3_swaps}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{4pt}
+\caption{RQ3: Model-resident batch-1 amortized latency $\overline{T}(N)$ on A100-80GB (s/req, Eq.~\eqref{eq:amortized}) and latency crossover $N^\ast$ vs.\ online \smooth ($^\ast$projected; latency only, not quality). Factual \smooth/\witnessed use synchronized clocks; others sum components.}
+\begin{tabularx}{\textwidth}{@{}X c c c c c c c@{}}
+\toprule
+\textbf{Policy (Offline Information Budget)} & \textbf{Setup (s)} & \textbf{Serving E2E (s)} & \textbf{$\overline{T}(1)$} & \textbf{$\overline{T}(5)$} & \textbf{$\overline{T}(30)$} & \textbf{$\overline{T}(100)^\ast$} & \textbf{$N^\ast$} \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{8}{@{}l@{}}{\textit{Adjusted Factual ($n{=}49$; pairs report Llama-3.1 / Qwen3-8B)}} \\
+Universal \texttt{L5} (0-ex.\ prior; macro $H{=}.621$) & 0 / 0 & 1.01 / 1.68 & \multicolumn{4}{c}{1.01 / 1.68 (constant)} & 1 / 1 \\
+\textsc{FewShot-k5} (5 target reqs + bank) & 27.7 / 32.1 & 0.71 / 1.44 & 28.4 / 33.5 & 6.24 / 7.85 & 1.63 / 2.50 & 0.98 / 1.76 & 5 / 5 \\
+\rowcolor{oursrow}
+\smooth (0-ex.\ + bank; reference) & 0.62 / 0.61 & 6.66 / 8.92 & 7.28 / 9.54 & 6.78 / 9.05 & 6.68 / 8.94 & 6.67 / 8.93 & ref \\
+\rowcolor{oursrow}
+\witnessed (0-ex.\ + bank) & 0.62 / 0.61 & 7.43 / 9.74 & 8.05 / 10.35 & 7.56 / 9.86 & 7.45 / 9.76 & 7.44 / 9.74 & never \\
+\sfixed (20 dev $\times$ 8 cold sweep, \texttt{L0}/\texttt{L9}) & 3464 / 4378 & 1.63 / 1.44 & 3466 / 4380 & 695 / 877 & 117 / 147 & 36.3 / 45.2 & 688 / 585$^\ast$ \\
+\midrule
+\rowcolor{tblhdr}
+\multicolumn{8}{@{}l@{}}{\textit{Unseen 40-Layer Qwen3-14B Safety ($n{=}30$ held-out questions)}} \\
+\textsc{Native} (0-ex.\ localizer; $H{=}.463$) & 0 & 1.68 & \multicolumn{4}{c}{1.68 (constant)} & 1 \\
+\textsc{Static-L30} (0-ex.\ prior; $H{=}.497$) & 0 & 1.96 & \multicolumn{4}{c}{1.96 (constant)} & 1 \\
+\textsc{FewShot-k5} (5 target reqs + bank; $H{=}.497$) & 33.63 & 1.96 & 35.59 & 8.69 & 3.09 & 2.30 & 5 \\
+\textsc{Grad-Dot} \texttt{L20} (5 old/new pairs; $H{=}.564$) & 162.87 & 2.40 & 165.27 & 34.97 & 7.83 & 4.03 & \textbf{23} \\
+\rowcolor{oursrow}
+\textsc{Online} \smooth (0-ex.\ + bank; $H{=}.530$) & 2.41 & 9.53 & 11.94 & 10.01 & 9.61 & 9.56 & ref \\
+\bottomrule
+\end{tabularx}
+\label{tab:rq3_cost}
+\end{table*}
+
+\lead{Donor controls and multi-bank stability.}
+Across all 98 model--subject requests, a $0.25$\,nat/tok baseline-margin caliper matched only $15/98$ requests (four empty--empty) and count-matched donors left a $2.73$\,nat/tok median margin gap, leaving peer relatedness confounded with baseline margin.
+Across 8 random banks in 4 nested designs (12, 24, 48 sequences, and 24 no-code) on the 49 paired factual subjects, all 32/32 cells pass our confirmation gate (24-seq crossed means $-0.076$ $[-0.128,-0.026]$ \texttt{Loc-Reg}, $+0.040$ $[+0.008,+0.078]$ $H$, vs.\ primary-bank $-0.092$/$+0.054$), and both 8B safety cohorts keep $0/30$ disasters on every bank.
+
+\rqbox{RQ2}{\textbf{Finding:} KL raises safety mean $H$ over gain-only in all five cohorts (Holm-significant on both parity cohorts), cutting disasters from $2/20$, $9/20$, $3/30$ to zero while keeping $0/30$ on 8B diff.-KL; factual peer vetting cuts locality regression across all 32 bank cells while KL lowers observed mean $H$ ($p_{\text{H}}{=}0.251$). \textbf{Limit:} Scoring loss ($+0.251$/$+0.301$), misses ($5/25$, $8/26$), and an inactive $K{\le}0.02$ cutoff ($0/98$) remain primary limits.}
+
+\subsection{RQ3: Value and Amortized Cost of Online Selection}
+\label{subsec:rq3}
+
+Avoiding unsafe layers can improve average outcomes even without per-request matching.
+Tables~\ref{tab:rq3_swaps} and~\ref{tab:rq3_cost} separate executed-edit matching from model-resident serving latency.
+
+\lead{Per-request layer matching (Table~\ref{tab:rq3_swaps}).}
+On \textbf{Llama-3.1 factual editing}, \witnessed cuts neighborhood regression from $0.269$ under global donor swaps to $0.177$ ($\Delta\text{Loc-Reg}{=}-0.092$, $p_{\text{H}}{=}0.0040$; distinct from RQ2's equal-model contrast, which also rounds to $-0.092$).
+Excluding the two subjects whose generated witnesses naturally overlapped evaluation neighbors preserves this global effect ($\Delta\text{Loc-Reg}{=}-0.083$ $[-0.141,-0.027]$, $p{=}0.0015$), while conditioning strictly \emph{within the same factual relation} (47 subjects, 14 non-singleton relations) yields $-0.069$ (exact one-sided $p{=}0.014$, $p_{\text{H}}{=}0.112$).
+Removing KL keeps the negative direction ($-0.080$, $p_{\text{H}}{=}0.081$), whereas \smooth shows no detected locality matching ($+0.017$, $p{=}0.793$).
+\textbf{Qwen3-8B factual} \witnessed spreads across 7 layers with no detected matching ($p{\ge}0.5538$), \textbf{Qwen3-14B safety} \smooth finds a strong marginal distribution ($H{=}0.530$ vs.\ $0.497$ \textsc{Static-L30}) with no detected per-request gain ($\Delta H{=}+0.028$, $p{=}0.376$), and \textbf{8B safety} \smooth picks one safe layer on 29/30 requests (\texttt{L24}/\texttt{L27}), leaving minimal swap variance ($p_{\text{H}}{\ge}0.4017$).
+Across all five swap-evaluated cohorts, no selector establishes Holm-significant per-request $H$ matching, and $\pm 0.02$ equivalence is also unestablished.
+
+\lead{Amortized deployment cost (Table~\ref{tab:rq3_cost}).}
+Online serving takes $4.8$--$9.7$\,s/edit across all seven cohort--policy pairs (first-request $4.9$--$11.9$\,s with bank caching).
+On synchronized factual clocks ($T_{\text{loc}}{=}6.50$/$8.13$\,s, $T_{\text{edit}}{=}0.94$/$1.61$\,s vs.\ \smooth $5.93$/$7.41$\,s, $0.73$/$1.51$\,s), witness gen/$W_0$/flip take $0.245$/$0.033$/$0.236$\,s (Llama) and $0.335$/$0.045$/$0.315$\,s (Qwen), adding mean $+0.773$ $[+0.520,+1.028]$ and $+0.814$\,s $[+0.521,+1.109]$ E2E.
+Cold factual sweeps ($20{\times}8{=}160$ edits) take $58$/$73$\,min (legacy 50/30 sweeps: 3,988/3,041\,s, proj.\ $N^\ast{=}670/420$), crossing online \smooth at projected $N^\ast{=}688/585$ (historical 8B safety sums $3{,}762$/$2{,}860$\,s, omitting some setup/orchestration, project $N^\ast{=}1{,}017$/$623$ vs.\ $4.77$/$5.92$\,s).
+Zero-setup priors win in latency from $N^\ast{=}1$, though quality varies: universal \texttt{L5} leads factual macro $H$ ($0.621$ vs.\ $0.505$), whereas 14B \textsc{Static-L30} is faster at lower observed mean $H$ ($0.497$ vs.\ $0.530$); \textsc{Adapted ROME-CT} serves in $4.35$/$6.56$\,s, and blind cross-family transfer ($1.01$--$1.27$\,s target-side incremental, needing a source sweep) drops Qwen $H$ to $0.317$ (rel.-depth) or $0.261$ (literal).
+Given five calibration examples without a prior, \textsc{FewShot-k5} ($27.7$--$33.6$\,s setup) crosses online \smooth in amortized latency from $N^\ast{=}5$ (picking \texttt{L30} on 14B), and 5-pair \textsc{Grad-Dot} ($162.9$\,s setup, $H{=}0.564$) crosses at $N^\ast{=}23$ (root ${\approx}22.50$, slower than \textsc{FewShot-k5}); these are latency crossovers only, establishing no quality crossover.
+
+\rqbox{RQ3}{\textbf{Finding:} Executed swaps establish Holm-significant Llama factual global \emph{locality} matching for \witnessed ($\Delta\text{Loc-Reg}{=}-0.092$, $p_{\text{H}}{=}0.0040$; $-0.069$ within relation, $p_{\text{H}}{=}0.112$), and online probing avoids hour-long cold sweeps without a prior. \textbf{Limit:} No cohort detects Holm-significant $H$ matching, and priors ($N^\ast{=}1$) or 5-example calibration (\textsc{FewShot-k5} $N^\ast{=}5$, \textsc{Grad-Dot} $N^\ast{=}23$) reach lower latency than online \smooth at scale.}

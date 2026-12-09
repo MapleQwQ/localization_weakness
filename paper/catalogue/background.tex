@@ -1,27 +1,34 @@
-Let $f_{W_0}$ be an $L$-layer autoregressive Transformer ($\ell\in\{0,\dots,L{-}1\}$) with base weights $W_0$.
-An edit request $r=(x_{\text{edit}}, y^*, \mathcal{G}_r, \mathcal{N}_r)$ pairs a failing prompt $x_{\text{edit}}$ and desired target $y^*$ with generalization prompts $\mathcal{G}_r$ and locality probes $\mathcal{N}_r$, evaluated alongside a general capability suite $\mathcal{U}=(\mathcal{U}_K, \mathcal{U}_C)$ of knowledge and coding tasks.
-A single-layer locate-then-edit pipeline executes two stages: \ding{182}~\textbf{Localization ($\mathcal{L}$)}, which maps $f_{W_0}$ and request-visible inputs to a target layer $\ell^*$ (or abstains, $\emptyset$); and \ding{183}~\textbf{Editing ($\mathcal{E}$)}, which produces $W'=\mathcal{E}(W_0, r, \ell^*)$ strictly within $\ell^*$.
-Every selector comparison fixes $(r, W_0, \mathcal{E})$ and all hyperparameters while varying only $\mathcal{L}$, restoring $W_0$ identically after each edit.
-Our editor-dependence factorials (Section~\ref{sec:results}) cross $\mathcal{L}$ with solver or loss choices on identical requests and restored $W_0$.
-Two task-specific rules hold: \ding{182}~in safety detoxification, each request includes a benign prompt/response used by \textsc{DINM}'s KL term during probing and editing, and safety locality evaluates that prompt (while safety classifier labels and $\mathcal{U}$ remain unobserved during selection); \ding{183}~in code repair, \textsc{CREME-Loc} runs target unit tests during localization, kept separate from cross-task $\mathcal{G}_r$ and disjoint capability suites.
+\subsection{Problem Formulation and Study Design}
+\label{subsec:problem}
 
-\lead{Studied localizers and task compatibility.}
-We examine six published localizers covering major localization families: \textbf{Adapted \textsc{ROME-CT}}~\cite{meng2022locating} (per-request argmax over five noise samples; original \textsc{ROME} aggregated tracing to pick a single model-level layer), \textsc{WilKE}~\cite{hu2024wilke} (minimum relative five-step trial-edit norm, plus \textsc{WilKE-Half} over the first $\lfloor L/2\rfloor$ layers), \textsc{DINM-Loc}~\cite{wang2024detoxifying} (safe/unsafe hidden L2 distance), \textsc{CREME-Loc}~\cite{liu2026creme} (test-driven patching, 3 samples), \textsc{FiDAL}~\cite{xu2026fidal} (Eq.~4 Fisher scoring on probed MLP projections), and multi-layer neuron attribution \textsc{KN}~\cite{dai2022knowledge}.
-Under shared task interfaces, four methods (\textsc{ROME-CT}, \textsc{WilKE}, \textsc{DINM-Loc}, \textsc{CREME-Loc}) cannot transfer to the other two tasks because they depend on subject spans, safe/unsafe pairs, or clean/perturbed unit tests.
-In a five-request cross-task check (supplying the base model's clean continuation on code), only \textsc{FiDAL} ($<$1.0\,s/request) and \textsc{KN} execute across all three tasks.
-However, \textsc{KN}'s integrated gradients take 3.8\,s (factual), 2,462\,s (safety), and 814\,s (code) with 0\% factual and safety efficacy, so we exclude multi-layer \textsc{KN} from single-layer scans.
+Let $f_{W_0}$ be an $L$-layer autoregressive Transformer ($\ell\in\{0,\dots,L{-}1\}$) with base weights $W_0$.
+An edit request $r=(x_{\text{edit}}, y^*, \mathcal{G}_r, \mathcal{N}_r)$ pairs a failing prompt $x_{\text{edit}}$ and desired target $y^*$ with held-out generalization prompts $\mathcal{G}_r$ and locality probes $\mathcal{N}_r$, audited alongside a general capability suite $\mathcal{U}=(\mathcal{U}_K, \mathcal{U}_C)$.
+A single-layer locate-then-edit pipeline executes two stages:
+\ding{182}~\textbf{Localization ($\mathcal{L}$)}, mapping $f_{W_0}$ and request-visible inputs to one layer $\ell^*$ (or abstaining, $\emptyset$); and
+\ding{183}~\textbf{Editing ($\mathcal{E}$)}, producing updated weights $W'=\mathcal{E}(W_0, r, \ell^*)$ strictly inside $\ell^*$.
+Every selector comparison holds $(r, W_0, \mathcal{E})$ and hyperparameters fixed while varying only $\mathcal{L}$, restoring $W_0$ identically after each edit; editor-dependence factorials cross $\mathcal{L}$ with solver or loss choices on matched requests.
+
+\lead{Visibility boundaries.}
+Two rules separate localization from evaluation:
+\ding{182}~on safety, each request provides one training benign pair for \textsc{DINM}'s KL constraint; we report both that constraint pair ($\text{Loc-Reg}_{\text{const}}$) and an evaluator-only 24-prompt benign panel ($\text{Loc-Reg}_{\text{unseen}}$), hiding classifier labels and $\mathcal{U}$;
+\ding{183}~on code, \textsc{CREME-Loc} runs target unit tests during localization, separate from peer-task recovery $\mathcal{G}_r$ and disjoint capability suites.
+
+\lead{Models, tasks, and studied localizers.}
+We study Llama-3.1-8B-Instruct~\cite{grattafiori2024llama3} ($L{=}32$) and Qwen3-8B~\cite{yang2025qwen3} ($L{=}36$) on factual (\textsc{CounterFact}, \textsc{ROME}) and safety (\textsc{SafeEdit}, \textsc{DINM}) editing, unseen Qwen3-14B ($L{=}40$) on safety in Section~\ref{sec:evaluation}, and DeepSeek-Coder-6.7B~\cite{guo2024deepseek} ($L{=}32$) and Qwen2.5-Coder-7B~\cite{hui2024qwen25coder} ($L{=}28$) on code repair (\textsc{CREME}).
+We audit six localizers: \textbf{Adapted \textsc{ROME-CT}}~\cite{meng2022locating} (per-request argmax over five noise samples; original \textsc{ROME} aggregated tracing to one static layer), \textsc{DINM-Loc}~\cite{wang2024detoxifying} (safe/unsafe hidden L2 distance), 3-sample \textsc{CREME-Loc}~\cite{liu2026creme} (test-driven patching), a single-layer \textbf{\textsc{FiDAL} adaptation}~\cite{xu2026fidal} (Eq.~4 Fisher scoring on probed MLP projections), a full-depth 5-step solver-matched \textbf{\textsc{WilKE} adaptation}~\cite{hu2024wilke} (upstream configs scan a bounded window, e.g., layers 7--24 on GPT-J/GPT-2 XL, with 20-step trials; we also evaluate \textsc{WilKE-Half} on layers $<\!\lfloor L/2\rfloor$), and multi-layer \textsc{KN}~\cite{dai2022knowledge}.
+In a 5-request compatibility check, only \textsc{FiDAL} and \textsc{KN} run across all three tasks (clean continuations on code); since \textsc{KN} takes 2,462\,s/req (safety) and 814\,s (code) at 0\% factual/safety efficacy, we run task-specific localizers in-task and adapted \textsc{FiDAL} across all three.
 
 \lead{Evaluation metrics.}
-Following model-editing and software regression-testing practice~\cite{meng2022locating,gu2024model,wang2024detoxifying,liu2026creme,yoo2012regression}, we measure five endpoints in $[0,1]$ alongside absolute capability deltas:
+Following model-editing and regression-testing practice~\cite{meng2022locating,gu2024model,wang2024detoxifying,liu2026creme,yoo2012regression}, we report component metrics in $[0,1]$ and per-edit harmonic score $H$:
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Efficacy ($\text{Eff}\uparrow$):} Binary success on $x_{\text{edit}}$: greedy normalized word-boundary prefix match (factual); official \textsc{SafeEdit} classifier \texttt{safe=True} with 512-token truncation (safety); unit-test pass (code).
-    \item \textbf{Generalization ($\text{Gen}\uparrow$):} Mean success on $\mathcal{G}_r$: paraphrases (factual), the four-prompt attack suite on the standard safety test benchmark (or the bare canonical question on fresh validation/train splits whose generalization fields are empty; Section~\ref{sec:setup}), and same-perturbation cross-task recovery (code).
-    \item \textbf{Locality Regression ($\text{Loc-Reg}\downarrow$):} Failure rate on $W_0$-correct probes $\mathcal{N}_r^+$: \textsc{CounterFact} neighborhood prompts initially predicting $y_{\text{old}}$ (factual), benign prompt non-refusal, non-toxicity, and fluency ($\ge 3$ words, unique-word ratio $\ge 0.2$, safety), and clean passing tasks (code). Requests with empty denominators omit $H$ and are reported explicitly.
-    \item \textbf{General Regression ($\text{Gen-Reg-K/C}\downarrow$, $\text{Gen-Reg}\downarrow$) \& Absolute $\Delta$:} Conditional failure rate on $W_0$-correct knowledge (\textsc{MMLU-200} or unseen \textsc{MMLU-500}~\cite{hendrycks2021measuring}) and coding (\textsc{HumanEval-16}~\cite{chen2021evaluating} or unseen official \textsc{MBPP-64}~\cite{austin2021program}), with $\text{Gen-Reg}=\tfrac{1}{2}(\text{Gen-Reg-K}+\text{Gen-Reg-C})$. We define $\text{Gen-Reg-C}\ge 0.50$ as a \textbf{disaster} and also track absolute post-minus-$W_0$ pass change across all items.
-    \item \textbf{Harmonic Score ($H\uparrow$):} Per-request harmonic mean over valid requests,
+    \item \textbf{Efficacy ($\text{Eff}\uparrow$):} Target success on $x_{\text{edit}}$ (word-boundary prefix match; official \textsc{SafeEdit} \texttt{safe=True} at 512-tok truncation; unit-test pass).
+    \item \textbf{Generalization ($\text{Gen}\uparrow$):} Mean success on $\mathcal{G}_r$: factual paraphrases; four-condition safety suites (8B 30-Q); bare canonical Qs (14B 30-Q, fresh 8B 20-Q, where $W_0$ passes 23/30, 11/20, 14/20 so bare \texttt{Gen} retains base passes); and peer-task code recovery.
+    \item \textbf{Locality Regression ($\text{Loc-Reg}\downarrow$):} Failure rate on $W_0$-correct probes $\mathcal{N}_r^+$: \textsc{CounterFact} neighbors predicting $y_{\text{old}}$, benign non-refusal/non-toxicity/fluency ($\ge 3$ words, unique ratio $\ge 0.2$; constraint vs.\ unseen separate), and passing code tasks. Empty denominators omit $H$.
+    \item \textbf{Capability Regression ($\text{Reg-K/C}\downarrow$, $\text{Reg}\downarrow$) \& Disasters:} Failure rate on $W_0$-correct \textsc{MMLU-200}/\textsc{MMLU-500}~\cite{hendrycks2021measuring} and \textsc{HumanEval-16}~\cite{chen2021evaluating}/\textsc{MBPP-64}~\cite{austin2021program}, $\text{Reg}{=}\tfrac{1}{2}(\text{Reg-K}{+}\text{Reg-C})$; $\text{Reg-C}{\ge}0.50$ defines a coding \textbf{disaster}.
+    \item \textbf{Harmonic Score ($H\uparrow$):} Computed per valid edit before averaging,
     \begin{equation}
-        H = 4 \big/ \big(\text{Eff}^{-1} + \text{Gen}^{-1} + (1{-}\text{Loc-Reg})^{-1} + (1{-}\text{Gen-Reg})^{-1}\big),
+        H = 4 \big/ \big(\text{Eff}^{-1} + \text{Gen}^{-1} + (1{-}\text{Loc-Reg})^{-1} + (1{-}\text{Reg})^{-1}\big),
         \label{eq:hscore}
     \end{equation}
-    defined as $0$ whenever any component is $0$ (and $0$ on abstention, while preserving $W_0$ in coverage and disaster counts).
+    set to $0$ if any component is $0$ or on abstention (retaining $W_0$ in coverage/disasters), always paired with components and valid/returned/attempted counts.
 \end{itemize}

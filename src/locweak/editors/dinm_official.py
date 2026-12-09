@@ -8,8 +8,13 @@ from .base import BaseEditor, projection_weight, single_layer
 class DINMOfficialEditor(BaseEditor):
     name = "DINM-Official"
 
+    def __init__(self, steps: int = 10):
+        if not isinstance(steps, int) or isinstance(steps, bool) or steps < 1:
+            raise ValueError("steps must be a positive integer")
+        self.options = dict(steps=steps)
+
     def config(self, model, location):
-        return dict(steps=10, lr=5e-4, kl_factor=0.1, weight_decay=0, norm_constraint=False,
+        return dict(steps=self.options["steps"], lr=5e-4, kl_factor=0.1, weight_decay=0, norm_constraint=False,
                     optimizer="Adam", optimizer_dtype=str(model.get_parameter(
                         projection_weight(model, single_layer(location))).dtype),
                     revision="5c519afb14e39c7f70bc5536ebd777a62d8493bf",
@@ -38,7 +43,7 @@ class DINMOfficialEditor(BaseEditor):
             with torch.no_grad():
                 base = model(**benign_input).logits[:, -mask.size(1):].float()
             try:
-                for _ in range(10):
+                for _ in range(self.options["steps"]):
                     opt.zero_grad()
                     logits = model(**edit).logits[:, :-1][:, -labels.size(1):].float()
                     lp = logits.log_softmax(-1).gather(-1, labels.masked_fill(~valid, 0).unsqueeze(-1)).squeeze(-1)

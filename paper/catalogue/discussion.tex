@@ -1,33 +1,23 @@
-\subsection{Code-Repair Boundary and Practical Implications}
-\label{subsec:code_and_guidance}
+\subsection{Practical Implications for LLM Maintenance}
+\label{subsec:implications}
 
-\lead{Code-repair scope boundary.}
-We also evaluate \smooth on disjoint \textsc{MBPP} code-repair splits ($n{=}11$ DeepSeek-Coder-6.7B and $n{=}7$ Qwen2.5-Coder-7B, one task per unit across \textsc{CREME} prompt perturbations \texttt{C2}/\texttt{C3}/\texttt{D1}).
-Compared with 3-sample \textsc{CREME-Loc}, \smooth reduces synthetic end-to-end P95 latency by $20.8$--$25.9\times$ ($7.44/6.94$\,s vs.\ $193.0/144.5$\,s) and increases sample mean $H$ on DeepSeek-Coder ($0.344$ vs.\ $0.250$, or $+0.024$ excluding a single outlier task).
-However, \smooth and \gonly select identical layers on all 18/18 code tasks (KL discounting changes zero winners), and Qwen2.5-Coder achieves $\text{Eff}{=}0.714$ with $0/28$ cross-task peer recoveries ($\text{Gen}{=}0$, $H{=}0$).
-Accordingly, we view code repair as demonstrating cross-task executability and highlighting a cross-task generalization boundary rather than KL-driven preservation gains on code.
-
-\lead{Practical implications for LLM maintenance.}
-Our empirical and experimental results yield three actionable guidelines:
-\ding{182}~\emph{Audit the editor--layer pair jointly:} enabling second-moment covariance flips Llama \texttt{L1} from catastrophic to effective, whereas upstream \textsc{DINM} widens continuous safety code-regression gaps; localizers therefore cannot be judged independently of editor mechanics.
-\ding{183}~\emph{Match selector cost to workload structure:} for safety detoxification, static \texttt{L30} or few-shot \smooth calibration (3--5 requests) achieves 0/30 disasters at $3.1$--$4.9\times$ lower amortized cost than per-request probing at $n{=}30$, while five-question gradient-dot selection reaches $H{=}0.564$ ($1.23\times$/$2.37\times$ cheaper at $n{=}30/100$). For factual editing, \witnessed consistently improves aggregate locality over \smooth (improving 8/16 relations, tying 7, worsening \texttt{P159}), while \textsc{Adapted ROME-CT} and swept static layers remain strong overall-$H$ baselines when offline calibration is available.
-\ding{184}~\emph{Gate safety edits with executable coding suites:} 600-token fluency checks and unseen coding benchmarks (\textsc{MBPP-64}~\cite{austin2021program,liu2023is}) catch silent capability collapses missed by standard safety classifiers~\cite{qi2024finetuning,zou2023universal,dong2026detoxification}.
+Our findings yield three guidelines for single-layer LLM maintenance:
+\ding{182}~\emph{Condition localization on the edit operator:} proxies detached from solver covariance or loss mechanics break under operator shifts (Section~\ref{sec:empirical}), whereas target-editor probing adapts across diff.-KL and parity-tested \textsc{DINM} (Table~\ref{tab:rq1_safety}).
+\ding{183}~\emph{Match selection to prior availability, risk, and workload:} enable KL discounting when global collapse is a risk (safety or unadjusted editors), and peer vetting for Llama factual neighbor preservation (mean $<0.82$\,s overhead, upper 95\% CI $>1$\,s; global locality matching). Trusted priors lead in latency from $N{=}1$ (universal \texttt{L5} also leads factual macro $H$; 14B \textsc{Static-L30} has lower observed $H$, $0.497$ vs.\ $0.530$); without one, online probing avoids transfer failure and hour-long sweeps for cold starts ($N{<}5$), while 5-example \textsc{FewShot-k5} cuts 14B latency vs.\ online \smooth by $1.15\times$/$3.12\times$/$4.15\times$ ($N{=}5/30/100^\ast$) and \textsc{Grad-Dot} crosses at $N{\ge}23$.
+\ding{184}~\emph{Audit safety beyond constraints:} unseen coding (\textsc{MBPP-64}~\cite{austin2021program,liu2023is}) and benign panels expose collapses and tradeoffs missed by safety classifiers~\cite{qi2024finetuning,dong2026detoxification}.
 
 \subsection{Threats to Validity}
 \label{subsec:threats}
 
 \lead{Internal validity.}
-A first threat is sensitivity to the frozen 24-sequence reference bank: rebuilding it on the 40-subject factual benchmark flips \smooth's top pick on 11/40 Llama and 7/40 Qwen requests despite identical short-run gains, primarily under near-tied top-two scores (median margin $1.59\%/1.06\%$ on flipped vs.\ $4.19\%/4.13\%$ on stable picks; at a $0.300\%$ score margin, rebuilding the bank changed $H$ from $0.923$ to $0$).
-Second, our covariance factorial uses an evaluation-disjoint \textsc{MMLU} proxy (\texttt{MMLU-Cal-512}, ridge $0.01$, with FP64 Cholesky fallback on Llama \texttt{L31} and Qwen \texttt{L6}/\texttt{L35}) rather than Wikipedia statistics; covariance stays identical across selectors, though absolute scores may vary by corpus.
-Third, in RQ3b, our prespecified $0.25$\,nat/tok caliper control missed its $\ge 95\%$ threshold (15/98 requests) due to higher base margins on self-generated peers ($2.73$\,nat/tok gap), and our exploratory 98/98 count-matched database-filtered donor pool relies on automated filtering rather than full manual adjudication; excluding the three potentially overlapping subjects ($n{=}46$) preserves both adjusted ($-0.075$/$+0.051$) and plain ($-0.080$/$+0.041$) gains, though separating semantic relatedness from initial margin remains open.
-To limit implementation bias, we verified exact weight parity against upstream \textsc{EasyEdit} \textsc{DINM} on development fixtures and checked our gradient-dot baseline against \textsc{LGA} on \textsc{GPT-2 XL} ($\rho{=}0.9997$ and identical layer choice, though strict exact equality did not pass); full logs are in the replication package.
+Parity-tested \textsc{DINM} runs execute local \texttt{DINMOfficialEditor}: 3-/10-step fixtures match hash-checked upstream \textsc{EasyEdit} (\texttt{5c519afb}) bitwise ($0.0$ diff) on both 8B models, as does Llama's held-out fixture; Qwen3-8B's \texttt{L33} fixture has minor bf16 A100 backward jitter (Step-0 $0.0$, rel.\ norm diff.\ $1.1{\times}10^{-4}$, matching at 160 tok, diverging at 600), so archived \textsc{Native}/\sfixed endpoints are reused verbatim while new \smooth/\gonly runs share identical settings.
+All 32/32 random-bank cells pass our gate, yet ties vary across banks (pairwise flips $10.0$--$18.1\%$ at 24 seqs, $6.8$--$12.2\%$ at 48; mean curated-bank disagreement up to $46.9\%$, banks $42.9$--$53.1\%$, Qwen \smooth 24 seqs), and adjusted \textsc{ROME} fits covariance on \texttt{MMLU-Cal-512} (ridge $0.01$, FP64 fallback on Llama \texttt{L31}, Qwen \texttt{L6}/\texttt{L35}) rather than Wikipedia.
+Our $0.25$\,nat/tok caliper matched only $15/98$ requests (four empty--empty) and count-matched donors left a $2.73$\,nat/tok margin gap, confounding relatedness with base margin; thus we audit post-edit damage, not latent entanglement.
 
 \lead{Construct validity.}
-On the fresh \textsc{SafeEdit} validation/train splits (RQ1b and RQ2), the four official generalization fields are empty, so \texttt{Gen} (and $H$) scores the bare canonical question rather than the four-prompt test suite.
-All held-out safety evaluations (RQ1b and RQ2) use 600-token generation with 512-token classifier truncation, where fluency checks can reflect length-sensitive proxies~\cite{dong2026detoxification} (160-token readouts on the same RQ1b trajectories yield 18/20 valid $H$ per model vs.\ 20/20 at 600 tokens, matching our 160-token \texttt{dev} setup).
-Our unseen \textsc{MMLU-500}/\textsc{MBPP-64} transport test replays the 30 test safety edits per model (update norms verified within $10^{-6}$ across 79 Llama and 88 Qwen distinct edits) to measure capability transport on fixed edits.
+Fresh 20-Q splits and Qwen3-14B score bare \texttt{Gen} (retaining base passes), separate from four-condition 8B cohorts.
+Held-out safety uses 600-tok decoding (512-tok truncation vs.\ 160-tok \texttt{dev}), shifting base benign passes ($11/8/5$ vs.\ $14/13/12$); potential \textsc{SafeEdit} toxicity false positives motivate our fluency-plus-non-refusal audit ($19/19/16$), leaving human utility open.
+Safety swaps and independent audits replay 275 cached distinct 10-step diff.-KL edits (46 uncached \textsc{FiDAL} endpoints lack independent replay); 3-sample \textsc{CREME-Loc} matches 5-sample on 3/6 archived tasks; \textsc{Grad-Dot} matches \textsc{LGA}'s pick on \textsc{GPT-2 XL} ($\rho{=}0.9997$), though exact parity failed (\texttt{parity\_ok} false).
 
 \lead{External validity.}
-Our evaluation covers five open-source 6.7B--14B Transformer models and three single-edit, single-layer operators (\textsc{ROME}, \textsc{DINM}, \textsc{CREME}).
-We focus on open-source checkpoints for deterministic weight restoration and reproducibility.
-Whether these localization patterns generalize to 70B+ or Mixture-of-Experts architectures, multi-layer editors (\textsc{MEMIT}~\cite{meng2023mass}, \textsc{AlphaEdit}~\cite{fang2025alphaedit}), or lifelong sequential edit streams remains an important direction for future work.
+We study five 6.7B--14B LLMs and three single-layer editors (\textsc{ROME}, \textsc{DINM}, \textsc{CREME}); code cohorts are small ($n{=}11/7$), concentrated 8B safety picks limit swap power, and 70B+/MoE, multi-layer (\textsc{MEMIT}~\cite{meng2023mass}, \textsc{AlphaEdit}~\cite{fang2025alphaedit}), and sequential edits stay open.
