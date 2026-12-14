@@ -1,10 +1,10 @@
-Following Section~\ref{subsec:emp_implications}, we present one framework with two variants: base \textbf{\smooth} (\emph{Fast Probe-Edit-Restore}) and factual-only \textbf{\witnessed} (Figure~\ref{fig:workflow}).
-\emph{Calibration-free} means strictly no target-side offline layer-selection sweep; the framework still uses a frozen bank, fixed hyperparameters ($\tau_K{=}0.02$, plateau $0.5$), editor statistics (e.g., covariance), and one-time bank caching per model, acting as an empirically motivated rule rather than a theoretical optimum or safety guarantee.
+Following Section~\ref{subsec:emp_implications}, we present base \textbf{\smooth} (\emph{Fast Probe-Edit-Restore}) and factual-only \textbf{\witnessed} (Figure~\ref{fig:workflow}).
+\emph{Calibration-free} means no target-side offline layer sweep; the framework still uses a frozen bank, fixed hyperparameters ($\tau_K{=}0.02$, plateau $0.5$), editor statistics, and one-time bank caching per model, as an empirical rule rather than a safety guarantee.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{figures/fig_workflow.pdf}
-\caption{Overview of \smooth and factual-only \witnessed (adjusted Llama-3.1 case~9910). Stage~1 loads $W_0$, the cached 24-sequence bank, and optional $W_0$-generated peers validated by preferring $y_{\text{old}}$ over $y^*$. Stage~2 runs $m$-step probes across $\mathcal{C}_8$, scoring $G_\ell$, exact full-vocabulary KL $K_\ell$, and peer flips before byte-restoring $W_0$. Stage~3 ranks by $S_\ell$, abstains if $\max S_\ell \le 10^{-6}$, and commits directly (\smooth) or via safe-plateau vetting (\witnessed; empty plateau retains top) from restored $W_0$.}
+\includegraphics[width=0.76\textwidth]{figures/fig_workflow.pdf}
+\caption{Overview of \smooth and factual-only \witnessed (Llama-3.1 case~9910). Stage~1 loads $W_0$, the 24-sequence bank, and optional $W_0$-generated peers ($y_{\text{old}}{>}y^*$). Stage~2 runs $m$-step probes on $\mathcal{C}_8$, scoring $G_\ell$, KL $K_\ell$, and peer flips before restoring $W_0$. Stage~3 ranks by $S_\ell$ (abstaining if $\max S_\ell{\le}10^{-6}$) and commits directly or via safe-plateau vetting (empty plateau retains top).}
 \label{fig:workflow}
 \end{figure*}
 

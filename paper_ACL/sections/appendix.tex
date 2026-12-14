@@ -75,9 +75,130 @@ Starting from \textsc{CounterFact}, we remove all previously touched subjects an
 \section{Extended Empirical Study Results}
 \label{app:empirical}
 
-Table~\ref{tab:app_factorial} reports the controlled editor-dependence factorials summarized in Section~\ref{subsec:emp_editor} (40 paired factual subjects for plain vs.\ \textsc{MMLU-Cal-512} adjusted \textsc{ROME}; 20 shared canonical safety questions for diff.-KL vs.\ parity-tested \textsc{EasyEdit} \textsc{DINM}).
-Table~\ref{tab:app_scan_swaps} reports the complete executed-edit conditional swap results on the 20-subject covariance-adjusted all-layer factual scans (640 Llama + 720 Qwen endpoints; 16 complete-$H$ subjects per model, 4/20 undefined at final layer).
-Within the 7-selector per-model Holm family, neither the five established baselines nor the two online selectors achieve Holm-significant $H$ matching, whereas the per-request oracle exhibits large matching headroom ($+0.307$ Llama, $+0.333$ Qwen).
+\subsection{Protocol, Screening Funnel, and Measurement Audits}
+\paragraph{Three-model screening and split construction.}
+Screening all 21,919 \textsc{CounterFact} records across GPT-J-6B, Llama-3.1-8B-Instruct, and Qwen3-8B yields 2,599 / 4,881 / 2,377 model-valid records and \textbf{1,505 jointly base-correct records} spanning 17 relations with $\ge 5$ subjects (each empirical request has 2 paraphrases and 1--10 base-correct neighbors per model).
+Excluding all historical prompts as well as subjects left only 61 subjects (and dev-only prompt exclusion left 9 relations with $\ge 5$ subjects), so our frozen split applies subject-disjoint exclusion against all eight historical manifests while enforcing zero subject and prompt overlap across the three new splits: \textbf{Calibration} ($n{=}20$, 8 relations, 5 overlapping with the empirical 10), \textbf{Empirical} ($n{=}50$, 10 relations $\times$ 5 subjects; 134 prompts overlap historical \texttt{dev\_r4} prompts with zero subject overlap), and \textbf{Independent Eval} ($n{=}50$, untouched in this study).
+
+\paragraph{Operators, covariance caches, and baseline boundaries.}
+Both editors operate strictly on one MLP output matrix (\texttt{fc\_out} / \texttt{down\_proj}) using shared \textsc{MMLU-Cal-512} covariance and SVD null-space caches (disjoint in question IDs and text from \textsc{MMLU-500}; ridge $0.01$, null-space threshold $0.02$, yielding non-degenerate retained dimensions 8,397--15,151 of 16,384 on GPT-J, 10,649--14,335 of 14,336 on Llama, and 139--12,233 of 12,288 on Qwen).
+Single-layer \textsc{AlphaEdit} retains upstream \texttt{compute\_z} ($\text{clamp\_norm\_factor}{=}0.75$, weight decay $0.5$, $L_2{=}10$) without multi-layer sequential updates or per-model retuning.
+All 13,440 scan endpoints restore $W_0$ identically (\texttt{weight\_restored=True}); after fixing batch-repacking to a fixed point on GPT-J, all three models satisfy exact $\text{KR}(W_0){=}1.000$ on their base-correct \textsc{MMLU-500} panels ($121/121$ GPT-J, $349/349$ Llama, $376/376$ Qwen), including 0/8 no-op discrepancies on GPT-J \texttt{L27}.
+\textsc{LGA} implements the pinned upstream scoring and one-IQR fence (`7ee95db`; exact Qwen upstream numerical parity not independently verified); on Qwen, leave-one-out calibration selects \texttt{L7} in 10/20 folds, \texttt{L34} in 9/20, and \texttt{L5} in 1/20.
+Unrestricted \textsc{FiDAL} (\texttt{all@1}) selects \texttt{fc\_in} on 50/50 GPT-J, \texttt{up\_proj}/\texttt{gate\_proj} on 48/50 Llama, and \texttt{up\_proj}/\texttt{gate\_proj} on 50/50 Qwen requests (layer agreement $.22/.36/.16$, matrix agreement $.00/.04/.00$).
+Oracle tie-breaks select the lowest layer index maximizing finite $H_{\text{emp}}$; on Llama \textsc{AlphaEdit}, 9/50 requests have $\max_\ell H_{\text{emp}}{=}0$ (7 never generalize; 2 generalize only where $\text{Loc}{=}0$), so lowest-index tie-break assigns \texttt{L0} ($\text{Eff}{=}0$), yielding Oracle $\text{Eff}{=}.820$ even though every request attains $\text{Eff}{=}1$ at some layer.
+
+\subsection{Complete Study 1 Component Metrics and Regret Decomposition}
+Table~\ref{tab:app_p7_study1} reports complete component means (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, $H_{\text{emp}}$), Oracle regret, and Holm $p$-values against \textsc{Random} and \sfixed across all six model--editor cells.
+\textsc{WilKE}'s Oracle regret decomposes into \emph{search-space} vs.\ \emph{ranking} regret as follows:
+GPT-J \textsc{ROME} $.068$ vs.\ $.141$; GPT-J \textsc{AlphaEdit} $.068$ vs.\ $.109$;
+Llama \textsc{ROME} $.024$ vs.\ $.289$; Llama \textsc{AlphaEdit} $.096$ vs.\ $.402$;
+Qwen \textsc{ROME} $.033$ vs.\ $.166$; Qwen \textsc{AlphaEdit} $.000$ vs.\ $.102$.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{@{}l l *{6}{>{\centering\arraybackslash}X} c c@{}}
+\toprule
+\textbf{Model / Editor} & \textbf{Policy} & \textbf{Eff} & \textbf{Gen} & \textbf{Loc} & \textbf{KR} & \textbf{$H_{\text{emp}}$} & \textbf{Regret} & \textbf{$p_{\text{H}}$ (Rnd)} & \textbf{$p_{\text{H}}$ (SF)} \\
+\midrule
+\multirow{6}{*}{GPT-J / \textsc{ROME}} & \textsc{Random} & .960 & .600 & .711 & .962 & .537 & .377 & --- & .197 \\
+ & \sfixed (\texttt{L0}) & 1.000 & .630 & .887 & .948 & .642 & .272 & .079 & --- \\
+ & \textsc{CT} & 1.000 & .650 & .828 & .958 & .616 & .298 & .089 & .835 \\
+ & \textsc{WilKE} & 1.000 & .670 & .908 & .965 & .705 & .209 & .004 & .564 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & 1.000 & .630 & .922 & .958 & .683 & .231 & .012 & .342 \\
+ & \textsc{LGA} (\texttt{L1}) & 1.000 & .640 & .927 & .957 & .673 & .242 & .031 & .835 \\
+\midrule
+\multirow{6}{*}{GPT-J / \textsc{AlphaEdit}} & \textsc{Random} & .959 & .501 & .777 & .964 & .494 & .343 & --- & .001 \\
+ & \sfixed (\texttt{L0}) & .960 & .620 & .946 & .962 & .677 & .160 & .001 & --- \\
+ & \textsc{CT} & 1.000 & .620 & .918 & .962 & .645 & .192 & .003 & 1.000 \\
+ & \textsc{WilKE} & 1.000 & .580 & .926 & .965 & .660 & .177 & .001 & 1.000 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .980 & .600 & .934 & .961 & .636 & .201 & .003 & 1.000 \\
+ & \textsc{LGA} (\texttt{L1}) & 1.000 & .550 & .969 & .964 & .616 & .221 & .015 & .670 \\
+\midrule
+\multirow{6}{*}{Llama / \textsc{ROME}} & \textsc{Random} & .964 & .598 & .684 & .996 & .526 & .341 & --- & .001 \\
+ & \sfixed (\texttt{L0}) & .980 & .620 & .946 & .993 & .701 & .166 & .001 & --- \\
+ & \textsc{CT} & 1.000 & .660 & .831 & .996 & .671 & .196 & .001 & .686 \\
+ & \textsc{WilKE} & 1.000 & .640 & .704 & .996 & .554 & .313 & .431 & .046 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .620 & .300 & .672 & .995 & .342 & .524 & .008 & .001 \\
+ & \textsc{LGA} (\texttt{L3}) & 1.000 & .640 & .845 & .996 & .658 & .209 & .002 & .686 \\
+\midrule
+\multirow{6}{*}{Llama / \textsc{AlphaEdit}} & \textsc{Random} & .841 & .390 & .894 & .997 & .408 & .359 & --- & .111 \\
+ & \sfixed (\texttt{L21}) & 1.000 & .520 & .850 & .996 & .484 & .282 & .111 & --- \\
+ & \textsc{CT} & .580 & .250 & .996 & .996 & .324 & .443 & .327 & .111 \\
+ & \textsc{WilKE} & .580 & .240 & .967 & .996 & .268 & .499 & .015 & .022 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .200 & .090 & .910 & .997 & .132 & .635 & .001 & .001 \\
+ & \textsc{LGA} (\texttt{L3}) & .660 & .280 & 1.000 & .997 & .348 & .419 & .327 & .111 \\
+\midrule
+\multirow{6}{*}{Qwen / \textsc{ROME}} & \textsc{Random} & .936 & .481 & .724 & 1.000 & .408 & .319 & --- & .001 \\
+ & \sfixed (\texttt{L5}) & 1.000 & .550 & .925 & .999 & .584 & .143 & .001 & --- \\
+ & \textsc{CT} & 1.000 & .570 & .841 & .999 & .560 & .167 & .001 & .450 \\
+ & \textsc{WilKE} & 1.000 & .570 & .818 & 1.000 & .528 & .199 & .001 & .268 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .980 & .510 & .881 & 1.000 & .498 & .229 & .068 & .176 \\
+ & \textsc{LGA} (\texttt{L34}) & .560 & .060 & .744 & 1.000 & .032 & .695 & .001 & .001 \\
+\midrule
+\multirow{6}{*}{Qwen / \textsc{AlphaEdit}} & \textsc{Random} & .772 & .327 & .867 & 1.000 & .334 & .356 & --- & .001 \\
+ & \sfixed (\texttt{L7}) & 1.000 & .540 & .947 & 1.000 & .596 & .093 & .001 & --- \\
+ & \textsc{CT} & .960 & .460 & .940 & 1.000 & .537 & .152 & .001 & .074 \\
+ & \textsc{WilKE} & 1.000 & .530 & .910 & 1.000 & .588 & .102 & .001 & .734 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .820 & .420 & .930 & 1.000 & .492 & .197 & .002 & .100 \\
+ & \textsc{LGA} (\texttt{L34}) & .020 & .000 & .931 & 1.000 & .000 & .689 & .001 & .001 \\
+\bottomrule
+\end{tabularx}
+\caption{Complete Study 1 component means, Oracle regret, and Holm-adjusted paired $H_{\text{emp}}$ $p$-values against analytic \textsc{Random} and \sfixed ($n{=}50$ shared empirical subjects per cell). Request-Oracle $H_{\text{emp}}$: $.914 / .837$ (GPT-J), $.867 / .767$ (Llama), $.727 / .689$ (Qwen).}
+\label{tab:app_p7_study1}
+\end{table*}
+
+\subsection{Study 2 Oracle Headroom and Conditional Layer Swaps}
+Table~\ref{tab:app_p7_study2} summarizes retrospective Model/Relation/Request Oracle $H_{\text{emp}}$ headroom and all 36 $H_{\text{emp}}$ Conditional Layer Swap tests (global: 2,450 ordered donor pairs; within-relation: 200 ordered pairs; one-sided permutation $p_{\text{H}}$ Holm-adjusted over 18 tests per metric and mode).
+All 36 parallel \texttt{Loc} swap tests have $p_{\text{H}}{\ge}.202$ (0/36 significant).
+A three-term harmonic-mean sensitivity check omitting \texttt{KR} yields identical \sfixed layers in all six cells, 0/24 localizers beating \sfixed, and preserves Llama \textsc{AlphaEdit} \textsc{FiDAL} as the sole global swap survivor ($+.072$, $p_{\text{H}}{=}.004$; within-relation $p_{\text{H}}{=}.907$).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}l *{3}{>{\centering\arraybackslash}X} | *{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+& \multicolumn{3}{c|}{\textbf{Oracle $H_{\text{emp}}$ (Mod / Rel / Req)}} & \multicolumn{3}{c}{\textbf{Global Swap $\Delta H_{\text{emp}}$ ($p_{\text{H}}$)}} & \multicolumn{3}{c}{\textbf{Within-Rel.\ $\Delta H_{\text{emp}}$ ($p_{\text{H}}$)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+\textbf{Model / Editor} & \textbf{Mod.} & \textbf{Rel.} & \textbf{Req.} & \textbf{\textsc{CT}} & \textbf{\textsc{WilKE}} & \textbf{\textsc{FiDAL}} & \textbf{\textsc{CT}} & \textbf{\textsc{WilKE}} & \textbf{\textsc{FiDAL}} \\
+\midrule
+GPT-J / \textsc{ROME} & .715 & .851 & .914 & $-.064$ (1.0) & $-.002$ (1.0) & $+.019$ (1.0) & $-.076$ (1.0) & $-.001$ (1.0) & $+.030$ (1.0) \\
+GPT-J / \textsc{AlphaEdit} & .680 & .791 & .837 & $-.016$ (1.0) & $+.009$ (1.0) & $-.001$ (1.0) & $+.002$ (1.0) & $+.008$ (1.0) & $+.016$ (1.0) \\
+Llama / \textsc{ROME} & .701 & .765 & .867 & $+.045$ (1.0) & $-.050$ (1.0) & $-.060$ (1.0) & $+.057$ (.63) & $-.030$ (1.0) & $-.026$ (1.0) \\
+Llama / \textsc{AlphaEdit} & .603 & .689 & .767 & $+.037$ (1.0) & $+.010$ (1.0) & \textbf{$+.075$ (.002)} & $+.037$ (1.0) & $+.039$ (1.0) & $+.041$ (.57) \\
+Qwen / \textsc{ROME} & .601 & .681 & .727 & $+.023$ (1.0) & $-.023$ (1.0) & $-.007$ (1.0) & $+.022$ (1.0) & $-.013$ (1.0) & $+.021$ (1.0) \\
+Qwen / \textsc{AlphaEdit} & .599 & .655 & .689 & $+.014$ (1.0) & $+.029$ (1.0) & $+.032$ (1.0) & $+.013$ (1.0) & $+.026$ (1.0) & $+.050$ (.42) \\
+\bottomrule
+\end{tabularx}
+\caption{Study 2 retrospective Oracle $H_{\text{emp}}$ hierarchy and executed Conditional Layer Swap matching advantage $\Delta H_{\text{emp}}$ with 18-test Holm-adjusted one-sided permutation $p_{\text{H}}$ ($n{=}50$ requests/cell). All 36 \texttt{Loc} swap tests are non-significant ($p_{\text{H}}{\ge}.202$).}
+\label{tab:app_p7_study2}
+\end{table*}
+
+\subsection{Study 3 Signal Correlations, Cross-Editor Transfer, and Local-Damage AUROCs}
+Figures~\ref{fig:app_signals} and~\ref{fig:app_editor} show the complete 24-cell raw vs.\ layer-mean-residualized within-request Spearman heatmaps and cross-editor transfer losses across GPT-J-6B, Llama-3.1-8B, and Qwen3-8B.
+Across successful ($\text{Eff}{=}1$) empirical endpoints, within-request AUROCs for severe local damage ($\text{Loc}{\le}.50$) are $.427 / .417 / .522 / .247 / .355 / .346$ for \texttt{kl\_global} vs.\ $.652 / .725 / .575 / .801 / .624 / .705$ for \texttt{param\_update\_norm} (in cell order GPT-J \textsc{ROME}/\textsc{AlphaEdit}, Llama \textsc{ROME}/\textsc{AlphaEdit}, Qwen \textsc{ROME}/\textsc{AlphaEdit}); subtracting other requests' layer means collapses the Llama \textsc{AlphaEdit} separation to $.482$ (KL) and $.411$ (update norm), confirming strong depth confounding.
+On the 10-subject ($1$/relation) fixed 7-step probe checkpoint, short-run NLL gain correlates with full-edit $H_{\text{emp}}$ at $\rho{=}.355 / .212 / .066 / .435 / .314 / .624$ ($n{=}7$--$10$ informative subjects/cell), whereas short-run gain and KL show weak locality associations ($[-.121, +.086]$ and $[-.168, +.154]$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_signal_correlations.pdf}
+\caption{Raw vs.\ layer-mean-residualized within-request Spearman $\rho$ between localization/edit signals and actual editing outcomes across all six model--editor cells ($n{=}50$ empirical subjects/cell).}
+\label{fig:app_signals}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_editor_dependence.pdf}
+\caption{Cross-editor layer-mean $H_{\text{emp}}$ scatter (colored by relative depth) and request/model/Strong-Fixed cross-editor transfer losses between covariance-adjusted \textsc{ROME} and single-layer \textsc{AlphaEdit}.}
+\label{fig:app_editor}
+\end{figure*}
+
+\subsection{Historical Editor-Dependence Factorials and 20-Subject Scans}
+Complementing Section~\ref{sec:empirical}'s three-model \textsc{ROME}-vs.-\textsc{AlphaEdit} study, Table~\ref{tab:app_factorial} archives earlier controlled factorials comparing plain vs.\ \textsc{MMLU-Cal-512} adjusted \textsc{ROME} ($n{=}40$ paired factual subjects; covariance rescues Llama forced-\texttt{L1} $H$ from $.114$ to $.754$ and removes $36/40{\to}0/40$ coding collapses) and diff.-KL vs.\ parity-tested \textsc{EasyEdit} \textsc{DINM} ($n{=}20$ canonical safety questions).
+Table~\ref{tab:app_scan_swaps} archives the earlier 20-subject covariance-adjusted \textsc{ROME} scan swaps (16 complete-$H$ subjects/model) referenced in Section~\ref{sec:evaluation}.
 
 \begin{table}[t]
 \centering
@@ -102,7 +223,7 @@ Qwen3-8B & \textsc{Native} (\texttt{L32--34}) & 0.100 & 0.154 \\
 Qwen3-8B & Fixed (\texttt{L27}) & 0.012 & 0.015 \\
 \bottomrule
 \end{tabularx}
-\caption{Controlled editor-dependence factorials on matched requests: plain vs.\ \textsc{MMLU-Cal-512} adjusted \textsc{ROME} ($n{=}40$, distinct from Figure~\ref{fig:layerscan}), and diff.-KL vs.\ parity-tested \textsc{EasyEdit} \textsc{DINM} ($n{=}20$, 600-token bare \texttt{Gen}).}
+\caption{Historical controlled editor-dependence factorials on matched requests: plain vs.\ \textsc{MMLU-Cal-512} adjusted \textsc{ROME} ($n{=}40$), and diff.-KL vs.\ parity-tested \textsc{EasyEdit} \textsc{DINM} ($n{=}20$, 600-token bare \texttt{Gen}).}
 \label{tab:app_factorial}
 \end{table}
 
@@ -128,7 +249,7 @@ Fixed (\texttt{L24}/\texttt{L5}) & .642 & $.000$ & $[.000,.000]$ & --- & .657 & 
 Per-request Oracle & .966 & $+.307$ & $[+.175,+.407]$ & --- & .851 & $+.333$ & $[+.191,+.420]$ & --- \\
 \bottomrule
 \end{tabularx}
-\caption{Complete adjusted all-layer factual scan conditional swaps (7-selector per-model Holm family, plus fixed and oracle references).}
+\caption{Historical 20-subject covariance-adjusted \textsc{ROME} scan conditional swaps (7-selector per-model Holm family, plus fixed and oracle references).}
 \label{tab:app_scan_swaps}
 \end{table*}
 

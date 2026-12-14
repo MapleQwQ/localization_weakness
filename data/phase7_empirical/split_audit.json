@@ -1,0 +1,275 @@
+{
+  "seed": 42,
+  "corpus_sha256": "d017056125178a13728594e66a801357a8db9ed7973a7425554bb4271de9fc6f",
+  "corpus_size": 21919,
+  "screened": 21919,
+  "common_valid": 1505,
+  "screening_outcomes": {
+    "gpt-j-6b": {
+      "screened": 21919,
+      "excluded_by_reason": {
+        "valid": 2599,
+        "rewrite": 18956,
+        "neighborhood": 364
+      },
+      "passed_targets": 21919,
+      "passed_paraphrase": 21919,
+      "passed_subject_tokens": 21919,
+      "passed_rewrite": 2963,
+      "passed_neighborhood": 2599
+    },
+    "llama3.1": {
+      "screened": 21919,
+      "excluded_by_reason": {
+        "valid": 4881,
+        "rewrite": 16517,
+        "neighborhood": 521
+      },
+      "passed_targets": 21919,
+      "passed_paraphrase": 21919,
+      "passed_subject_tokens": 21919,
+      "passed_rewrite": 5402,
+      "passed_neighborhood": 4881
+    },
+    "qwen3-8B": {
+      "screened": 21919,
+      "excluded_by_reason": {
+        "valid": 2377,
+        "rewrite": 19121,
+        "neighborhood": 421
+      },
+      "passed_targets": 21919,
+      "passed_paraphrase": 21919,
+      "passed_subject_tokens": 21919,
+      "passed_rewrite": 2798,
+      "passed_neighborhood": 2377
+    }
+  },
+  "attempts": {
+    "all_history": {
+      "candidates": 62,
+      "distinct_subjects": 61,
+      "by_relation": {
+        "P176": 9,
+        "P27": 6,
+        "P37": 5,
+        "P36": 9,
+        "P17": 5,
+        "P103": 9,
+        "P178": 8,
+        "P159": 8,
+        "P20": 1,
+        "P449": 2
+      }
+    },
+    "dev_only": {
+      "candidates": 222,
+      "distinct_subjects": 219,
+      "by_relation": {
+        "P364": 2,
+        "P178": 36,
+        "P17": 14,
+        "P176": 38,
+        "P103": 24,
+        "P27": 20,
+        "P36": 17,
+        "P127": 6,
+        "P37": 19,
+        "P159": 38,
+        "P407": 2,
+        "P20": 1,
+        "P449": 2,
+        "P19": 2,
+        "P108": 1
+      }
+    },
+    "all_history_subject_disjoint": {
+      "candidates": 1218,
+      "distinct_subjects": 1197,
+      "by_relation": {
+        "P30": 113,
+        "P178": 264,
+        "P364": 27,
+        "P176": 151,
+        "P641": 41,
+        "P103": 266,
+        "P27": 62,
+        "P449": 13,
+        "P127": 14,
+        "P140": 21,
+        "P159": 45,
+        "P37": 101,
+        "P36": 16,
+        "P17": 38,
+        "P108": 9,
+        "P1303": 18,
+        "P937": 11,
+        "P413": 2,
+        "P495": 3,
+        "P20": 1,
+        "P276": 1
+      }
+    }
+  },
+  "historical_manifest_hashes": {
+    "dev": "ecb1f5b40a6546e13079a1917b10774c747492baba3846694fc287061257fd2e",
+    "dev_r2": "e0cd68d4677fd1801de2a558252f6208350a968fb326da8ecb633576b459d20a",
+    "dev_r3": "26df8ba6ea69367af6bfdbb547bd4933b02ff46f3dd2b8e2795f3a4157b4143d",
+    "dev_r4": "0bd0a7590d5c488104be2099b693803f4f4b003a2395590b90ecc18877bed9ac",
+    "layer_scan": "4b6d0b1bdf6015c6342879eb0638f02e886cf82eed0f840e69faf8d83f6b9e73",
+    "test": "71ce1ea228d61e9304865d78875a541ddc9e2bfd66c57e48ee89757d21b8b03f",
+    "e4": "2017b86b2f63dfa9709d7197b5c43cadb5f82024a279c9775f157f599c9e2775",
+    "paired": "919425a4d7a5029b64a08004baf00a0f2f0246ddb3390b05b7bc1b5c6da8b832"
+  },
+  "policy": "all_history_subject_disjoint",
+  "overlaps": {
+    "empirical": {
+      "dev": {
+        "subjects": 0,
+        "prompts": 52
+      },
+      "dev_r2": {
+        "subjects": 0,
+        "prompts": 108
+      },
+      "dev_r3": {
+        "subjects": 0,
+        "prompts": 90
+      },
+      "dev_r4": {
+        "subjects": 0,
+        "prompts": 134
+      },
+      "layer_scan": {
+        "subjects": 0,
+        "prompts": 2
+      },
+      "test": {
+        "subjects": 0,
+        "prompts": 39
+      },
+      "e4": {
+        "subjects": 0,
+        "prompts": 1
+      },
+      "paired": {
+        "subjects": 0,
+        "prompts": 18
+      }
+    },
+    "calibration": {
+      "dev": {
+        "subjects": 0,
+        "prompts": 16
+      },
+      "dev_r2": {
+        "subjects": 0,
+        "prompts": 26
+      },
+      "dev_r3": {
+        "subjects": 0,
+        "prompts": 31
+      },
+      "dev_r4": {
+        "subjects": 0,
+        "prompts": 47
+      },
+      "layer_scan": {
+        "subjects": 0,
+        "prompts": 3
+      },
+      "test": {
+        "subjects": 0,
+        "prompts": 22
+      },
+      "e4": {
+        "subjects": 0,
+        "prompts": 0
+      },
+      "paired": {
+        "subjects": 0,
+        "prompts": 11
+      }
+    },
+    "independent_eval": {
+      "dev": {
+        "subjects": 0,
+        "prompts": 51
+      },
+      "dev_r2": {
+        "subjects": 0,
+        "prompts": 55
+      },
+      "dev_r3": {
+        "subjects": 0,
+        "prompts": 58
+      },
+      "dev_r4": {
+        "subjects": 0,
+        "prompts": 107
+      },
+      "layer_scan": {
+        "subjects": 0,
+        "prompts": 2
+      },
+      "test": {
+        "subjects": 0,
+        "prompts": 45
+      },
+      "e4": {
+        "subjects": 0,
+        "prompts": 6
+      },
+      "paired": {
+        "subjects": 0,
+        "prompts": 21
+      }
+    }
+  },
+  "between_splits": {
+    "empirical/calibration": {
+      "subjects": 0,
+      "prompts": 0
+    },
+    "empirical/independent_eval": {
+      "subjects": 0,
+      "prompts": 0
+    },
+    "calibration/independent_eval": {
+      "subjects": 0,
+      "prompts": 0
+    }
+  },
+  "base_models": {
+    "gpt-j-6b": {
+      "model_tag": "gpt-j-6b",
+      "path": "/data0/shuhanliu/models/gpt-j-6b",
+      "dtype": "bfloat16",
+      "attn_implementation": "eager",
+      "fallback_reason": "GPTJForCausalLM does not support an attention implementation through torch.nn.functional.scaled_dot_product_attention yet. Please request the support for this architecture: https://github.com/huggingface/transformers/issues/28005. If you believe this error is a bug, please open an issue in Transformers GitHub repository and load your model with the argument `attn_implementation=\"eager\"` meanwhile. Example: `model = AutoModel.from_pretrained(\"openai/whisper-tiny\", attn_implementation=\"eager\")`",
+      "checkpoint_identity": "d7a03db348590fec719380a432e3280fb0d28cbd70135a904c3f8d273edd839e"
+    },
+    "llama3.1": {
+      "model_tag": "llama3.1",
+      "path": "/data0/shuhanliu/models/llama3.1",
+      "dtype": "bfloat16",
+      "attn_implementation": "sdpa",
+      "fallback_reason": null,
+      "checkpoint_identity": "560d564e9e9424cb725e1768cedadce373bf0b8fe0822d699037d012e7b01dba"
+    },
+    "qwen3-8B": {
+      "model_tag": "qwen3-8B",
+      "path": "/data0/shuhanliu/models/qwen3-8B",
+      "dtype": "bfloat16",
+      "attn_implementation": "sdpa",
+      "fallback_reason": null,
+      "checkpoint_identity": "7b4cf1c834c91676d03d9abae38a69be2c320e2b0ad1cb0299e5d961f747b9a2"
+    }
+  },
+  "screen_identities": {
+    "gpt-j-6b": "066f0071a2ac7691a61a325128c1693c09d872ded861a19a485f1790664fc0c8",
+    "llama3.1": "c0ac71e760faa1c1484215568db0b5fc782fc471bdc2729a2892e514ba53efbe",
+    "qwen3-8B": "09497ef40e73451e02ff0d77af2805318beb43aa6ef864f9a8b60bafd15e301d"
+  },
+  "split_sha256": "a4a6ae95f934b94f7ab5dac56d212554318357a5fd6544ffe57f3d2c5ff29c6d"
+}

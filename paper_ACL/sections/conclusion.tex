@@ -1,5 +1,4 @@
-We studied when single-layer selection helps model editing across factual and safety tasks.
-Factorials and scans show operators govern layer viability---covariance rescues early-layer factual collapse while terminal layers fail---whereas proxies suffer boundary collapse without $H$ matching.
-KL-discounted probing (\smooth) removes Llama safety collapses without sweeps and lifts observed safety $H$ in all five cohorts; factual peer vetting (\witnessed) cuts locality regression over \smooth with Holm-significant Llama global locality matching.
-Yet static and tracing baselines still lead factual $H$, no cohort detects Holm-significant $H$ matching, Qwen-8B safety rankings shift on unseen benign prompts, and priors or 5-example calibration amortize faster.
-Layer selection thus helps most in cold starts where probing averts collapse, while static calibration stays strong given priors.
+We studied when single-layer selection helps model editing.
+Across 13,440 factual edits on three models and two operators, no tested localizer beats a calibrated fixed layer, viability inverts across \textsc{ROME} and single-layer \textsc{AlphaEdit} on Llama-3.1, depth-centered proxies vanish, and low bank KL misses $24.0\%$ severe local damage.
+KL-discounted probing (\smooth) removes Llama safety collapses and lifts safety $H$ across all five cohorts, while peer vetting (\witnessed) cuts factual locality regression with Holm-significant Llama global locality matching.
+Yet static and tracing baselines lead factual $H$, online probing shows no $H$ matching, Qwen-8B safety shifts on unseen prompts, and priors or 5-example calibration amortize faster---confining online probing to cold starts.

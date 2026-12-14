@@ -84,7 +84,7 @@ class FiDALLocator(BaseLocator):
         aggregates = {k: {} for k in ("down@1", "all@1", "layer-sum")}
         modules = {}
         for layer, values in layers.items():
-            down = "down_proj" if "down_proj" in values else "c_proj"
+            down = next(name for name in ("down_proj", "fc_out", "c_proj") if name in values)
             best = max(values, key=values.get)
             aggregates["down@1"][layer] = values[down]
             aggregates["all@1"][layer] = values[best]
@@ -141,14 +141,18 @@ class FiDALLocator(BaseLocator):
             probe()
             stats = self._stats(probes)
         scores_by_module = {k: v[self.formula + "_score"] for k, v in stats.items()}
-        aggregates, picks, _ = self._aggregates(stats)
-        scores = {layer: scores_by_module[f"{layer}.{name}"] for layer, name in probes
-                  if name in {"down_proj", "c_proj"}}
+        aggregates, picks, modules = self._aggregates(stats)
+        scores = {}
+        for layer in aggregates["down@1"]:
+            name = next(n for n in ("down_proj", "fc_out", "c_proj") if (layer, n) in probes)
+            scores[layer] = scores_by_module[f"{layer}.{name}"]
         selected = tuple(sorted(scores, key=scores.get, reverse=True)[:self.top_k])
         return LocalizationResult(self.name, selected, per_layer_scores=scores, metadata={
             "per_module_fisher": scores_by_module, "layer_score": "W_V empirical Fisher",
             "formula": self.formula, "module_stats": stats, "eq4_layer_scores": aggregates,
-            "eq4_picks": picks,
+            "eq4_picks": picks, "selected_modules": modules,
+            "eq4_all_at_1": {"layer": picks["all@1"], "module": modules["all@1"],
+                             "score": aggregates["all@1"][picks["all@1"]]},
             "steps": self.steps, "lr": self.lr, "seed": self.seed, "top_k": self.top_k,
             "init_std": self.init_std,
         })

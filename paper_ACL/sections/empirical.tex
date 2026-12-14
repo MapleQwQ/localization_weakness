@@ -1,36 +1,69 @@
-We diagnose established localizers on Llama-3.1-8B-Instruct ($L{=}32$) and Qwen3-8B ($L{=}36$) across factual (\textsc{CounterFact}, \textsc{ROME}; \citealp{meng2022locating}) and safety (\textsc{SafeEdit}, \textsc{DINM}; \citealp{wang2024detoxifying}) editing:
-\textbf{Adapted \textsc{ROME-CT}} \citep{meng2022locating} (per-request argmax over 5 noise samples vs.\ original static tracing), \textsc{DINM-Loc} \citep{wang2024detoxifying} (hidden L2 distance), single-layer 60-step \textbf{\textsc{FiDAL}} \citep{xu2026fidal} (Eq.~(4), $\eta{=}10^{-4}$, \texttt{down@1}), full-depth 5-step \textbf{\textsc{WilKE}} \citep{hu2024wilke} (upstream scans \texttt{L0}--\texttt{L6} on GPT-J and \texttt{L0}--\texttt{L23} on GPT-2 XL for 20 steps; we add \textsc{WilKE-Half} on $<\!\lfloor L/2\rfloor$), and \textsc{KN} \citep{dai2022knowledge} (2,462\,s/req on safety, 0\% efficacy in a 5-request check, so we test native localizers in-task and adapted \textsc{FiDAL} across tasks).
+We audit four localizers on three models (96 layers)---\textbf{GPT-J-6B} ($L{=}28$; \citealp{wang2021gptj}), \textbf{Llama-3.1-8B-Instruct} ($L{=}32$; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} ($L{=}36$; \citealp{yang2025qwen3})---under two single-layer MLP output-projection editors (\texttt{fc\_out}/\texttt{down\_proj}): \textbf{covariance-adjusted \textsc{ROME}} \citep{meng2022locating} and \textbf{single-layer \textsc{AlphaEdit}} \citep{fang2025alphaedit} (distinct from multi-layer sequential \textsc{AlphaEdit}), sharing an \textsc{MMLU-Cal-512} cache and frozen hyperparameters.
+Of 21,919 \textsc{CounterFact} records, 1,505 pass joint validity; we split \textbf{20 calibration} (8 relations) and \textbf{50 empirical} subjects (10$\times$5) with zero inter-split or historical subject overlap (Appendix~\ref{app:empirical}).
+Scanning all layers yields \textbf{13,440 endpoints} (9,600 empirical + 3,840 calibration), restoring $W_0$ identically with exact $\text{KR}(W_0){=}1.0$ on base-correct \textsc{MMLU-500} ($n{=}121/349/376$).
+We compare \textbf{\textsc{CT}} (10-sample argmax; \citealp{meng2022locating}), \textbf{\textsc{WilKE}} (20-step cov.-adjusted trials on \texttt{L0}--\texttt{L6} / $<\!L/2$; \citealp{hu2024wilke}), \textbf{\textsc{FiDAL}} (60-step Eq.~(4), $\eta{=}10^{-4}$, $K{=}1$, \texttt{out@1}; \citealp{xu2026fidal}), and \textbf{\textsc{LGA}} (pinned one-IQR rule; \citealp{datta2026golden}) against analytic \textbf{\textsc{Random}}, calibrated \textbf{\sfixed}, and \textbf{\textsc{Oracle}} (10k bootstrap, Holm tests).
 
-\subsection{Relevance Proxies and Editing Outcomes}
-\label{subsec:emp_proxies}
-
-Relevance proxies diverge from editing outcomes under both unadjusted and covariance-adjusted editors.
-On unadjusted \texttt{dev}, 60-step \textsc{FiDAL} places 48/50 factual and 45/50 safety picks on Llama boundaries $\{0,1,L{-}1\}$ (41/50 and 35/50 collapses), trailing \texttt{L24} by $-0.554$ ($p_{\text{H}}{=}5.38{\times}10^{-6}$, 43/50 valid) on factual and $-0.359$ ($p_{\text{H}}{=}0.188$) on 160-token safety; on Qwen3-8B it avoids boundaries (2/30, 0/30) yet trails fixed layers ($-0.079$/$-0.092$, $p_{\text{H}}{\ge}0.315$).
-Full-depth 5-step \textsc{WilKE} picks boundaries on 50/50 Llama factual \texttt{dev} subjects ($-0.659$, $p_{\text{H}}{=}4.21{\times}10^{-6}$), while \textsc{DINM-Loc} picks \texttt{L31} on 50/50 safety prompts ($-0.596$, $p{=}0.0625$; hidden-norm alignment $\rho{=}1.000$).
-
-Failures persist under \textsc{MMLU-Cal-512} adjusted \textsc{ROME}: on 20-subject all-layer scans (640 Llama + 720 Qwen endpoints; 16 complete-$H$ subjects/model, 4/20 undefined at final layers), 60-step \textsc{FiDAL} still puts 20/20 Llama picks on boundaries (\texttt{L31}$\times$11; $H{=}0.461$ vs.\ fixed $0.642$), and full-depth \textsc{WilKE} picks terminal layers on 9/20 Llama ($H{=}0.299$) and 20/20 Qwen ($H{=}0.000$), whereas \textsc{WilKE-Half} recovers ($H{=}0.533$/$0.721$).
-Executed swaps on these scans (7-selector Holm family, Appendix~\ref{app:empirical}) detect no significant per-request $H$ matching for any of the five established baselines (all $p_{\text{H}}{\ge}0.808$; all 95\% CIs include zero), despite $+0.307$/$+0.333$ oracle matching headroom ($H{=}0.966$/$0.851$).
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l c c c c c c c@{}}
+\toprule
+\textbf{Model/Ed.\ (SF)} & \textbf{Rnd} & \textbf{SF} & \textbf{CT} & \textbf{Wil.} & \textbf{FiD.} & \textbf{LGA} & \textbf{Orc} \\
+\midrule
+GPT-J/R (\texttt{L0}) & .537 & .642 & .616 & \textbf{.705} & .683 & .673 & .914 \\
+GPT-J/A (\texttt{L0}) & .494 & \textbf{.677} & .645 & .660 & .636 & .616 & .837 \\
+Llama/R (\texttt{L0}) & .526 & \textbf{.701} & .671 & .554$^{\downarrow}$ & .342$^{\downarrow}$ & .658 & .867 \\
+Llama/A (\texttt{L21}) & .408 & \textbf{.484} & .324 & .268$^{\downarrow}$ & .132$^{\downarrow}$ & .348 & .767 \\
+Qwen/R (\texttt{L5}) & .408 & \textbf{.584} & .560 & .528 & .498 & .032$^{\downarrow}$ & .727 \\
+Qwen/A (\texttt{L7}) & .334 & \textbf{.596} & .537 & .588 & .492 & .000$^{\downarrow}$ & .689 \\
+\bottomrule
+\end{tabular*}
+\caption{Mean factual $H_{\text{emp}}\uparrow$ ($n{=}50$/row; R=\textsc{ROME}, A=\textsc{AlphaEdit}, SF=\sfixed layer, FiD.=\textsc{FiDAL} \texttt{out@1}). \textbf{Bold}: best deployable; $^{\downarrow}$: Holm-significant deficit below SF ($p_{\text{H}}{<}.05$; \textbf{0/24} beat SF, 14/24 beat \textsc{Random}). Full metrics in Appendix~\ref{app:empirical}.}
+\label{tab:emp_main}
+\end{table}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.84\textwidth]{figures/fig_layer_scan.pdf}
-\caption{Covariance-adjusted all-layer factual scans (640 Llama + 720 Qwen endpoints). Top: mean $H$ over 16 complete-$H$ subjects/model (dashed: matched plain Llama, \texttt{L1} rescue $0.057{\to}0.816$). Bottom: 60-step \textsc{FiDAL} (\texttt{down@1}) picks over 20 subjects/model (Llama: 20/20 boundary, \texttt{L31}$\times$11; Qwen: 1/20).}
+\includegraphics[width=0.85\textwidth]{figures/fig_empirical_phase7.pdf}
+\caption{All-layer factual scans and localizer picks ($n{=}50$/model). \textbf{Top:} Mean $H_{\text{emp}}$ for \textsc{ROME} and single-layer \textsc{AlphaEdit} (\sfixed dashed). \textbf{Bottom:} Shared \textsc{FiDAL} (\texttt{out@1}) picks and \textsc{LGA} rules. Llama-3.1 inverts early-layer viability while \textsc{FiDAL} clusters on boundaries (47/50); Qwen3-8B's \textsc{LGA} lands on dead \texttt{L34}.}
 \label{fig:layerscan}
 \end{figure*}
 
-\subsection{How the Editor Changes Layer Viability}
-\label{subsec:emp_editor}
+\subsection{Effectiveness of Existing Localizers}
+\label{subsec:emp_effectiveness}
 
-Controlled factorials (Appendix~\ref{app:empirical}) and Figure~\ref{fig:layerscan} show edit operators directly govern layer viability.
-On 40 paired factual subjects (distinct from Figure~\ref{fig:layerscan}'s 20-subject scan), enabling \textsc{MMLU-Cal-512} covariance lifts Llama forced-\texttt{L1} $H$ $0.114{\to}0.754$ (vs.\ fixed \texttt{L24} $0.628{\to}0.672$), cuts \texttt{Reg-C} $0.900{\to}0.021$, and removes collapses ($36/40{\to}0/40$; Qwen \texttt{L1} $H$ $0.295{\to}0.335$, collapses $8/40{\to}0/40$; interaction $+0.308$ $[+0.238,+0.378]$).
-In Figure~\ref{fig:layerscan}, covariance rescues Llama \texttt{L1} ($0.057{\to}0.816$) and lifts its \texttt{L0} peak to $0.874$ (Qwen peaks at \texttt{L7}, $0.726$), refuting blanket penalties on early layers.
-Conversely, final layers (\texttt{L31}/\texttt{L35}) remain at $0\%$ factual efficacy on 20/20 subjects/model ($H{=}0.000$ on 16 complete-$H$), consistent with subject-last-token \textsc{ROME} updates lacking downstream blocks.
-On safety ($n{=}20$ canonical questions, 160 runs), switching from diff.-KL to parity-tested \textsc{EasyEdit} \textsc{DINM} (\texttt{5c519afb}; \citealp{wang2024easyedit}) widens the \textsc{Native}-vs.-fixed \texttt{Reg-C} gap (Llama \texttt{L31} $0.917{\to}1.000$ vs.\ \texttt{L24} $0.042{\to}0.058$, collapses 20/20 vs.\ 0/20; Qwen \textsc{Native} $0.100{\to}0.154$ vs.\ \texttt{L27} $0.012{\to}0.015$; interaction $+0.058$ $[+0.034,+0.084]$), while safety $H$ interaction is inconclusive ($-0.165$ $[-0.364,+0.039]$).
+\paragraph{Finding 1: Calibration matches localization, while localizers suffer sharp failures.}
+In Table~\ref{tab:emp_main}, 14/24 localizer--cell pairings beat analytic \textsc{Random}, yet \textbf{0/24 beat \sfixed} (all positive $p_{\text{H}}{\ge}.342$) and \textbf{6/24 trail it significantly}.
+Figure~\ref{fig:layerscan} exposes three failures:
+(i)~On Qwen3-8B, \textsc{LGA}'s one-IQR fence drops \texttt{L4}--\texttt{L6}/\texttt{L35} and picks \texttt{L34}, collapsing $H_{\text{emp}}$ to $.032$/$.000$ ($p_{\text{H}}{=}.001$); leave-one-out splits across \texttt{L7} (10/20), \texttt{L34} (9/20), and \texttt{L5} (1/20).
+(ii)~60-step \textsc{FiDAL} (\texttt{out@1}) puts 47/50 Llama picks on $\{0,1,31\}$ (\texttt{L1}$\times$22, \texttt{L31}$\times$19, \texttt{L0}$\times$6), trailing \textsc{Random} ($.342$/$.132$, $p_{\text{H}}{\le}.008$).
+Unrestricted \textsc{FiDAL} (\texttt{all@1}) favors input/gate matrices (\texttt{fc\_in}/\texttt{up\_proj}/\texttt{gate\_proj}) on 50/50 GPT-J, 48/50 Llama, and 50/50 Qwen requests (layer agreement $.22/.36/.16$, matrix $.00/.04/.00$), confining attribution to \texttt{out@1}.
+(iii)~\textsc{WilKE}'s within-window \emph{ranking regret} exceeds \emph{search-space regret} in all six cells (Llama \textsc{AlphaEdit} $.402$ vs.\ $.096$; Llama \textsc{ROME} $.289$ vs.\ $.024$; Qwen \textsc{AlphaEdit} $.102$ vs.\ $.000$; Appendix~\ref{app:empirical}).
 
-\subsection{Design Implications}
+\subsection{Request-Specific Matching}
+\label{subsec:emp_matching}
+
+\paragraph{Finding 2: Oracle headroom is substantial, yet swaps detect almost no matching.}
+Request \textsc{Oracle} exceeds model \textsc{Oracle} by $+.090$--$+.199$ $H_{\text{emp}}$ and relation \textsc{Oracle} by $+.034$--$+.101$ (all 95\% CIs $>0$; Appendix~\ref{app:empirical}).
+Yet executed \emph{Conditional Layer Swaps} (holding each pick histogram fixed globally or within 5-request relations; 18-test Holm per metric/mode) detect positive $H_{\text{emp}}$ matching in only \textbf{1/18 global tests}---Llama \textsc{AlphaEdit} \textsc{FiDAL} ($+.075$ $[.023,.129]$, $p_{\text{H}}{=}.002$ inside a $.132$ policy; within-relation $+.041$, $p_{\text{H}}{=}.570$)---\textbf{0/18 within-relation $H_{\text{emp}}$}, and \textbf{0/36 \texttt{Loc} tests}.
+Non-significance at $n{=}50$ does not exclude small effects, but existing selectors leave nearly all request-level headroom untapped.
+
+\subsection{Signals, Damage, and Editor Dependence}
+\label{subsec:emp_signals}
+
+\paragraph{Finding 3: Layer viability depends on the editor and can invert across operators.}
+Layer-mean $H_{\text{emp}}$ correlates strongly across \textsc{ROME} and \textsc{AlphaEdit} on GPT-J ($\rho{=}+.886$, \sfixed loss $.000$) and Qwen ($\rho{=}+.793$, loss $.007$/$-.017$), but \textbf{inverts on Llama-3.1 ($\rho{=}-.294$)}: \textsc{ROME} peaks at \texttt{L0} ($.701$), whereas single-layer \textsc{AlphaEdit} makes small early writes (norm $.067$ at \texttt{L0}) that fail to generalize ($H_{\text{emp}}{=}.000$, peaking at \texttt{L15} $.603$).
+Transferring Llama's \textsc{ROME}-calibrated \texttt{L0} to \textsc{AlphaEdit} loses \textbf{$.484$ $[.358,.612]$ $H_{\text{emp}}$} vs.\ \texttt{L21} (model-oracle $.603$; reverse $.194$ $[.091,.297]$); historical covariance/\textsc{DINM} factorials concur (Appendix~\ref{app:empirical}).
+
+\paragraph{Finding 4: Depth-centered proxies vanish, and low bank KL misses local damage.}
+After subtracting mean layer profiles (\emph{residualization}), within-request Spearman $\rho$ with $H_{\text{emp}}$ for \textsc{CT} ($-.064$ to $+.079$) and \textsc{FiDAL} ($-.022$ to $+.062$) has all twelve 95\% CIs straddling zero (\textsc{WilKE} retains $+.222$ on GPT-J \textsc{ROME}), whereas target NLL gain stays positive on 5/6 cells ($+.160$--$+.270$; 7-step probe $+.212$--$+.624$).
+MMLU \texttt{KR} stays near ceiling ($.948$--$1.000$), yet \textbf{2,078/8,650 (24.0\%)} successful ($\text{Eff}{=}1$) edits lose $\ge 50\%$ of local neighbors ($\text{Loc}{\le}.50$, $10.0\%$--$31.0\%$).
+Low bank drift ($\text{KL}{\le}0.02$) leaves this rate unchanged (\textbf{2,077/8,643, 24.0\%}), with bank-KL AUROC $.247$--$.522$ vs.\ $.575$--$.801$ for update norm (largely depth-driven; Appendix~\ref{app:empirical}).
+
+\paragraph{Design implications.}
 \label{subsec:emp_implications}
-
-These findings motivate three requirements:
-(1)~\emph{probe the target edit operator} to reflect solver covariance and loss mechanics;
-(2)~\emph{balance target gain against non-target drift}; and
-(3)~\emph{test whether local factual peer checks add protection} beyond global drift (tested with limits in Section~\ref{sec:evaluation}).
+Findings 1--4 motivate three principles:
+(1)~\emph{probe the target operator} directly;
+(2)~\emph{track short-run target gain alongside drift} rather than static relevance proxies; and
+(3)~\emph{add local factual checks beyond generic bank KL}, which misses severe neighborhood damage under near-ceiling global retention.

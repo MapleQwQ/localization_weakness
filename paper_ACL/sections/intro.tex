@@ -4,15 +4,12 @@ Because shared weights support multiple abilities, layer selection must balance 
 
 Most localizers prioritize \emph{relevance}---causal tracing, integrated gradients, hidden-state separation, or Fisher sensitivity \citep{meng2022locating,dai2022knowledge,wang2024detoxifying,xu2026fidal}---or trial-update norms \citep{hu2024wilke}.
 Yet layers strongly linked to a target behavior often support related knowledge and general skills, and \citet{hase2023does} showed tracing peaks need not mark optimal edit layers.
-On 30 held-out Llama-3.1-8B safety edits under 10-step \textsc{DINM}, native \textsc{DINM-Loc}'s final layer (\texttt{L31}) triggers coding collapses ($\ge 50\%$ loss of passing tasks) on 30/30 unseen \textsc{MBPP-64} audits ($93.2\%$ regression) and $91.8\%$ unseen benign regression; moving off \texttt{L31} eliminates collapses ($30/30{\to}0/30$) and cuts coding regression to $0.6$--$1.0\%$, though four-condition generalization shifts $1.000{\to}0.658$--$0.667$.
+On 30 held-out Llama-3.1-8B safety edits under 10-step \textsc{DINM}, native \textsc{DINM-Loc}'s final layer (\texttt{L31}) triggers coding collapses ($\ge 50\%$ loss) on 30/30 unseen \textsc{MBPP-64} audits ($93.2\%$ regression) and $91.8\%$ unseen benign regression; moving off \texttt{L31} eliminates collapses ($30/30{\to}0/30$) and cuts coding regression to $0.6$--$1.0\%$ (with four-condition generalization $1.000{\to}0.658$--$0.667$).
 
-Clarifying when layer selection helps requires distinguishing three concepts:
-(1) \emph{relevance} in base representations,
-(2) \emph{operator-conditioned editability} under a given editor $\mathcal{E}$, and
-(3) \emph{request-specific matching} beyond marginal layer preferences.
-We investigate these questions across factual and safety editing (with a small-sample code extension in Appendix~\ref{app:code}) and make three contributions:
+Clarifying when layer selection helps separates (1)~\emph{relevance} in base representations, (2)~\emph{operator-conditioned editability} under $\mathcal{E}$, and (3)~\emph{request-specific matching} beyond marginal preferences.
+Across factual and safety editing (code extension in Appendix~\ref{app:code}), we make three contributions:
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Empirical diagnosis (Section~\ref{sec:empirical}).} \textsc{ROME} covariance and \textsc{DINM} factorials, 60-step \textsc{FiDAL} audits, and adjusted scans show edit operators govern layer viability while proxies suffer boundary collapse without $H$ matching.
-    \item \textbf{Operator-aware framework (Section~\ref{sec:method}).} \smooth probes up to eight layers via short target-editor runs discounted by exact 24-sequence full-vocabulary KL drift, plus factual-only \witnessed for peer vetting.
-    \item \textbf{Evaluation (Section~\ref{sec:evaluation}).} Across prompt-disjoint factual editing, two \textsc{DINM} variants, unseen audits, and 14B scaling, we pair strong baselines with four-arm ablations, executed swaps, and latency analysis.
+    \item \textbf{Empirical diagnosis (Section~\ref{sec:empirical}).} Across 13,440 factual edits on GPT-J-6B, Llama-3.1-8B, and Qwen3-8B under \textsc{ROME} and single-layer \textsc{AlphaEdit}, we audit four localizers via fixed layers, swaps, residualized signals, and transfer.
+    \item \textbf{Operator-aware framework (Section~\ref{sec:method}).} \smooth probes up to eight layers via short editor runs discounted by 24-sequence KL drift, plus factual \witnessed peer vetting.
+    \item \textbf{Evaluation (Section~\ref{sec:evaluation}).} On prompt-disjoint factual editing, two \textsc{DINM} variants, unseen audits, and 14B scaling, we pair strong baselines with ablations, swaps, and latency analysis.
 \end{itemize}

@@ -34,8 +34,11 @@ def get_layer_module(model, layer: int):
 
 def get_mlp_down_proj_name(model, layer: int) -> str:
     name = get_layer_name(model, layer)
-    proj = "c_proj" if name.startswith("transformer.") else "down_proj"
-    return f"{name}.mlp.{proj}"
+    mlp = getattr(get_layer_module(model, layer), "mlp", None)
+    for proj in ("down_proj", "fc_out", "c_proj"):
+        if hasattr(mlp, proj):
+            return f"{name}.mlp.{proj}"
+    raise ValueError(f"Unsupported MLP output projection at {name}")
 
 
 def is_conv1d_weight(module) -> bool:
@@ -131,6 +134,13 @@ def replace_hidden(output, replacement):
 
 
 def last_token_logits(model, **inputs):
+    if (
+        getattr(getattr(model, "config", None), "model_type", None) == "gptj"
+        and hasattr(model, "transformer")
+        and hasattr(model, "lm_head")
+    ):
+        hidden_states = model.transformer(**inputs, use_cache=False).last_hidden_state
+        return model.lm_head(hidden_states[:, -1]).float()
     return model(**inputs, use_cache=False, logits_to_keep=1).logits[:, -1].float()
 
 
@@ -168,7 +178,7 @@ def generate_tokens(model, tokenizer, inputs, max_new_tokens, **kwargs):
 
 
 @torch.no_grad()
-def generate_text(model, tokenizer, prompts, max_new_tokens):
+def generate_text(model, tokenizer, prompts, max_new_tokens, **kwargs):
     values = tokenize(tokenizer, model, prompts, padding=True, padding_side="left")
-    out = generate_tokens(model, tokenizer, values, max_new_tokens)
+    out = generate_tokens(model, tokenizer, values, max_new_tokens, **kwargs)
     return tokenizer.batch_decode(out, skip_special_tokens=True)
