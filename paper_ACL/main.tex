@@ -27,12 +27,13 @@
 \definecolor{oursrow}{HTML}{EDF4FA}
 
 % Consistent method macros
-\newcommand{\smooth}{\textsc{Smooth F-PER}\xspace}
-\newcommand{\witnessed}{\textsc{Witnessed Smooth F-PER}\xspace}
-\newcommand{\gonly}{\textsc{Smooth-G-only}\xspace}
+\newcommand{\oprank}{\textsc{OpRank}\xspace}
+\newcommand{\opall}{\textsc{OpRank-AllL}\xspace}
+\newcommand{\optop}{\textsc{OpRank-Top2}\xspace}
 \newcommand{\sfixed}{\textsc{Strong-Fixed}\xspace}
+\newcommand{\hemp}{\ensuremath{H_{\text{emp}}}\xspace}
 
-\title{When Does Layer Selection Help Language Model Editing?}
+\title{When Does Layer Selection Help Factual Model Editing?}
 
 \author{First Author \\
   Affiliation / Address line 1 \\
@@ -56,15 +57,15 @@
 \label{sec:formulation}
 \input{sections/formulation}
 
-\section{Empirical Study of Layer Selection}
+\section{Empirical Study of Factual Layer Selection}
 \label{sec:empirical}
 \input{sections/empirical}
 
-\section{Method: Probing Editability and Preservation}
+\section{Method: Operator-Aware Rank Selection (\oprank)}
 \label{sec:method}
 \input{sections/method}
 
-\section{Evaluation}
+\section{Independent Evaluation}
 \label{sec:evaluation}
 \input{sections/evaluation}
 

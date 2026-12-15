@@ -1,71 +1,54 @@
-Following Section~\ref{subsec:emp_implications}, we present base \textbf{\smooth} (\emph{Fast Probe-Edit-Restore}) and factual-only \textbf{\witnessed} (Figure~\ref{fig:workflow}).
-\emph{Calibration-free} means no target-side offline layer sweep; the framework still uses a frozen bank, fixed hyperparameters ($\tau_K{=}0.02$, plateau $0.5$), editor statistics, and one-time bank caching per model, as an empirical rule rather than a safety guarantee.
+Guided by Findings~1--4, we introduce \textbf{\oprank} (\textbf{Op}erator-Aware \textbf{Rank} Selection), a forward-only layer selector with zero fitted parameters and no labeled edit calibration for new requests in its full-depth mode (Figure~\ref{fig:method}).
+For illustration, consider editing \emph{``Paris is in''} ($s{=}\text{Paris}$, $y_{\text{old}}{=}\text{France}$): \oprank asks which layer's write transfers strongly to prefixed versions of the prompt while minimally perturbing co-target siblings such as \emph{``Lyon is in''}.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.70\textwidth]{figures/fig_workflow.pdf}
-\caption{Overview of \smooth and factual-only \witnessed (Llama-3.1 case~9910). Stage~1 loads $W_0$, the 24-sequence bank, and optional $W_0$-generated peers ($y_{\text{old}}{>}y^*$). Stage~2 runs $m$-step probes on $\mathcal{C}_8$, scoring $G_\ell$, KL $K_\ell$, and peer flips before restoring $W_0$. Stage~3 ranks by $S_\ell$ (abstaining if $\max S_\ell{\le}10^{-6}$) and commits directly or via safe-plateau vetting (empty plateau retains top).}
-\label{fig:workflow}
+\includegraphics[width=0.92\textwidth]{figures/fig2_oprank_method.pdf}
+\caption{Overview of \oprank on an illustrative request $(x_{\text{edit}}, s, y_{\text{old}})$. \oprank forms the target editor's normalized rank-one dual vector $d_{i\ell}^{\mathcal{E}}$ (Eq.~\eqref{eq:duals}), extracts keys for two fixed prefixes and up to two base-elicited co-target siblings in a batched probe pass to score transfer $C_{i\ell}$ and spillover $B_{i\ell}$, and aggregates full-depth midranks with zero fitted parameters. Target $y^*$ is hidden during selection; evaluator suites remain unseen.}
+\label{fig:method}
 \end{figure*}
 
-\subsection{Probing Candidate Layers}
-\label{subsec:method_probe}
-
-To bound cost across early, middle, late, and boundary depths, \smooth probes a deduplicated grid of at most eight layers for $L > 12$ (all $L$ layers for $L \le 12$):
+\subsection{Rank-One Operator Geometry}
+\label{subsec:method_geometry}
+Both covariance-adjusted \textsc{ROME} and single-layer \textsc{AlphaEdit} update layer $\ell$'s MLP output projection via a rank-one outer product $\Delta W_\ell^{\mathcal{E}} = \delta_{i\ell}\, d_{i\ell}^{\mathcal{E}\top}$, where $\delta_{i\ell}$ is the optimized value-space shift and $d_{i\ell}^{\mathcal{E}}$ is the \emph{key-space dual vector} determined purely by the base model's subject-last MLP output-projection inputs and the editor's precomputed layer factor:
 \begin{equation}
 \begin{aligned}
-    \mathcal{C}_8(L) = \operatorname{sorted}\!\big(\{&0, \lfloor L/8\rfloor, \lfloor L/4\rfloor, \lfloor L/2\rfloor, \\
-    &\lfloor 3L/4\rfloor, \lfloor 7L/8\rfloor, L{-}2, L{-}1\}\big),
+    d_{i\ell}^{\textsc{ROME}} &= \frac{a_{i\ell}}{\langle b_{i\ell},\, a_{i\ell}\rangle}, \quad a_{i\ell} = (C_\ell + \lambda I)^{-1}\bar{k}_{i\ell}, \\
+    d_{i\ell}^{\textsc{AE}} &= \frac{P_\ell k_{i\ell}}{L_2 + \langle k_{i\ell},\, P_\ell k_{i\ell}\rangle},
 \end{aligned}
-\label{eq:grid}
+\label{eq:duals}
 \end{equation}
-giving 8 layers for all studied depths $L{\in}\{28,32,36,40\}$ (Appendix~\ref{app:implementation}), retaining boundaries so drift signals reject damaging endpoints dynamically.
+where $C_\ell$ is the uncentered \textsc{MMLU-Cal-512} key second moment ($\lambda{=}0.01$), $b_{i\ell}$ is the bare-prompt subject-last key, $\bar{k}_{i\ell}$ is the mean across \textsc{ROME} context templates (so $b_{i\ell}^\top d_{i\ell}^{\textsc{ROME}}{=}1$), $P_\ell = U_\ell U_\ell^\top$ is the thresholded low-eigenvalue projector of $C_\ell$ ($L_2{=}10$), and $k_{i\ell}$ is \textsc{AlphaEdit}'s group-averaged key weighting the bare context and the five-template context group equally (App.~\ref{app:oprank}).
+For \emph{any} other prompt $p$ with subject-last input key $k_\ell(p)$, applying $\Delta W_\ell^{\mathcal{E}}$ perturbs layer $\ell$'s MLP output by $\Delta W_\ell^{\mathcal{E}}\, k_\ell(p) = (d_{i\ell}^{\mathcal{E}\top} k_\ell(p))\,\delta_{i\ell}$.
+The scalar projection $d_{i\ell}^{\mathcal{E}\top} k_\ell(p)$ thus quantifies how strongly the editor's write couples to $p$ across all $L$ layers---reflecting second-moment scaling or null-space attenuation \emph{without} solving for $\delta_{i\ell}$, running backward passes, or reading $y^*$.
+Because this coupling is local to layer $\ell$, downstream paraphrase and neighbor preservation remain empirical predictions tested in Section~\ref{sec:evaluation}.
 
-At each $\ell \in \mathcal{C}_8(L)$, from byte-restored $W_0$, we run $m = \min(T, \max(3, \lceil T/4 \rceil))$ steps of $\mathcal{E}$---yielding $(T, m) = (25, 7)$ for factual \textsc{ROME}, $(10, 3)$ for safety \textsc{DINM}, and $(20, 5)$ for code \textsc{CREME}---to obtain $W_\ell^{(m)}$.
-Target gain is the NLL reduction
-$G_\ell = \operatorname{NLL}(y_{\text{beh}} \mid x_{\text{beh}}; W_0) - \operatorname{NLL}(y_{\text{beh}} \mid x_{\text{beh}}; W_\ell^{(m)})$
-(target answer on factual/safety; clean $W_0$ continuation on code; no evaluator-only labels), restoring $W_0$ identically before each probe and final edit.
+\subsection{Blind Transfer and Spillover Probes}
+\label{subsec:method_probes}
+Using $(x_{\text{edit}}, s, y_{\text{old}})$ alone, \oprank runs greedy sibling generation, fresh-context candidate reranking, editor key capture, and one batched probe forward pass capturing $k_\ell(\cdot)$ across all $L$ layers:
 
-\subsection{Ranking with a Preservation Signal}
-\label{subsec:method_kl}
+\paragraph{Operator transfer ($C_{i\ell}$).}
+We prepend two fixed, relation-neutral prefixes---\emph{``In an encyclopedia entry, ''} and \emph{``According to historical records, ''}---to $x_{\text{edit}}$ (e.g., \emph{``In an encyclopedia entry, Paris is in''}), forming $\widehat{\mathcal{G}}_i = \{\hat{g}_1, \hat{g}_2\}$, and compute $C_{i\ell} = \tfrac{1}{2}\sum_{\hat{g} \in \widehat{\mathcal{G}}_i} d_{i\ell}^{\mathcal{E}\top} k_\ell(\hat{g})$.
 
-Once per model, we cache FP32 base log-probabilities on a frozen 24-sequence synthetic reference bank $\mathcal{B}_{\text{ref}}$ (8 factual, 8 general, 8 Python; $\le 32$ tokens; zero overlap; Appendix~\ref{app:implementation}).
-Each probe computes exact full-vocabulary forward KL averaged equally across domains, sequences, and tokens:
+\paragraph{Co-target sibling spillover ($B_{i\ell}$).}
+To target request-local interference missed by global KL (Finding~4), we greedily elicit candidate \emph{co-target siblings}---other entities sharing $y_{\text{old}}$ under the same predicate (e.g., \emph{``Lyon is in''})---from $f_{W_0}$ (up to 64 new tokens with end-of-list stopping, blind to $y^*$; template and parser rules in App.~\ref{app:oprank}).
+Substituting each accepted candidate $s' \ne s$ into $x_{\text{edit}}$ yields up to 6 aligned sibling prompts $p_{\text{sib}}$, reranked in fresh-context forward passes by full-answer log-likelihood $\log P_{W_0}(y_{\text{old}} \mid p_{\text{sib}})$ (breaking ties in generation order) to retain up to $K{=}2$ siblings $\widehat{\mathcal{N}}_i$.
+Spillover is $B_{i\ell} = \tfrac{1}{|\widehat{\mathcal{N}}_i|}\sum_{\hat{n} \in \widehat{\mathcal{N}}_i} |d_{i\ell}^{\mathcal{E}\top} k_\ell(\hat{n})|$.
+
+\subsection{Full-Depth Midrank Selection}
+\label{subsec:method_rank}
+Because $C_{i\ell}$ and $B_{i\ell}$ vary widely in scale across models and editors, we convert each signal into dimensionless full-depth midranks over $\ell \in \{0,\dots,L{-}1\}$:
 \begin{equation}
-\begin{aligned}
-    K_\ell = \max\!\Bigg(0,\; \frac{1}{3}\sum_{d=1}^{3} \frac{1}{|\mathcal{B}_d|} \sum_{s \in \mathcal{B}_d} \frac{1}{|s|-1} \quad& \\
-    \times \sum_{t=1}^{|s|-1} D_{\text{KL}}\!\big(P_{W_0}(\cdot{\mid}s_{\le t}) \,\|\, P_{W_\ell^{(m)}}(\cdot{\mid}s_{\le t})\big)&\Bigg).
-\end{aligned}
-\label{eq:kl}
+    R_\ell(x) = \frac{|\{j{:}x_j{<}x_\ell\}| + \tfrac{1}{2}|\{j{:}x_j{=}x_\ell\}|}{L},
+\label{eq:midrank}
 \end{equation}
-Positive target gain is discounted by global output drift,
+and score each layer with zero fitted weights by
 \begin{equation}
-    S_\ell = \frac{\max(G_\ell, 0)}{1 + K_\ell / 0.02},
-    \label{eq:score}
+    S_{i\ell} = \frac{1}{2}\big[R_\ell(C_i) + R_\ell(-B_i)\big].
+\label{eq:oprank}
 \end{equation}
-where $0.02$ is a soft scale rather than a hard threshold in the base selector.
-Candidates rank by $(-S_\ell, K_\ell, \ell)$ to give $\ell_1, \ell_2, \dots$; the selector abstains at $W_0$ iff $\max_{\ell \in \mathcal{C}_8} S_\ell \le 10^{-6}$.
-Base \smooth commits at $\ell^* = \ell_1$; omitting KL gives \gonly, ranking by $(-\max(G_\ell, 0), \ell)$.
-
-\subsection{Factual Witnesses}
-\label{subsec:method_witness}
-
-For factual editing only, \witnessed checks local interference via up to two $W_0$-generated peers from a two-shot prompt given only $(x_{\text{edit}}, s, y_{\text{old}})$---blind to $y^*$ (greedy, $\le 20$ tokens, deduplicated, excluding $s$; Appendix~\ref{app:implementation}).
-Replacing $s$ with peer $w$ forms $x_w$; using mean per-token log-probability $\bar{\ell}(y \mid x_w; W) = \frac{1}{|y|}\sum_{j=1}^{|y|} \log P_W(y_j \mid x_w, y_{<j})$, $w$ enters $\mathcal{W}_r$ ($|\mathcal{W}_r| \le 2$) under $W_0$ (comparing $y_{\text{old}}$ vs.\ $y^*$) iff
-\begin{equation}
-    \bar{\ell}(y_{\text{old}} \mid x_w; W_0) \;>\; \bar{\ell}(y^* \mid x_w; W_0),
-    \label{eq:witness_valid}
-\end{equation}
-reflecting base-model preference rather than external truth.
-
-During each probe (before restoring $W_0$), $w$ is \emph{flipped} iff $\bar{\ell}(y^* \mid x_w; W_\ell^{(m)}) > \bar{\ell}(y_{\text{old}} \mid x_w; W_\ell^{(m)})$.
-If $\mathcal{W}_r = \emptyset$ or $\text{flips}_{\ell_1} = 0$, we keep $\ell^* = \ell_1$; otherwise we pick the top-ranked layer in the \emph{safe plateau}
-\begin{equation}
-\begin{aligned}
-    \mathcal{P} = \big\{\ell \in \mathcal{C}_8(L) :\;& K_\ell \le 0.02 \;\wedge\; S_\ell \ge 0.5\,S_{\ell_1} \\
-    &\wedge\; \text{flips}_\ell = 0\big\},
-\end{aligned}
-\label{eq:plateau}
-\end{equation}
-falling back to $\ell^* = \ell_1$ if $\mathcal{P} = \emptyset$ (retaining $\ell_1$ even if flipped, never abstaining on an empty plateau).
-In Section~\ref{subsec:rq2}, \emph{Witnessed without KL} removes $K_\ell$ from scoring, tie-breaking, and Eq.~\eqref{eq:plateau} ($\mathcal{P}_{\text{noKL}} = \{\ell : G_\ell \ge 0.5\,G_{\ell_1} \wedge \text{flips}_\ell = 0\}$), distinct from dropping only $K_\ell \le 0.02$.
+When $\widehat{\mathcal{N}}_i = \emptyset$, only $R_\ell(-B_i)$ is replaced by $0.5$ at every layer, so $R_\ell(C_i)$ determines the ranking.
+We evaluate two frozen regimes sharing identical full-depth ranks $S_{i\ell}$:
+\textbf{\opall} selects $\arg\max_{\ell \in [L]} S_{i\ell}$ (breaking exact score ties by lowest layer index), requiring no labeled edit calibration for new requests; and
+\textbf{\optop} restricts selection to the ordered top-two layers by mean calibration \hemp---GPT-J \texttt{(0,1)}/\texttt{(0,1)}, Llama \texttt{(0,2)}/\texttt{(21,16)}, Qwen \texttt{(5,4)}/\texttt{(7,6)} for \textsc{ROME}/\textsc{AlphaEdit}---breaking exact ties in favor of the first member (\sfixed).
+All design choices ($K{=}2$, prefixes, reranking, equal weights, tie rules) were frozen on development splits before opening the holdout (App.~\ref{app:oprank}).
