@@ -77,19 +77,21 @@ Starting from \textsc{CounterFact}, we remove all previously touched subjects an
 
 \subsection{Protocol, Screening Funnel, and Measurement Audits}
 \paragraph{Three-model screening and split construction.}
-Screening all 21,919 \textsc{CounterFact} records across GPT-J-6B, Llama-3.1-8B-Instruct, and Qwen3-8B yields 2,599 / 4,881 / 2,377 model-valid records and \textbf{1,505 jointly base-correct records} spanning 17 relations with $\ge 5$ subjects (each empirical request has 2 paraphrases and 1--10 base-correct neighbors per model).
-Excluding all historical prompts as well as subjects left only 61 subjects (and dev-only prompt exclusion left 9 relations with $\ge 5$ subjects), so our frozen split applies subject-disjoint exclusion against all eight historical manifests while enforcing zero subject and prompt overlap across the three new splits: \textbf{Calibration} ($n{=}20$, 8 relations, 5 overlapping with the empirical 10), \textbf{Empirical} ($n{=}50$, 10 relations $\times$ 5 subjects; 134 prompts overlap historical \texttt{dev\_r4} prompts with zero subject overlap), and \textbf{Independent Eval} ($n{=}50$, untouched in this study).
+Screening all 21,919 \textsc{CounterFact} records across GPT-J-6B, Llama-3.1-8B-Instruct, and Qwen3-8B yields 2,599 / 4,881 / 2,377 model-valid records and \textbf{1,505 jointly base-correct records} spanning 24 relations, of which 17 have $\ge 5$ distinct subjects (each empirical request has 2 paraphrases and 1--10 base-correct neighbors per model).
+Excluding all historical prompts as well as subjects left only 61 subjects (and dev-only prompt exclusion left 9 relations with $\ge 5$ subjects), so our frozen split applies subject-disjoint exclusion against all eight historical manifests while enforcing zero subject and prompt overlap across the three new splits: \textbf{Calibration} ($n{=}20$, 8 relations, 5 overlapping with the empirical 10), \textbf{Empirical} ($n{=}50$, 10 relations $\times$ 5 subjects; zero historical subject overlap, while across all eight historical manifests combined 215/629 distinct normalized empirical prompts recur across 46/50 requests---1 rewrite, 0 paraphrases, and 214 neighborhood prompts---including 134 in \texttt{dev\_r4} and 39 in historical \texttt{test}), and \textbf{Independent Eval} ($n{=}50$, untouched in this study).
 
 \paragraph{Operators, covariance caches, and baseline boundaries.}
 Both editors operate strictly on one MLP output matrix (\texttt{fc\_out} / \texttt{down\_proj}) using shared \textsc{MMLU-Cal-512} covariance and SVD null-space caches (disjoint in question IDs and text from \textsc{MMLU-500}; ridge $0.01$, null-space threshold $0.02$, yielding non-degenerate retained dimensions 8,397--15,151 of 16,384 on GPT-J, 10,649--14,335 of 14,336 on Llama, and 139--12,233 of 12,288 on Qwen).
-Single-layer \textsc{AlphaEdit} retains upstream \texttt{compute\_z} ($\text{clamp\_norm\_factor}{=}0.75$, weight decay $0.5$, $L_2{=}10$) without multi-layer sequential updates or per-model retuning.
+Single-layer \textsc{AlphaEdit} retains upstream \texttt{compute\_z} ($\text{clamp\_norm\_factor}{=}0.75$, weight decay $0.5$, $L_2{=}10$, fixed prompt templates; target optimization $\text{v\_lr}{=}0.5$ on GPT-J and $0.1$ on Llama/Qwen, with the Qwen setting pilot-checked) without multi-layer sequential updates.
 All 13,440 scan endpoints restore $W_0$ identically (\texttt{weight\_restored=True}); after fixing batch-repacking to a fixed point on GPT-J, all three models satisfy exact $\text{KR}(W_0){=}1.000$ on their base-correct \textsc{MMLU-500} panels ($121/121$ GPT-J, $349/349$ Llama, $376/376$ Qwen), including 0/8 no-op discrepancies on GPT-J \texttt{L27}.
+\sfixed is defined per model--editor pair as the all-layer argmax of mean calibration $H_{\text{emp}}$ over the 20 calibration subjects; because calibration \texttt{KR} evaluates the same \textsc{MMLU-500} panel later used for empirical \texttt{KR}, we verify invariance via a \texttt{KR}-omitted three-term sensitivity check below.
+\textsc{WilKE} uses 20-step covariance-adjusted \textsc{ROME} trial updates (trial weight decay $0.5$ on all three models, vs.\ $0.001$ for Llama/Qwen endpoint \textsc{ROME}) on \texttt{L0}--\texttt{L6} (GPT-J) and $<\!L/2$ (Llama/Qwen), even when its selected layers are evaluated under \textsc{AlphaEdit}.
 \textsc{LGA} implements the pinned upstream scoring and one-IQR fence (`7ee95db`; exact Qwen upstream numerical parity not independently verified); on Qwen, leave-one-out calibration selects \texttt{L7} in 10/20 folds, \texttt{L34} in 9/20, and \texttt{L5} in 1/20.
 Unrestricted \textsc{FiDAL} (\texttt{all@1}) selects \texttt{fc\_in} on 50/50 GPT-J, \texttt{up\_proj}/\texttt{gate\_proj} on 48/50 Llama, and \texttt{up\_proj}/\texttt{gate\_proj} on 50/50 Qwen requests (layer agreement $.22/.36/.16$, matrix agreement $.00/.04/.00$).
 Oracle tie-breaks select the lowest layer index maximizing finite $H_{\text{emp}}$; on Llama \textsc{AlphaEdit}, 9/50 requests have $\max_\ell H_{\text{emp}}{=}0$ (7 never generalize; 2 generalize only where $\text{Loc}{=}0$), so lowest-index tie-break assigns \texttt{L0} ($\text{Eff}{=}0$), yielding Oracle $\text{Eff}{=}.820$ even though every request attains $\text{Eff}{=}1$ at some layer.
 
 \subsection{Complete Study 1 Component Metrics and Regret Decomposition}
-Table~\ref{tab:app_p7_study1} reports complete component means (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, $H_{\text{emp}}$), Oracle regret, and Holm $p$-values against \textsc{Random} and \sfixed across all six model--editor cells.
+Table~\ref{tab:app_p7_study1} reports complete component means (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, $H_{\text{emp}}$), Oracle regret, and Holm-adjusted two-sided $p$-values against \textsc{Random} and \sfixed across all six model--editor cells. We computed 95\% percentile confidence intervals from 10,000 paired subject bootstrap resamples and obtained two-sided $p$-values from paired sign-flip randomization tests with 9,999 random sign assignments and a plus-one correction, then applied Holm adjustment across six comparisons per reference baseline, metric, and model--editor cell.
 \textsc{WilKE}'s Oracle regret decomposes into \emph{search-space} vs.\ \emph{ranking} regret as follows:
 GPT-J \textsc{ROME} $.068$ vs.\ $.141$; GPT-J \textsc{AlphaEdit} $.068$ vs.\ $.109$;
 Llama \textsc{ROME} $.024$ vs.\ $.289$; Llama \textsc{AlphaEdit} $.096$ vs.\ $.402$;
@@ -103,57 +105,57 @@ Qwen \textsc{ROME} $.033$ vs.\ $.166$; Qwen \textsc{AlphaEdit} $.000$ vs.\ $.102
 \toprule
 \textbf{Model / Editor} & \textbf{Policy} & \textbf{Eff} & \textbf{Gen} & \textbf{Loc} & \textbf{KR} & \textbf{$H_{\text{emp}}$} & \textbf{Regret} & \textbf{$p_{\text{H}}$ (Rnd)} & \textbf{$p_{\text{H}}$ (SF)} \\
 \midrule
-\multirow{6}{*}{GPT-J / \textsc{ROME}} & \textsc{Random} & .960 & .600 & .711 & .962 & .537 & .377 & --- & .197 \\
- & \sfixed (\texttt{L0}) & 1.000 & .630 & .887 & .948 & .642 & .272 & .079 & --- \\
- & \textsc{CT} & 1.000 & .650 & .828 & .958 & .616 & .298 & .089 & .835 \\
- & \textsc{WilKE} & 1.000 & .670 & .908 & .965 & .705 & .209 & .004 & .564 \\
- & \textsc{FiDAL} (\texttt{out@1}) & 1.000 & .630 & .922 & .958 & .683 & .231 & .012 & .342 \\
- & \textsc{LGA} (\texttt{L1}) & 1.000 & .640 & .927 & .957 & .673 & .242 & .031 & .835 \\
+\multirow{6}{*}{GPT-J / \textsc{ROME}} & \textsc{Random} & .960 & .600 & .711 & .962 & .537 & .377 & --- & .1965 \\
+ & \sfixed (\texttt{L0}) & 1.000 & .630 & .887 & .948 & .642 & .272 & .0786 & --- \\
+ & \textsc{CT} & 1.000 & .650 & .828 & .958 & .616 & .298 & .0886 & .8352 \\
+ & \textsc{WilKE} & 1.000 & .670 & .908 & .965 & .705 & .209 & .0040 & .5643 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & 1.000 & .630 & .922 & .958 & .683 & .231 & .0124 & .3420 \\
+ & \textsc{LGA} (\texttt{L1}) & 1.000 & .640 & .927 & .957 & .673 & .242 & .0312 & .8352 \\
 \midrule
-\multirow{6}{*}{GPT-J / \textsc{AlphaEdit}} & \textsc{Random} & .959 & .501 & .777 & .964 & .494 & .343 & --- & .001 \\
- & \sfixed (\texttt{L0}) & .960 & .620 & .946 & .962 & .677 & .160 & .001 & --- \\
- & \textsc{CT} & 1.000 & .620 & .918 & .962 & .645 & .192 & .003 & 1.000 \\
- & \textsc{WilKE} & 1.000 & .580 & .926 & .965 & .660 & .177 & .001 & 1.000 \\
- & \textsc{FiDAL} (\texttt{out@1}) & .980 & .600 & .934 & .961 & .636 & .201 & .003 & 1.000 \\
- & \textsc{LGA} (\texttt{L1}) & 1.000 & .550 & .969 & .964 & .616 & .221 & .015 & .670 \\
+\multirow{6}{*}{GPT-J / \textsc{AlphaEdit}} & \textsc{Random} & .959 & .501 & .777 & .964 & .494 & .343 & --- & .0006 \\
+ & \sfixed (\texttt{L0}) & .960 & .620 & .946 & .962 & .677 & .160 & .0006 & --- \\
+ & \textsc{CT} & 1.000 & .620 & .918 & .962 & .645 & .192 & .0027 & 1.0000 \\
+ & \textsc{WilKE} & 1.000 & .580 & .926 & .965 & .660 & .177 & .0012 & 1.0000 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .980 & .600 & .934 & .961 & .636 & .201 & .0027 & 1.0000 \\
+ & \textsc{LGA} (\texttt{L1}) & 1.000 & .550 & .969 & .964 & .616 & .221 & .0153 & .6704 \\
 \midrule
-\multirow{6}{*}{Llama / \textsc{ROME}} & \textsc{Random} & .964 & .598 & .684 & .996 & .526 & .341 & --- & .001 \\
- & \sfixed (\texttt{L0}) & .980 & .620 & .946 & .993 & .701 & .166 & .001 & --- \\
- & \textsc{CT} & 1.000 & .660 & .831 & .996 & .671 & .196 & .001 & .686 \\
- & \textsc{WilKE} & 1.000 & .640 & .704 & .996 & .554 & .313 & .431 & .046 \\
- & \textsc{FiDAL} (\texttt{out@1}) & .620 & .300 & .672 & .995 & .342 & .524 & .008 & .001 \\
- & \textsc{LGA} (\texttt{L3}) & 1.000 & .640 & .845 & .996 & .658 & .209 & .002 & .686 \\
+\multirow{6}{*}{Llama / \textsc{ROME}} & \textsc{Random} & .964 & .598 & .684 & .996 & .526 & .341 & --- & .0012 \\
+ & \sfixed (\texttt{L0}) & .980 & .620 & .946 & .993 & .701 & .166 & .0015 & --- \\
+ & \textsc{CT} & 1.000 & .660 & .831 & .996 & .671 & .196 & .0015 & .6856 \\
+ & \textsc{WilKE} & 1.000 & .640 & .704 & .996 & .554 & .313 & .4311 & .0456 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .620 & .300 & .672 & .995 & .342 & .524 & .0078 & .0006 \\
+ & \textsc{LGA} (\texttt{L3}) & 1.000 & .640 & .845 & .996 & .658 & .209 & .0024 & .6856 \\
 \midrule
-\multirow{6}{*}{Llama / \textsc{AlphaEdit}} & \textsc{Random} & .841 & .390 & .894 & .997 & .408 & .359 & --- & .111 \\
- & \sfixed (\texttt{L21}) & 1.000 & .520 & .850 & .996 & .484 & .282 & .111 & --- \\
- & \textsc{CT} & .580 & .250 & .996 & .996 & .324 & .443 & .327 & .111 \\
- & \textsc{WilKE} & .580 & .240 & .967 & .996 & .268 & .499 & .015 & .022 \\
- & \textsc{FiDAL} (\texttt{out@1}) & .200 & .090 & .910 & .997 & .132 & .635 & .001 & .001 \\
- & \textsc{LGA} (\texttt{L3}) & .660 & .280 & 1.000 & .997 & .348 & .419 & .327 & .111 \\
+\multirow{6}{*}{Llama / \textsc{AlphaEdit}} & \textsc{Random} & .841 & .390 & .894 & .997 & .408 & .359 & --- & .1107 \\
+ & \sfixed (\texttt{L21}) & 1.000 & .520 & .850 & .996 & .484 & .282 & .1107 & --- \\
+ & \textsc{CT} & .580 & .250 & .996 & .996 & .324 & .443 & .3268 & .1107 \\
+ & \textsc{WilKE} & .580 & .240 & .967 & .996 & .268 & .499 & .0152 & .0216 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .200 & .090 & .910 & .997 & .132 & .635 & .0006 & .0010 \\
+ & \textsc{LGA} (\texttt{L3}) & .660 & .280 & 1.000 & .997 & .348 & .419 & .3268 & .1107 \\
 \midrule
-\multirow{6}{*}{Qwen / \textsc{ROME}} & \textsc{Random} & .936 & .481 & .724 & 1.000 & .408 & .319 & --- & .001 \\
- & \sfixed (\texttt{L5}) & 1.000 & .550 & .925 & .999 & .584 & .143 & .001 & --- \\
- & \textsc{CT} & 1.000 & .570 & .841 & .999 & .560 & .167 & .001 & .450 \\
- & \textsc{WilKE} & 1.000 & .570 & .818 & 1.000 & .528 & .199 & .001 & .268 \\
- & \textsc{FiDAL} (\texttt{out@1}) & .980 & .510 & .881 & 1.000 & .498 & .229 & .068 & .176 \\
- & \textsc{LGA} (\texttt{L34}) & .560 & .060 & .744 & 1.000 & .032 & .695 & .001 & .001 \\
+\multirow{6}{*}{Qwen / \textsc{ROME}} & \textsc{Random} & .936 & .481 & .724 & 1.000 & .408 & .319 & --- & .0006 \\
+ & \sfixed (\texttt{L5}) & 1.000 & .550 & .925 & .999 & .584 & .143 & .0006 & --- \\
+ & \textsc{CT} & 1.000 & .570 & .841 & .999 & .560 & .167 & .0006 & .4502 \\
+ & \textsc{WilKE} & 1.000 & .570 & .818 & 1.000 & .528 & .199 & .0010 & .2676 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .980 & .510 & .881 & 1.000 & .498 & .229 & .0683 & .1758 \\
+ & \textsc{LGA} (\texttt{L34}) & .560 & .060 & .744 & 1.000 & .032 & .695 & .0006 & .0006 \\
 \midrule
-\multirow{6}{*}{Qwen / \textsc{AlphaEdit}} & \textsc{Random} & .772 & .327 & .867 & 1.000 & .334 & .356 & --- & .001 \\
- & \sfixed (\texttt{L7}) & 1.000 & .540 & .947 & 1.000 & .596 & .093 & .001 & --- \\
- & \textsc{CT} & .960 & .460 & .940 & 1.000 & .537 & .152 & .001 & .074 \\
- & \textsc{WilKE} & 1.000 & .530 & .910 & 1.000 & .588 & .102 & .001 & .734 \\
- & \textsc{FiDAL} (\texttt{out@1}) & .820 & .420 & .930 & 1.000 & .492 & .197 & .002 & .100 \\
- & \textsc{LGA} (\texttt{L34}) & .020 & .000 & .931 & 1.000 & .000 & .689 & .001 & .001 \\
+\multirow{6}{*}{Qwen / \textsc{AlphaEdit}} & \textsc{Random} & .772 & .327 & .867 & 1.000 & .334 & .356 & --- & .0006 \\
+ & \sfixed (\texttt{L7}) & 1.000 & .540 & .947 & 1.000 & .596 & .093 & .0006 & --- \\
+ & \textsc{CT} & .960 & .460 & .940 & 1.000 & .537 & .152 & .0006 & .0744 \\
+ & \textsc{WilKE} & 1.000 & .530 & .910 & 1.000 & .588 & .102 & .0006 & .7335 \\
+ & \textsc{FiDAL} (\texttt{out@1}) & .820 & .420 & .930 & 1.000 & .492 & .197 & .0017 & .1004 \\
+ & \textsc{LGA} (\texttt{L34}) & .020 & .000 & .931 & 1.000 & .000 & .689 & .0006 & .0006 \\
 \bottomrule
 \end{tabularx}
-\caption{Complete Study 1 component means, Oracle regret, and Holm-adjusted paired $H_{\text{emp}}$ $p$-values against analytic \textsc{Random} and \sfixed ($n{=}50$ shared empirical subjects per cell). Request-Oracle $H_{\text{emp}}$: $.914 / .837$ (GPT-J), $.867 / .767$ (Llama), $.727 / .689$ (Qwen).}
+\caption{Complete Study 1 component means, Oracle regret, and Holm-adjusted two-sided paired sign-flip $H_{\text{emp}}$ $p$-values against analytic \textsc{Random} and \sfixed ($n{=}50$ shared empirical subjects per cell). Request-Oracle $H_{\text{emp}}$: $.914 / .837$ (GPT-J), $.867 / .767$ (Llama), $.727 / .689$ (Qwen).}
 \label{tab:app_p7_study1}
 \end{table*}
 
 \subsection{Study 2 Oracle Headroom and Conditional Layer Swaps}
 Table~\ref{tab:app_p7_study2} summarizes retrospective Model/Relation/Request Oracle $H_{\text{emp}}$ headroom and all 36 $H_{\text{emp}}$ Conditional Layer Swap tests (global: 2,450 ordered donor pairs; within-relation: 200 ordered pairs; one-sided permutation $p_{\text{H}}$ Holm-adjusted over 18 tests per metric and mode).
-All 36 parallel \texttt{Loc} swap tests have $p_{\text{H}}{\ge}.202$ (0/36 significant).
-A three-term harmonic-mean sensitivity check omitting \texttt{KR} yields identical \sfixed layers in all six cells, 0/24 localizers beating \sfixed, and preserves Llama \textsc{AlphaEdit} \textsc{FiDAL} as the sole global swap survivor ($+.072$, $p_{\text{H}}{=}.004$; within-relation $p_{\text{H}}{=}.907$).
+All 36 parallel \texttt{Loc} swap tests are non-significant (minimum adjusted $p_{\text{H}}{=}.2016$).
+A three-term harmonic-mean sensitivity check omitting \texttt{KR} yields identical \sfixed layers in all six cells, 0/24 localizers significantly outperforming \sfixed, and preserves Llama \textsc{AlphaEdit} \textsc{FiDAL} as the sole global swap survivor ($+.071$, $p_{\text{H}}{=}.0036$; within-relation $p_{\text{H}}{=}.9072$).
 
 \begin{table*}[t]
 \centering
@@ -173,7 +175,7 @@ Qwen / \textsc{ROME} & .601 & .681 & .727 & $+.023$ (1.0) & $-.023$ (1.0) & $-.0
 Qwen / \textsc{AlphaEdit} & .599 & .655 & .689 & $+.014$ (1.0) & $+.029$ (1.0) & $+.032$ (1.0) & $+.013$ (1.0) & $+.026$ (1.0) & $+.050$ (.42) \\
 \bottomrule
 \end{tabularx}
-\caption{Study 2 retrospective Oracle $H_{\text{emp}}$ hierarchy and executed Conditional Layer Swap matching advantage $\Delta H_{\text{emp}}$ with 18-test Holm-adjusted one-sided permutation $p_{\text{H}}$ ($n{=}50$ requests/cell). All 36 \texttt{Loc} swap tests are non-significant ($p_{\text{H}}{\ge}.202$).}
+\caption{Study 2 retrospective Oracle $H_{\text{emp}}$ hierarchy and executed Conditional Layer Swap matching advantage $\Delta H_{\text{emp}}$ with 18-test Holm-adjusted one-sided permutation $p_{\text{H}}$ ($n{=}50$ requests/cell). All 36 \texttt{Loc} swap tests are non-significant (minimum adjusted $p_{\text{H}}{=}.2016$).}
 \label{tab:app_p7_study2}
 \end{table*}
 
@@ -185,7 +187,7 @@ On the 10-subject ($1$/relation) fixed 7-step probe checkpoint, short-run NLL ga
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_signal_correlations.pdf}
-\caption{Raw vs.\ layer-mean-residualized within-request Spearman $\rho$ between localization/edit signals and actual editing outcomes across all six model--editor cells ($n{=}50$ empirical subjects/cell).}
+\caption{Raw vs.\ layer-mean-residualized within-request Spearman $\rho$ between six localization/edit signals and four displayed outcomes (\texttt{Eff}, \texttt{Loc}, \texttt{KR}, $H_{\text{emp}}$; \texttt{Gen} omitted) across all six model--editor cells (enrolled $n{=}50$ empirical subjects/cell; valid per-cell counts vary when an outcome is constant across a selector's window, down to $n{=}0$ for GPT-J \textsc{ROME} \textsc{WilKE} vs.\ \texttt{Eff}, hatched \texttt{N/A}).}
 \label{fig:app_signals}
 \end{figure*}
 
@@ -237,12 +239,12 @@ Qwen3-8B & Fixed (\texttt{L27}) & 0.012 & 0.015 \\
 \cmidrule(lr){2-5}\cmidrule(lr){6-9}
 \textbf{Selector} & \textbf{$H$} & \textbf{Exact Donor $\Delta$} & \textbf{95\% CI} & \textbf{$p_{\text{H}}$} & \textbf{$H$} & \textbf{Exact Donor $\Delta$} & \textbf{95\% CI} & \textbf{$p_{\text{H}}$} \\
 \midrule
-\textsc{Adapted ROME-CT} & .664 & $+.017$ & $[-.065,+.094]$ & 1.000 & .691 & $+.060$ & $[-.056,+.169]$ & .808 \\
+\textsc{Adapted ROME-CT} & .664 & $+.016$ & $[-.065,+.094]$ & 1.000 & .691 & $+.060$ & $[-.056,+.169]$ & .808 \\
 Adapted \textsc{WilKE} (5-step) & .299 & $-.049$ & $[-.204,+.089]$ & 1.000 & .000 & $.000$ & $[.000,.000]$ & 1.000 \\
-\textsc{WilKE-Half} (5-step) & .533 & $-.084$ & $[-.168,+.002]$ & 1.000 & .721 & $+.030$ & $[-.021,+.079]$ & 1.000 \\
+\textsc{WilKE-Half} (5-step) & .533 & $-.084$ & $[-.168,+.002]$ & 1.000 & .721 & $+.029$ & $[-.021,+.079]$ & 1.000 \\
 \textsc{FiDAL} (5, 0.1) \texttt{down@1} & .622 & $+.055$ & $[-.019,+.147]$ & 1.000 & .638 & $+.006$ & $[-.091,+.108]$ & 1.000 \\
-\textsc{FiDAL} (60, $10^{-4}$) \texttt{down@1} & .461 & $+.045$ & $[-.010,+.119]$ & 1.000 & .688 & $+.046$ & $[-.039,+.143]$ & .808 \\
-\smooth & .630 & $-.003$ & $[-.077,+.066]$ & 1.000 & .662 & $+.026$ & $[-.040,+.091]$ & 1.000 \\
+\textsc{FiDAL} (60, $10^{-4}$) \texttt{down@1} & .461 & $+.045$ & $[-.010,+.119]$ & 1.000 & .687 & $+.046$ & $[-.039,+.143]$ & .808 \\
+\smooth & .629 & $-.003$ & $[-.077,+.066]$ & 1.000 & .662 & $+.026$ & $[-.040,+.091]$ & 1.000 \\
 \witnessed & .688 & $-.008$ & $[-.110,+.104]$ & 1.000 & .706 & $+.085$ & $[-.057,+.236]$ & .452 \\
 \midrule
 Fixed (\texttt{L24}/\texttt{L5}) & .642 & $.000$ & $[.000,.000]$ & --- & .657 & $.000$ & $[.000,.000]$ & --- \\
@@ -460,6 +462,6 @@ Accordingly, code repair serves strictly as an executability and boundary check 
 
 Upon acceptance, we will release an anonymized, path-stripped replication package containing:
 (1) locator implementations (\smooth, \witnessed, \gonly, and all adapted baselines), exact reference-bank generation and overlap-audit scripts, and the parity-tested \texttt{DINMOfficialEditor};
-(2) all cohort manifest IDs (the 49 prompt-disjoint factual subjects, 24 mechanism subjects, 30-question diff.-KL and 20-question parity safety splits, Benign-24 prompts, and 11/7 code tasks); and
+(2) all cohort manifest IDs (the Section~\ref{sec:empirical} 20-subject calibration, 50-subject empirical, and 50-subject reserved independent factual splits; the 49 prompt-disjoint factual confirmation subjects; 24 mechanism subjects; 30-question diff.-KL and 20-question parity safety splits; Benign-24 prompts; and 11/7 code tasks); and
 (3) analysis scripts reproducing every table, bootstrap CI, Holm-adjusted test, stratified within-relation swap test, and figure from archived endpoint ledgers.
-All GPU experiments were executed on a single NVIDIA A100-80GB GPU with deterministic seeds (\texttt{seed=42}) and exact base-weight restoration guards.
+All GPU workers executed on NVIDIA A100-80GB GPUs (one GPU per worker, with Section~\ref{sec:empirical}'s 13,440-endpoint scan sharded across four A100-80GB GPUs) using deterministic seeds (\texttt{seed=42}) and exact base-weight restoration guards.

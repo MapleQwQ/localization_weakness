@@ -1,0 +1,4442 @@
+{
+  "identity": {
+    "model": {
+      "model_tag": "gpt-j-6b",
+      "path": "/data0/shuhanliu/models/gpt-j-6b",
+      "dtype": "bfloat16",
+      "attn_implementation": "eager",
+      "fallback_reason": "GPTJForCausalLM does not support an attention implementation through torch.nn.functional.scaled_dot_product_attention yet. Please request the support for this architecture: https://github.com/huggingface/transformers/issues/28005. If you believe this error is a bug, please open an issue in Transformers GitHub repository and load your model with the argument `attn_implementation=\"eager\"` meanwhile. Example: `model = AutoModel.from_pretrained(\"openai/whisper-tiny\", attn_implementation=\"eager\")`",
+      "checkpoint_identity": "d7a03db348590fec719380a432e3280fb0d28cbd70135a904c3f8d273edd839e"
+    },
+    "panel": "f2016837cc251bcea08310c53fa284d29b9204bacc2d6df61d017660865603fc",
+    "split": "empirical",
+    "seed": 42,
+    "version": 2,
+    "devices": [
+      "NVIDIA A100-SXM4-80GB",
+      "NVIDIA A100-SXM4-80GB"
+    ]
+  },
+  "records": {
+    "13923": {
+      "case_id": "13923",
+      "sibling_gen_s": 2.7876817169599235,
+      "raw_generation": " Microsoft Word, Microsoft Excel, Microsoft PowerPoint, Microsoft Access, Microsoft Project, Microsoft Visio, Microsoft SharePoint, Microsoft Lync, Microsoft Outlook, Microsoft Windows, Microsoft Windows Server, Microsoft Windows Phone, Microsoft Windows Store, Microsoft Windows Media Center, Microsoft Windows Media Player, Microsoft Windows Media Center, Microsoft Windows Media Player",
+      "raw_proposals": [
+        "Microsoft Word",
+        "Microsoft Excel",
+        "Microsoft PowerPoint",
+        "Microsoft Access",
+        "Microsoft Project",
+        "Microsoft Visio",
+        "Microsoft SharePoint",
+        "Microsoft Lync",
+        "Microsoft Outlook",
+        "Microsoft Windows",
+        "Microsoft Windows Server",
+        "Microsoft Windows Phone",
+        "Microsoft Windows Store",
+        "Microsoft Windows Media Center",
+        "Microsoft Windows Media Player",
+        "Microsoft Windows Media Center",
+        "Microsoft Windows Media Player"
+      ],
+      "rejected": [
+        {
+          "candidate": "Microsoft Project",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Visio",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft SharePoint",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Lync",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Outlook",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Windows",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Windows Server",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Windows Phone",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Windows Store",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Windows Media Center",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Windows Media Player",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Microsoft Windows Media Center",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Microsoft Windows Media Player",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Microsoft Word",
+          "prompt": "Microsoft Word is developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Microsoft Excel",
+          "prompt": "Microsoft Excel is developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Microsoft PowerPoint",
+          "prompt": "Microsoft PowerPoint is developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Microsoft Access",
+          "prompt": "Microsoft Access is developed by",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "677": {
+      "case_id": "677",
+      "sibling_gen_s": 0.4554721750319004,
+      "raw_generation": " a Nigerian, a citizen, a man, a human being.",
+      "raw_proposals": [
+        "a Nigerian",
+        "a citizen",
+        "a man",
+        "a human being"
+      ],
+      "rejected": [
+        {
+          "candidate": "a citizen",
+          "reason": "token_align_fail"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Nigerian",
+          "prompt": "Nigerian, a citizen of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "man",
+          "prompt": "man, a citizen of",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "human being",
+          "prompt": "human being, a citizen of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "15960": {
+      "case_id": "15960",
+      "sibling_gen_s": 2.1853145081549883,
+      "raw_generation": " Pierre, Paul, Marie, Jacques, Charles, Louis, Victor, Henri, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis, Louis,",
+      "raw_proposals": [
+        "Pierre",
+        "Paul",
+        "Marie",
+        "Jacques",
+        "Charles",
+        "Louis",
+        "Victor",
+        "Henri",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis",
+        "Louis"
+      ],
+      "rejected": [
+        {
+          "candidate": "Charles",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Victor",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Henri",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Louis",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Pierre",
+          "prompt": "Pierre is a native speaker of",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Paul",
+          "prompt": "Paul is a native speaker of",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Marie",
+          "prompt": "Marie is a native speaker of",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Jacques",
+          "prompt": "Jacques is a native speaker of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "21143": {
+      "case_id": "21143",
+      "sibling_gen_s": 2.126176118152216,
+      "raw_generation": " Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Ad",
+      "raw_proposals": [
+        "Adrien Albert Marie de Mun",
+        "Adrien Albert Marie de Mun",
+        "Adrien Albert Marie de Mun",
+        "Adrien Albert Marie de Mun",
+        "Adrien Albert Marie de Mun",
+        "Adrien Albert Marie de Mun",
+        "Adrien Albert Marie de Mun",
+        "Adrien Albert Marie de Mun",
+        "Adrien Albert Marie de Mun",
+        "Ad"
+      ],
+      "rejected": [
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Adrien Albert Marie de Mun",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Ad",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "8528": {
+      "case_id": "8528",
+      "sibling_gen_s": 0.5499191000126302,
+      "raw_generation": " Jean-Jacques, Victor, Auguste, Louis-Philippe, Napoleon.",
+      "raw_proposals": [
+        "Jean-Jacques",
+        "Victor",
+        "Auguste",
+        "Louis-Philippe",
+        "Napoleon"
+      ],
+      "rejected": [
+        {
+          "candidate": "Napoleon",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Jean-Jacques",
+          "prompt": "Jean-Jacques worked in the city of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Victor",
+          "prompt": "Victor worked in the city of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Auguste",
+          "prompt": "Auguste worked in the city of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Louis-Philippe",
+          "prompt": "Louis-Philippe worked in the city of",
+          "subject_last_pos": 3
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "10832": {
+      "case_id": "10832",
+      "sibling_gen_s": 2.103962602093816,
+      "raw_generation": " Ross Ice Shelf, Mount Erebus, Mount Melbourne, Mount Terror, Mount Erebus, Mount Melbourne, Mount Terror, Mount Erebus, Mount Melbourne, Mount Terror, Mount Erebus, Mount Melbourne, Mount Terror, Mount Erebus, Mount Melbourne, Mount Terror, Mount Erebus",
+      "raw_proposals": [
+        "Ross Ice Shelf",
+        "Mount Erebus",
+        "Mount Melbourne",
+        "Mount Terror",
+        "Mount Erebus",
+        "Mount Melbourne",
+        "Mount Terror",
+        "Mount Erebus",
+        "Mount Melbourne",
+        "Mount Terror",
+        "Mount Erebus",
+        "Mount Melbourne",
+        "Mount Terror",
+        "Mount Erebus",
+        "Mount Melbourne",
+        "Mount Terror",
+        "Mount Erebus"
+      ],
+      "rejected": [
+        {
+          "candidate": "Mount Erebus",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Terror",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Erebus",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Terror",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Erebus",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Terror",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Erebus",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Terror",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Erebus",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Ross Ice Shelf",
+          "prompt": "Ross Ice Shelf belongs to the continent of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Mount Erebus",
+          "prompt": "Mount Erebus belongs to the continent of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Mount Melbourne",
+          "prompt": "Mount Melbourne belongs to the continent of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Mount Terror",
+          "prompt": "Mount Terror belongs to the continent of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "6753": {
+      "case_id": "6753",
+      "sibling_gen_s": 2.15465563419275,
+      "raw_generation": " French, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Guiana, French Gu",
+      "raw_proposals": [
+        "French",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Guiana",
+        "French Gu"
+      ],
+      "rejected": [
+        {
+          "candidate": "French",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Guiana",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "French Gu",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "6439": {
+      "case_id": "6439",
+      "sibling_gen_s": 2.5176366770174354,
+      "raw_generation": " Vatican, White House, Kremlin, Buckingham Palace, Kremlin, White House, Kremlin, White House, Kremlin, White House, Kremlin, White House, Kremlin, White House, Kremlin, White House, Kremlin, White House, Kremlin, White House, Kremlin, White House, Kremlin, White House, Kremlin, White House",
+      "raw_proposals": [
+        "Vatican",
+        "White House",
+        "Kremlin",
+        "Buckingham Palace",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House",
+        "Kremlin",
+        "White House"
+      ],
+      "rejected": [
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kremlin",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "White House",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Vatican",
+          "prompt": "Vatican is located in the country of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "White House",
+          "prompt": "White House is located in the country of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Kremlin",
+          "prompt": "Kremlin is located in the country of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Buckingham Palace",
+          "prompt": "Buckingham Palace is located in the country of",
+          "subject_last_pos": 3
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "21835": {
+      "case_id": "21835",
+      "sibling_gen_s": 0.9835737969260663,
+      "raw_generation": " Bern, Lucerne, Zug, Basel, Zurich, Lugano, Geneva, Aarau, St.",
+      "raw_proposals": [
+        "Bern",
+        "Lucerne",
+        "Zug",
+        "Basel",
+        "Zurich",
+        "Lugano",
+        "Geneva",
+        "Aarau",
+        "St"
+      ],
+      "rejected": [
+        {
+          "candidate": "Zurich",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Lugano",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Geneva",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Aarau",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "St",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Bern",
+          "prompt": "Bern is located in the country of",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Lucerne",
+          "prompt": "Lucerne is located in the country of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Zug",
+          "prompt": "Zug is located in the country of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Basel",
+          "prompt": "Basel is located in the country of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "13365": {
+      "case_id": "13365",
+      "sibling_gen_s": 2.633803031872958,
+      "raw_generation": " Chromecast, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chromecast Audio, Chrom",
+      "raw_proposals": [
+        "Chromecast",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chromecast Audio",
+        "Chrom"
+      ],
+      "rejected": [
+        {
+          "candidate": "Chromecast",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chromecast Audio",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Chrom",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "21889": {
+      "case_id": "21889",
+      "sibling_gen_s": 0.8755249560344964,
+      "raw_generation": " Hendra, Hendra, Hendra, Hendra, Hendra, Hendra.",
+      "raw_proposals": [
+        "Hendra",
+        "Hendra",
+        "Hendra",
+        "Hendra",
+        "Hendra",
+        "Hendra"
+      ],
+      "rejected": [
+        {
+          "candidate": "Hendra",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Hendra",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Hendra",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Hendra",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Hendra",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Hendra",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "13196": {
+      "case_id": "13196",
+      "sibling_gen_s": 2.2243257560767233,
+      "raw_generation": " Hans Christian Andersen, Edvard Munch, Edvard Grieg, Henrik Ibsen, Edvard Grieg, Edvard Grieg, Henrik Ibsen, Edvard Grieg, Henrik Ibsen, Edvard Grieg, Henrik Ibsen, Edvard Grieg, Hen",
+      "raw_proposals": [
+        "Hans Christian Andersen",
+        "Edvard Munch",
+        "Edvard Grieg",
+        "Henrik Ibsen",
+        "Edvard Grieg",
+        "Edvard Grieg",
+        "Henrik Ibsen",
+        "Edvard Grieg",
+        "Henrik Ibsen",
+        "Edvard Grieg",
+        "Henrik Ibsen",
+        "Edvard Grieg",
+        "Hen"
+      ],
+      "rejected": [
+        {
+          "candidate": "Edvard Grieg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Edvard Grieg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Henrik Ibsen",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Edvard Grieg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Henrik Ibsen",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Edvard Grieg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Henrik Ibsen",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Edvard Grieg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Hen",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Hans Christian Andersen",
+          "prompt": "Hans Christian Andersen worked in the city of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Edvard Munch",
+          "prompt": "Edvard Munch worked in the city of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Edvard Grieg",
+          "prompt": "Edvard Grieg worked in the city of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Henrik Ibsen",
+          "prompt": "Henrik Ibsen worked in the city of",
+          "subject_last_pos": 4
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "846": {
+      "case_id": "846",
+      "sibling_gen_s": 1.0414186001289636,
+      "raw_generation": " Victor Hugo, Marcel Proust, Jean-Paul Sartre, Albert Camus, Simone de Beauvoir, Jean-Paul II.",
+      "raw_proposals": [
+        "Victor Hugo",
+        "Marcel Proust",
+        "Jean-Paul Sartre",
+        "Albert Camus",
+        "Simone de Beauvoir",
+        "Jean-Paul II"
+      ],
+      "rejected": [
+        {
+          "candidate": "Simone de Beauvoir",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Jean-Paul II",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Victor Hugo",
+          "prompt": "Victor Hugo is a native speaker of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Marcel Proust",
+          "prompt": "Marcel Proust is a native speaker of",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Jean-Paul Sartre",
+          "prompt": "Jean-Paul Sartre is a native speaker of",
+          "subject_last_pos": 5
+        },
+        {
+          "subject": "Albert Camus",
+          "prompt": "Albert Camus is a native speaker of",
+          "subject_last_pos": 2
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "1059": {
+      "case_id": "1059",
+      "sibling_gen_s": 0.52598443091847,
+      "raw_generation": " Windows 95, Windows 98, Windows 2000, Windows XP, Windows Vista.",
+      "raw_proposals": [
+        "Windows 95",
+        "Windows 98",
+        "Windows 2000",
+        "Windows XP",
+        "Windows Vista"
+      ],
+      "rejected": [
+        {
+          "candidate": "Windows Vista",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Windows 95",
+          "prompt": "Windows 95, developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Windows 98",
+          "prompt": "Windows 98, developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Windows 2000",
+          "prompt": "Windows 2000, developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Windows XP",
+          "prompt": "Windows XP, developed by",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "11048": {
+      "case_id": "11048",
+      "sibling_gen_s": 0.5928286481648684,
+      "raw_generation": " peso convertible, peso, convertible, convertible peso, convertible peso.",
+      "raw_proposals": [
+        "peso convertible",
+        "peso",
+        "convertible",
+        "convertible peso",
+        "convertible peso"
+      ],
+      "rejected": [
+        {
+          "candidate": "peso",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "convertible",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "convertible peso",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "convertible peso",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "peso convertible",
+          "prompt": "peso convertible is located in the country of",
+          "subject_last_pos": 2
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "14922": {
+      "case_id": "14922",
+      "sibling_gen_s": 2.214225821895525,
+      "raw_generation": " Iraq, Syria, Jordan, Kuwait, Saudi Arabia, United Arab Emirates, Oman, Bahrain, Yemen, Qatar, Kuwait, Jordan, Saudi Arabia, United Arab Emirates, Oman, Bahrain, Yemen, Qatar, Kuwait, Jordan, Saudi Arabia, United Arab Emirates, Oman, Bahrain, Yemen, Qatar, Kuwait, Jordan",
+      "raw_proposals": [
+        "Iraq",
+        "Syria",
+        "Jordan",
+        "Kuwait",
+        "Saudi Arabia",
+        "United Arab Emirates",
+        "Oman",
+        "Bahrain",
+        "Yemen",
+        "Qatar",
+        "Kuwait",
+        "Jordan",
+        "Saudi Arabia",
+        "United Arab Emirates",
+        "Oman",
+        "Bahrain",
+        "Yemen",
+        "Qatar",
+        "Kuwait",
+        "Jordan",
+        "Saudi Arabia",
+        "United Arab Emirates",
+        "Oman",
+        "Bahrain",
+        "Yemen",
+        "Qatar",
+        "Kuwait",
+        "Jordan"
+      ],
+      "rejected": [
+        {
+          "candidate": "Iraq",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "United Arab Emirates",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Oman",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Bahrain",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Yemen",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Qatar",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Kuwait",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Jordan",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Saudi Arabia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "United Arab Emirates",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Oman",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Bahrain",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Yemen",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Qatar",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kuwait",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Jordan",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Saudi Arabia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "United Arab Emirates",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Oman",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Bahrain",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Yemen",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Qatar",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kuwait",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Jordan",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Syria",
+          "prompt": "The capital of Syria is",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Jordan",
+          "prompt": "The capital of Jordan is",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Kuwait",
+          "prompt": "The capital of Kuwait is",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Saudi Arabia",
+          "prompt": "The capital of Saudi Arabia is",
+          "subject_last_pos": 4
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "19179": {
+      "case_id": "19179",
+      "sibling_gen_s": 0.5669897310435772,
+      "raw_generation": " Vienna, Salzburg, Graz, Linz, Innsbruck.",
+      "raw_proposals": [
+        "Vienna",
+        "Salzburg",
+        "Graz",
+        "Linz",
+        "Innsbruck"
+      ],
+      "rejected": [
+        {
+          "candidate": "Innsbruck",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Vienna",
+          "prompt": "Vienna is located in the country of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Salzburg",
+          "prompt": "Salzburg is located in the country of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Graz",
+          "prompt": "Graz is located in the country of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Linz",
+          "prompt": "Linz is located in the country of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "6129": {
+      "case_id": "6129",
+      "sibling_gen_s": 0.4742930009961128,
+      "raw_generation": " Trulia, Redfin, Zillow, Realtor.",
+      "raw_proposals": [
+        "Trulia",
+        "Redfin",
+        "Zillow",
+        "Realtor"
+      ],
+      "rejected": [
+        {
+          "candidate": "Zillow",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Trulia",
+          "prompt": "Trulia, whose headquarters are in",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Redfin",
+          "prompt": "Redfin, whose headquarters are in",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Realtor",
+          "prompt": "Realtor, whose headquarters are in",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "13634": {
+      "case_id": "13634",
+      "sibling_gen_s": 2.6614718809723854,
+      "raw_generation": " Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiber",
+      "raw_proposals": [
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiberg",
+        "Peter Andreas Heiber"
+      ],
+      "rejected": [
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiberg",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Peter Andreas Heiber",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "10771": {
+      "case_id": "10771",
+      "sibling_gen_s": 0.5387346590869129,
+      "raw_generation": " Deutsche Bank, Commerzbank, Deutsche Post, Allianz,\n",
+      "raw_proposals": [
+        "Deutsche Bank",
+        "Commerzbank",
+        "Deutsche Post",
+        "Allianz"
+      ],
+      "rejected": [],
+      "accepted": [
+        {
+          "subject": "Deutsche Bank",
+          "prompt": "Deutsche Bank, whose headquarters are in",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Commerzbank",
+          "prompt": "Commerzbank, whose headquarters are in",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Deutsche Post",
+          "prompt": "Deutsche Post, whose headquarters are in",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Allianz",
+          "prompt": "Allianz, whose headquarters are in",
+          "subject_last_pos": 2
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "20805": {
+      "case_id": "20805",
+      "sibling_gen_s": 2.1541946618817747,
+      "raw_generation": " Honda VF750, Honda VF750R, Honda VF750F, Honda VF750F2, Honda VF750F3, Honda VF750F4, Honda VF750F5, Honda VF750F6, Honda VF750F7, Honda VF750F",
+      "raw_proposals": [
+        "Honda VF750",
+        "Honda VF750R",
+        "Honda VF750F",
+        "Honda VF750F2",
+        "Honda VF750F3",
+        "Honda VF750F4",
+        "Honda VF750F5",
+        "Honda VF750F6",
+        "Honda VF750F7",
+        "Honda VF750F"
+      ],
+      "rejected": [
+        {
+          "candidate": "Honda VF750F3",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda VF750F4",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda VF750F5",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda VF750F6",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda VF750F7",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda VF750F",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Honda VF750",
+          "prompt": "Honda VF750, produced by",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Honda VF750R",
+          "prompt": "Honda VF750R, produced by",
+          "subject_last_pos": 5
+        },
+        {
+          "subject": "Honda VF750F",
+          "prompt": "Honda VF750F, produced by",
+          "subject_last_pos": 5
+        },
+        {
+          "subject": "Honda VF750F2",
+          "prompt": "Honda VF750F2, produced by",
+          "subject_last_pos": 6
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "6834": {
+      "case_id": "6834",
+      "sibling_gen_s": 2.157302762148902,
+      "raw_generation": " Toronto GO Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station, Union Station,",
+      "raw_proposals": [
+        "Toronto GO Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station",
+        "Union Station"
+      ],
+      "rejected": [
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Union Station",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Toronto GO Station",
+          "prompt": "Toronto GO Station is located in the country of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Union Station",
+          "prompt": "Union Station is located in the country of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "10743": {
+      "case_id": "10743",
+      "sibling_gen_s": 2.2339341898914427,
+      "raw_generation": " French, English, German, Spanish, Italian, Portuguese, Russian, Chinese, Japanese, Korean, Arabic, Hindi, Urdu, Bengali, Malay, Indonesian, Thai, Vietnamese, Filipino, Tagalog, Tagalog, Tagalog, Tagalog, Tagalog, Tagalog, Tagalog, Tagalog",
+      "raw_proposals": [
+        "French",
+        "English",
+        "German",
+        "Spanish",
+        "Italian",
+        "Portuguese",
+        "Russian",
+        "Chinese",
+        "Japanese",
+        "Korean",
+        "Arabic",
+        "Hindi",
+        "Urdu",
+        "Bengali",
+        "Malay",
+        "Indonesian",
+        "Thai",
+        "Vietnamese",
+        "Filipino",
+        "Tagalog",
+        "Tagalog",
+        "Tagalog",
+        "Tagalog",
+        "Tagalog",
+        "Tagalog",
+        "Tagalog",
+        "Tagalog"
+      ],
+      "rejected": [
+        {
+          "candidate": "French",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Portuguese",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Russian",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Chinese",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Japanese",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Korean",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Arabic",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Hindi",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Urdu",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Bengali",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Malay",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Indonesian",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Thai",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Vietnamese",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Filipino",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Tagalog",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Tagalog",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Tagalog",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Tagalog",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Tagalog",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Tagalog",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Tagalog",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Tagalog",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "English",
+          "prompt": "The mother tongue of English is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "German",
+          "prompt": "The mother tongue of German is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Spanish",
+          "prompt": "The mother tongue of Spanish is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Italian",
+          "prompt": "The mother tongue of Italian is",
+          "subject_last_pos": 4
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "16413": {
+      "case_id": "16413",
+      "sibling_gen_s": 2.1150590411853045,
+      "raw_generation": " Johan, Karl, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson, Karlsson",
+      "raw_proposals": [
+        "Johan",
+        "Karl",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson",
+        "Karlsson"
+      ],
+      "rejected": [
+        {
+          "candidate": "Johan",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karl",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Karlsson",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "14055": {
+      "case_id": "14055",
+      "sibling_gen_s": 0.27703631902113557,
+      "raw_generation": " Dodge, Plymouth, Jeep, Ram.",
+      "raw_proposals": [
+        "Dodge",
+        "Plymouth",
+        "Jeep",
+        "Ram"
+      ],
+      "rejected": [],
+      "accepted": [
+        {
+          "subject": "Dodge",
+          "prompt": "Dodge, developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Plymouth",
+          "prompt": "Plymouth, developed by",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Jeep",
+          "prompt": "Jeep, developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Ram",
+          "prompt": "Ram, developed by",
+          "subject_last_pos": 0
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "1422": {
+      "case_id": "1422",
+      "sibling_gen_s": 2.14346060808748,
+      "raw_generation": " Honda ST1300, Honda ST1500, Honda ST1600, Honda ST1800, Honda ST2000, Honda ST2500, Honda ST3000, Honda ST3500, Honda ST4000, Honda ST4500, Honda ST5000, Honda ST6000, Honda ST7000, Honda ST8000, Honda ST9000",
+      "raw_proposals": [
+        "Honda ST1300",
+        "Honda ST1500",
+        "Honda ST1600",
+        "Honda ST1800",
+        "Honda ST2000",
+        "Honda ST2500",
+        "Honda ST3000",
+        "Honda ST3500",
+        "Honda ST4000",
+        "Honda ST4500",
+        "Honda ST5000",
+        "Honda ST6000",
+        "Honda ST7000",
+        "Honda ST8000",
+        "Honda ST9000"
+      ],
+      "rejected": [
+        {
+          "candidate": "Honda ST2000",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST2500",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST3000",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST3500",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST4000",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST4500",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST5000",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST6000",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST7000",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST8000",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Honda ST9000",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Honda ST1300",
+          "prompt": "Honda ST1300 is produced by",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Honda ST1500",
+          "prompt": "Honda ST1500 is produced by",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Honda ST1600",
+          "prompt": "Honda ST1600 is produced by",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Honda ST1800",
+          "prompt": "Honda ST1800 is produced by",
+          "subject_last_pos": 3
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "3171": {
+      "case_id": "3171",
+      "sibling_gen_s": 0.8140475659165531,
+      "raw_generation": " Carl Gustaf, Carl Gustaf, Carl Gustaf, Carl Gustaf, Carl Gustaf, Carl Gustaf.",
+      "raw_proposals": [
+        "Carl Gustaf",
+        "Carl Gustaf",
+        "Carl Gustaf",
+        "Carl Gustaf",
+        "Carl Gustaf",
+        "Carl Gustaf"
+      ],
+      "rejected": [
+        {
+          "candidate": "Carl Gustaf",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Carl Gustaf",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Carl Gustaf",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Carl Gustaf",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Carl Gustaf",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Carl Gustaf",
+          "prompt": "Carl Gustaf, a citizen of",
+          "subject_last_pos": 2
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "7005": {
+      "case_id": "7005",
+      "sibling_gen_s": 2.136898715980351,
+      "raw_generation": " Iran, Syria, Saudi Arabia, Kuwait, Jordan, Turkey, Lebanon, Israel, Egypt, Yemen, Libya, Algeria, Tunisia, Morocco, Mauritania, Niger, Chad, Sudan, Somalia, Djibouti, Eritrea, Ethiopia, Kenya, Uganda, Rwanda, Burundi, Congo, Angola,",
+      "raw_proposals": [
+        "Iran",
+        "Syria",
+        "Saudi Arabia",
+        "Kuwait",
+        "Jordan",
+        "Turkey",
+        "Lebanon",
+        "Israel",
+        "Egypt",
+        "Yemen",
+        "Libya",
+        "Algeria",
+        "Tunisia",
+        "Morocco",
+        "Mauritania",
+        "Niger",
+        "Chad",
+        "Sudan",
+        "Somalia",
+        "Djibouti",
+        "Eritrea",
+        "Ethiopia",
+        "Kenya",
+        "Uganda",
+        "Rwanda",
+        "Burundi",
+        "Congo",
+        "Angola"
+      ],
+      "rejected": [
+        {
+          "candidate": "Jordan",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Turkey",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Lebanon",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Israel",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Egypt",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Yemen",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Libya",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Algeria",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Tunisia",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Morocco",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Mauritania",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Niger",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Chad",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Sudan",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Somalia",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Djibouti",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Eritrea",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Ethiopia",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Kenya",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Uganda",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Rwanda",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Burundi",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Congo",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Angola",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Iran",
+          "prompt": "The capital of Iran is",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Syria",
+          "prompt": "The capital of Syria is",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Saudi Arabia",
+          "prompt": "The capital of Saudi Arabia is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Kuwait",
+          "prompt": "The capital of Kuwait is",
+          "subject_last_pos": 3
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "10443": {
+      "case_id": "10443",
+      "sibling_gen_s": 0.5495360989589244,
+      "raw_generation": " Spain, France, Italy, Germany, England, Ireland, Scotland, Wales.",
+      "raw_proposals": [
+        "Spain",
+        "France",
+        "Italy",
+        "Germany",
+        "England",
+        "Ireland",
+        "Scotland",
+        "Wales"
+      ],
+      "rejected": [
+        {
+          "candidate": "England",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Ireland",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Scotland",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Wales",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Spain",
+          "prompt": "Spain's capital city,",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "France",
+          "prompt": "France's capital city,",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Italy",
+          "prompt": "Italy's capital city,",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Germany",
+          "prompt": "Germany's capital city,",
+          "subject_last_pos": 0
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "3052": {
+      "case_id": "3052",
+      "sibling_gen_s": 2.1343346319627017,
+      "raw_generation": " Finland, Finlandia, Finland, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia, Finlandia,",
+      "raw_proposals": [
+        "Finland",
+        "Finlandia",
+        "Finland",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia",
+        "Finlandia"
+      ],
+      "rejected": [
+        {
+          "candidate": "Finland",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Finlandia",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Finland",
+          "prompt": "Finland's capital city is",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Finlandia",
+          "prompt": "Finlandia's capital city is",
+          "subject_last_pos": 2
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "16571": {
+      "case_id": "16571",
+      "sibling_gen_s": 0.3076757260132581,
+      "raw_generation": " England, Scotland, Wales, Northern Ireland.",
+      "raw_proposals": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ],
+      "rejected": [],
+      "accepted": [
+        {
+          "subject": "England",
+          "prompt": "The capital of England is",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Scotland",
+          "prompt": "The capital of Scotland is",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Wales",
+          "prompt": "The capital of Wales is",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Northern Ireland",
+          "prompt": "The capital of Northern Ireland is",
+          "subject_last_pos": 4
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "4730": {
+      "case_id": "4730",
+      "sibling_gen_s": 2.1687262498307973,
+      "raw_generation": " Mount Erebus, Mount Terror, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne, Mount Melbourne",
+      "raw_proposals": [
+        "Mount Erebus",
+        "Mount Terror",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne",
+        "Mount Melbourne"
+      ],
+      "rejected": [
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Mount Melbourne",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Mount Erebus",
+          "prompt": "Mount Erebus is a part of the continent of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Mount Terror",
+          "prompt": "Mount Terror is a part of the continent of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Mount Melbourne",
+          "prompt": "Mount Melbourne is a part of the continent of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "18279": {
+      "case_id": "18279",
+      "sibling_gen_s": 2.209331552963704,
+      "raw_generation": " State Street Bank, State Street Trust, State Street Bank and Trust, State Street Bank and Trust Company, State Street Bank and Trust Company, State Street Bank and Trust Company, State Street Bank and Trust Company, State Street Bank and Trust Company, State Street Bank and Trust Company, State Street Bank and Trust Company, State",
+      "raw_proposals": [
+        "State Street Bank",
+        "State Street Trust",
+        "State Street Bank and Trust",
+        "State Street Bank and Trust Company",
+        "State Street Bank and Trust Company",
+        "State Street Bank and Trust Company",
+        "State Street Bank and Trust Company",
+        "State Street Bank and Trust Company",
+        "State Street Bank and Trust Company",
+        "State Street Bank and Trust Company",
+        "State"
+      ],
+      "rejected": [
+        {
+          "candidate": "State Street Bank and Trust Company",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "State Street Bank and Trust Company",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "State Street Bank and Trust Company",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "State Street Bank and Trust Company",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "State Street Bank and Trust Company",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "State Street Bank and Trust Company",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "State",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "State Street Bank",
+          "prompt": "State Street Bank is based in",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "State Street Trust",
+          "prompt": "State Street Trust is based in",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "State Street Bank and Trust",
+          "prompt": "State Street Bank and Trust is based in",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "State Street Bank and Trust Company",
+          "prompt": "State Street Bank and Trust Company is based in",
+          "subject_last_pos": 5
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "20465": {
+      "case_id": "20465",
+      "sibling_gen_s": 2.2950073739048094,
+      "raw_generation": " French, English, German, Italian, Spanish, Portuguese, Russian, Chinese, Japanese, Korean, Arabic, Hindi, Urdu, Bengali, Malayalam, Tamil, Telugu, Kannada, Marathi, Gujarati, Oriya, Punjabi, Bengali, Assamese, Mal",
+      "raw_proposals": [
+        "French",
+        "English",
+        "German",
+        "Italian",
+        "Spanish",
+        "Portuguese",
+        "Russian",
+        "Chinese",
+        "Japanese",
+        "Korean",
+        "Arabic",
+        "Hindi",
+        "Urdu",
+        "Bengali",
+        "Malayalam",
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Marathi",
+        "Gujarati",
+        "Oriya",
+        "Punjabi",
+        "Bengali",
+        "Assamese",
+        "Mal"
+      ],
+      "rejected": [
+        {
+          "candidate": "French",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Portuguese",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Russian",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Chinese",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Japanese",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Korean",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Arabic",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Hindi",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Urdu",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Bengali",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Malayalam",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Tamil",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Telugu",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Kannada",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Marathi",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Gujarati",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Oriya",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Punjabi",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Bengali",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Assamese",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Mal",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "English",
+          "prompt": "The mother tongue of English is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "German",
+          "prompt": "The mother tongue of German is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Italian",
+          "prompt": "The mother tongue of Italian is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Spanish",
+          "prompt": "The mother tongue of Spanish is",
+          "subject_last_pos": 4
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "14294": {
+      "case_id": "14294",
+      "sibling_gen_s": 0.8459550528787076,
+      "raw_generation": " Austria, Croatia, Czech Republic, Hungary, Italy, Macedonia, Poland, Romania, Slovakia, Slovenia, Switzerland, Ukraine.",
+      "raw_proposals": [
+        "Austria",
+        "Croatia",
+        "Czech Republic",
+        "Hungary",
+        "Italy",
+        "Macedonia",
+        "Poland",
+        "Romania",
+        "Slovakia",
+        "Slovenia",
+        "Switzerland",
+        "Ukraine"
+      ],
+      "rejected": [
+        {
+          "candidate": "Italy",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Macedonia",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Poland",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Romania",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Slovakia",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Slovenia",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Switzerland",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Ukraine",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Austria",
+          "prompt": "Austria belongs to the continent of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Croatia",
+          "prompt": "Croatia belongs to the continent of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Czech Republic",
+          "prompt": "Czech Republic belongs to the continent of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Hungary",
+          "prompt": "Hungary belongs to the continent of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "18049": {
+      "case_id": "18049",
+      "sibling_gen_s": 2.1562644990626723,
+      "raw_generation": " WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, WCF, W",
+      "raw_proposals": [
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "WCF",
+        "W"
+      ],
+      "rejected": [
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "WCF",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "W",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "WCF",
+          "prompt": "WCF was developed by",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "1756": {
+      "case_id": "1756",
+      "sibling_gen_s": 0.3341937910299748,
+      "raw_generation": " RealMedia, QuickTime, Windows Media Player.",
+      "raw_proposals": [
+        "RealMedia",
+        "QuickTime",
+        "Windows Media Player"
+      ],
+      "rejected": [],
+      "accepted": [
+        {
+          "subject": "RealMedia",
+          "prompt": "RealMedia, created by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "QuickTime",
+          "prompt": "QuickTime, created by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Windows Media Player",
+          "prompt": "Windows Media Player, created by",
+          "subject_last_pos": 2
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "14270": {
+      "case_id": "14270",
+      "sibling_gen_s": 2.1640130900777876,
+      "raw_generation": " Laval, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, Lavalin, L",
+      "raw_proposals": [
+        "Laval",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "Lavalin",
+        "L"
+      ],
+      "rejected": [
+        {
+          "candidate": "Laval",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Lavalin",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "L",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "667": {
+      "case_id": "667",
+      "sibling_gen_s": 2.1963902469724417,
+      "raw_generation": " Belgium, Netherlands, Germany, Luxembourg, France, Luxembourg, Germany, France, Luxembourg, Germany, France, Luxembourg, Germany, France, Luxembourg, Germany, France, Luxembourg, Germany, France, Luxembourg, Germany, France, Luxembourg, Germany, France, Luxembourg, Germany, France, Luxembourg, Germany, France,",
+      "raw_proposals": [
+        "Belgium",
+        "Netherlands",
+        "Germany",
+        "Luxembourg",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France",
+        "Luxembourg",
+        "Germany",
+        "France"
+      ],
+      "rejected": [
+        {
+          "candidate": "France",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Luxembourg",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Germany",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "France",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Belgium",
+          "prompt": "Belgium belongs to the continent of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Netherlands",
+          "prompt": "Netherlands belongs to the continent of",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Germany",
+          "prompt": "Germany belongs to the continent of",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Luxembourg",
+          "prompt": "Luxembourg belongs to the continent of",
+          "subject_last_pos": 3
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "21411": {
+      "case_id": "21411",
+      "sibling_gen_s": 2.1490392619743943,
+      "raw_generation": " Ross Sea, Weddell Sea, Ross Ice Shelf, Ross Island, Ross Ice Shelf, Ross Sea, Ross Island, Ross Ice Shelf, Ross Sea, Ross Island, Ross Ice Shelf, Ross Sea, Ross Island, Ross Ice Shelf, Ross Sea, Ross Island, Ross Ice Shelf",
+      "raw_proposals": [
+        "Ross Sea",
+        "Weddell Sea",
+        "Ross Ice Shelf",
+        "Ross Island",
+        "Ross Ice Shelf",
+        "Ross Sea",
+        "Ross Island",
+        "Ross Ice Shelf",
+        "Ross Sea",
+        "Ross Island",
+        "Ross Ice Shelf",
+        "Ross Sea",
+        "Ross Island",
+        "Ross Ice Shelf",
+        "Ross Sea",
+        "Ross Island",
+        "Ross Ice Shelf"
+      ],
+      "rejected": [
+        {
+          "candidate": "Ross Ice Shelf",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Sea",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Island",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Ice Shelf",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Sea",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Island",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Ice Shelf",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Sea",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Island",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Ice Shelf",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Sea",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Island",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Ross Ice Shelf",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Ross Sea",
+          "prompt": "Ross Sea belongs to the continent of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Weddell Sea",
+          "prompt": "Weddell Sea belongs to the continent of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Ross Ice Shelf",
+          "prompt": "Ross Ice Shelf belongs to the continent of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "Ross Island",
+          "prompt": "Ross Island belongs to the continent of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "15222": {
+      "case_id": "15222",
+      "sibling_gen_s": 2.098717649001628,
+      "raw_generation": " Sir Sydney Waterlow, 2nd Baronet, Sir Sydney Waterlow, 3rd Baronet, Sir Sydney Waterlow, 4th Baronet, Sir Sydney Waterlow, 5th Baronet, Sir Sydney Waterlow, 6th Baronet, Sir Sydney Waterlow, 7th Baronet, Sir Sydney Waterlow",
+      "raw_proposals": [
+        "Sir Sydney Waterlow",
+        "2nd Baronet",
+        "Sir Sydney Waterlow",
+        "3rd Baronet",
+        "Sir Sydney Waterlow",
+        "4th Baronet",
+        "Sir Sydney Waterlow",
+        "5th Baronet",
+        "Sir Sydney Waterlow",
+        "6th Baronet",
+        "Sir Sydney Waterlow",
+        "7th Baronet",
+        "Sir Sydney Waterlow"
+      ],
+      "rejected": [
+        {
+          "candidate": "Sir Sydney Waterlow",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Sir Sydney Waterlow",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Sir Sydney Waterlow",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Sir Sydney Waterlow",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Sir Sydney Waterlow",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "6th Baronet",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Sir Sydney Waterlow",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "7th Baronet",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Sir Sydney Waterlow",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "2nd Baronet",
+          "prompt": "2nd Baronet worked in the city of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "3rd Baronet",
+          "prompt": "3rd Baronet worked in the city of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "4th Baronet",
+          "prompt": "4th Baronet worked in the city of",
+          "subject_last_pos": 3
+        },
+        {
+          "subject": "5th Baronet",
+          "prompt": "5th Baronet worked in the city of",
+          "subject_last_pos": 3
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "3276": {
+      "case_id": "3276",
+      "sibling_gen_s": 2.1275900749024004,
+      "raw_generation": " Paris, Marseille, Nice, Toulouse, Lyon, Bordeaux, Strasbourg, Lille, Rennes, Nantes, Angers, Poitiers, Toulon, Brest, Aix-en-Provence, Aix-en-Savoie, Aix-",
+      "raw_proposals": [
+        "Paris",
+        "Marseille",
+        "Nice",
+        "Toulouse",
+        "Lyon",
+        "Bordeaux",
+        "Strasbourg",
+        "Lille",
+        "Rennes",
+        "Nantes",
+        "Angers",
+        "Poitiers",
+        "Toulon",
+        "Brest",
+        "Aix-en-Provence",
+        "Aix-en-Savoie",
+        "Aix-"
+      ],
+      "rejected": [
+        {
+          "candidate": "Lyon",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Bordeaux",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Strasbourg",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Lille",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Rennes",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Nantes",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Angers",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Poitiers",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Toulon",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Brest",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Aix-en-Provence",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Aix-en-Savoie",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Aix-",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Paris",
+          "prompt": "In Paris, the language spoken is",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Marseille",
+          "prompt": "In Marseille, the language spoken is",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Nice",
+          "prompt": "In Nice, the language spoken is",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Toulouse",
+          "prompt": "In Toulouse, the language spoken is",
+          "subject_last_pos": 3
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "18521": {
+      "case_id": "18521",
+      "sibling_gen_s": 0.43043723213486373,
+      "raw_generation": " Ipsos, Harris, Abacus, Market-Research,\n",
+      "raw_proposals": [
+        "Ipsos",
+        "Harris",
+        "Abacus",
+        "Market-Research"
+      ],
+      "rejected": [],
+      "accepted": [
+        {
+          "subject": "Ipsos",
+          "prompt": "Ipsos, whose headquarters are in",
+          "subject_last_pos": 2
+        },
+        {
+          "subject": "Harris",
+          "prompt": "Harris, whose headquarters are in",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Abacus",
+          "prompt": "Abacus, whose headquarters are in",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Market-Research",
+          "prompt": "Market-Research, whose headquarters are in",
+          "subject_last_pos": 2
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "15159": {
+      "case_id": "15159",
+      "sibling_gen_s": 2.124157552141696,
+      "raw_generation": " Game & Watch, Game & Watch 2, Game & Watch 3, Game & Watch 4, Game & Watch 5, Game & Watch 6, Game & Watch 7, Game & Watch 8, Game & Watch 9, Game & Watch 10, Game & Watch 11, Game & Watch 12, Game & Watch 13,",
+      "raw_proposals": [
+        "Game & Watch",
+        "Game & Watch 2",
+        "Game & Watch 3",
+        "Game & Watch 4",
+        "Game & Watch 5",
+        "Game & Watch 6",
+        "Game & Watch 7",
+        "Game & Watch 8",
+        "Game & Watch 9",
+        "Game & Watch 10",
+        "Game & Watch 11",
+        "Game & Watch 12",
+        "Game & Watch 13"
+      ],
+      "rejected": [
+        {
+          "candidate": "Game & Watch",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 2",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 3",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 4",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 5",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 6",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 7",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 8",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 9",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 10",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 11",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 12",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Game & Watch 13",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "4593": {
+      "case_id": "4593",
+      "sibling_gen_s": 2.117682869080454,
+      "raw_generation": " Kajaani, Oulu, Turku, Helsinki, Tampere, Lahti, Jyväskylä, Joensuu, Kuopio, Rovaniemi, Pori, Oulu, Joensuu, Jyväskylä, Kuopio, Rov",
+      "raw_proposals": [
+        "Kajaani",
+        "Oulu",
+        "Turku",
+        "Helsinki",
+        "Tampere",
+        "Lahti",
+        "Jyväskylä",
+        "Joensuu",
+        "Kuopio",
+        "Rovaniemi",
+        "Pori",
+        "Oulu",
+        "Joensuu",
+        "Jyväskylä",
+        "Kuopio",
+        "Rov"
+      ],
+      "rejected": [
+        {
+          "candidate": "Tampere",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Lahti",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Jyväskylä",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Joensuu",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Kuopio",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Rovaniemi",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Pori",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Oulu",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Joensuu",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Jyväskylä",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Kuopio",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Rov",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Kajaani",
+          "prompt": "The official language of Kajaani is",
+          "subject_last_pos": 6
+        },
+        {
+          "subject": "Oulu",
+          "prompt": "The official language of Oulu is",
+          "subject_last_pos": 5
+        },
+        {
+          "subject": "Turku",
+          "prompt": "The official language of Turku is",
+          "subject_last_pos": 5
+        },
+        {
+          "subject": "Helsinki",
+          "prompt": "The official language of Helsinki is",
+          "subject_last_pos": 4
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "15303": {
+      "case_id": "15303",
+      "sibling_gen_s": 2.2413328599650413,
+      "raw_generation": " California, Florida, Texas, New York, Illinois, New Jersey, Ohio, Pennsylvania, Michigan, Indiana, Missouri, Kentucky, Tennessee, North Carolina, South Carolina, Georgia, Alabama, Mississippi, Louisiana, Arkansas, Oklahoma, Texas, New Mexico, Arizona, Colorado, Utah, Nevada, Idaho, Wyoming, Montana",
+      "raw_proposals": [
+        "California",
+        "Florida",
+        "Texas",
+        "New York",
+        "Illinois",
+        "New Jersey",
+        "Ohio",
+        "Pennsylvania",
+        "Michigan",
+        "Indiana",
+        "Missouri",
+        "Kentucky",
+        "Tennessee",
+        "North Carolina",
+        "South Carolina",
+        "Georgia",
+        "Alabama",
+        "Mississippi",
+        "Louisiana",
+        "Arkansas",
+        "Oklahoma",
+        "Texas",
+        "New Mexico",
+        "Arizona",
+        "Colorado",
+        "Utah",
+        "Nevada",
+        "Idaho",
+        "Wyoming",
+        "Montana"
+      ],
+      "rejected": [
+        {
+          "candidate": "Illinois",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "New Jersey",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Ohio",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Pennsylvania",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Michigan",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Indiana",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Missouri",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Kentucky",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Tennessee",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "North Carolina",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "South Carolina",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Georgia",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Alabama",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Mississippi",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Louisiana",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Arkansas",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Oklahoma",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Texas",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "New Mexico",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Arizona",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Colorado",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Utah",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Nevada",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Idaho",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Wyoming",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Montana",
+          "reason": "capacity"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "California",
+          "prompt": "The official language of California is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Florida",
+          "prompt": "The official language of Florida is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "Texas",
+          "prompt": "The official language of Texas is",
+          "subject_last_pos": 4
+        },
+        {
+          "subject": "New York",
+          "prompt": "The official language of New York is",
+          "subject_last_pos": 5
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "3753": {
+      "case_id": "3753",
+      "sibling_gen_s": 2.615045266924426,
+      "raw_generation": " João, Maria, Pedro, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria, Maria",
+      "raw_proposals": [
+        "João",
+        "Maria",
+        "Pedro",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria",
+        "Maria"
+      ],
+      "rejected": [
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        },
+        {
+          "candidate": "Maria",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "João",
+          "prompt": "João is a citizen of",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Maria",
+          "prompt": "Maria is a citizen of",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Pedro",
+          "prompt": "Pedro is a citizen of",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "15035": {
+      "case_id": "15035",
+      "sibling_gen_s": 0.31501165498048067,
+      "raw_generation": " Finland, Finlandia, Finland.",
+      "raw_proposals": [
+        "Finland",
+        "Finlandia",
+        "Finland"
+      ],
+      "rejected": [
+        {
+          "candidate": "Finland",
+          "reason": "duplicate"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Finland",
+          "prompt": "In Finland, the language spoken is",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Finlandia",
+          "prompt": "In Finlandia, the language spoken is",
+          "subject_last_pos": 2
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "7623": {
+      "case_id": "7623",
+      "sibling_gen_s": 3.2695912539493293,
+      "raw_generation": " Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau, Bernard Giraudeau",
+      "raw_proposals": [
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau",
+        "Bernard Giraudeau"
+      ],
+      "rejected": [
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        },
+        {
+          "candidate": "Bernard Giraudeau",
+          "reason": "alias_overlap"
+        }
+      ],
+      "accepted": [],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    },
+    "8024": {
+      "case_id": "8024",
+      "sibling_gen_s": 2.24955768417567,
+      "raw_generation": " Android, Chrome, Gmail, Google Maps, Google+, Google Play, Google Search, Google Translate, Google Wallet, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+, Google+,",
+      "raw_proposals": [
+        "Android",
+        "Chrome",
+        "Gmail",
+        "Google Maps",
+        "Google+",
+        "Google Play",
+        "Google Search",
+        "Google Translate",
+        "Google Wallet",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+",
+        "Google+"
+      ],
+      "rejected": [
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google Play",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Google Search",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Google Translate",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Google Wallet",
+          "reason": "capacity"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        },
+        {
+          "candidate": "Google+",
+          "reason": "matches_old_target"
+        }
+      ],
+      "accepted": [
+        {
+          "subject": "Android",
+          "prompt": "Android, a product developed by",
+          "subject_last_pos": 0
+        },
+        {
+          "subject": "Chrome",
+          "prompt": "Chrome, a product developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Gmail",
+          "prompt": "Gmail, a product developed by",
+          "subject_last_pos": 1
+        },
+        {
+          "subject": "Google Maps",
+          "prompt": "Google Maps, a product developed by",
+          "subject_last_pos": 1
+        }
+      ],
+      "fingerprint": "4a4768d7619d0d3dd1fc348908ab893fffd35f342d48a94e87d445485a85cbf4"
+    }
+  }
+}

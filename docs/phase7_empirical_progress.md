@@ -1,8 +1,8 @@
 # Phase 7 Empirical Study 实验进展记录（ACL 2027）
 
-> **最后更新时间**：2026-12-14 17:58 UTC  
+> **最后更新时间**：2026-12-14 18:34 UTC  
 > **关联设计文档**：`docs/phase7_empirical_design.md`  
-> **总体状态**：GPT-J 3,920 端点不动点重扫（`121/121=1.000000`，零误差）与全量统计更新已 100% 完成；已完成 `paper_ACL/` 的 Section 3（Empirical Study）、Appendix B、主图与前后章节一致性改写并编译通过（正文严格 **8.00 页**、**0 Overfull、0 警告**），正派发 **Codex (`gpt-6.2-astra · high`)** 以 ACL 2027 审稿人视角进行第一轮严格审核。  
+> **总体状态**：**全部 11 个阶段 100% 完成！** 三模型 × 双编辑器 **13,440 端点**全层扫描、GPT-J 不动点修复与重扫、全套统计分析、ACL 2027 稿件 Empirical Study（Section 3 + Appendix B + 全文一致性 + 附录图 3/4 重绘）已全部收官，并经 **Codex (`gpt-6.2-astra · high`)** 三轮严格 ACL 2027 审稿人只读审计（Round 1 `4/5` → Round 2 `4/5` 仅余 1 句检验名称 → **Round 3 `Accept — 5/5`，`open_issues = 0`**）正式通过；`paper_ACL/main.pdf` 严格保持 **8.00 页正文（Conclusion 止于第 8 页第 581 行，Limitations 始于第 9 页第 582 行）、0 Overfull、0 未定义引用/交叉引用**。  
 > **Codex 协作配置**：`gpt-6.2-astra · high`（`models_cache.json` 当前最新可用 Astra 版本）。
 
 ---
@@ -21,7 +21,7 @@
 | 8. 全层扫描 + 定位器 + 短程探测 | 13,440 扫描端点 + 150 实证定位器 + 60 次 `m=7` 短程探测 | **已完成（100%）** | 13,440 扫描 + 660 定位器 + 1,920 短程探测零报错收官 |
 | 9. CPU 统计汇总与出图 | `run_phase7_analyze.py` 生成 Study 1/2/3 报告、表格与 3 张主图 | **已完成** | `results/phase7_empirical/{study1,study2,study3}_*.{json,md}` 与 `figures/*.{pdf,png}` |
 | 10. Codex 结果讨论与补充判断 | 与 `gpt-6.2-astra · high` 共同评审结果并完成 GPT-J 不动点重扫 | **已完成** | 全部三模型 `KR(W0)=1.000000`（`121/121`, `349/349`, `376/376`），零 `bad_kr` |
-| 11. 更新论文 Empirical Study 并审稿 | 更新 `paper_ACL/` 的 Empirical Study 并与 `gpt-6.2-astra · high` 循环审稿至 ACL 接收标准 | **进行中（Round 1 审稿中）** | 正文严格 8.00 页、0 警告、0 Overfull；已派发 ACL 审稿人视角审核 |
+| 11. 更新论文 Empirical Study 并审稿 | 更新 `paper_ACL/` 的 Empirical Study 并与 `gpt-6.2-astra · high` 循环审稿至 ACL 接收标准 | **已完成（5/5 Accept）** | 经 3 轮只读审稿终获 **Accept — 5/5（`open_issues = 0`）**；494 项表格数值、图表与 8.00 页排版 100% 验证通过 |
 
 ---
 
@@ -104,3 +104,5 @@
 - **2026-12-14 15:51 UTC**：**GPU 5 / 6 / 7 全部任务正常退出，三模型全部定位器与短程探测 100% 完结**！全层扫描达 **`12,825 / 13,440`（95.4%）**，等待 GPU 4 最后 615 端点完成后自动进入统计分析阶段。
 - **2026-12-14 16:38 UTC**：**Codex (`gpt-6.2-astra · high`) 完成全量只读审计（`phase7-empirical-results-discussion`）**，定位并修复了仅影响 GPT-J 的 `fast_eval.py:84` 二次重分批非不动点瑕疵，归档旧日志并启动四卡重扫。
 - **2026-12-14 17:58 UTC**：GPT-J 3,920 端点不动点重扫 100% 完结（0 个 `bad_kr`，`KR(W0)=121/121=1.000000`），重跑 `run_phase7_analyze.py` 刷新全套统计与图表；已按 ACL 2027 主会标准重写 `paper_ACL/sections/empirical.tex`（1 表 + 1 图 + Findings 1–4 + Design Implications）、同步 `abstract`/`intro`/`formulation`/`discussion`/`conclusion`/`limitations`/`references.bib` 并完善 `Appendix B` 全部明细表与附录图；编译 `paper_ACL/main.pdf` 严格达到 **8.00 页正文（Limitations 从第 9 页顶起）**、**0 Overfull、0 警告**；已派发 `phase7-acl-empirical-review-r1` 给 `gpt-6.2-astra · high` 进行 ACL 2027 审稿人严格审核。
+- **2026-12-14 18:14 UTC**：收到 Codex Round 1 审稿意见（`Minor Revision — 4/5`），全部 42 项 Table 1 均值、6 个校准层、276 项 Table 6 与 90 项 Table 7 明细及 GPT-J 不动点修复均获通过。随后逐项落实全部 **6 项 Must-Fix + 全部 Optional Polish**：修正 GPT-J $\rho{=}+.883$ 并严格区分残差化全编辑 gain 与原始 7-step probe gain；修正附录 3-term 敏感度 `+.071`（`p_H=.0036/.9072`）、`minimum p_H=.2016`、Table 6 全量 4 位小数 `p_H` 及 Table 9 四处 JSON 直接舍入；收紧校准/显著性/残差信号与 `24.0%` 低 KL 局部损伤表述；补齐 24 关系（17 种 $\ge 5$ 主体）、8 份历史 manifest 联合 prompt 重叠（215/629、46/50 请求）、单层 AlphaEdit 与 WilKE ROME 试编辑配置披露；重绘附录图 3/4 轴标为 $H_{\mathrm{emp}}$ 并以灰斜线 + `N/A` 标注 `n=0` 单元格。重编 `paper_ACL/main.pdf` 维持 **8.00 页整正文（Limitations 位于第 9 页第 1 行）、0 Overfull、0 警告**，并恢复 `phase7-acl-empirical-review-r1` 进入 Round 2 验收审稿。
+- **2026-12-14 18:34 UTC**：**阶段 11 正式收官！** Round 2 验证全部 494 项表格数值、图表与版式均 100% 准确，仅指出 `appendix.tex:94` 需将 Table 6 检验名称从 paired-bootstrap 修正为 **paired sign-flip randomization test**（9,999 次随机符号翻转 +1 校正，10,000 次配对 bootstrap 用于 95% 置信区间）；立即修正 `appendix.tex`（正文与 Table 6 表注）与 `empirical.tex` 并重编确认 **8.00 页正文（Limitations 始于第 9 页第 582 行）、0 Overfull、0 警告**。**Round 3 审稿中 Codex (`gpt-6.2-astra · high`) 正式给出 `Accept — 5/5`（`open_issues = []`）**，Phase 7 Empirical Study 实验与论文更新全部圆满完成。

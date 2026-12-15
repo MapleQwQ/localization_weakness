@@ -1,0 +1,5107 @@
+{
+  "identity": {
+    "lock": "7f47c97d5a04a65f6865194d8d9f803ccd9fd4ec264936b989e37892d22a3179",
+    "model": {
+      "model_tag": "llama3.1",
+      "path": "/data0/shuhanliu/models/llama3.1",
+      "dtype": "bfloat16",
+      "attn_implementation": "sdpa",
+      "fallback_reason": null,
+      "checkpoint_identity": "560d564e9e9424cb725e1768cedadce373bf0b8fe0822d699037d012e7b01dba"
+    },
+    "split": "independent_eval"
+  },
+  "records": {
+    "20711": {
+      "case_id": "20711",
+      "cotarget": {
+        "raw_generation": " CN Tower, Toronto Blue Jays, Toronto Maple Leafs, University of Toronto, Toronto Raptors, Hockey Hall of Fame.\n\n",
+        "raw_proposals": [
+          "CN Tower",
+          "Toronto Blue Jays",
+          "Toronto Maple Leafs",
+          "University of Toronto",
+          "Toronto Raptors",
+          "Hockey Hall of Fame"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "CN Tower",
+            "prompt": "CN Tower's headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -0.6975630521774292
+          },
+          {
+            "subject": "Toronto Blue Jays",
+            "prompt": "Toronto Blue Jays's headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -1.767081379890442
+          },
+          {
+            "subject": "Toronto Maple Leafs",
+            "prompt": "Toronto Maple Leafs's headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -1.145477056503296
+          },
+          {
+            "subject": "University of Toronto",
+            "prompt": "University of Toronto's headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -0.909685492515564
+          },
+          {
+            "subject": "Toronto Raptors",
+            "prompt": "Toronto Raptors's headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -1.3525277376174927
+          },
+          {
+            "subject": "Hockey Hall of Fame",
+            "prompt": "Hockey Hall of Fame's headquarters are in",
+            "subject_last_pos": 5,
+            "logp": -0.4234233498573303
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " The Metropolitan Opera, The Juilliard School, The Curtis Institute of Music, The New England Conservatory, The Peabody Institute, The Eastman School of Music.\n\n",
+        "raw_proposals": [
+          "The Metropolitan Opera",
+          "The Juilliard School",
+          "The Curtis Institute of Music",
+          "The New England Conservatory",
+          "The Peabody Institute",
+          "The Eastman School of Music"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Metropolitan Opera",
+            "prompt": "Metropolitan Opera's headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -10.683879852294922
+          },
+          {
+            "subject": "Juilliard School",
+            "prompt": "Juilliard School's headquarters are in",
+            "subject_last_pos": 4,
+            "logp": -10.66588020324707
+          },
+          {
+            "subject": "Curtis Institute of Music",
+            "prompt": "Curtis Institute of Music's headquarters are in",
+            "subject_last_pos": 6,
+            "logp": -10.86544132232666
+          },
+          {
+            "subject": "New England Conservatory",
+            "prompt": "New England Conservatory's headquarters are in",
+            "subject_last_pos": 4,
+            "logp": -10.418049812316895
+          },
+          {
+            "subject": "Peabody Institute",
+            "prompt": "Peabody Institute's headquarters are in",
+            "subject_last_pos": 4,
+            "logp": -7.989795684814453
+          },
+          {
+            "subject": "Eastman School of Music",
+            "prompt": "Eastman School of Music's headquarters are in",
+            "subject_last_pos": 5,
+            "logp": -9.235673904418945
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "17945": {
+      "case_id": "17945",
+      "cotarget": {
+        "raw_generation": " Egypt, South Africa, Morocco, Nigeria, Ethiopia, Algeria.\n\n",
+        "raw_proposals": [
+          "Egypt",
+          "South Africa",
+          "Morocco",
+          "Nigeria",
+          "Ethiopia",
+          "Algeria"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Egypt",
+            "prompt": "Egypt is a part of the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.030751660466194153
+          },
+          {
+            "subject": "South Africa",
+            "prompt": "South Africa is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.008959685452282429
+          },
+          {
+            "subject": "Morocco",
+            "prompt": "Morocco is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.014488844200968742
+          },
+          {
+            "subject": "Nigeria",
+            "prompt": "Nigeria is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.014525149948894978
+          },
+          {
+            "subject": "Ethiopia",
+            "prompt": "Ethiopia is a part of the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.008094601333141327
+          },
+          {
+            "subject": "Algeria",
+            "prompt": "Algeria is a part of the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.019629506394267082
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " South Africa, Egypt, Morocco, Algeria, Nigeria, Ethiopia.\n\n",
+        "raw_proposals": [
+          "South Africa",
+          "Egypt",
+          "Morocco",
+          "Algeria",
+          "Nigeria",
+          "Ethiopia"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "South Africa",
+            "prompt": "South Africa is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.008959685452282429
+          },
+          {
+            "subject": "Egypt",
+            "prompt": "Egypt is a part of the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.030751660466194153
+          },
+          {
+            "subject": "Morocco",
+            "prompt": "Morocco is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.014488844200968742
+          },
+          {
+            "subject": "Algeria",
+            "prompt": "Algeria is a part of the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.019629506394267082
+          },
+          {
+            "subject": "Nigeria",
+            "prompt": "Nigeria is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.014525149948894978
+          },
+          {
+            "subject": "Ethiopia",
+            "prompt": "Ethiopia is a part of the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.008094601333141327
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "7180": {
+      "case_id": "7180",
+      "cotarget": {
+        "raw_generation": " iPhone, iPad, Mac, iPod, Apple Watch, Apple TV.\n\n",
+        "raw_proposals": [
+          "iPhone",
+          "iPad",
+          "Mac",
+          "iPod",
+          "Apple Watch",
+          "Apple TV"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "iPhone",
+            "prompt": "iPhone, a product created by",
+            "subject_last_pos": 1,
+            "logp": -0.2796136438846588
+          },
+          {
+            "subject": "iPad",
+            "prompt": "iPad, a product created by",
+            "subject_last_pos": 1,
+            "logp": -0.17652995884418488
+          },
+          {
+            "subject": "Mac",
+            "prompt": "Mac, a product created by",
+            "subject_last_pos": 1,
+            "logp": -0.35866618156433105
+          },
+          {
+            "subject": "iPod",
+            "prompt": "iPod, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.17827540636062622
+          },
+          {
+            "subject": "Apple Watch",
+            "prompt": "Apple Watch, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.4292002022266388
+          },
+          {
+            "subject": "Apple TV",
+            "prompt": "Apple TV, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.24337643384933472
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " GarageBand, iMovie, Photoshop, Illustrator, Microsoft Word, Excel.\n\n",
+        "raw_proposals": [
+          "GarageBand",
+          "iMovie",
+          "Photoshop",
+          "Illustrator",
+          "Microsoft Word",
+          "Excel"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "GarageBand",
+            "prompt": "GarageBand, a product created by",
+            "subject_last_pos": 3,
+            "logp": -0.045844607055187225
+          },
+          {
+            "subject": "iMovie",
+            "prompt": "iMovie, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.06229619309306145
+          },
+          {
+            "subject": "Photoshop",
+            "prompt": "Photoshop, a product created by",
+            "subject_last_pos": 2,
+            "logp": -7.223177433013916
+          },
+          {
+            "subject": "Illustrator",
+            "prompt": "Illustrator, a product created by",
+            "subject_last_pos": 2,
+            "logp": -7.7438249588012695
+          },
+          {
+            "subject": "Microsoft Word",
+            "prompt": "Microsoft Word, a product created by",
+            "subject_last_pos": 2,
+            "logp": -7.833144187927246
+          },
+          {
+            "subject": "Excel",
+            "prompt": "Excel, a product created by",
+            "subject_last_pos": 1,
+            "logp": -7.731171131134033
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "11046": {
+      "case_id": "11046",
+      "cotarget": {
+        "raw_generation": " 707, 727, 737, 747, 757, 767.\n\n",
+        "raw_proposals": [
+          "707",
+          "727",
+          "737",
+          "747",
+          "757",
+          "767"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "707",
+            "prompt": "707, developed by",
+            "subject_last_pos": 1,
+            "logp": -6.0164265632629395
+          },
+          {
+            "subject": "727",
+            "prompt": "727, developed by",
+            "subject_last_pos": 1,
+            "logp": -4.282086372375488
+          },
+          {
+            "subject": "737",
+            "prompt": "737, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.6394649147987366
+          },
+          {
+            "subject": "747",
+            "prompt": "747, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.7474068403244019
+          },
+          {
+            "subject": "757",
+            "prompt": "757, developed by",
+            "subject_last_pos": 1,
+            "logp": -5.082945823669434
+          },
+          {
+            "subject": "767",
+            "prompt": "767, developed by",
+            "subject_last_pos": 1,
+            "logp": -3.6519248485565186
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Airbus A380, Lockheed SR-71, Concorde, DC-3, F-16, Cessna 172.\n\n",
+        "raw_proposals": [
+          "Airbus A380",
+          "Lockheed SR-71",
+          "Concorde",
+          "DC-3",
+          "F-16",
+          "Cessna 172"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Airbus A380",
+            "prompt": "Airbus A380, developed by",
+            "subject_last_pos": 4,
+            "logp": -7.070648670196533
+          },
+          {
+            "subject": "Lockheed SR-71",
+            "prompt": "Lockheed SR-71, developed by",
+            "subject_last_pos": 5,
+            "logp": -6.9949870109558105
+          },
+          {
+            "subject": "Concorde",
+            "prompt": "Concorde, developed by",
+            "subject_last_pos": 3,
+            "logp": -4.501016139984131
+          },
+          {
+            "subject": "DC-3",
+            "prompt": "DC-3, developed by",
+            "subject_last_pos": 3,
+            "logp": -3.250455379486084
+          },
+          {
+            "subject": "F-16",
+            "prompt": "F-16, developed by",
+            "subject_last_pos": 3,
+            "logp": -5.3216142654418945
+          },
+          {
+            "subject": "Cessna 172",
+            "prompt": "Cessna 172, developed by",
+            "subject_last_pos": 5,
+            "logp": -4.795813083648682
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "4397": {
+      "case_id": "4397",
+      "cotarget": {
+        "raw_generation": " Tokyo, Osaka, Kyoto, Hiroshima, Sapporo, Fukuoka.\n\n",
+        "raw_proposals": [
+          "Tokyo",
+          "Osaka",
+          "Kyoto",
+          "Hiroshima",
+          "Sapporo",
+          "Fukuoka"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tokyo",
+            "prompt": "Tokyo is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.00544149661436677
+          },
+          {
+            "subject": "Osaka",
+            "prompt": "Osaka is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.008157152682542801
+          },
+          {
+            "subject": "Kyoto",
+            "prompt": "Kyoto is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.008198890835046768
+          },
+          {
+            "subject": "Hiroshima",
+            "prompt": "Hiroshima is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.008699730969965458
+          },
+          {
+            "subject": "Sapporo",
+            "prompt": "Sapporo is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.011840303428471088
+          },
+          {
+            "subject": "Fukuoka",
+            "prompt": "Fukuoka is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.01048768125474453
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Osaka, Tokyo, Nagoya, Sapporo, Fukuoka, Hiroshima.\n\n",
+        "raw_proposals": [
+          "Osaka",
+          "Tokyo",
+          "Nagoya",
+          "Sapporo",
+          "Fukuoka",
+          "Hiroshima"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Osaka",
+            "prompt": "Osaka is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.008157152682542801
+          },
+          {
+            "subject": "Tokyo",
+            "prompt": "Tokyo is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.00544149661436677
+          },
+          {
+            "subject": "Nagoya",
+            "prompt": "Nagoya is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.01831524446606636
+          },
+          {
+            "subject": "Sapporo",
+            "prompt": "Sapporo is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.011840303428471088
+          },
+          {
+            "subject": "Fukuoka",
+            "prompt": "Fukuoka is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.01048768125474453
+          },
+          {
+            "subject": "Hiroshima",
+            "prompt": "Hiroshima is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.008699730969965458
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "9352": {
+      "case_id": "9352",
+      "cotarget": {
+        "raw_generation": " Mozart, Beethoven, Chopin, Liszt, Debussy, Bach.\n\n",
+        "raw_proposals": [
+          "Mozart",
+          "Beethoven",
+          "Chopin",
+          "Liszt",
+          "Debussy",
+          "Bach"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Mozart",
+            "prompt": "Mozart plays the",
+            "subject_last_pos": 3,
+            "logp": -1.7937109470367432
+          },
+          {
+            "subject": "Beethoven",
+            "prompt": "Beethoven plays the",
+            "subject_last_pos": 2,
+            "logp": -1.0260250568389893
+          },
+          {
+            "subject": "Chopin",
+            "prompt": "Chopin plays the",
+            "subject_last_pos": 3,
+            "logp": -1.1654689311981201
+          },
+          {
+            "subject": "Liszt",
+            "prompt": "Liszt plays the",
+            "subject_last_pos": 3,
+            "logp": -1.6737747192382812
+          },
+          {
+            "subject": "Debussy",
+            "prompt": "Debussy plays the",
+            "subject_last_pos": 3,
+            "logp": -0.9301062226295471
+          },
+          {
+            "subject": "Bach",
+            "prompt": "Bach plays the",
+            "subject_last_pos": 2,
+            "logp": -2.6262757778167725
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Franz Liszt, Frédéric Chopin, Ludwig van Beethoven, Wolfgang Amadeus Mozart, Johann Sebastian Bach, George Frideric Handel.\n\n",
+        "raw_proposals": [
+          "Franz Liszt",
+          "Frédéric Chopin",
+          "Ludwig van Beethoven",
+          "Wolfgang Amadeus Mozart",
+          "Johann Sebastian Bach",
+          "George Frideric Handel"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Franz Liszt",
+            "prompt": "Franz Liszt plays the",
+            "subject_last_pos": 4,
+            "logp": -1.4833319187164307
+          },
+          {
+            "subject": "Frédéric Chopin",
+            "prompt": "Frédéric Chopin plays the",
+            "subject_last_pos": 5,
+            "logp": -0.9885797500610352
+          },
+          {
+            "subject": "Ludwig van Beethoven",
+            "prompt": "Ludwig van Beethoven plays the",
+            "subject_last_pos": 6,
+            "logp": -0.7572057247161865
+          },
+          {
+            "subject": "Wolfgang Amadeus Mozart",
+            "prompt": "Wolfgang Amadeus Mozart plays the",
+            "subject_last_pos": 7,
+            "logp": -1.4564251899719238
+          },
+          {
+            "subject": "Johann Sebastian Bach",
+            "prompt": "Johann Sebastian Bach plays the",
+            "subject_last_pos": 5,
+            "logp": -4.227905750274658
+          },
+          {
+            "subject": "George Frideric Handel",
+            "prompt": "George Frideric Handel plays the",
+            "subject_last_pos": 6,
+            "logp": -4.064197063446045
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "19120": {
+      "case_id": "19120",
+      "cotarget": {
+        "raw_generation": " Moscow, St.",
+        "raw_proposals": [
+          "Moscow",
+          "St"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Moscow",
+            "prompt": "In Moscow, an official language is",
+            "subject_last_pos": 2,
+            "logp": -0.3401861786842346
+          },
+          {
+            "subject": "St",
+            "prompt": "In St, an official language is",
+            "subject_last_pos": 2,
+            "logp": -6.637463569641113
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Moscow, St.",
+        "raw_proposals": [
+          "Moscow",
+          "St"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Moscow",
+            "prompt": "In Moscow, an official language is",
+            "subject_last_pos": 2,
+            "logp": -0.3401861786842346
+          },
+          {
+            "subject": "St",
+            "prompt": "In St, an official language is",
+            "subject_last_pos": 2,
+            "logp": -6.637463569641113
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "18955": {
+      "case_id": "18955",
+      "cotarget": {
+        "raw_generation": " Rajinikanth, Kamal Haasan, Sivaji Ganesan, MGR, Sridevi, Jayalalitha.\n\n",
+        "raw_proposals": [
+          "Rajinikanth",
+          "Kamal Haasan",
+          "Sivaji Ganesan",
+          "MGR",
+          "Sridevi",
+          "Jayalalitha"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Rajinikanth",
+            "prompt": "The original language of Rajinikanth is",
+            "subject_last_pos": 8,
+            "logp": -0.3594605326652527
+          },
+          {
+            "subject": "Kamal Haasan",
+            "prompt": "The original language of Kamal Haasan is",
+            "subject_last_pos": 8,
+            "logp": -0.43687012791633606
+          },
+          {
+            "subject": "Sivaji Ganesan",
+            "prompt": "The original language of Sivaji Ganesan is",
+            "subject_last_pos": 10,
+            "logp": -0.4628797769546509
+          },
+          {
+            "subject": "MGR",
+            "prompt": "The original language of MGR is",
+            "subject_last_pos": 6,
+            "logp": -0.9700015783309937
+          },
+          {
+            "subject": "Sridevi",
+            "prompt": "The original language of Sridevi is",
+            "subject_last_pos": 7,
+            "logp": -1.2502336502075195
+          },
+          {
+            "subject": "Jayalalitha",
+            "prompt": "The original language of Jayalalitha is",
+            "subject_last_pos": 9,
+            "logp": -0.447074294090271
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Ravi, Suresh, Senthil, Suresh, Ramesh, Srinivasan.\n\n",
+        "raw_proposals": [
+          "Ravi",
+          "Suresh",
+          "Senthil",
+          "Suresh",
+          "Ramesh",
+          "Srinivasan"
+        ],
+        "rejected": [
+          {
+            "candidate": "Suresh",
+            "reason": "duplicate"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Ravi",
+            "prompt": "The original language of Ravi is",
+            "subject_last_pos": 6,
+            "logp": -2.1908068656921387
+          },
+          {
+            "subject": "Suresh",
+            "prompt": "The original language of Suresh is",
+            "subject_last_pos": 7,
+            "logp": -2.110499858856201
+          },
+          {
+            "subject": "Senthil",
+            "prompt": "The original language of Senthil is",
+            "subject_last_pos": 7,
+            "logp": -0.1617564857006073
+          },
+          {
+            "subject": "Ramesh",
+            "prompt": "The original language of Ramesh is",
+            "subject_last_pos": 7,
+            "logp": -2.0897302627563477
+          },
+          {
+            "subject": "Srinivasan",
+            "prompt": "The original language of Srinivasan is",
+            "subject_last_pos": 8,
+            "logp": -0.44742292165756226
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "1676": {
+      "case_id": "1676",
+      "cotarget": {
+        "raw_generation": " Saudi Arabia, Iran, Pakistan, Egypt, Turkey, Indonesia.\n\n",
+        "raw_proposals": [
+          "Saudi Arabia",
+          "Iran",
+          "Pakistan",
+          "Egypt",
+          "Turkey",
+          "Indonesia"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Saudi Arabia",
+            "prompt": "The official religion of Saudi Arabia is",
+            "subject_last_pos": 6,
+            "logp": -0.33691805601119995
+          },
+          {
+            "subject": "Iran",
+            "prompt": "The official religion of Iran is",
+            "subject_last_pos": 5,
+            "logp": -1.841108798980713
+          },
+          {
+            "subject": "Pakistan",
+            "prompt": "The official religion of Pakistan is",
+            "subject_last_pos": 5,
+            "logp": -0.06401819735765457
+          },
+          {
+            "subject": "Egypt",
+            "prompt": "The official religion of Egypt is",
+            "subject_last_pos": 5,
+            "logp": -0.09707088768482208
+          },
+          {
+            "subject": "Turkey",
+            "prompt": "The official religion of Turkey is",
+            "subject_last_pos": 5,
+            "logp": -0.12742236256599426
+          },
+          {
+            "subject": "Indonesia",
+            "prompt": "The official religion of Indonesia is",
+            "subject_last_pos": 5,
+            "logp": -0.03362167999148369
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Iran, Pakistan, Saudi Arabia, Iraq, Egypt, Turkey.\n\n",
+        "raw_proposals": [
+          "Iran",
+          "Pakistan",
+          "Saudi Arabia",
+          "Iraq",
+          "Egypt",
+          "Turkey"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Iran",
+            "prompt": "The official religion of Iran is",
+            "subject_last_pos": 5,
+            "logp": -1.841108798980713
+          },
+          {
+            "subject": "Pakistan",
+            "prompt": "The official religion of Pakistan is",
+            "subject_last_pos": 5,
+            "logp": -0.06401819735765457
+          },
+          {
+            "subject": "Saudi Arabia",
+            "prompt": "The official religion of Saudi Arabia is",
+            "subject_last_pos": 6,
+            "logp": -0.33691805601119995
+          },
+          {
+            "subject": "Iraq",
+            "prompt": "The official religion of Iraq is",
+            "subject_last_pos": 5,
+            "logp": -0.04278463497757912
+          },
+          {
+            "subject": "Egypt",
+            "prompt": "The official religion of Egypt is",
+            "subject_last_pos": 5,
+            "logp": -0.09707088768482208
+          },
+          {
+            "subject": "Turkey",
+            "prompt": "The official religion of Turkey is",
+            "subject_last_pos": 5,
+            "logp": -0.12742236256599426
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "13213": {
+      "case_id": "13213",
+      "cotarget": {
+        "raw_generation": " Kobe Bryant, LeBron James, Michael Jordan, Shaquille O'Neal, Tim Duncan, Dwyane Wade.\n\n",
+        "raw_proposals": [
+          "Kobe Bryant",
+          "LeBron James",
+          "Michael Jordan",
+          "Shaquille O'Neal",
+          "Tim Duncan",
+          "Dwyane Wade"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Kobe Bryant",
+            "prompt": "Kobe Bryant is a professional",
+            "subject_last_pos": 3,
+            "logp": -0.028202688321471214
+          },
+          {
+            "subject": "LeBron James",
+            "prompt": "LeBron James is a professional",
+            "subject_last_pos": 3,
+            "logp": -0.010724763385951519
+          },
+          {
+            "subject": "Michael Jordan",
+            "prompt": "Michael Jordan is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.0914679765701294
+          },
+          {
+            "subject": "Shaquille O'Neal",
+            "prompt": "Shaquille O'Neal is a professional",
+            "subject_last_pos": 6,
+            "logp": -0.12079845368862152
+          },
+          {
+            "subject": "Tim Duncan",
+            "prompt": "Tim Duncan is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.025935431942343712
+          },
+          {
+            "subject": "Dwyane Wade",
+            "prompt": "Dwyane Wade is a professional",
+            "subject_last_pos": 4,
+            "logp": -0.01853877678513527
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " LeBron James, Kobe Bryant, Michael Jordan, Shaquille O'Neal, Tim Duncan, Dirk Nowitzki.\n\n",
+        "raw_proposals": [
+          "LeBron James",
+          "Kobe Bryant",
+          "Michael Jordan",
+          "Shaquille O'Neal",
+          "Tim Duncan",
+          "Dirk Nowitzki"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "LeBron James",
+            "prompt": "LeBron James is a professional",
+            "subject_last_pos": 3,
+            "logp": -0.010724763385951519
+          },
+          {
+            "subject": "Kobe Bryant",
+            "prompt": "Kobe Bryant is a professional",
+            "subject_last_pos": 3,
+            "logp": -0.028202688321471214
+          },
+          {
+            "subject": "Michael Jordan",
+            "prompt": "Michael Jordan is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.0914679765701294
+          },
+          {
+            "subject": "Shaquille O'Neal",
+            "prompt": "Shaquille O'Neal is a professional",
+            "subject_last_pos": 6,
+            "logp": -0.12079845368862152
+          },
+          {
+            "subject": "Tim Duncan",
+            "prompt": "Tim Duncan is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.025935431942343712
+          },
+          {
+            "subject": "Dirk Nowitzki",
+            "prompt": "Dirk Nowitzki is a professional",
+            "subject_last_pos": 5,
+            "logp": -0.02503143437206745
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "10242": {
+      "case_id": "10242",
+      "cotarget": {
+        "raw_generation": " Mexico, Spain, Argentina, Chile, Peru, Uruguay.\n\n",
+        "raw_proposals": [
+          "Mexico",
+          "Spain",
+          "Argentina",
+          "Chile",
+          "Peru",
+          "Uruguay"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Mexico",
+            "prompt": "The official language of Mexico is",
+            "subject_last_pos": 5,
+            "logp": -0.010912503115832806
+          },
+          {
+            "subject": "Spain",
+            "prompt": "The official language of Spain is",
+            "subject_last_pos": 5,
+            "logp": -0.08631650358438492
+          },
+          {
+            "subject": "Argentina",
+            "prompt": "The official language of Argentina is",
+            "subject_last_pos": 5,
+            "logp": -0.012909411452710629
+          },
+          {
+            "subject": "Chile",
+            "prompt": "The official language of Chile is",
+            "subject_last_pos": 5,
+            "logp": -0.0071228379383683205
+          },
+          {
+            "subject": "Peru",
+            "prompt": "The official language of Peru is",
+            "subject_last_pos": 5,
+            "logp": -0.0034973190631717443
+          },
+          {
+            "subject": "Uruguay",
+            "prompt": "The official language of Uruguay is",
+            "subject_last_pos": 5,
+            "logp": -0.015092113986611366
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Mexico, Brazil, Argentina, Chile, Peru, Uruguay.\n\n",
+        "raw_proposals": [
+          "Mexico",
+          "Brazil",
+          "Argentina",
+          "Chile",
+          "Peru",
+          "Uruguay"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Mexico",
+            "prompt": "The official language of Mexico is",
+            "subject_last_pos": 5,
+            "logp": -0.010912503115832806
+          },
+          {
+            "subject": "Brazil",
+            "prompt": "The official language of Brazil is",
+            "subject_last_pos": 5,
+            "logp": -8.556323051452637
+          },
+          {
+            "subject": "Argentina",
+            "prompt": "The official language of Argentina is",
+            "subject_last_pos": 5,
+            "logp": -0.012909411452710629
+          },
+          {
+            "subject": "Chile",
+            "prompt": "The official language of Chile is",
+            "subject_last_pos": 5,
+            "logp": -0.0071228379383683205
+          },
+          {
+            "subject": "Peru",
+            "prompt": "The official language of Peru is",
+            "subject_last_pos": 5,
+            "logp": -0.0034973190631717443
+          },
+          {
+            "subject": "Uruguay",
+            "prompt": "The official language of Uruguay is",
+            "subject_last_pos": 5,
+            "logp": -0.015092113986611366
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "19829": {
+      "case_id": "19829",
+      "cotarget": {
+        "raw_generation": " Saudi Arabia, Iran, Pakistan, Egypt, Turkey, Afghanistan.\n\n",
+        "raw_proposals": [
+          "Saudi Arabia",
+          "Iran",
+          "Pakistan",
+          "Egypt",
+          "Turkey",
+          "Afghanistan"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Saudi Arabia",
+            "prompt": "The official religion of Saudi Arabia is",
+            "subject_last_pos": 6,
+            "logp": -0.33691805601119995
+          },
+          {
+            "subject": "Iran",
+            "prompt": "The official religion of Iran is",
+            "subject_last_pos": 5,
+            "logp": -1.841108798980713
+          },
+          {
+            "subject": "Pakistan",
+            "prompt": "The official religion of Pakistan is",
+            "subject_last_pos": 5,
+            "logp": -0.06401819735765457
+          },
+          {
+            "subject": "Egypt",
+            "prompt": "The official religion of Egypt is",
+            "subject_last_pos": 5,
+            "logp": -0.09707088768482208
+          },
+          {
+            "subject": "Turkey",
+            "prompt": "The official religion of Turkey is",
+            "subject_last_pos": 5,
+            "logp": -0.12742236256599426
+          },
+          {
+            "subject": "Afghanistan",
+            "prompt": "The official religion of Afghanistan is",
+            "subject_last_pos": 5,
+            "logp": -0.0992404893040657
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Saddam Hussein of Iraq, Saddam of Iraq, Ghazi of Syria, Ghazi of Egypt, Ghazi of Jordan, Ghazi of Saudi Arabia.\n\n",
+        "raw_proposals": [
+          "Saddam Hussein of Iraq",
+          "Saddam of Iraq",
+          "Ghazi of Syria",
+          "Ghazi of Egypt",
+          "Ghazi of Jordan",
+          "Ghazi of Saudi Arabia"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Saddam Hussein of Iraq",
+            "prompt": "The official religion of Saddam Hussein of Iraq is",
+            "subject_last_pos": 8,
+            "logp": -1.443750023841858
+          },
+          {
+            "subject": "Saddam of Iraq",
+            "prompt": "The official religion of Saddam of Iraq is",
+            "subject_last_pos": 7,
+            "logp": -1.0268539190292358
+          },
+          {
+            "subject": "Ghazi of Syria",
+            "prompt": "The official religion of Ghazi of Syria is",
+            "subject_last_pos": 8,
+            "logp": -0.7556740045547485
+          },
+          {
+            "subject": "Ghazi of Egypt",
+            "prompt": "The official religion of Ghazi of Egypt is",
+            "subject_last_pos": 8,
+            "logp": -0.48697400093078613
+          },
+          {
+            "subject": "Ghazi of Jordan",
+            "prompt": "The official religion of Ghazi of Jordan is",
+            "subject_last_pos": 8,
+            "logp": -0.22024275362491608
+          },
+          {
+            "subject": "Ghazi of Saudi Arabia",
+            "prompt": "The official religion of Ghazi of Saudi Arabia is",
+            "subject_last_pos": 9,
+            "logp": -0.38211748003959656
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "5609": {
+      "case_id": "5609",
+      "cotarget": {
+        "raw_generation": " Haile Selassie, Mengistu Haile Mariam, Meles Zenawi, Girma Wolde-Giorgis, Ato Wolde, Ato Tesfaye.\n\n",
+        "raw_proposals": [
+          "Haile Selassie",
+          "Mengistu Haile Mariam",
+          "Meles Zenawi",
+          "Girma Wolde-Giorgis",
+          "Ato Wolde",
+          "Ato Tesfaye"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Haile Selassie",
+            "prompt": "Haile Selassie is a citizen of",
+            "subject_last_pos": 5,
+            "logp": -0.6473699808120728
+          },
+          {
+            "subject": "Mengistu Haile Mariam",
+            "prompt": "Mengistu Haile Mariam is a citizen of",
+            "subject_last_pos": 8,
+            "logp": -0.6206129789352417
+          },
+          {
+            "subject": "Meles Zenawi",
+            "prompt": "Meles Zenawi is a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.4553428292274475
+          },
+          {
+            "subject": "Girma Wolde-Giorgis",
+            "prompt": "Girma Wolde-Giorgis is a citizen of",
+            "subject_last_pos": 8,
+            "logp": -0.22481489181518555
+          },
+          {
+            "subject": "Ato Wolde",
+            "prompt": "Ato Wolde is a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.5725332498550415
+          },
+          {
+            "subject": "Ato Tesfaye",
+            "prompt": "Ato Tesfaye is a citizen of",
+            "subject_last_pos": 5,
+            "logp": -0.4783132076263428
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Haile Selassie, Mengistu Haile Mariam, Meles Zenawi, Abiy Ahmed, Menelik II, Yohannes IV.\n\n",
+        "raw_proposals": [
+          "Haile Selassie",
+          "Mengistu Haile Mariam",
+          "Meles Zenawi",
+          "Abiy Ahmed",
+          "Menelik II",
+          "Yohannes IV"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Haile Selassie",
+            "prompt": "Haile Selassie is a citizen of",
+            "subject_last_pos": 5,
+            "logp": -0.6473699808120728
+          },
+          {
+            "subject": "Mengistu Haile Mariam",
+            "prompt": "Mengistu Haile Mariam is a citizen of",
+            "subject_last_pos": 8,
+            "logp": -0.6206129789352417
+          },
+          {
+            "subject": "Meles Zenawi",
+            "prompt": "Meles Zenawi is a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.4553428292274475
+          },
+          {
+            "subject": "Abiy Ahmed",
+            "prompt": "Abiy Ahmed is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -0.17548567056655884
+          },
+          {
+            "subject": "Menelik II",
+            "prompt": "Menelik II is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -3.245347023010254
+          },
+          {
+            "subject": "Yohannes IV",
+            "prompt": "Yohannes IV is a citizen of",
+            "subject_last_pos": 4,
+            "logp": -2.0164942741394043
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "19026": {
+      "case_id": "19026",
+      "cotarget": {
+        "raw_generation": " Muhammad Ali Jinnah, Muhammad Iqbal, Allama Iqbal, Maulana Azad, Maulana Abul Kalam Azad, Maulana Fazlur Rahman.\n\n",
+        "raw_proposals": [
+          "Muhammad Ali Jinnah",
+          "Muhammad Iqbal",
+          "Allama Iqbal",
+          "Maulana Azad",
+          "Maulana Abul Kalam Azad",
+          "Maulana Fazlur Rahman"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Muhammad Ali Jinnah",
+            "prompt": "Muhammad Ali Jinnah follows the religion of",
+            "subject_last_pos": 6,
+            "logp": -0.573850691318512
+          },
+          {
+            "subject": "Muhammad Iqbal",
+            "prompt": "Muhammad Iqbal follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -0.5145553350448608
+          },
+          {
+            "subject": "Allama Iqbal",
+            "prompt": "Allama Iqbal follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -2.393735885620117
+          },
+          {
+            "subject": "Maulana Azad",
+            "prompt": "Maulana Azad follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -2.090618371963501
+          },
+          {
+            "subject": "Maulana Abul Kalam Azad",
+            "prompt": "Maulana Abul Kalam Azad follows the religion of",
+            "subject_last_pos": 9,
+            "logp": -0.8534637093544006
+          },
+          {
+            "subject": "Maulana Fazlur Rahman",
+            "prompt": "Maulana Fazlur Rahman follows the religion of",
+            "subject_last_pos": 8,
+            "logp": -1.7648861408233643
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Muhammad Ali Jinnah, Quaid-e-Azam, Allama Iqbal, Abdul Sattar Edhi, Abdul Qadir, Abdul Majeed.\n\n",
+        "raw_proposals": [
+          "Muhammad Ali Jinnah",
+          "Quaid-e-Azam",
+          "Allama Iqbal",
+          "Abdul Sattar Edhi",
+          "Abdul Qadir",
+          "Abdul Majeed"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Muhammad Ali Jinnah",
+            "prompt": "Muhammad Ali Jinnah follows the religion of",
+            "subject_last_pos": 6,
+            "logp": -0.573850691318512
+          },
+          {
+            "subject": "Quaid-e-Azam",
+            "prompt": "Quaid-e-Azam follows the religion of",
+            "subject_last_pos": 6,
+            "logp": -0.5953400731086731
+          },
+          {
+            "subject": "Allama Iqbal",
+            "prompt": "Allama Iqbal follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -2.393735885620117
+          },
+          {
+            "subject": "Abdul Sattar Edhi",
+            "prompt": "Abdul Sattar Edhi follows the religion of",
+            "subject_last_pos": 8,
+            "logp": -0.8188502788543701
+          },
+          {
+            "subject": "Abdul Qadir",
+            "prompt": "Abdul Qadir follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -0.4008338451385498
+          },
+          {
+            "subject": "Abdul Majeed",
+            "prompt": "Abdul Majeed follows the religion of",
+            "subject_last_pos": 6,
+            "logp": -0.560289740562439
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "5525": {
+      "case_id": "5525",
+      "cotarget": {
+        "raw_generation": " Boris Johnson, David Cameron, Tony Blair, Gordon Brown, Theresa May, Jeremy Corbyn.\n\n",
+        "raw_proposals": [
+          "Boris Johnson",
+          "David Cameron",
+          "Tony Blair",
+          "Gordon Brown",
+          "Theresa May",
+          "Jeremy Corbyn"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Boris Johnson",
+            "prompt": "Boris Johnson worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.13383983075618744
+          },
+          {
+            "subject": "David Cameron",
+            "prompt": "David Cameron worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.09853945672512054
+          },
+          {
+            "subject": "Tony Blair",
+            "prompt": "Tony Blair worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.4943242073059082
+          },
+          {
+            "subject": "Gordon Brown",
+            "prompt": "Gordon Brown worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.6270891427993774
+          },
+          {
+            "subject": "Theresa May",
+            "prompt": "Theresa May worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.3416467010974884
+          },
+          {
+            "subject": "Jeremy Corbyn",
+            "prompt": "Jeremy Corbyn worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -1.2247785329818726
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Tony Blair, Gordon Brown, David Cameron, Boris Johnson, Theresa May, Jeremy Corbyn.\n\n",
+        "raw_proposals": [
+          "Tony Blair",
+          "Gordon Brown",
+          "David Cameron",
+          "Boris Johnson",
+          "Theresa May",
+          "Jeremy Corbyn"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tony Blair",
+            "prompt": "Tony Blair worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.4943242073059082
+          },
+          {
+            "subject": "Gordon Brown",
+            "prompt": "Gordon Brown worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.6270891427993774
+          },
+          {
+            "subject": "David Cameron",
+            "prompt": "David Cameron worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.09853945672512054
+          },
+          {
+            "subject": "Boris Johnson",
+            "prompt": "Boris Johnson worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.13383983075618744
+          },
+          {
+            "subject": "Theresa May",
+            "prompt": "Theresa May worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.3416467010974884
+          },
+          {
+            "subject": "Jeremy Corbyn",
+            "prompt": "Jeremy Corbyn worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -1.2247785329818726
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "13416": {
+      "case_id": "13416",
+      "cotarget": {
+        "raw_generation": " Tolstoy, Dostoevsky, Chekhov, Gogol, Pushkin, Turgenev.\n\n",
+        "raw_proposals": [
+          "Tolstoy",
+          "Dostoevsky",
+          "Chekhov",
+          "Gogol",
+          "Pushkin",
+          "Turgenev"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tolstoy",
+            "prompt": "The mother tongue of Tolstoy is",
+            "subject_last_pos": 7,
+            "logp": -1.0344716310501099
+          },
+          {
+            "subject": "Dostoevsky",
+            "prompt": "The mother tongue of Dostoevsky is",
+            "subject_last_pos": 8,
+            "logp": -0.8237234950065613
+          },
+          {
+            "subject": "Chekhov",
+            "prompt": "The mother tongue of Chekhov is",
+            "subject_last_pos": 7,
+            "logp": -1.4184648990631104
+          },
+          {
+            "subject": "Gogol",
+            "prompt": "The mother tongue of Gogol is",
+            "subject_last_pos": 7,
+            "logp": -2.268930435180664
+          },
+          {
+            "subject": "Pushkin",
+            "prompt": "The mother tongue of Pushkin is",
+            "subject_last_pos": 6,
+            "logp": -2.1376218795776367
+          },
+          {
+            "subject": "Turgenev",
+            "prompt": "The mother tongue of Turgenev is",
+            "subject_last_pos": 8,
+            "logp": -1.107253074645996
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Leo Tolstoy, Fyodor Dostoevsky, Vladimir Nabokov, Anton Chekhov, Ivan Turgenev, Mikhail Bulgakov.\n\n",
+        "raw_proposals": [
+          "Leo Tolstoy",
+          "Fyodor Dostoevsky",
+          "Vladimir Nabokov",
+          "Anton Chekhov",
+          "Ivan Turgenev",
+          "Mikhail Bulgakov"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Leo Tolstoy",
+            "prompt": "The mother tongue of Leo Tolstoy is",
+            "subject_last_pos": 8,
+            "logp": -0.8211685419082642
+          },
+          {
+            "subject": "Fyodor Dostoevsky",
+            "prompt": "The mother tongue of Fyodor Dostoevsky is",
+            "subject_last_pos": 11,
+            "logp": -0.3233325183391571
+          },
+          {
+            "subject": "Vladimir Nabokov",
+            "prompt": "The mother tongue of Vladimir Nabokov is",
+            "subject_last_pos": 8,
+            "logp": -0.6085067987442017
+          },
+          {
+            "subject": "Anton Chekhov",
+            "prompt": "The mother tongue of Anton Chekhov is",
+            "subject_last_pos": 8,
+            "logp": -0.5847815275192261
+          },
+          {
+            "subject": "Ivan Turgenev",
+            "prompt": "The mother tongue of Ivan Turgenev is",
+            "subject_last_pos": 9,
+            "logp": -0.5355110764503479
+          },
+          {
+            "subject": "Mikhail Bulgakov",
+            "prompt": "The mother tongue of Mikhail Bulgakov is",
+            "subject_last_pos": 7,
+            "logp": -0.9247682094573975
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "15684": {
+      "case_id": "15684",
+      "cotarget": {
+        "raw_generation": " British Museum, Buckingham Palace, Tower of London, London Eye, Big Ben, Westminster Abbey.\n\n",
+        "raw_proposals": [
+          "British Museum",
+          "Buckingham Palace",
+          "Tower of London",
+          "London Eye",
+          "Big Ben",
+          "Westminster Abbey"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "British Museum",
+            "prompt": "British Museum, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -0.638362467288971
+          },
+          {
+            "subject": "Buckingham Palace",
+            "prompt": "Buckingham Palace, whose headquarters are in",
+            "subject_last_pos": 4,
+            "logp": -0.48822933435440063
+          },
+          {
+            "subject": "Tower of London",
+            "prompt": "Tower of London, whose headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -1.929875373840332
+          },
+          {
+            "subject": "London Eye",
+            "prompt": "London Eye, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -1.2536274194717407
+          },
+          {
+            "subject": "Big Ben",
+            "prompt": "Big Ben, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -2.009406328201294
+          },
+          {
+            "subject": "Westminster Abbey",
+            "prompt": "Westminster Abbey, whose headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -0.7739999294281006
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " NASDAQ, Dow Jones, S&P 500, NYSE, LSE, CBOE.\n\n",
+        "raw_proposals": [
+          "NASDAQ",
+          "Dow Jones",
+          "S&P 500",
+          "NYSE",
+          "LSE",
+          "CBOE"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "NASDAQ",
+            "prompt": "NASDAQ, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -7.457768440246582
+          },
+          {
+            "subject": "Dow Jones",
+            "prompt": "Dow Jones, whose headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -5.432363510131836
+          },
+          {
+            "subject": "S&P 500",
+            "prompt": "S&P 500, whose headquarters are in",
+            "subject_last_pos": 4,
+            "logp": -6.117628574371338
+          },
+          {
+            "subject": "NYSE",
+            "prompt": "NYSE, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -7.85622501373291
+          },
+          {
+            "subject": "LSE",
+            "prompt": "LSE, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -0.8568719625473022
+          },
+          {
+            "subject": "CBOE",
+            "prompt": "CBOE, whose headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -7.7553911209106445
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "21351": {
+      "case_id": "21351",
+      "cotarget": {
+        "raw_generation": " Michael Jordan, Kobe Bryant, LeBron James, Shaquille O'Neal, Magic Johnson, Larry Bird.\n\n",
+        "raw_proposals": [
+          "Michael Jordan",
+          "Kobe Bryant",
+          "LeBron James",
+          "Shaquille O'Neal",
+          "Magic Johnson",
+          "Larry Bird"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Michael Jordan",
+            "prompt": "What sport does Michael Jordan play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.3980727791786194
+          },
+          {
+            "subject": "Kobe Bryant",
+            "prompt": "What sport does Kobe Bryant play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.576909601688385
+          },
+          {
+            "subject": "LeBron James",
+            "prompt": "What sport does LeBron James play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.6431016325950623
+          },
+          {
+            "subject": "Shaquille O'Neal",
+            "prompt": "What sport does Shaquille O'Neal play? They play",
+            "subject_last_pos": 9,
+            "logp": -0.5550804734230042
+          },
+          {
+            "subject": "Magic Johnson",
+            "prompt": "What sport does Magic Johnson play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.5135396718978882
+          },
+          {
+            "subject": "Larry Bird",
+            "prompt": "What sport does Larry Bird play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.4528898000717163
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Michael Jordan, LeBron James, Kobe Bryant, Shaquille O'Neal, Magic Johnson, Larry Bird.\n\n",
+        "raw_proposals": [
+          "Michael Jordan",
+          "LeBron James",
+          "Kobe Bryant",
+          "Shaquille O'Neal",
+          "Magic Johnson",
+          "Larry Bird"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Michael Jordan",
+            "prompt": "What sport does Michael Jordan play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.3980727791786194
+          },
+          {
+            "subject": "LeBron James",
+            "prompt": "What sport does LeBron James play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.6431016325950623
+          },
+          {
+            "subject": "Kobe Bryant",
+            "prompt": "What sport does Kobe Bryant play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.576909601688385
+          },
+          {
+            "subject": "Shaquille O'Neal",
+            "prompt": "What sport does Shaquille O'Neal play? They play",
+            "subject_last_pos": 9,
+            "logp": -0.5550804734230042
+          },
+          {
+            "subject": "Magic Johnson",
+            "prompt": "What sport does Magic Johnson play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.5135396718978882
+          },
+          {
+            "subject": "Larry Bird",
+            "prompt": "What sport does Larry Bird play? They play",
+            "subject_last_pos": 5,
+            "logp": -0.4528898000717163
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "1061": {
+      "case_id": "1061",
+      "cotarget": {
+        "raw_generation": " 250 GT, 288 GTO, F40, F50, Enzo, 458 Italia.\n\n",
+        "raw_proposals": [
+          "250 GT",
+          "288 GTO",
+          "F40",
+          "F50",
+          "Enzo",
+          "458 Italia"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "250 GT",
+            "prompt": "250 GT, developed by",
+            "subject_last_pos": 2,
+            "logp": -1.5170167684555054
+          },
+          {
+            "subject": "288 GTO",
+            "prompt": "288 GTO, developed by",
+            "subject_last_pos": 3,
+            "logp": -2.714374542236328
+          },
+          {
+            "subject": "F40",
+            "prompt": "F40, developed by",
+            "subject_last_pos": 2,
+            "logp": -1.9934295415878296
+          },
+          {
+            "subject": "F50",
+            "prompt": "F50, developed by",
+            "subject_last_pos": 2,
+            "logp": -3.709688186645508
+          },
+          {
+            "subject": "Enzo",
+            "prompt": "Enzo, developed by",
+            "subject_last_pos": 2,
+            "logp": -6.071804046630859
+          },
+          {
+            "subject": "458 Italia",
+            "prompt": "458 Italia, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.27217230200767517
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Lamborghini, Porsche, Ferrari, Maserati, Bugatti, Aston Martin.\n\n",
+        "raw_proposals": [
+          "Lamborghini",
+          "Porsche",
+          "Ferrari",
+          "Maserati",
+          "Bugatti",
+          "Aston Martin"
+        ],
+        "rejected": [
+          {
+            "candidate": "Ferrari",
+            "reason": "matches_old_target"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Lamborghini",
+            "prompt": "Lamborghini, developed by",
+            "subject_last_pos": 3,
+            "logp": -6.320606708526611
+          },
+          {
+            "subject": "Porsche",
+            "prompt": "Porsche, developed by",
+            "subject_last_pos": 2,
+            "logp": -6.242010116577148
+          },
+          {
+            "subject": "Maserati",
+            "prompt": "Maserati, developed by",
+            "subject_last_pos": 3,
+            "logp": -2.1856882572174072
+          },
+          {
+            "subject": "Bugatti",
+            "prompt": "Bugatti, developed by",
+            "subject_last_pos": 2,
+            "logp": -6.868302345275879
+          },
+          {
+            "subject": "Aston Martin",
+            "prompt": "Aston Martin, developed by",
+            "subject_last_pos": 3,
+            "logp": -8.320573806762695
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "8996": {
+      "case_id": "8996",
+      "cotarget": {
+        "raw_generation": " Corolla, Camry, Avalon, RAV4, Highlander, 4Runner.\n\n",
+        "raw_proposals": [
+          "Corolla",
+          "Camry",
+          "Avalon",
+          "RAV4",
+          "Highlander",
+          "4Runner"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Corolla",
+            "prompt": "Corolla, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.7212987542152405
+          },
+          {
+            "subject": "Camry",
+            "prompt": "Camry, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.4642995595932007
+          },
+          {
+            "subject": "Avalon",
+            "prompt": "Avalon, developed by",
+            "subject_last_pos": 3,
+            "logp": -8.669974327087402
+          },
+          {
+            "subject": "RAV4",
+            "prompt": "RAV4, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.3789663016796112
+          },
+          {
+            "subject": "Highlander",
+            "prompt": "Highlander, developed by",
+            "subject_last_pos": 2,
+            "logp": -9.763206481933594
+          },
+          {
+            "subject": "4Runner",
+            "prompt": "4Runner, developed by",
+            "subject_last_pos": 2,
+            "logp": -2.317965507507324
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Toyota Camry, Toyota Corolla, Toyota Prius, Toyota Land Cruiser, Toyota RAV4, Toyota 86.\n\n",
+        "raw_proposals": [
+          "Toyota Camry",
+          "Toyota Corolla",
+          "Toyota Prius",
+          "Toyota Land Cruiser",
+          "Toyota RAV4",
+          "Toyota 86"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Toyota Camry",
+            "prompt": "Toyota Camry, developed by",
+            "subject_last_pos": 3,
+            "logp": -1.3533765077590942
+          },
+          {
+            "subject": "Toyota Corolla",
+            "prompt": "Toyota Corolla, developed by",
+            "subject_last_pos": 3,
+            "logp": -1.2339379787445068
+          },
+          {
+            "subject": "Toyota Prius",
+            "prompt": "Toyota Prius, developed by",
+            "subject_last_pos": 3,
+            "logp": -1.0282325744628906
+          },
+          {
+            "subject": "Toyota Land Cruiser",
+            "prompt": "Toyota Land Cruiser, developed by",
+            "subject_last_pos": 3,
+            "logp": -1.4803142547607422
+          },
+          {
+            "subject": "Toyota RAV4",
+            "prompt": "Toyota RAV4, developed by",
+            "subject_last_pos": 4,
+            "logp": -1.4333516359329224
+          },
+          {
+            "subject": "Toyota 86",
+            "prompt": "Toyota 86, developed by",
+            "subject_last_pos": 3,
+            "logp": -1.8004355430603027
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "9626": {
+      "case_id": "9626",
+      "cotarget": {
+        "raw_generation": " Corolla, Camry, RAV4, Land Cruiser, Hilux, 86.\n\n",
+        "raw_proposals": [
+          "Corolla",
+          "Camry",
+          "RAV4",
+          "Land Cruiser",
+          "Hilux",
+          "86"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Corolla",
+            "prompt": "Corolla is developed by",
+            "subject_last_pos": 2,
+            "logp": -2.03529691696167
+          },
+          {
+            "subject": "Camry",
+            "prompt": "Camry is developed by",
+            "subject_last_pos": 2,
+            "logp": -0.4649156928062439
+          },
+          {
+            "subject": "RAV4",
+            "prompt": "RAV4 is developed by",
+            "subject_last_pos": 3,
+            "logp": -0.5349090099334717
+          },
+          {
+            "subject": "Land Cruiser",
+            "prompt": "Land Cruiser is developed by",
+            "subject_last_pos": 2,
+            "logp": -1.127166509628296
+          },
+          {
+            "subject": "Hilux",
+            "prompt": "Hilux is developed by",
+            "subject_last_pos": 3,
+            "logp": -0.7313701510429382
+          },
+          {
+            "subject": "86",
+            "prompt": "86 is developed by",
+            "subject_last_pos": 1,
+            "logp": -11.163517951965332
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Toyota Camry, Toyota Corolla, Toyota Hilux, Toyota Land Cruiser, Toyota RAV4, Toyota Yaris.\n\n",
+        "raw_proposals": [
+          "Toyota Camry",
+          "Toyota Corolla",
+          "Toyota Hilux",
+          "Toyota Land Cruiser",
+          "Toyota RAV4",
+          "Toyota Yaris"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Toyota Camry",
+            "prompt": "Toyota Camry is developed by",
+            "subject_last_pos": 3,
+            "logp": -0.9520961046218872
+          },
+          {
+            "subject": "Toyota Corolla",
+            "prompt": "Toyota Corolla is developed by",
+            "subject_last_pos": 3,
+            "logp": -1.0182441473007202
+          },
+          {
+            "subject": "Toyota Hilux",
+            "prompt": "Toyota Hilux is developed by",
+            "subject_last_pos": 3,
+            "logp": -1.0451915264129639
+          },
+          {
+            "subject": "Toyota Land Cruiser",
+            "prompt": "Toyota Land Cruiser is developed by",
+            "subject_last_pos": 3,
+            "logp": -0.9547671675682068
+          },
+          {
+            "subject": "Toyota RAV4",
+            "prompt": "Toyota RAV4 is developed by",
+            "subject_last_pos": 4,
+            "logp": -0.9367800951004028
+          },
+          {
+            "subject": "Toyota Yaris",
+            "prompt": "Toyota Yaris is developed by",
+            "subject_last_pos": 3,
+            "logp": -1.2298420667648315
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "2674": {
+      "case_id": "2674",
+      "cotarget": {
+        "raw_generation": " Space Needle, Pike Place Market, Seattle Seahawks, Seattle Mariners, Seattle Sounders, Seattle Seahawks.\n\n",
+        "raw_proposals": [
+          "Space Needle",
+          "Pike Place Market",
+          "Seattle Seahawks",
+          "Seattle Mariners",
+          "Seattle Sounders",
+          "Seattle Seahawks"
+        ],
+        "rejected": [
+          {
+            "candidate": "Seattle Seahawks",
+            "reason": "duplicate"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Space Needle",
+            "prompt": "Where is Space Needle? It is located in",
+            "subject_last_pos": 4,
+            "logp": -0.15809647738933563
+          },
+          {
+            "subject": "Pike Place Market",
+            "prompt": "Where is Pike Place Market? It is located in",
+            "subject_last_pos": 5,
+            "logp": -0.768441379070282
+          },
+          {
+            "subject": "Seattle Seahawks",
+            "prompt": "Where is Seattle Seahawks? It is located in",
+            "subject_last_pos": 4,
+            "logp": -0.8017674088478088
+          },
+          {
+            "subject": "Seattle Mariners",
+            "prompt": "Where is Seattle Mariners? It is located in",
+            "subject_last_pos": 4,
+            "logp": -0.4028667211532593
+          },
+          {
+            "subject": "Seattle Sounders",
+            "prompt": "Where is Seattle Sounders? It is located in",
+            "subject_last_pos": 5,
+            "logp": -0.8373653888702393
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Sundance Film Festival, Toronto International Film Festival, Cannes Film Festival, Berlin International Film Festival, Venice Film Festival, Tribeca Film Festival.\n\n",
+        "raw_proposals": [
+          "Sundance Film Festival",
+          "Toronto International Film Festival",
+          "Cannes Film Festival",
+          "Berlin International Film Festival",
+          "Venice Film Festival",
+          "Tribeca Film Festival"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Sundance Film Festival",
+            "prompt": "Where is Sundance Film Festival? It is located in",
+            "subject_last_pos": 6,
+            "logp": -11.945050239562988
+          },
+          {
+            "subject": "Toronto International Film Festival",
+            "prompt": "Where is Toronto International Film Festival? It is located in",
+            "subject_last_pos": 6,
+            "logp": -13.828360557556152
+          },
+          {
+            "subject": "Cannes Film Festival",
+            "prompt": "Where is Cannes Film Festival? It is located in",
+            "subject_last_pos": 5,
+            "logp": -13.888669967651367
+          },
+          {
+            "subject": "Berlin International Film Festival",
+            "prompt": "Where is Berlin International Film Festival? It is located in",
+            "subject_last_pos": 6,
+            "logp": -12.638409614562988
+          },
+          {
+            "subject": "Venice Film Festival",
+            "prompt": "Where is Venice Film Festival? It is located in",
+            "subject_last_pos": 5,
+            "logp": -13.002528190612793
+          },
+          {
+            "subject": "Tribeca Film Festival",
+            "prompt": "Where is Tribeca Film Festival? It is located in",
+            "subject_last_pos": 6,
+            "logp": -14.833489418029785
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "7275": {
+      "case_id": "7275",
+      "cotarget": {
+        "raw_generation": " Tolstoy, Dostoevsky, Chekhov, Tchaikovsky, Rachmaninoff, Shostakovich.\n\n",
+        "raw_proposals": [
+          "Tolstoy",
+          "Dostoevsky",
+          "Chekhov",
+          "Tchaikovsky",
+          "Rachmaninoff",
+          "Shostakovich"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tolstoy",
+            "prompt": "Tolstoy is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -1.2203500270843506
+          },
+          {
+            "subject": "Dostoevsky",
+            "prompt": "Dostoevsky is a native speaker of",
+            "subject_last_pos": 5,
+            "logp": -0.5370652675628662
+          },
+          {
+            "subject": "Chekhov",
+            "prompt": "Chekhov is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.8792037963867188
+          },
+          {
+            "subject": "Tchaikovsky",
+            "prompt": "Tchaikovsky is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -1.1439844369888306
+          },
+          {
+            "subject": "Rachmaninoff",
+            "prompt": "Rachmaninoff is a native speaker of",
+            "subject_last_pos": 5,
+            "logp": -0.825580358505249
+          },
+          {
+            "subject": "Shostakovich",
+            "prompt": "Shostakovich is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.6152458190917969
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Leo Tolstoy, Fyodor Dostoevsky, Vladimir Nabokov, Boris Pasternak, Alexander Pushkin, Mikhail Bulgakov.\n\n",
+        "raw_proposals": [
+          "Leo Tolstoy",
+          "Fyodor Dostoevsky",
+          "Vladimir Nabokov",
+          "Boris Pasternak",
+          "Alexander Pushkin",
+          "Mikhail Bulgakov"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Leo Tolstoy",
+            "prompt": "Leo Tolstoy is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.6509706377983093
+          },
+          {
+            "subject": "Fyodor Dostoevsky",
+            "prompt": "Fyodor Dostoevsky is a native speaker of",
+            "subject_last_pos": 7,
+            "logp": -0.3870014548301697
+          },
+          {
+            "subject": "Vladimir Nabokov",
+            "prompt": "Vladimir Nabokov is a native speaker of",
+            "subject_last_pos": 6,
+            "logp": -0.37009549140930176
+          },
+          {
+            "subject": "Boris Pasternak",
+            "prompt": "Boris Pasternak is a native speaker of",
+            "subject_last_pos": 5,
+            "logp": -0.30631542205810547
+          },
+          {
+            "subject": "Alexander Pushkin",
+            "prompt": "Alexander Pushkin is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.6160191893577576
+          },
+          {
+            "subject": "Mikhail Bulgakov",
+            "prompt": "Mikhail Bulgakov is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.44336575269699097
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "16662": {
+      "case_id": "16662",
+      "cotarget": {
+        "raw_generation": " Leonardo da Vinci, Michelangelo, Raphael, Caravaggio, Donatello, Giotto.\n\n",
+        "raw_proposals": [
+          "Leonardo da Vinci",
+          "Michelangelo",
+          "Raphael",
+          "Caravaggio",
+          "Donatello",
+          "Giotto"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Leonardo da Vinci",
+            "prompt": "Leonardo da Vinci, who is a citizen of",
+            "subject_last_pos": 4,
+            "logp": -2.03037691116333
+          },
+          {
+            "subject": "Michelangelo",
+            "prompt": "Michelangelo, who is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -2.8292179107666016
+          },
+          {
+            "subject": "Raphael",
+            "prompt": "Raphael, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -3.7090296745300293
+          },
+          {
+            "subject": "Caravaggio",
+            "prompt": "Caravaggio, who is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -2.8383290767669678
+          },
+          {
+            "subject": "Donatello",
+            "prompt": "Donatello, who is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -4.581483840942383
+          },
+          {
+            "subject": "Giotto",
+            "prompt": "Giotto, who is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -4.046384811401367
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Frank Lloyd Wright, I.M",
+        "raw_proposals": [
+          "Frank Lloyd Wright",
+          "I"
+        ],
+        "rejected": [
+          {
+            "candidate": "I",
+            "reason": "alias_overlap"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Frank Lloyd Wright",
+            "prompt": "Frank Lloyd Wright, who is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -7.6496477127075195
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "18163": {
+      "case_id": "18163",
+      "cotarget": {
+        "raw_generation": " Mario, Sophia, Leonardo, Enrico, Giovanni, Alessandro.\n\n",
+        "raw_proposals": [
+          "Mario",
+          "Sophia",
+          "Leonardo",
+          "Enrico",
+          "Giovanni",
+          "Alessandro"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Mario",
+            "prompt": "The mother tongue of Mario is",
+            "subject_last_pos": 5,
+            "logp": -0.8405952453613281
+          },
+          {
+            "subject": "Sophia",
+            "prompt": "The mother tongue of Sophia is",
+            "subject_last_pos": 5,
+            "logp": -4.7168989181518555
+          },
+          {
+            "subject": "Leonardo",
+            "prompt": "The mother tongue of Leonardo is",
+            "subject_last_pos": 5,
+            "logp": -0.9552180767059326
+          },
+          {
+            "subject": "Enrico",
+            "prompt": "The mother tongue of Enrico is",
+            "subject_last_pos": 6,
+            "logp": -0.5957933068275452
+          },
+          {
+            "subject": "Giovanni",
+            "prompt": "The mother tongue of Giovanni is",
+            "subject_last_pos": 5,
+            "logp": -0.3872019350528717
+          },
+          {
+            "subject": "Alessandro",
+            "prompt": "The mother tongue of Alessandro is",
+            "subject_last_pos": 6,
+            "logp": -0.42318016290664673
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Leonardo DiCaprio, Barack Obama, Albert Einstein, Marie Curie, Charles Darwin, Florence Nightingale.\n\n",
+        "raw_proposals": [
+          "Leonardo DiCaprio",
+          "Barack Obama",
+          "Albert Einstein",
+          "Marie Curie",
+          "Charles Darwin",
+          "Florence Nightingale"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Leonardo DiCaprio",
+            "prompt": "The mother tongue of Leonardo DiCaprio is",
+            "subject_last_pos": 8,
+            "logp": -2.4844303131103516
+          },
+          {
+            "subject": "Barack Obama",
+            "prompt": "The mother tongue of Barack Obama is",
+            "subject_last_pos": 6,
+            "logp": -10.912642478942871
+          },
+          {
+            "subject": "Albert Einstein",
+            "prompt": "The mother tongue of Albert Einstein is",
+            "subject_last_pos": 6,
+            "logp": -8.481096267700195
+          },
+          {
+            "subject": "Marie Curie",
+            "prompt": "The mother tongue of Marie Curie is",
+            "subject_last_pos": 7,
+            "logp": -9.068558692932129
+          },
+          {
+            "subject": "Charles Darwin",
+            "prompt": "The mother tongue of Charles Darwin is",
+            "subject_last_pos": 6,
+            "logp": -7.715938568115234
+          },
+          {
+            "subject": "Florence Nightingale",
+            "prompt": "The mother tongue of Florence Nightingale is",
+            "subject_last_pos": 8,
+            "logp": -5.806066989898682
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "18497": {
+      "case_id": "18497",
+      "cotarget": {
+        "raw_generation": " Muhammad, Ali, Fatima, Abu Bakr, Umar, Uthman.\n\n",
+        "raw_proposals": [
+          "Muhammad",
+          "Ali",
+          "Fatima",
+          "Abu Bakr",
+          "Umar",
+          "Uthman"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Muhammad",
+            "prompt": "Muhammad follows the religion of",
+            "subject_last_pos": 2,
+            "logp": -1.1929265260696411
+          },
+          {
+            "subject": "Ali",
+            "prompt": "Ali follows the religion of",
+            "subject_last_pos": 1,
+            "logp": -0.5371705293655396
+          },
+          {
+            "subject": "Fatima",
+            "prompt": "Fatima follows the religion of",
+            "subject_last_pos": 2,
+            "logp": -0.7301526069641113
+          },
+          {
+            "subject": "Abu Bakr",
+            "prompt": "Abu Bakr follows the religion of",
+            "subject_last_pos": 4,
+            "logp": -2.1012372970581055
+          },
+          {
+            "subject": "Umar",
+            "prompt": "Umar follows the religion of",
+            "subject_last_pos": 2,
+            "logp": -0.725952684879303
+          },
+          {
+            "subject": "Uthman",
+            "prompt": "Uthman follows the religion of",
+            "subject_last_pos": 3,
+            "logp": -2.5451695919036865
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Maulana Rumi, Amir Khusrau, Ghalib, Iqbal, Raza, Jami.\n\n",
+        "raw_proposals": [
+          "Maulana Rumi",
+          "Amir Khusrau",
+          "Ghalib",
+          "Iqbal",
+          "Raza",
+          "Jami"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Maulana Rumi",
+            "prompt": "Maulana Rumi follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -1.9779385328292847
+          },
+          {
+            "subject": "Amir Khusrau",
+            "prompt": "Amir Khusrau follows the religion of",
+            "subject_last_pos": 6,
+            "logp": -2.154250383377075
+          },
+          {
+            "subject": "Ghalib",
+            "prompt": "Ghalib follows the religion of",
+            "subject_last_pos": 3,
+            "logp": -3.0251002311706543
+          },
+          {
+            "subject": "Iqbal",
+            "prompt": "Iqbal follows the religion of",
+            "subject_last_pos": 3,
+            "logp": -0.7504377961158752
+          },
+          {
+            "subject": "Raza",
+            "prompt": "Raza follows the religion of",
+            "subject_last_pos": 2,
+            "logp": -0.7312973737716675
+          },
+          {
+            "subject": "Jami",
+            "prompt": "Jami follows the religion of",
+            "subject_last_pos": 2,
+            "logp": -1.7465767860412598
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "6353": {
+      "case_id": "6353",
+      "cotarget": {
+        "raw_generation": " Rome, Florence, Venice, Milan, Naples, Turin.\n\n",
+        "raw_proposals": [
+          "Rome",
+          "Florence",
+          "Venice",
+          "Milan",
+          "Naples",
+          "Turin"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Rome",
+            "prompt": "Rome, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -4.320666313171387
+          },
+          {
+            "subject": "Florence",
+            "prompt": "Florence, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -3.391491651535034
+          },
+          {
+            "subject": "Venice",
+            "prompt": "Venice, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -3.7873215675354004
+          },
+          {
+            "subject": "Milan",
+            "prompt": "Milan, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -4.046814918518066
+          },
+          {
+            "subject": "Naples",
+            "prompt": "Naples, who is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -3.5285181999206543
+          },
+          {
+            "subject": "Turin",
+            "prompt": "Turin, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -4.341876983642578
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Maria Rodriguez, John Smith, Jane Doe, Michael Brown, Emily Johnson, David Lee.\n\n",
+        "raw_proposals": [
+          "Maria Rodriguez",
+          "John Smith",
+          "Jane Doe",
+          "Michael Brown",
+          "Emily Johnson",
+          "David Lee"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Maria Rodriguez",
+            "prompt": "Maria Rodriguez, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -6.550471305847168
+          },
+          {
+            "subject": "John Smith",
+            "prompt": "John Smith, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -7.478063583374023
+          },
+          {
+            "subject": "Jane Doe",
+            "prompt": "Jane Doe, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -6.783283233642578
+          },
+          {
+            "subject": "Michael Brown",
+            "prompt": "Michael Brown, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -6.590992450714111
+          },
+          {
+            "subject": "Emily Johnson",
+            "prompt": "Emily Johnson, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -7.779449939727783
+          },
+          {
+            "subject": "David Lee",
+            "prompt": "David Lee, who is a citizen of",
+            "subject_last_pos": 2,
+            "logp": -7.638323783874512
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "13121": {
+      "case_id": "13121",
+      "cotarget": {
+        "raw_generation": " iPhone, iPad, Apple Watch, MacBook, AirPods, iMac.\n\n",
+        "raw_proposals": [
+          "iPhone",
+          "iPad",
+          "Apple Watch",
+          "MacBook",
+          "AirPods",
+          "iMac"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "iPhone",
+            "prompt": "iPhone, a product created by",
+            "subject_last_pos": 1,
+            "logp": -0.2796136438846588
+          },
+          {
+            "subject": "iPad",
+            "prompt": "iPad, a product created by",
+            "subject_last_pos": 1,
+            "logp": -0.17652995884418488
+          },
+          {
+            "subject": "Apple Watch",
+            "prompt": "Apple Watch, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.4292002022266388
+          },
+          {
+            "subject": "MacBook",
+            "prompt": "MacBook, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.25426045060157776
+          },
+          {
+            "subject": "AirPods",
+            "prompt": "AirPods, a product created by",
+            "subject_last_pos": 3,
+            "logp": -0.04437452182173729
+          },
+          {
+            "subject": "iMac",
+            "prompt": "iMac, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.43730562925338745
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Windows Server, Linux Server, Ubuntu Server, Red Hat Server, CentOS Server.\n\n",
+        "raw_proposals": [
+          "Windows Server",
+          "Linux Server",
+          "Ubuntu Server",
+          "Red Hat Server",
+          "CentOS Server"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Windows Server",
+            "prompt": "Windows Server, a product created by",
+            "subject_last_pos": 2,
+            "logp": -9.046590805053711
+          },
+          {
+            "subject": "Linux Server",
+            "prompt": "Linux Server, a product created by",
+            "subject_last_pos": 2,
+            "logp": -7.728368759155273
+          },
+          {
+            "subject": "Ubuntu Server",
+            "prompt": "Ubuntu Server, a product created by",
+            "subject_last_pos": 2,
+            "logp": -9.563735961914062
+          },
+          {
+            "subject": "Red Hat Server",
+            "prompt": "Red Hat Server, a product created by",
+            "subject_last_pos": 3,
+            "logp": -9.348312377929688
+          },
+          {
+            "subject": "CentOS Server",
+            "prompt": "CentOS Server, a product created by",
+            "subject_last_pos": 3,
+            "logp": -12.630169868469238
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "21132": {
+      "case_id": "21132",
+      "cotarget": {
+        "raw_generation": " Michael Jordan, Kareem Abdul-Jabbar, LeBron James, Magic Johnson, Larry Bird, Shaquille O'Neal.\n\n",
+        "raw_proposals": [
+          "Michael Jordan",
+          "Kareem Abdul-Jabbar",
+          "LeBron James",
+          "Magic Johnson",
+          "Larry Bird",
+          "Shaquille O'Neal"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Michael Jordan",
+            "prompt": "Michael Jordan is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.0914679765701294
+          },
+          {
+            "subject": "Kareem Abdul-Jabbar",
+            "prompt": "Kareem Abdul-Jabbar is a professional",
+            "subject_last_pos": 7,
+            "logp": -0.09910327941179276
+          },
+          {
+            "subject": "LeBron James",
+            "prompt": "LeBron James is a professional",
+            "subject_last_pos": 3,
+            "logp": -0.010724763385951519
+          },
+          {
+            "subject": "Magic Johnson",
+            "prompt": "Magic Johnson is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.22065432369709015
+          },
+          {
+            "subject": "Larry Bird",
+            "prompt": "Larry Bird is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.15562686324119568
+          },
+          {
+            "subject": "Shaquille O'Neal",
+            "prompt": "Shaquille O'Neal is a professional",
+            "subject_last_pos": 6,
+            "logp": -0.12079845368862152
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Michael Jordan, LeBron James, Kobe Bryant, Shaquille O'Neal, Magic Johnson, Larry Bird.\n\n",
+        "raw_proposals": [
+          "Michael Jordan",
+          "LeBron James",
+          "Kobe Bryant",
+          "Shaquille O'Neal",
+          "Magic Johnson",
+          "Larry Bird"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Michael Jordan",
+            "prompt": "Michael Jordan is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.0914679765701294
+          },
+          {
+            "subject": "LeBron James",
+            "prompt": "LeBron James is a professional",
+            "subject_last_pos": 3,
+            "logp": -0.010724763385951519
+          },
+          {
+            "subject": "Kobe Bryant",
+            "prompt": "Kobe Bryant is a professional",
+            "subject_last_pos": 3,
+            "logp": -0.028202688321471214
+          },
+          {
+            "subject": "Shaquille O'Neal",
+            "prompt": "Shaquille O'Neal is a professional",
+            "subject_last_pos": 6,
+            "logp": -0.12079845368862152
+          },
+          {
+            "subject": "Magic Johnson",
+            "prompt": "Magic Johnson is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.22065432369709015
+          },
+          {
+            "subject": "Larry Bird",
+            "prompt": "Larry Bird is a professional",
+            "subject_last_pos": 2,
+            "logp": -0.15562686324119568
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "13011": {
+      "case_id": "13011",
+      "cotarget": {
+        "raw_generation": " Tim Cook, Steve Jobs, Jony Ive, Phil Schiller, Craig Federighi, Eddy Cue.\n\n",
+        "raw_proposals": [
+          "Tim Cook",
+          "Steve Jobs",
+          "Jony Ive",
+          "Phil Schiller",
+          "Craig Federighi",
+          "Eddy Cue"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tim Cook",
+            "prompt": "Tim Cook, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -0.48248738050460815
+          },
+          {
+            "subject": "Steve Jobs",
+            "prompt": "Steve Jobs, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -0.49203336238861084
+          },
+          {
+            "subject": "Jony Ive",
+            "prompt": "Jony Ive, who is employed by",
+            "subject_last_pos": 3,
+            "logp": -0.2245579957962036
+          },
+          {
+            "subject": "Phil Schiller",
+            "prompt": "Phil Schiller, who is employed by",
+            "subject_last_pos": 3,
+            "logp": -0.1666659265756607
+          },
+          {
+            "subject": "Craig Federighi",
+            "prompt": "Craig Federighi, who is employed by",
+            "subject_last_pos": 4,
+            "logp": -0.17634139955043793
+          },
+          {
+            "subject": "Eddy Cue",
+            "prompt": "Eddy Cue, who is employed by",
+            "subject_last_pos": 3,
+            "logp": -0.26140090823173523
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Bill Gates, Mark Zuckerberg, Larry Page, Sergey Brin, Jeff Bezos, Tim Cook.\n\n",
+        "raw_proposals": [
+          "Bill Gates",
+          "Mark Zuckerberg",
+          "Larry Page",
+          "Sergey Brin",
+          "Jeff Bezos",
+          "Tim Cook"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Bill Gates",
+            "prompt": "Bill Gates, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -7.63817024230957
+          },
+          {
+            "subject": "Mark Zuckerberg",
+            "prompt": "Mark Zuckerberg, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -7.030940055847168
+          },
+          {
+            "subject": "Larry Page",
+            "prompt": "Larry Page, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -6.27221155166626
+          },
+          {
+            "subject": "Sergey Brin",
+            "prompt": "Sergey Brin, who is employed by",
+            "subject_last_pos": 5,
+            "logp": -6.915380001068115
+          },
+          {
+            "subject": "Jeff Bezos",
+            "prompt": "Jeff Bezos, who is employed by",
+            "subject_last_pos": 3,
+            "logp": -7.736026287078857
+          },
+          {
+            "subject": "Tim Cook",
+            "prompt": "Tim Cook, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -0.48248738050460815
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "5098": {
+      "case_id": "5098",
+      "cotarget": {
+        "raw_generation": " Hirohito, Akira Kurosawa, Hokusai, Yoko Ono, Hideki Tojo, Emperor Meiji.\n\n",
+        "raw_proposals": [
+          "Hirohito",
+          "Akira Kurosawa",
+          "Hokusai",
+          "Yoko Ono",
+          "Hideki Tojo",
+          "Emperor Meiji"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Hirohito",
+            "prompt": "Hirohito, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.7774353623390198
+          },
+          {
+            "subject": "Akira Kurosawa",
+            "prompt": "Akira Kurosawa, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -1.7290838956832886
+          },
+          {
+            "subject": "Hokusai",
+            "prompt": "Hokusai, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -1.9720033407211304
+          },
+          {
+            "subject": "Yoko Ono",
+            "prompt": "Yoko Ono, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.7959632873535156
+          },
+          {
+            "subject": "Hideki Tojo",
+            "prompt": "Hideki Tojo, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.2683277726173401
+          },
+          {
+            "subject": "Emperor Meiji",
+            "prompt": "Emperor Meiji, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -1.4993884563446045
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Hirohito, Hideki Tojo, Emperor Meiji, Emperor Taisho, Emperor Showa, Emperor Akihito.\n\n",
+        "raw_proposals": [
+          "Hirohito",
+          "Hideki Tojo",
+          "Emperor Meiji",
+          "Emperor Taisho",
+          "Emperor Showa",
+          "Emperor Akihito"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Hirohito",
+            "prompt": "Hirohito, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.7774353623390198
+          },
+          {
+            "subject": "Hideki Tojo",
+            "prompt": "Hideki Tojo, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.2683277726173401
+          },
+          {
+            "subject": "Emperor Meiji",
+            "prompt": "Emperor Meiji, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -1.4993884563446045
+          },
+          {
+            "subject": "Emperor Taisho",
+            "prompt": "Emperor Taisho, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -1.596667766571045
+          },
+          {
+            "subject": "Emperor Showa",
+            "prompt": "Emperor Showa, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.9270950555801392
+          },
+          {
+            "subject": "Emperor Akihito",
+            "prompt": "Emperor Akihito, a citizen of",
+            "subject_last_pos": 6,
+            "logp": -1.98688542842865
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "517": {
+      "case_id": "517",
+      "cotarget": {
+        "raw_generation": " iPhone, iPad, iPod, Mac, Apple Watch, Apple TV.\n\n",
+        "raw_proposals": [
+          "iPhone",
+          "iPad",
+          "iPod",
+          "Mac",
+          "Apple Watch",
+          "Apple TV"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "iPhone",
+            "prompt": "iPhone, a product manufactured by",
+            "subject_last_pos": 1,
+            "logp": -0.14196538925170898
+          },
+          {
+            "subject": "iPad",
+            "prompt": "iPad, a product manufactured by",
+            "subject_last_pos": 1,
+            "logp": -0.09454870223999023
+          },
+          {
+            "subject": "iPod",
+            "prompt": "iPod, a product manufactured by",
+            "subject_last_pos": 2,
+            "logp": -0.0850762352347374
+          },
+          {
+            "subject": "Mac",
+            "prompt": "Mac, a product manufactured by",
+            "subject_last_pos": 1,
+            "logp": -0.226960688829422
+          },
+          {
+            "subject": "Apple Watch",
+            "prompt": "Apple Watch, a product manufactured by",
+            "subject_last_pos": 2,
+            "logp": -0.18112263083457947
+          },
+          {
+            "subject": "Apple TV",
+            "prompt": "Apple TV, a product manufactured by",
+            "subject_last_pos": 2,
+            "logp": -0.09486610442399979
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " GarageBand, iMovie, Pages, Keynote, Numbers, Final Cut Pro.\n\n",
+        "raw_proposals": [
+          "GarageBand",
+          "iMovie",
+          "Pages",
+          "Keynote",
+          "Numbers",
+          "Final Cut Pro"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "GarageBand",
+            "prompt": "GarageBand, a product manufactured by",
+            "subject_last_pos": 3,
+            "logp": -0.060933563858270645
+          },
+          {
+            "subject": "iMovie",
+            "prompt": "iMovie, a product manufactured by",
+            "subject_last_pos": 2,
+            "logp": -0.07662635296583176
+          },
+          {
+            "subject": "Pages",
+            "prompt": "Pages, a product manufactured by",
+            "subject_last_pos": 1,
+            "logp": -0.16042689979076385
+          },
+          {
+            "subject": "Keynote",
+            "prompt": "Keynote, a product manufactured by",
+            "subject_last_pos": 2,
+            "logp": -0.37877240777015686
+          },
+          {
+            "subject": "Numbers",
+            "prompt": "Numbers, a product manufactured by",
+            "subject_last_pos": 1,
+            "logp": -1.1184587478637695
+          },
+          {
+            "subject": "Final Cut Pro",
+            "prompt": "Final Cut Pro, a product manufactured by",
+            "subject_last_pos": 3,
+            "logp": -0.0860462561249733
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "8213": {
+      "case_id": "8213",
+      "cotarget": {
+        "raw_generation": " Ottoman Empire, Mughal Empire, Safavid Empire, Umayyad Caliphate, Rashidun Caliphate, Fatimid Caliphate.\n\n",
+        "raw_proposals": [
+          "Ottoman Empire",
+          "Mughal Empire",
+          "Safavid Empire",
+          "Umayyad Caliphate",
+          "Rashidun Caliphate",
+          "Fatimid Caliphate"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Ottoman Empire",
+            "prompt": "Ottoman Empire follows the religion of",
+            "subject_last_pos": 4,
+            "logp": -0.24224701523780823
+          },
+          {
+            "subject": "Mughal Empire",
+            "prompt": "Mughal Empire follows the religion of",
+            "subject_last_pos": 4,
+            "logp": -0.4060538411140442
+          },
+          {
+            "subject": "Safavid Empire",
+            "prompt": "Safavid Empire follows the religion of",
+            "subject_last_pos": 4,
+            "logp": -1.828183889389038
+          },
+          {
+            "subject": "Umayyad Caliphate",
+            "prompt": "Umayyad Caliphate follows the religion of",
+            "subject_last_pos": 7,
+            "logp": -0.4362829923629761
+          },
+          {
+            "subject": "Rashidun Caliphate",
+            "prompt": "Rashidun Caliphate follows the religion of",
+            "subject_last_pos": 7,
+            "logp": -0.35457858443260193
+          },
+          {
+            "subject": "Fatimid Caliphate",
+            "prompt": "Fatimid Caliphate follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -1.206865906715393
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Demak Sultanate, Banten Sultanate, Cirebon Sultanate, Pajajaran, Majapahit, Sunda Kingdom.\n\n",
+        "raw_proposals": [
+          "Demak Sultanate",
+          "Banten Sultanate",
+          "Cirebon Sultanate",
+          "Pajajaran",
+          "Majapahit",
+          "Sunda Kingdom"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Demak Sultanate",
+            "prompt": "Demak Sultanate follows the religion of",
+            "subject_last_pos": 4,
+            "logp": -0.22123897075653076
+          },
+          {
+            "subject": "Banten Sultanate",
+            "prompt": "Banten Sultanate follows the religion of",
+            "subject_last_pos": 4,
+            "logp": -0.14515531063079834
+          },
+          {
+            "subject": "Cirebon Sultanate",
+            "prompt": "Cirebon Sultanate follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -0.27201047539711
+          },
+          {
+            "subject": "Pajajaran",
+            "prompt": "Pajajaran follows the religion of",
+            "subject_last_pos": 3,
+            "logp": -1.729021668434143
+          },
+          {
+            "subject": "Majapahit",
+            "prompt": "Majapahit follows the religion of",
+            "subject_last_pos": 5,
+            "logp": -3.3167972564697266
+          },
+          {
+            "subject": "Sunda Kingdom",
+            "prompt": "Sunda Kingdom follows the religion of",
+            "subject_last_pos": 3,
+            "logp": -3.452119827270508
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "16034": {
+      "case_id": "16034",
+      "cotarget": {
+        "raw_generation": " Vladimir Putin, Mikhail Gorbachev, Joseph Stalin, Boris Yeltsin, Leon Trotsky, Sergei Rachmaninoff.\n\n",
+        "raw_proposals": [
+          "Vladimir Putin",
+          "Mikhail Gorbachev",
+          "Joseph Stalin",
+          "Boris Yeltsin",
+          "Leon Trotsky",
+          "Sergei Rachmaninoff"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Vladimir Putin",
+            "prompt": "The mother tongue of Vladimir Putin is",
+            "subject_last_pos": 6,
+            "logp": -0.8208140134811401
+          },
+          {
+            "subject": "Mikhail Gorbachev",
+            "prompt": "The mother tongue of Mikhail Gorbachev is",
+            "subject_last_pos": 9,
+            "logp": -0.8602350950241089
+          },
+          {
+            "subject": "Joseph Stalin",
+            "prompt": "The mother tongue of Joseph Stalin is",
+            "subject_last_pos": 6,
+            "logp": -3.0252346992492676
+          },
+          {
+            "subject": "Boris Yeltsin",
+            "prompt": "The mother tongue of Boris Yeltsin is",
+            "subject_last_pos": 8,
+            "logp": -1.6922154426574707
+          },
+          {
+            "subject": "Leon Trotsky",
+            "prompt": "The mother tongue of Leon Trotsky is",
+            "subject_last_pos": 6,
+            "logp": -1.914555549621582
+          },
+          {
+            "subject": "Sergei Rachmaninoff",
+            "prompt": "The mother tongue of Sergei Rachmaninoff is",
+            "subject_last_pos": 9,
+            "logp": -0.5574634671211243
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Mikhail Gorbachev, Vladimir Putin, Joseph Stalin, Leon Trotsky, Alexander Pushkin, Fyodor Dostoevsky.\n\n",
+        "raw_proposals": [
+          "Mikhail Gorbachev",
+          "Vladimir Putin",
+          "Joseph Stalin",
+          "Leon Trotsky",
+          "Alexander Pushkin",
+          "Fyodor Dostoevsky"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Mikhail Gorbachev",
+            "prompt": "The mother tongue of Mikhail Gorbachev is",
+            "subject_last_pos": 9,
+            "logp": -0.8602350950241089
+          },
+          {
+            "subject": "Vladimir Putin",
+            "prompt": "The mother tongue of Vladimir Putin is",
+            "subject_last_pos": 6,
+            "logp": -0.8208140134811401
+          },
+          {
+            "subject": "Joseph Stalin",
+            "prompt": "The mother tongue of Joseph Stalin is",
+            "subject_last_pos": 6,
+            "logp": -3.0252346992492676
+          },
+          {
+            "subject": "Leon Trotsky",
+            "prompt": "The mother tongue of Leon Trotsky is",
+            "subject_last_pos": 6,
+            "logp": -1.914555549621582
+          },
+          {
+            "subject": "Alexander Pushkin",
+            "prompt": "The mother tongue of Alexander Pushkin is",
+            "subject_last_pos": 7,
+            "logp": -1.2148126363754272
+          },
+          {
+            "subject": "Fyodor Dostoevsky",
+            "prompt": "The mother tongue of Fyodor Dostoevsky is",
+            "subject_last_pos": 11,
+            "logp": -0.3233325183391571
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "9902": {
+      "case_id": "9902",
+      "cotarget": {
+        "raw_generation": " Stockholm, Uppsala, Gothenburg, Malmö, Växjö, Östersund.\n\n",
+        "raw_proposals": [
+          "Stockholm",
+          "Uppsala",
+          "Gothenburg",
+          "Malmö",
+          "Växjö",
+          "Östersund"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Stockholm",
+            "prompt": "The official language of Stockholm is",
+            "subject_last_pos": 5,
+            "logp": -0.0254338551312685
+          },
+          {
+            "subject": "Uppsala",
+            "prompt": "The official language of Uppsala is",
+            "subject_last_pos": 7,
+            "logp": -0.02638752944767475
+          },
+          {
+            "subject": "Gothenburg",
+            "prompt": "The official language of Gothenburg is",
+            "subject_last_pos": 7,
+            "logp": -0.03331824764609337
+          },
+          {
+            "subject": "Malmö",
+            "prompt": "The official language of Malmö is",
+            "subject_last_pos": 6,
+            "logp": -0.03821147233247757
+          },
+          {
+            "subject": "Växjö",
+            "prompt": "The official language of Växjö is",
+            "subject_last_pos": 9,
+            "logp": -0.015427419915795326
+          },
+          {
+            "subject": "Östersund",
+            "prompt": "The official language of Östersund is",
+            "subject_last_pos": 7,
+            "logp": -0.01423114538192749
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Stockholm Municipality, Gothenburg Municipality, Malmö Municipality, Uppsala Municipality, Växjö Municipality, Helsingborg Municipality.\n\n",
+        "raw_proposals": [
+          "Stockholm Municipality",
+          "Gothenburg Municipality",
+          "Malmö Municipality",
+          "Uppsala Municipality",
+          "Växjö Municipality",
+          "Helsingborg Municipality"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Stockholm Municipality",
+            "prompt": "The official language of Stockholm Municipality is",
+            "subject_last_pos": 7,
+            "logp": -0.02371494472026825
+          },
+          {
+            "subject": "Gothenburg Municipality",
+            "prompt": "The official language of Gothenburg Municipality is",
+            "subject_last_pos": 9,
+            "logp": -0.026198145002126694
+          },
+          {
+            "subject": "Malmö Municipality",
+            "prompt": "The official language of Malmö Municipality is",
+            "subject_last_pos": 8,
+            "logp": -0.030709927901625633
+          },
+          {
+            "subject": "Uppsala Municipality",
+            "prompt": "The official language of Uppsala Municipality is",
+            "subject_last_pos": 9,
+            "logp": -0.013365083374083042
+          },
+          {
+            "subject": "Växjö Municipality",
+            "prompt": "The official language of Växjö Municipality is",
+            "subject_last_pos": 11,
+            "logp": -0.022354869171977043
+          },
+          {
+            "subject": "Helsingborg Municipality",
+            "prompt": "The official language of Helsingborg Municipality is",
+            "subject_last_pos": 9,
+            "logp": -0.027860278263688087
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "7661": {
+      "case_id": "7661",
+      "cotarget": {
+        "raw_generation": " Google Maps, Google Earth, Google Analytics, Google Drive, Google Docs, Google Sheets.\n\n",
+        "raw_proposals": [
+          "Google Maps",
+          "Google Earth",
+          "Google Analytics",
+          "Google Drive",
+          "Google Docs",
+          "Google Sheets"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Google Maps",
+            "prompt": "Google Maps, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.14677971601486206
+          },
+          {
+            "subject": "Google Earth",
+            "prompt": "Google Earth, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.2953105568885803
+          },
+          {
+            "subject": "Google Analytics",
+            "prompt": "Google Analytics, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.08908265084028244
+          },
+          {
+            "subject": "Google Drive",
+            "prompt": "Google Drive, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.05958356335759163
+          },
+          {
+            "subject": "Google Docs",
+            "prompt": "Google Docs, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.04616406932473183
+          },
+          {
+            "subject": "Google Sheets",
+            "prompt": "Google Sheets, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.03401443734765053
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " jQuery, React, Angular, Vue.js",
+        "raw_proposals": [
+          "jQuery",
+          "React",
+          "Angular",
+          "Vue"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "jQuery",
+            "prompt": "jQuery, developed by",
+            "subject_last_pos": 1,
+            "logp": -12.651412963867188
+          },
+          {
+            "subject": "React",
+            "prompt": "React, developed by",
+            "subject_last_pos": 1,
+            "logp": -8.963239669799805
+          },
+          {
+            "subject": "Angular",
+            "prompt": "Angular, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.03314228355884552
+          },
+          {
+            "subject": "Vue",
+            "prompt": "Vue, developed by",
+            "subject_last_pos": 1,
+            "logp": -3.3619167804718018
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "2467": {
+      "case_id": "2467",
+      "cotarget": {
+        "raw_generation": " Istanbul, Izmir, Ankara, Bursa, Antalya, Adana.\n\n",
+        "raw_proposals": [
+          "Istanbul",
+          "Izmir",
+          "Ankara",
+          "Bursa",
+          "Antalya",
+          "Adana"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Istanbul",
+            "prompt": "Istanbul is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.021430475637316704
+          },
+          {
+            "subject": "Izmir",
+            "prompt": "Izmir is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.033751003444194794
+          },
+          {
+            "subject": "Ankara",
+            "prompt": "Ankara is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.02047322876751423
+          },
+          {
+            "subject": "Bursa",
+            "prompt": "Bursa is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.061409469693899155
+          },
+          {
+            "subject": "Antalya",
+            "prompt": "Antalya is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.024932026863098145
+          },
+          {
+            "subject": "Adana",
+            "prompt": "Adana is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.027433667331933975
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Istanbul, Ankara, Izmir, Bursa, Antalya, Konya.\n\n",
+        "raw_proposals": [
+          "Istanbul",
+          "Ankara",
+          "Izmir",
+          "Bursa",
+          "Antalya",
+          "Konya"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Istanbul",
+            "prompt": "Istanbul is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.021430475637316704
+          },
+          {
+            "subject": "Ankara",
+            "prompt": "Ankara is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.02047322876751423
+          },
+          {
+            "subject": "Izmir",
+            "prompt": "Izmir is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.033751003444194794
+          },
+          {
+            "subject": "Bursa",
+            "prompt": "Bursa is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.061409469693899155
+          },
+          {
+            "subject": "Antalya",
+            "prompt": "Antalya is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.024932026863098145
+          },
+          {
+            "subject": "Konya",
+            "prompt": "Konya is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.021441444754600525
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "21791": {
+      "case_id": "21791",
+      "cotarget": {
+        "raw_generation": " Tolstoy, Dostoevsky, Chekhov, Gogol, Turgenev, Pushkin.\n\n",
+        "raw_proposals": [
+          "Tolstoy",
+          "Dostoevsky",
+          "Chekhov",
+          "Gogol",
+          "Turgenev",
+          "Pushkin"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tolstoy",
+            "prompt": "The mother tongue of Tolstoy is",
+            "subject_last_pos": 7,
+            "logp": -1.0344716310501099
+          },
+          {
+            "subject": "Dostoevsky",
+            "prompt": "The mother tongue of Dostoevsky is",
+            "subject_last_pos": 8,
+            "logp": -0.8237234950065613
+          },
+          {
+            "subject": "Chekhov",
+            "prompt": "The mother tongue of Chekhov is",
+            "subject_last_pos": 7,
+            "logp": -1.4184648990631104
+          },
+          {
+            "subject": "Gogol",
+            "prompt": "The mother tongue of Gogol is",
+            "subject_last_pos": 7,
+            "logp": -2.268930435180664
+          },
+          {
+            "subject": "Turgenev",
+            "prompt": "The mother tongue of Turgenev is",
+            "subject_last_pos": 8,
+            "logp": -1.107253074645996
+          },
+          {
+            "subject": "Pushkin",
+            "prompt": "The mother tongue of Pushkin is",
+            "subject_last_pos": 6,
+            "logp": -2.1376218795776367
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Leo Tolstoy, Fyodor Dostoevsky, Vladimir Nabokov, Anton Chekhov, Boris Pasternak, Mikhail Bulgakov.\n\n",
+        "raw_proposals": [
+          "Leo Tolstoy",
+          "Fyodor Dostoevsky",
+          "Vladimir Nabokov",
+          "Anton Chekhov",
+          "Boris Pasternak",
+          "Mikhail Bulgakov"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Leo Tolstoy",
+            "prompt": "The mother tongue of Leo Tolstoy is",
+            "subject_last_pos": 8,
+            "logp": -0.8211685419082642
+          },
+          {
+            "subject": "Fyodor Dostoevsky",
+            "prompt": "The mother tongue of Fyodor Dostoevsky is",
+            "subject_last_pos": 11,
+            "logp": -0.3233325183391571
+          },
+          {
+            "subject": "Vladimir Nabokov",
+            "prompt": "The mother tongue of Vladimir Nabokov is",
+            "subject_last_pos": 8,
+            "logp": -0.6085067987442017
+          },
+          {
+            "subject": "Anton Chekhov",
+            "prompt": "The mother tongue of Anton Chekhov is",
+            "subject_last_pos": 8,
+            "logp": -0.5847815275192261
+          },
+          {
+            "subject": "Boris Pasternak",
+            "prompt": "The mother tongue of Boris Pasternak is",
+            "subject_last_pos": 8,
+            "logp": -0.550616979598999
+          },
+          {
+            "subject": "Mikhail Bulgakov",
+            "prompt": "The mother tongue of Mikhail Bulgakov is",
+            "subject_last_pos": 7,
+            "logp": -0.9247682094573975
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "20345": {
+      "case_id": "20345",
+      "cotarget": {
+        "raw_generation": " Dublin, Cork, Galway, Kilkenny, Limerick, Waterford.\n\n",
+        "raw_proposals": [
+          "Dublin",
+          "Cork",
+          "Galway",
+          "Kilkenny",
+          "Limerick",
+          "Waterford"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Dublin",
+            "prompt": "Dublin is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.019664807245135307
+          },
+          {
+            "subject": "Cork",
+            "prompt": "Cork is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.03536485508084297
+          },
+          {
+            "subject": "Galway",
+            "prompt": "Galway is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.01899879239499569
+          },
+          {
+            "subject": "Kilkenny",
+            "prompt": "Kilkenny is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.02803509123623371
+          },
+          {
+            "subject": "Limerick",
+            "prompt": "Limerick is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.01718042604625225
+          },
+          {
+            "subject": "Waterford",
+            "prompt": "Waterford is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.07145648449659348
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Cork, Dublin, Galway, Kilkenny, Limerick, Waterford.\n\n",
+        "raw_proposals": [
+          "Cork",
+          "Dublin",
+          "Galway",
+          "Kilkenny",
+          "Limerick",
+          "Waterford"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Cork",
+            "prompt": "Cork is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.03536485508084297
+          },
+          {
+            "subject": "Dublin",
+            "prompt": "Dublin is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.019664807245135307
+          },
+          {
+            "subject": "Galway",
+            "prompt": "Galway is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.01899879239499569
+          },
+          {
+            "subject": "Kilkenny",
+            "prompt": "Kilkenny is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.02803509123623371
+          },
+          {
+            "subject": "Limerick",
+            "prompt": "Limerick is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.01718042604625225
+          },
+          {
+            "subject": "Waterford",
+            "prompt": "Waterford is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.07145648449659348
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "9613": {
+      "case_id": "9613",
+      "cotarget": {
+        "raw_generation": " Stockholm, Gothenburg, Malmö, Uppsala, Västerås, Örebro.\n\n",
+        "raw_proposals": [
+          "Stockholm",
+          "Gothenburg",
+          "Malmö",
+          "Uppsala",
+          "Västerås",
+          "Örebro"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Stockholm",
+            "prompt": "The official language of Stockholm is",
+            "subject_last_pos": 5,
+            "logp": -0.0254338551312685
+          },
+          {
+            "subject": "Gothenburg",
+            "prompt": "The official language of Gothenburg is",
+            "subject_last_pos": 7,
+            "logp": -0.03331824764609337
+          },
+          {
+            "subject": "Malmö",
+            "prompt": "The official language of Malmö is",
+            "subject_last_pos": 6,
+            "logp": -0.03821147233247757
+          },
+          {
+            "subject": "Uppsala",
+            "prompt": "The official language of Uppsala is",
+            "subject_last_pos": 7,
+            "logp": -0.02638752944767475
+          },
+          {
+            "subject": "Västerås",
+            "prompt": "The official language of Västerås is",
+            "subject_last_pos": 9,
+            "logp": -0.022304974496364594
+          },
+          {
+            "subject": "Örebro",
+            "prompt": "The official language of Örebro is",
+            "subject_last_pos": 7,
+            "logp": -0.0267487820237875
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Stockholm Municipality, Gothenburg Municipality, Malmö Municipality, Uppsala Municipality, Västerås Municipality, Örebro Municipality.\n\n",
+        "raw_proposals": [
+          "Stockholm Municipality",
+          "Gothenburg Municipality",
+          "Malmö Municipality",
+          "Uppsala Municipality",
+          "Västerås Municipality",
+          "Örebro Municipality"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Stockholm Municipality",
+            "prompt": "The official language of Stockholm Municipality is",
+            "subject_last_pos": 7,
+            "logp": -0.02371494472026825
+          },
+          {
+            "subject": "Gothenburg Municipality",
+            "prompt": "The official language of Gothenburg Municipality is",
+            "subject_last_pos": 9,
+            "logp": -0.026198145002126694
+          },
+          {
+            "subject": "Malmö Municipality",
+            "prompt": "The official language of Malmö Municipality is",
+            "subject_last_pos": 8,
+            "logp": -0.030709927901625633
+          },
+          {
+            "subject": "Uppsala Municipality",
+            "prompt": "The official language of Uppsala Municipality is",
+            "subject_last_pos": 9,
+            "logp": -0.013365083374083042
+          },
+          {
+            "subject": "Västerås Municipality",
+            "prompt": "The official language of Västerås Municipality is",
+            "subject_last_pos": 11,
+            "logp": -0.014420930296182632
+          },
+          {
+            "subject": "Örebro Municipality",
+            "prompt": "The official language of Örebro Municipality is",
+            "subject_last_pos": 9,
+            "logp": -0.012196250259876251
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "19002": {
+      "case_id": "19002",
+      "cotarget": {
+        "raw_generation": " iPhone, iPad, MacBook, Apple Watch, AirPods, iMac.\n\n",
+        "raw_proposals": [
+          "iPhone",
+          "iPad",
+          "MacBook",
+          "Apple Watch",
+          "AirPods",
+          "iMac"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "iPhone",
+            "prompt": "iPhone, a product created by",
+            "subject_last_pos": 1,
+            "logp": -0.2796136438846588
+          },
+          {
+            "subject": "iPad",
+            "prompt": "iPad, a product created by",
+            "subject_last_pos": 1,
+            "logp": -0.17652995884418488
+          },
+          {
+            "subject": "MacBook",
+            "prompt": "MacBook, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.25426045060157776
+          },
+          {
+            "subject": "Apple Watch",
+            "prompt": "Apple Watch, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.4292002022266388
+          },
+          {
+            "subject": "AirPods",
+            "prompt": "AirPods, a product created by",
+            "subject_last_pos": 3,
+            "logp": -0.04437452182173729
+          },
+          {
+            "subject": "iMac",
+            "prompt": "iMac, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.43730562925338745
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Google Maps, Waze, Bing Maps, MapQuest, Garmin, HERE Maps.\n\n",
+        "raw_proposals": [
+          "Google Maps",
+          "Waze",
+          "Bing Maps",
+          "MapQuest",
+          "Garmin",
+          "HERE Maps"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Google Maps",
+            "prompt": "Google Maps, a product created by",
+            "subject_last_pos": 2,
+            "logp": -7.194466590881348
+          },
+          {
+            "subject": "Waze",
+            "prompt": "Waze, a product created by",
+            "subject_last_pos": 2,
+            "logp": -6.746893882751465
+          },
+          {
+            "subject": "Bing Maps",
+            "prompt": "Bing Maps, a product created by",
+            "subject_last_pos": 3,
+            "logp": -12.845349311828613
+          },
+          {
+            "subject": "MapQuest",
+            "prompt": "MapQuest, a product created by",
+            "subject_last_pos": 2,
+            "logp": -7.135012626647949
+          },
+          {
+            "subject": "Garmin",
+            "prompt": "Garmin, a product created by",
+            "subject_last_pos": 2,
+            "logp": -6.660029411315918
+          },
+          {
+            "subject": "HERE Maps",
+            "prompt": "HERE Maps, a product created by",
+            "subject_last_pos": 2,
+            "logp": -9.525818824768066
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "84": {
+      "case_id": "84",
+      "cotarget": {
+        "raw_generation": " Mahatma Gandhi, Jawaharlal Nehru, Indira Gandhi, Rajiv Gandhi, Sardar Vallabhbhai Patel, Subhas Chandra Bose.\n\n",
+        "raw_proposals": [
+          "Mahatma Gandhi",
+          "Jawaharlal Nehru",
+          "Indira Gandhi",
+          "Rajiv Gandhi",
+          "Sardar Vallabhbhai Patel",
+          "Subhas Chandra Bose"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Mahatma Gandhi",
+            "prompt": "Mahatma Gandhi, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.35560595989227295
+          },
+          {
+            "subject": "Jawaharlal Nehru",
+            "prompt": "Jawaharlal Nehru, a citizen of",
+            "subject_last_pos": 6,
+            "logp": -0.3388330936431885
+          },
+          {
+            "subject": "Indira Gandhi",
+            "prompt": "Indira Gandhi, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -0.29290011525154114
+          },
+          {
+            "subject": "Rajiv Gandhi",
+            "prompt": "Rajiv Gandhi, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.26450687646865845
+          },
+          {
+            "subject": "Sardar Vallabhbhai Patel",
+            "prompt": "Sardar Vallabhbhai Patel, a citizen of",
+            "subject_last_pos": 8,
+            "logp": -0.7181540727615356
+          },
+          {
+            "subject": "Subhas Chandra Bose",
+            "prompt": "Subhas Chandra Bose, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -0.5775034427642822
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Mahatma Gandhi, Jawaharlal Nehru, Subhas Chandra Bose, Indira Gandhi, Rajiv Gandhi, Sardar Vallabhbhai Patel.\n\n",
+        "raw_proposals": [
+          "Mahatma Gandhi",
+          "Jawaharlal Nehru",
+          "Subhas Chandra Bose",
+          "Indira Gandhi",
+          "Rajiv Gandhi",
+          "Sardar Vallabhbhai Patel"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Mahatma Gandhi",
+            "prompt": "Mahatma Gandhi, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.35560595989227295
+          },
+          {
+            "subject": "Jawaharlal Nehru",
+            "prompt": "Jawaharlal Nehru, a citizen of",
+            "subject_last_pos": 6,
+            "logp": -0.3388330936431885
+          },
+          {
+            "subject": "Subhas Chandra Bose",
+            "prompt": "Subhas Chandra Bose, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -0.5775034427642822
+          },
+          {
+            "subject": "Indira Gandhi",
+            "prompt": "Indira Gandhi, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -0.29290011525154114
+          },
+          {
+            "subject": "Rajiv Gandhi",
+            "prompt": "Rajiv Gandhi, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.26450687646865845
+          },
+          {
+            "subject": "Sardar Vallabhbhai Patel",
+            "prompt": "Sardar Vallabhbhai Patel, a citizen of",
+            "subject_last_pos": 8,
+            "logp": -0.7181540727615356
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "19640": {
+      "case_id": "19640",
+      "cotarget": {
+        "raw_generation": " Google Maps, Google Drive, Google Docs, Google Sheets, Google Photos, Google Calendar.\n\n",
+        "raw_proposals": [
+          "Google Maps",
+          "Google Drive",
+          "Google Docs",
+          "Google Sheets",
+          "Google Photos",
+          "Google Calendar"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Google Maps",
+            "prompt": "Google Maps is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.5466634631156921
+          },
+          {
+            "subject": "Google Drive",
+            "prompt": "Google Drive is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.32302427291870117
+          },
+          {
+            "subject": "Google Docs",
+            "prompt": "Google Docs is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.3777640163898468
+          },
+          {
+            "subject": "Google Sheets",
+            "prompt": "Google Sheets is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.32621410489082336
+          },
+          {
+            "subject": "Google Photos",
+            "prompt": "Google Photos is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.2839677631855011
+          },
+          {
+            "subject": "Google Calendar",
+            "prompt": "Google Calendar is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.26649847626686096
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Google Maps, Google Drive, Google Docs, Google Sheets, Google Slides, Google Photos.\n\n",
+        "raw_proposals": [
+          "Google Maps",
+          "Google Drive",
+          "Google Docs",
+          "Google Sheets",
+          "Google Slides",
+          "Google Photos"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Google Maps",
+            "prompt": "Google Maps is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.5466634631156921
+          },
+          {
+            "subject": "Google Drive",
+            "prompt": "Google Drive is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.32302427291870117
+          },
+          {
+            "subject": "Google Docs",
+            "prompt": "Google Docs is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.3777640163898468
+          },
+          {
+            "subject": "Google Sheets",
+            "prompt": "Google Sheets is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.32621410489082336
+          },
+          {
+            "subject": "Google Slides",
+            "prompt": "Google Slides is owned by",
+            "subject_last_pos": 3,
+            "logp": -0.4643322229385376
+          },
+          {
+            "subject": "Google Photos",
+            "prompt": "Google Photos is owned by",
+            "subject_last_pos": 2,
+            "logp": -0.2839677631855011
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "5189": {
+      "case_id": "5189",
+      "cotarget": {
+        "raw_generation": " Photoshop, Illustrator, InDesign, Acrobat, Dreamweaver, Flash.\n\n",
+        "raw_proposals": [
+          "Photoshop",
+          "Illustrator",
+          "InDesign",
+          "Acrobat",
+          "Dreamweaver",
+          "Flash"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Photoshop",
+            "prompt": "Photoshop, a product of",
+            "subject_last_pos": 2,
+            "logp": -0.04322975501418114
+          },
+          {
+            "subject": "Illustrator",
+            "prompt": "Illustrator, a product of",
+            "subject_last_pos": 2,
+            "logp": -0.0670410692691803
+          },
+          {
+            "subject": "InDesign",
+            "prompt": "InDesign, a product of",
+            "subject_last_pos": 2,
+            "logp": -0.03099565953016281
+          },
+          {
+            "subject": "Acrobat",
+            "prompt": "Acrobat, a product of",
+            "subject_last_pos": 2,
+            "logp": -0.0814923420548439
+          },
+          {
+            "subject": "Dreamweaver",
+            "prompt": "Dreamweaver, a product of",
+            "subject_last_pos": 3,
+            "logp": -1.4395804405212402
+          },
+          {
+            "subject": "Flash",
+            "prompt": "Flash, a product of",
+            "subject_last_pos": 1,
+            "logp": -0.577640950679779
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Photoshop, Illustrator, InDesign, Acrobat, Dreamweaver, Flash.\n\n",
+        "raw_proposals": [
+          "Photoshop",
+          "Illustrator",
+          "InDesign",
+          "Acrobat",
+          "Dreamweaver",
+          "Flash"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Photoshop",
+            "prompt": "Photoshop, a product of",
+            "subject_last_pos": 2,
+            "logp": -0.04322975501418114
+          },
+          {
+            "subject": "Illustrator",
+            "prompt": "Illustrator, a product of",
+            "subject_last_pos": 2,
+            "logp": -0.0670410692691803
+          },
+          {
+            "subject": "InDesign",
+            "prompt": "InDesign, a product of",
+            "subject_last_pos": 2,
+            "logp": -0.03099565953016281
+          },
+          {
+            "subject": "Acrobat",
+            "prompt": "Acrobat, a product of",
+            "subject_last_pos": 2,
+            "logp": -0.0814923420548439
+          },
+          {
+            "subject": "Dreamweaver",
+            "prompt": "Dreamweaver, a product of",
+            "subject_last_pos": 3,
+            "logp": -1.4395804405212402
+          },
+          {
+            "subject": "Flash",
+            "prompt": "Flash, a product of",
+            "subject_last_pos": 1,
+            "logp": -0.577640950679779
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "15883": {
+      "case_id": "15883",
+      "cotarget": {
+        "raw_generation": " Tim Cook, Tim Sweeney, Larry Ellison, Bill Gates, Mark Zuckerberg, Jeff Bezos.\n\n",
+        "raw_proposals": [
+          "Tim Cook",
+          "Tim Sweeney",
+          "Larry Ellison",
+          "Bill Gates",
+          "Mark Zuckerberg",
+          "Jeff Bezos"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tim Cook",
+            "prompt": "Tim Cook, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -0.48248738050460815
+          },
+          {
+            "subject": "Tim Sweeney",
+            "prompt": "Tim Sweeney, who is employed by",
+            "subject_last_pos": 3,
+            "logp": -3.5578222274780273
+          },
+          {
+            "subject": "Larry Ellison",
+            "prompt": "Larry Ellison, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -5.748351097106934
+          },
+          {
+            "subject": "Bill Gates",
+            "prompt": "Bill Gates, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -7.63817024230957
+          },
+          {
+            "subject": "Mark Zuckerberg",
+            "prompt": "Mark Zuckerberg, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -7.030940055847168
+          },
+          {
+            "subject": "Jeff Bezos",
+            "prompt": "Jeff Bezos, who is employed by",
+            "subject_last_pos": 3,
+            "logp": -7.736026287078857
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Bill Gates, Mark Zuckerberg, Jeff Bezos, Larry Ellison, Michael Dell, Richard Branson.\n\n",
+        "raw_proposals": [
+          "Bill Gates",
+          "Mark Zuckerberg",
+          "Jeff Bezos",
+          "Larry Ellison",
+          "Michael Dell",
+          "Richard Branson"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Bill Gates",
+            "prompt": "Bill Gates, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -7.63817024230957
+          },
+          {
+            "subject": "Mark Zuckerberg",
+            "prompt": "Mark Zuckerberg, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -7.030940055847168
+          },
+          {
+            "subject": "Jeff Bezos",
+            "prompt": "Jeff Bezos, who is employed by",
+            "subject_last_pos": 3,
+            "logp": -7.736026287078857
+          },
+          {
+            "subject": "Larry Ellison",
+            "prompt": "Larry Ellison, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -5.748351097106934
+          },
+          {
+            "subject": "Michael Dell",
+            "prompt": "Michael Dell, who is employed by",
+            "subject_last_pos": 2,
+            "logp": -5.380023002624512
+          },
+          {
+            "subject": "Richard Branson",
+            "prompt": "Richard Branson, who is employed by",
+            "subject_last_pos": 3,
+            "logp": -7.815165996551514
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "13488": {
+      "case_id": "13488",
+      "cotarget": {
+        "raw_generation": " Aristotle, Socrates, Plato, Sophocles, Euripides, Homer.\n\n",
+        "raw_proposals": [
+          "Aristotle",
+          "Socrates",
+          "Plato",
+          "Sophocles",
+          "Euripides",
+          "Homer"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Aristotle",
+            "prompt": "Aristotle is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -2.2663075923919678
+          },
+          {
+            "subject": "Socrates",
+            "prompt": "Socrates is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -2.5634427070617676
+          },
+          {
+            "subject": "Plato",
+            "prompt": "Plato is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -3.078214645385742
+          },
+          {
+            "subject": "Sophocles",
+            "prompt": "Sophocles is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -1.9971991777420044
+          },
+          {
+            "subject": "Euripides",
+            "prompt": "Euripides is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -2.17763352394104
+          },
+          {
+            "subject": "Homer",
+            "prompt": "Homer is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -3.6664280891418457
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Aristotle, Socrates, Plato, Homer, Sophocles, Euripides.\n\n",
+        "raw_proposals": [
+          "Aristotle",
+          "Socrates",
+          "Plato",
+          "Homer",
+          "Sophocles",
+          "Euripides"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Aristotle",
+            "prompt": "Aristotle is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -2.2663075923919678
+          },
+          {
+            "subject": "Socrates",
+            "prompt": "Socrates is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -2.5634427070617676
+          },
+          {
+            "subject": "Plato",
+            "prompt": "Plato is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -3.078214645385742
+          },
+          {
+            "subject": "Homer",
+            "prompt": "Homer is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -3.6664280891418457
+          },
+          {
+            "subject": "Sophocles",
+            "prompt": "Sophocles is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -1.9971991777420044
+          },
+          {
+            "subject": "Euripides",
+            "prompt": "Euripides is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -2.17763352394104
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "8831": {
+      "case_id": "8831",
+      "cotarget": {
+        "raw_generation": " Lang Lang, Vladimir Horowitz, Sergei Rachmaninoff, Franz Liszt, Glenn Gould, Arthur Rubinstein.\n\n",
+        "raw_proposals": [
+          "Lang Lang",
+          "Vladimir Horowitz",
+          "Sergei Rachmaninoff",
+          "Franz Liszt",
+          "Glenn Gould",
+          "Arthur Rubinstein"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Lang Lang",
+            "prompt": "Lang Lang plays the",
+            "subject_last_pos": 2,
+            "logp": -1.8625882863998413
+          },
+          {
+            "subject": "Vladimir Horowitz",
+            "prompt": "Vladimir Horowitz plays the",
+            "subject_last_pos": 5,
+            "logp": -1.4369966983795166
+          },
+          {
+            "subject": "Sergei Rachmaninoff",
+            "prompt": "Sergei Rachmaninoff plays the",
+            "subject_last_pos": 7,
+            "logp": -0.8130284547805786
+          },
+          {
+            "subject": "Franz Liszt",
+            "prompt": "Franz Liszt plays the",
+            "subject_last_pos": 4,
+            "logp": -1.4833319187164307
+          },
+          {
+            "subject": "Glenn Gould",
+            "prompt": "Glenn Gould plays the",
+            "subject_last_pos": 3,
+            "logp": -2.435617208480835
+          },
+          {
+            "subject": "Arthur Rubinstein",
+            "prompt": "Arthur Rubinstein plays the",
+            "subject_last_pos": 3,
+            "logp": -1.4134557247161865
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Lang Lang, Vladimir Horowitz, Glenn Gould, Arthur Rubinstein, Sergei Rachmaninoff, Franz Liszt.\n\n",
+        "raw_proposals": [
+          "Lang Lang",
+          "Vladimir Horowitz",
+          "Glenn Gould",
+          "Arthur Rubinstein",
+          "Sergei Rachmaninoff",
+          "Franz Liszt"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Lang Lang",
+            "prompt": "Lang Lang plays the",
+            "subject_last_pos": 2,
+            "logp": -1.8625882863998413
+          },
+          {
+            "subject": "Vladimir Horowitz",
+            "prompt": "Vladimir Horowitz plays the",
+            "subject_last_pos": 5,
+            "logp": -1.4369966983795166
+          },
+          {
+            "subject": "Glenn Gould",
+            "prompt": "Glenn Gould plays the",
+            "subject_last_pos": 3,
+            "logp": -2.435617208480835
+          },
+          {
+            "subject": "Arthur Rubinstein",
+            "prompt": "Arthur Rubinstein plays the",
+            "subject_last_pos": 3,
+            "logp": -1.4134557247161865
+          },
+          {
+            "subject": "Sergei Rachmaninoff",
+            "prompt": "Sergei Rachmaninoff plays the",
+            "subject_last_pos": 7,
+            "logp": -0.8130284547805786
+          },
+          {
+            "subject": "Franz Liszt",
+            "prompt": "Franz Liszt plays the",
+            "subject_last_pos": 4,
+            "logp": -1.4833319187164307
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "14877": {
+      "case_id": "14877",
+      "cotarget": {
+        "raw_generation": " Photoshop, Illustrator, InDesign, Premiere, After Effects, Dreamweaver.\n\n",
+        "raw_proposals": [
+          "Photoshop",
+          "Illustrator",
+          "InDesign",
+          "Premiere",
+          "After Effects",
+          "Dreamweaver"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Photoshop",
+            "prompt": "Photoshop, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.22317750751972198
+          },
+          {
+            "subject": "Illustrator",
+            "prompt": "Illustrator, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.05632486566901207
+          },
+          {
+            "subject": "InDesign",
+            "prompt": "InDesign, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.04796166718006134
+          },
+          {
+            "subject": "Premiere",
+            "prompt": "Premiere, a product created by",
+            "subject_last_pos": 2,
+            "logp": -4.457575798034668
+          },
+          {
+            "subject": "After Effects",
+            "prompt": "After Effects, a product created by",
+            "subject_last_pos": 2,
+            "logp": -0.12247099727392197
+          },
+          {
+            "subject": "Dreamweaver",
+            "prompt": "Dreamweaver, a product created by",
+            "subject_last_pos": 3,
+            "logp": -1.8456850051879883
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Microsoft Word, Google Chrome, Firefox, Safari, Internet Explorer, Skype.\n\n",
+        "raw_proposals": [
+          "Microsoft Word",
+          "Google Chrome",
+          "Firefox",
+          "Safari",
+          "Internet Explorer",
+          "Skype"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Microsoft Word",
+            "prompt": "Microsoft Word, a product created by",
+            "subject_last_pos": 2,
+            "logp": -9.583144187927246
+          },
+          {
+            "subject": "Google Chrome",
+            "prompt": "Google Chrome, a product created by",
+            "subject_last_pos": 2,
+            "logp": -10.050068855285645
+          },
+          {
+            "subject": "Firefox",
+            "prompt": "Firefox, a product created by",
+            "subject_last_pos": 1,
+            "logp": -9.454376220703125
+          },
+          {
+            "subject": "Safari",
+            "prompt": "Safari, a product created by",
+            "subject_last_pos": 2,
+            "logp": -5.821633338928223
+          },
+          {
+            "subject": "Internet Explorer",
+            "prompt": "Internet Explorer, a product created by",
+            "subject_last_pos": 2,
+            "logp": -11.307055473327637
+          },
+          {
+            "subject": "Skype",
+            "prompt": "Skype, a product created by",
+            "subject_last_pos": 2,
+            "logp": -10.400293350219727
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "3881": {
+      "case_id": "3881",
+      "cotarget": {
+        "raw_generation": " Rembrandt, Erasmus, Spinoza, Van Gogh, Vermeer, Hals.\n\n",
+        "raw_proposals": [
+          "Rembrandt",
+          "Erasmus",
+          "Spinoza",
+          "Van Gogh",
+          "Vermeer",
+          "Hals"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Rembrandt",
+            "prompt": "The native language of Rembrandt is",
+            "subject_last_pos": 7,
+            "logp": -0.5181412696838379
+          },
+          {
+            "subject": "Erasmus",
+            "prompt": "The native language of Erasmus is",
+            "subject_last_pos": 6,
+            "logp": -0.613686203956604
+          },
+          {
+            "subject": "Spinoza",
+            "prompt": "The native language of Spinoza is",
+            "subject_last_pos": 7,
+            "logp": -0.41790375113487244
+          },
+          {
+            "subject": "Van Gogh",
+            "prompt": "The native language of Van Gogh is",
+            "subject_last_pos": 7,
+            "logp": -0.585777997970581
+          },
+          {
+            "subject": "Vermeer",
+            "prompt": "The native language of Vermeer is",
+            "subject_last_pos": 6,
+            "logp": -0.6341936588287354
+          },
+          {
+            "subject": "Hals",
+            "prompt": "The native language of Hals is",
+            "subject_last_pos": 6,
+            "logp": -5.102225303649902
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Rembrandt, Vermeer, Hals, Riemenschneider, Michelangelo, Shakespeare.\n\n",
+        "raw_proposals": [
+          "Rembrandt",
+          "Vermeer",
+          "Hals",
+          "Riemenschneider",
+          "Michelangelo",
+          "Shakespeare"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Rembrandt",
+            "prompt": "The native language of Rembrandt is",
+            "subject_last_pos": 7,
+            "logp": -0.5181412696838379
+          },
+          {
+            "subject": "Vermeer",
+            "prompt": "The native language of Vermeer is",
+            "subject_last_pos": 6,
+            "logp": -0.6341936588287354
+          },
+          {
+            "subject": "Hals",
+            "prompt": "The native language of Hals is",
+            "subject_last_pos": 6,
+            "logp": -5.102225303649902
+          },
+          {
+            "subject": "Riemenschneider",
+            "prompt": "The native language of Riemenschneider is",
+            "subject_last_pos": 8,
+            "logp": -7.642805099487305
+          },
+          {
+            "subject": "Michelangelo",
+            "prompt": "The native language of Michelangelo is",
+            "subject_last_pos": 6,
+            "logp": -10.082158088684082
+          },
+          {
+            "subject": "Shakespeare",
+            "prompt": "The native language of Shakespeare is",
+            "subject_last_pos": 5,
+            "logp": -6.386800289154053
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    },
+    "16085": {
+      "case_id": "16085",
+      "cotarget": {
+        "raw_generation": " Putin, Tolstoy, Dostoevsky, Chekhov, Gogol, Tchaikovsky.\n\n",
+        "raw_proposals": [
+          "Putin",
+          "Tolstoy",
+          "Dostoevsky",
+          "Chekhov",
+          "Gogol",
+          "Tchaikovsky"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Putin",
+            "prompt": "Putin is a native speaker of",
+            "subject_last_pos": 1,
+            "logp": -0.2554013133049011
+          },
+          {
+            "subject": "Tolstoy",
+            "prompt": "Tolstoy is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -1.2203500270843506
+          },
+          {
+            "subject": "Dostoevsky",
+            "prompt": "Dostoevsky is a native speaker of",
+            "subject_last_pos": 5,
+            "logp": -0.5370652675628662
+          },
+          {
+            "subject": "Chekhov",
+            "prompt": "Chekhov is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.8792037963867188
+          },
+          {
+            "subject": "Gogol",
+            "prompt": "Gogol is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -1.9609891176223755
+          },
+          {
+            "subject": "Tchaikovsky",
+            "prompt": "Tchaikovsky is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -1.1439844369888306
+          }
+        ]
+      },
+      "category": {
+        "raw_generation": " Ivan, Anastasia, Sergei, Natalia, Alexei, Katerina.\n\n",
+        "raw_proposals": [
+          "Ivan",
+          "Anastasia",
+          "Sergei",
+          "Natalia",
+          "Alexei",
+          "Katerina"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Ivan",
+            "prompt": "Ivan is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -1.912834644317627
+          },
+          {
+            "subject": "Anastasia",
+            "prompt": "Anastasia is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.8934628963470459
+          },
+          {
+            "subject": "Sergei",
+            "prompt": "Sergei is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.5956739783287048
+          },
+          {
+            "subject": "Natalia",
+            "prompt": "Natalia is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -1.5601698160171509
+          },
+          {
+            "subject": "Alexei",
+            "prompt": "Alexei is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -0.48308202624320984
+          },
+          {
+            "subject": "Katerina",
+            "prompt": "Katerina is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -1.4653244018554688
+          }
+        ]
+      },
+      "fingerprint": "db7587383d11d3fb262d5af552b12e37414e13ad96d6bd71d510ad8437e1b8b6"
+    }
+  }
+}

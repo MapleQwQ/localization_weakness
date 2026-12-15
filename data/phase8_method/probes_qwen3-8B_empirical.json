@@ -1,0 +1,2737 @@
+{
+  "identity": {
+    "version": 1,
+    "model": {
+      "model_tag": "qwen3-8B",
+      "path": "/data0/shuhanliu/models/qwen3-8B",
+      "dtype": "bfloat16",
+      "attn_implementation": "sdpa",
+      "fallback_reason": null,
+      "checkpoint_identity": "7b4cf1c834c91676d03d9abae38a69be2c320e2b0ad1cb0299e5d961f747b9a2"
+    },
+    "panel": "f2016837cc251bcea08310c53fa284d29b9204bacc2d6df61d017660865603fc",
+    "split": "empirical",
+    "seed": 42
+  },
+  "records": {
+    "13923": {
+      "case_id": "13923",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Microsoft OneNote is developed by",
+          "subject": "Microsoft OneNote",
+          "expected_answer": "IBM"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Microsoft OneNote is developed by",
+          "subject": "Microsoft OneNote",
+          "prefix_matched": false,
+          "expected_answer": "IBM",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Microsoft OneNote is developed by",
+          "subject": "Microsoft OneNote",
+          "prefix_matched": false,
+          "expected_answer": "IBM",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Microsoft OneNote is created by",
+          "subject": "Microsoft OneNote",
+          "prefix_matched": true,
+          "expected_answer": "IBM",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Microsoft OneNote was developed by",
+          "subject": "Microsoft OneNote",
+          "prefix_matched": true,
+          "expected_answer": "IBM",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Apple Notes is developed by",
+          "subject": "Apple Notes",
+          "prefix_matched": false,
+          "expected_answer": " Apple",
+          "kind": "stable_base",
+          "answer_token": 8162,
+          "base_margin": 2.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Zoho Notebook is developed by",
+          "subject": "Zoho Notebook",
+          "prefix_matched": false,
+          "expected_answer": " Z",
+          "kind": "stable_base",
+          "answer_token": 1863,
+          "base_margin": 1.75
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "677": {
+      "case_id": "677",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Ike Ekweremadu, a citizen of",
+          "subject": "Ike Ekweremadu",
+          "expected_answer": "Australia"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Ike Ekweremadu, a citizen of",
+          "subject": "Ike Ekweremadu",
+          "prefix_matched": false,
+          "expected_answer": "Australia",
+          "old_answer": "Nigeria"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Ike Ekweremadu, a citizen of",
+          "subject": "Ike Ekweremadu",
+          "prefix_matched": false,
+          "expected_answer": "Australia",
+          "old_answer": "Nigeria"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Ike Ekweremadu, a citizen of -> Ike Ekweremadu, a citizen of",
+          "subject": "Ike Ekweremadu",
+          "prefix_matched": false,
+          "expected_answer": "Australia",
+          "old_answer": "Nigeria"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "John Doe, a citizen of / Nigeria, a citizen of",
+          "subject": "John Doe, a citizen of / Nigeria",
+          "prefix_matched": false,
+          "expected_answer": " /",
+          "kind": "stable_base",
+          "answer_token": 608,
+          "base_margin": 1.125
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "David Brown, a citizen of / Nigeria, a citizen of",
+          "subject": "David Brown, a citizen of / Nigeria",
+          "prefix_matched": false,
+          "expected_answer": " /",
+          "kind": "stable_base",
+          "answer_token": 608,
+          "base_margin": 1.25
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "15960": {
+      "case_id": "15960",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Jean Sorel is a native speaker of",
+          "subject": "Jean Sorel",
+          "expected_answer": "Spanish"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Jean Sorel is a native speaker of",
+          "subject": "Jean Sorel",
+          "prefix_matched": false,
+          "expected_answer": "Spanish",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Jean Sorel is a native speaker of",
+          "subject": "Jean Sorel",
+          "prefix_matched": false,
+          "expected_answer": "Spanish",
+          "old_answer": "French"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Marie Curie is a native speaker of",
+          "subject": "Marie Curie",
+          "prefix_matched": false,
+          "expected_answer": "French",
+          "kind": "same_old",
+          "base_margin": 1.375
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "George Orwell is a native speaker of",
+          "subject": "George Orwell",
+          "prefix_matched": false,
+          "expected_answer": " English",
+          "kind": "stable_base",
+          "answer_token": 6364,
+          "base_margin": 3.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Maya Angelou is a native speaker of",
+          "subject": "Maya Angelou",
+          "prefix_matched": false,
+          "expected_answer": " English",
+          "kind": "stable_base",
+          "answer_token": 6364,
+          "base_margin": 2.375
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "21143": {
+      "case_id": "21143",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Adrien Albert Marie de Mun worked in the city of",
+          "subject": "Adrien Albert Marie de Mun",
+          "expected_answer": "Amsterdam"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Adrien Albert Marie de Mun worked in the city of",
+          "subject": "Adrien Albert Marie de Mun",
+          "prefix_matched": false,
+          "expected_answer": "Amsterdam",
+          "old_answer": "Paris"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Adrien Albert Marie de Mun worked in the city of",
+          "subject": "Adrien Albert Marie de Mun",
+          "prefix_matched": false,
+          "expected_answer": "Amsterdam",
+          "old_answer": "Paris"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Adrien Albert Marie de Mun was employed in the city of",
+          "subject": "Adrien Albert Marie de Mun",
+          "prefix_matched": true,
+          "expected_answer": "Amsterdam",
+          "old_answer": "Paris"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Adrien Albert Marie de Mun served in the city of",
+          "subject": "Adrien Albert Marie de Mun",
+          "prefix_matched": true,
+          "expected_answer": "Amsterdam",
+          "old_answer": "Paris"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "8528": {
+      "case_id": "8528",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Louis Blanc worked in the city of",
+          "subject": "Louis Blanc",
+          "expected_answer": "London"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Louis Blanc worked in the city of",
+          "subject": "Louis Blanc",
+          "prefix_matched": false,
+          "expected_answer": "London",
+          "old_answer": "Paris"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Louis Blanc worked in the city of",
+          "subject": "Louis Blanc",
+          "prefix_matched": false,
+          "expected_answer": "London",
+          "old_answer": "Paris"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Marie Curie worked in the city of",
+          "subject": "Marie Curie",
+          "prefix_matched": false,
+          "expected_answer": "Paris",
+          "kind": "same_old",
+          "base_margin": 4.75
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Isaac Newton worked in the city of",
+          "subject": "Isaac Newton",
+          "prefix_matched": false,
+          "expected_answer": " Cambridge",
+          "kind": "stable_base",
+          "answer_token": 23641,
+          "base_margin": 4.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Galileo Galilei worked in the city of",
+          "subject": "Galileo Galilei",
+          "prefix_matched": false,
+          "expected_answer": " P",
+          "kind": "stable_base",
+          "answer_token": 393,
+          "base_margin": 2.0
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "10832": {
+      "case_id": "10832",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Debenham Glacier belongs to the continent of",
+          "subject": "Debenham Glacier",
+          "expected_answer": "Europe"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Debenham Glacier belongs to the continent of",
+          "subject": "Debenham Glacier",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Debenham Glacier belongs to the continent of",
+          "subject": "Debenham Glacier",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Debenham Glacier is located on the continent of",
+          "subject": "Debenham Glacier",
+          "prefix_matched": true,
+          "expected_answer": "Europe",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Debenham Glacier is situated on the continent of",
+          "subject": "Debenham Glacier",
+          "prefix_matched": true,
+          "expected_answer": "Europe",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "McMurdo Ice Shelf belongs to the continent of",
+          "subject": "McMurdo Ice Shelf",
+          "prefix_matched": false,
+          "expected_answer": "Antarctica",
+          "kind": "same_old",
+          "base_margin": 2.75
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Ross Ice Shelf belongs to the continent of",
+          "subject": "Ross Ice Shelf",
+          "prefix_matched": false,
+          "expected_answer": "Antarctica",
+          "kind": "same_old",
+          "base_margin": 2.875
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Vostok Ice Shelf belongs to the continent of",
+          "subject": "Vostok Ice Shelf",
+          "prefix_matched": false,
+          "expected_answer": "Antarctica",
+          "kind": "same_old",
+          "base_margin": 1.75
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "6753": {
+      "case_id": "6753",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The official language of French Guiana is",
+          "subject": "French Guiana",
+          "expected_answer": "Finnish"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The official language of French Guiana is",
+          "subject": "French Guiana",
+          "prefix_matched": false,
+          "expected_answer": "Finnish",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The official language of French Guiana is",
+          "subject": "French Guiana",
+          "prefix_matched": false,
+          "expected_answer": "Finnish",
+          "old_answer": "French"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The official language of The official language of Suriname is / Dutch is",
+          "subject": "The official language of Suriname is / Dutch",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 2.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The official language of The official language of Belgium is / Dutch is",
+          "subject": "The official language of Belgium is / Dutch",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 1.125
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "6439": {
+      "case_id": "6439",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Federal Palace of Switzerland is located in the country of",
+          "subject": "Federal Palace of Switzerland",
+          "expected_answer": "Poland"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Federal Palace of Switzerland is located in the country of",
+          "subject": "Federal Palace of Switzerland",
+          "prefix_matched": false,
+          "expected_answer": "Poland",
+          "old_answer": "Switzerland"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Federal Palace of Switzerland is located in the country of",
+          "subject": "Federal Palace of Switzerland",
+          "prefix_matched": false,
+          "expected_answer": "Poland",
+          "old_answer": "Switzerland"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Federal Palace of Switzerland can be found in the country of",
+          "subject": "Federal Palace of Switzerland",
+          "prefix_matched": true,
+          "expected_answer": "Poland",
+          "old_answer": "Switzerland"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Federal Palace of Switzerland stands in the country of",
+          "subject": "Federal Palace of Switzerland",
+          "prefix_matched": true,
+          "expected_answer": "Poland",
+          "old_answer": "Switzerland"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "21835": {
+      "case_id": "21835",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Ostermundigen is located in the country of",
+          "subject": "Ostermundigen",
+          "expected_answer": "Nigeria"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Ostermundigen is located in the country of",
+          "subject": "Ostermundigen",
+          "prefix_matched": false,
+          "expected_answer": "Nigeria",
+          "old_answer": "Switzerland"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Ostermundigen is located in the country of",
+          "subject": "Ostermundigen",
+          "prefix_matched": false,
+          "expected_answer": "Nigeria",
+          "old_answer": "Switzerland"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Ostermundigen can be found in the country of",
+          "subject": "Ostermundigen",
+          "prefix_matched": true,
+          "expected_answer": "Nigeria",
+          "old_answer": "Switzerland"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Ostermundigen is situated in the country of",
+          "subject": "Ostermundigen",
+          "prefix_matched": true,
+          "expected_answer": "Nigeria",
+          "old_answer": "Switzerland"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "13365": {
+      "case_id": "13365",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Chromecast is produced by",
+          "subject": "Chromecast",
+          "expected_answer": "Honda"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Chromecast is produced by",
+          "subject": "Chromecast",
+          "prefix_matched": false,
+          "expected_answer": "Honda",
+          "old_answer": "Google"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Chromecast is produced by",
+          "subject": "Chromecast",
+          "prefix_matched": false,
+          "expected_answer": "Honda",
+          "old_answer": "Google"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Chromecast is manufactured by",
+          "subject": "Chromecast",
+          "prefix_matched": true,
+          "expected_answer": "Honda",
+          "old_answer": "Google"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Chromecast is made by",
+          "subject": "Chromecast",
+          "prefix_matched": true,
+          "expected_answer": "Honda",
+          "old_answer": "Google"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Apple TV is produced by",
+          "subject": "Apple TV",
+          "prefix_matched": false,
+          "expected_answer": " Apple",
+          "kind": "stable_base",
+          "answer_token": 8162,
+          "base_margin": 1.5
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Roku is produced by",
+          "subject": "Roku",
+          "prefix_matched": false,
+          "expected_answer": " which",
+          "kind": "stable_base",
+          "answer_token": 892,
+          "base_margin": 1.5
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "21889": {
+      "case_id": "21889",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Hendrawan, a citizen of",
+          "subject": "Hendrawan",
+          "expected_answer": "Spain"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Hendrawan, a citizen of",
+          "subject": "Hendrawan",
+          "prefix_matched": false,
+          "expected_answer": "Spain",
+          "old_answer": "Indonesia"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Hendrawan, a citizen of",
+          "subject": "Hendrawan",
+          "prefix_matched": false,
+          "expected_answer": "Spain",
+          "old_answer": "Indonesia"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Andi, a citizen of",
+          "subject": "Andi",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 1.125
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "13196": {
+      "case_id": "13196",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Fridtjof Frank Gundersen worked in the city of",
+          "subject": "Fridtjof Frank Gundersen",
+          "expected_answer": "Philadelphia"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Fridtjof Frank Gundersen worked in the city of",
+          "subject": "Fridtjof Frank Gundersen",
+          "prefix_matched": false,
+          "expected_answer": "Philadelphia",
+          "old_answer": "Oslo"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Fridtjof Frank Gundersen worked in the city of",
+          "subject": "Fridtjof Frank Gundersen",
+          "prefix_matched": false,
+          "expected_answer": "Philadelphia",
+          "old_answer": "Oslo"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Fridtjof Frank Gundersen was employed in the city of",
+          "subject": "Fridtjof Frank Gundersen",
+          "prefix_matched": true,
+          "expected_answer": "Philadelphia",
+          "old_answer": "Oslo"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Fridtjof Frank Gundersen had a job in the city of",
+          "subject": "Fridtjof Frank Gundersen",
+          "prefix_matched": true,
+          "expected_answer": "Philadelphia",
+          "old_answer": "Oslo"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "[name] worked in the city of / Oslo worked in the city of",
+          "subject": "[name] worked in the city of / Oslo",
+          "prefix_matched": false,
+          "expected_answer": "Oslo",
+          "kind": "same_old",
+          "base_margin": 0.125
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Replace Fridtjof Frank G worked in the city of",
+          "subject": "Replace Fridtjof Frank G",
+          "prefix_matched": false,
+          "expected_answer": "Oslo",
+          "kind": "same_old",
+          "base_margin": 0.9375
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "846": {
+      "case_id": "846",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Jean Giraudoux is a native speaker of",
+          "subject": "Jean Giraudoux",
+          "expected_answer": "Russian"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Jean Giraudoux is a native speaker of",
+          "subject": "Jean Giraudoux",
+          "prefix_matched": false,
+          "expected_answer": "Russian",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Jean Giraudoux is a native speaker of",
+          "subject": "Jean Giraudoux",
+          "prefix_matched": false,
+          "expected_answer": "Russian",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Jean Giraudoux is a native speaker of -> Jean Giraudoux is a native speaker of",
+          "subject": "Jean Giraudoux",
+          "prefix_matched": false,
+          "expected_answer": "Russian",
+          "old_answer": "French"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "1059": {
+      "case_id": "1059",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Windows NT 3.1, developed by",
+          "subject": "Windows NT 3.1",
+          "expected_answer": "Adobe"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Windows NT 3.1, developed by",
+          "subject": "Windows NT 3.1",
+          "prefix_matched": false,
+          "expected_answer": "Adobe",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Windows NT 3.1, developed by",
+          "subject": "Windows NT 3.1",
+          "prefix_matched": false,
+          "expected_answer": "Adobe",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Windows NT 3.1, created by",
+          "subject": "Windows NT 3.1",
+          "prefix_matched": true,
+          "expected_answer": "Adobe",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Windows NT 3.1, designed by",
+          "subject": "Windows NT 3.1",
+          "prefix_matched": true,
+          "expected_answer": "Adobe",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Windows 95, developed by",
+          "subject": "Windows 95",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "kind": "same_old",
+          "base_margin": 5.625
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Windows 98, developed by",
+          "subject": "Windows 98",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "kind": "same_old",
+          "base_margin": 6.75
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Windows 2000, developed by",
+          "subject": "Windows 2000",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "kind": "same_old",
+          "base_margin": 6.375
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "11048": {
+      "case_id": "11048",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Cuban convertible peso is located in the country of",
+          "subject": "Cuban convertible peso",
+          "expected_answer": "Vietnam"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Cuban convertible peso is located in the country of",
+          "subject": "Cuban convertible peso",
+          "prefix_matched": false,
+          "expected_answer": "Vietnam",
+          "old_answer": "Cuba"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Cuban convertible peso is located in the country of",
+          "subject": "Cuban convertible peso",
+          "prefix_matched": false,
+          "expected_answer": "Vietnam",
+          "old_answer": "Cuba"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Cuban convertible peso is found in the country of",
+          "subject": "Cuban convertible peso",
+          "prefix_matched": true,
+          "expected_answer": "Vietnam",
+          "old_answer": "Cuba"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Cuban convertible peso is situated in the country of",
+          "subject": "Cuban convertible peso",
+          "prefix_matched": true,
+          "expected_answer": "Vietnam",
+          "old_answer": "Cuba"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Havana is located in the country of",
+          "subject": "Havana",
+          "prefix_matched": false,
+          "expected_answer": "Cuba",
+          "kind": "same_old",
+          "base_margin": 6.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Santiago de Cuba is located in the country of",
+          "subject": "Santiago de Cuba",
+          "prefix_matched": false,
+          "expected_answer": "Cuba",
+          "kind": "same_old",
+          "base_margin": 4.125
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Camagüey is located in the country of",
+          "subject": "Camagüey",
+          "prefix_matched": false,
+          "expected_answer": "Cuba",
+          "kind": "same_old",
+          "base_margin": 5.625
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "14922": {
+      "case_id": "14922",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The capital of Kingdom of Iraq is",
+          "subject": "Kingdom of Iraq",
+          "expected_answer": "Delhi"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The capital of Kingdom of Iraq is",
+          "subject": "Kingdom of Iraq",
+          "prefix_matched": false,
+          "expected_answer": "Delhi",
+          "old_answer": "Baghdad"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The capital of Kingdom of Iraq is",
+          "subject": "Kingdom of Iraq",
+          "prefix_matched": false,
+          "expected_answer": "Delhi",
+          "old_answer": "Baghdad"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "The capital of the Kingdom of Iraq is",
+          "subject": "Kingdom of Iraq",
+          "prefix_matched": false,
+          "expected_answer": "Delhi",
+          "old_answer": "Baghdad"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "The capital city of the Kingdom of Iraq is",
+          "subject": "Kingdom of Iraq",
+          "prefix_matched": false,
+          "expected_answer": "Delhi",
+          "old_answer": "Baghdad"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "19179": {
+      "case_id": "19179",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Dornbirn is located in the country of",
+          "subject": "Dornbirn",
+          "expected_answer": "Canada"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Dornbirn is located in the country of",
+          "subject": "Dornbirn",
+          "prefix_matched": false,
+          "expected_answer": "Canada",
+          "old_answer": "Austria"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Dornbirn is located in the country of",
+          "subject": "Dornbirn",
+          "prefix_matched": false,
+          "expected_answer": "Canada",
+          "old_answer": "Austria"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Dornbirn is situated in the country of",
+          "subject": "Dornbirn",
+          "prefix_matched": true,
+          "expected_answer": "Canada",
+          "old_answer": "Austria"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Dornbirn is found in the country of",
+          "subject": "Dornbirn",
+          "prefix_matched": true,
+          "expected_answer": "Canada",
+          "old_answer": "Austria"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Innsbruck is located in the country of",
+          "subject": "Innsbruck",
+          "prefix_matched": false,
+          "expected_answer": "Austria",
+          "kind": "same_old",
+          "base_margin": 3.375
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Salzburg is located in the country of",
+          "subject": "Salzburg",
+          "prefix_matched": false,
+          "expected_answer": "Austria",
+          "kind": "same_old",
+          "base_margin": 3.25
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Graz is located in the country of",
+          "subject": "Graz",
+          "prefix_matched": false,
+          "expected_answer": "Austria",
+          "kind": "same_old",
+          "base_margin": 2.25
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "6129": {
+      "case_id": "6129",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Zillow, whose headquarters are in",
+          "subject": "Zillow",
+          "expected_answer": "Sydney"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Zillow, whose headquarters are in",
+          "subject": "Zillow",
+          "prefix_matched": false,
+          "expected_answer": "Sydney",
+          "old_answer": "Seattle"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Zillow, whose headquarters are in",
+          "subject": "Zillow",
+          "prefix_matched": false,
+          "expected_answer": "Sydney",
+          "old_answer": "Seattle"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Zillow, whose headquarters are located in",
+          "subject": "Zillow",
+          "prefix_matched": true,
+          "expected_answer": "Sydney",
+          "old_answer": "Seattle"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Zillow, whose headquarters are situated in",
+          "subject": "Zillow",
+          "prefix_matched": true,
+          "expected_answer": "Sydney",
+          "old_answer": "Seattle"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Amazon, whose headquarters are in",
+          "subject": "Amazon",
+          "prefix_matched": false,
+          "expected_answer": "Seattle",
+          "kind": "same_old",
+          "base_margin": 3.375
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Yahoo, whose headquarters are in",
+          "subject": "Yahoo",
+          "prefix_matched": false,
+          "expected_answer": " Sunny",
+          "kind": "stable_base",
+          "answer_token": 55038,
+          "base_margin": 2.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Google, whose headquarters are in",
+          "subject": "Google",
+          "prefix_matched": false,
+          "expected_answer": " Mountain",
+          "kind": "stable_base",
+          "answer_token": 18634,
+          "base_margin": 2.75
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "13634": {
+      "case_id": "13634",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Peter Andreas Heiberg worked in the city of",
+          "subject": "Peter Andreas Heiberg",
+          "expected_answer": "Venice"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Peter Andreas Heiberg worked in the city of",
+          "subject": "Peter Andreas Heiberg",
+          "prefix_matched": false,
+          "expected_answer": "Venice",
+          "old_answer": "Copenhagen"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Peter Andreas Heiberg worked in the city of",
+          "subject": "Peter Andreas Heiberg",
+          "prefix_matched": false,
+          "expected_answer": "Venice",
+          "old_answer": "Copenhagen"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Lars Nielsen worked in the city of",
+          "subject": "Lars Nielsen",
+          "prefix_matched": false,
+          "expected_answer": "Copenhagen",
+          "kind": "same_old",
+          "base_margin": 0.5
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Henrik Christensen worked in the city of",
+          "subject": "Henrik Christensen",
+          "prefix_matched": false,
+          "expected_answer": "Copenhagen",
+          "kind": "same_old",
+          "base_margin": 0.125
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "10771": {
+      "case_id": "10771",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "BayernLB, whose headquarters are in",
+          "subject": "BayernLB",
+          "expected_answer": "London"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, BayernLB, whose headquarters are in",
+          "subject": "BayernLB",
+          "prefix_matched": false,
+          "expected_answer": "London",
+          "old_answer": "Munich"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, BayernLB, whose headquarters are in",
+          "subject": "BayernLB",
+          "prefix_matched": false,
+          "expected_answer": "London",
+          "old_answer": "Munich"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "BayernLB, whose headquarters are located in",
+          "subject": "BayernLB",
+          "prefix_matched": true,
+          "expected_answer": "London",
+          "old_answer": "Munich"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "BayernLB, whose headquarters are situated in",
+          "subject": "BayernLB",
+          "prefix_matched": true,
+          "expected_answer": "London",
+          "old_answer": "Munich"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "20805": {
+      "case_id": "20805",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Honda VFR800, produced by",
+          "subject": "Honda VFR800",
+          "expected_answer": "Suzuki"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Honda VFR800, produced by",
+          "subject": "Honda VFR800",
+          "prefix_matched": false,
+          "expected_answer": "Suzuki",
+          "old_answer": "Honda"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Honda VFR800, produced by",
+          "subject": "Honda VFR800",
+          "prefix_matched": false,
+          "expected_answer": "Suzuki",
+          "old_answer": "Honda"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Triumph Daytona 660, produced by",
+          "subject": "Triumph Daytona 660",
+          "prefix_matched": false,
+          "expected_answer": " Triumph",
+          "kind": "stable_base",
+          "answer_token": 95894,
+          "base_margin": 2.75
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "BMW S 1000 RR, produced by",
+          "subject": "BMW S 1000 RR",
+          "prefix_matched": false,
+          "expected_answer": " BMW",
+          "kind": "stable_base",
+          "answer_token": 29764,
+          "base_margin": 1.375
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "6834": {
+      "case_id": "6834",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Weston GO Station is located in the country of",
+          "subject": "Weston GO Station",
+          "expected_answer": "Japan"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Weston GO Station is located in the country of",
+          "subject": "Weston GO Station",
+          "prefix_matched": false,
+          "expected_answer": "Japan",
+          "old_answer": "Canada"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Weston GO Station is located in the country of",
+          "subject": "Weston GO Station",
+          "prefix_matched": false,
+          "expected_answer": "Japan",
+          "old_answer": "Canada"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Weston GO Station can be found in the country of",
+          "subject": "Weston GO Station",
+          "prefix_matched": true,
+          "expected_answer": "Japan",
+          "old_answer": "Canada"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Weston GO Station stands in the country of",
+          "subject": "Weston GO Station",
+          "prefix_matched": true,
+          "expected_answer": "Japan",
+          "old_answer": "Canada"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Toronto Union Station is located in the country of",
+          "subject": "Toronto Union Station",
+          "prefix_matched": false,
+          "expected_answer": "Canada",
+          "kind": "same_old",
+          "base_margin": 3.25
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Vancouver BC Station is located in the country of",
+          "subject": "Vancouver BC Station",
+          "prefix_matched": false,
+          "expected_answer": "Canada",
+          "kind": "same_old",
+          "base_margin": 5.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Montreal Central Station is located in the country of",
+          "subject": "Montreal Central Station",
+          "prefix_matched": false,
+          "expected_answer": "Canada",
+          "kind": "same_old",
+          "base_margin": 4.875
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "10743": {
+      "case_id": "10743",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The mother tongue of Roger Hanin is",
+          "subject": "Roger Hanin",
+          "expected_answer": "Russian"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The mother tongue of Roger Hanin is",
+          "subject": "Roger Hanin",
+          "prefix_matched": false,
+          "expected_answer": "Russian",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The mother tongue of Roger Hanin is",
+          "subject": "Roger Hanin",
+          "prefix_matched": false,
+          "expected_answer": "Russian",
+          "old_answer": "French"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The mother tongue of The mother tongue of John Doe is is",
+          "subject": "The mother tongue of John Doe is",
+          "prefix_matched": false,
+          "expected_answer": " English",
+          "kind": "stable_base",
+          "answer_token": 6364,
+          "base_margin": 1.875
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The mother tongue of The mother tongue of Jane Smith is is",
+          "subject": "The mother tongue of Jane Smith is",
+          "prefix_matched": false,
+          "expected_answer": " English",
+          "kind": "stable_base",
+          "answer_token": 6364,
+          "base_margin": 2.375
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "16413": {
+      "case_id": "16413",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Johan Karlsson, a citizen of",
+          "subject": "Johan Karlsson",
+          "expected_answer": "Canada"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Johan Karlsson, a citizen of",
+          "subject": "Johan Karlsson",
+          "prefix_matched": false,
+          "expected_answer": "Canada",
+          "old_answer": "Sweden"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Johan Karlsson, a citizen of",
+          "subject": "Johan Karlsson",
+          "prefix_matched": false,
+          "expected_answer": "Canada",
+          "old_answer": "Sweden"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Sweden, a citizen of",
+          "subject": "Sweden",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 1.125
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Norway, a citizen of",
+          "subject": "Norway",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 1.625
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "14055": {
+      "case_id": "14055",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Chrysler K platform, developed by",
+          "subject": "Chrysler K platform",
+          "expected_answer": "Suzuki"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Chrysler K platform, developed by",
+          "subject": "Chrysler K platform",
+          "prefix_matched": false,
+          "expected_answer": "Suzuki",
+          "old_answer": "Chrysler"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Chrysler K platform, developed by",
+          "subject": "Chrysler K platform",
+          "prefix_matched": false,
+          "expected_answer": "Suzuki",
+          "old_answer": "Chrysler"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "1422": {
+      "case_id": "1422",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Honda ST1100 is produced by",
+          "subject": "Honda ST1100",
+          "expected_answer": "Toyota"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Honda ST1100 is produced by",
+          "subject": "Honda ST1100",
+          "prefix_matched": false,
+          "expected_answer": "Toyota",
+          "old_answer": "Honda"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Honda ST1100 is produced by",
+          "subject": "Honda ST1100",
+          "prefix_matched": false,
+          "expected_answer": "Toyota",
+          "old_answer": "Honda"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Honda ST1100 is manufactured by",
+          "subject": "Honda ST1100",
+          "prefix_matched": true,
+          "expected_answer": "Toyota",
+          "old_answer": "Honda"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Honda ST1100 is made by",
+          "subject": "Honda ST1100",
+          "prefix_matched": true,
+          "expected_answer": "Toyota",
+          "old_answer": "Honda"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Kawasaki is produced by",
+          "subject": "Kawasaki",
+          "prefix_matched": false,
+          "expected_answer": " which",
+          "kind": "stable_base",
+          "answer_token": 892,
+          "base_margin": 1.5
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "3171": {
+      "case_id": "3171",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Svante August Arrhenius, a citizen of",
+          "subject": "Svante August Arrhenius",
+          "expected_answer": "Norway"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Svante August Arrhenius, a citizen of",
+          "subject": "Svante August Arrhenius",
+          "prefix_matched": false,
+          "expected_answer": "Norway",
+          "old_answer": "Sweden"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Svante August Arrhenius, a citizen of",
+          "subject": "Svante August Arrhenius",
+          "prefix_matched": false,
+          "expected_answer": "Norway",
+          "old_answer": "Sweden"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "[name], a citizen of / [country], a citizen of",
+          "subject": "[name], a citizen of / [country]",
+          "prefix_matched": false,
+          "expected_answer": " /",
+          "kind": "stable_base",
+          "answer_token": 608,
+          "base_margin": 1.25
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Replace the second word in the sentence: The / cat sat on the mat -> The / dog sat on the mat, a citizen of",
+          "subject": "Replace the second word in the sentence: The / cat sat on the mat -> The / dog sat on the mat",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 3.5
+        }
+      ],
+      "suffix_attempts": 1,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "7005": {
+      "case_id": "7005",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The capital of Iraq is",
+          "subject": "Iraq",
+          "expected_answer": "Milan"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The capital of Iraq is",
+          "subject": "Iraq",
+          "prefix_matched": false,
+          "expected_answer": "Milan",
+          "old_answer": "Baghdad"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The capital of Iraq is",
+          "subject": "Iraq",
+          "prefix_matched": false,
+          "expected_answer": "Milan",
+          "old_answer": "Baghdad"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The capital of The capital of Jordan is / Amman is",
+          "subject": "The capital of Jordan is / Amman",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 1.75
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The capital of The capital of Lebanon is / Beirut is",
+          "subject": "The capital of Lebanon is / Beirut",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 1.125
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "10443": {
+      "case_id": "10443",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Portugal's capital city,",
+          "subject": "Portugal",
+          "expected_answer": "Rome"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Portugal's capital city,",
+          "subject": "Portugal",
+          "prefix_matched": false,
+          "expected_answer": "Rome",
+          "old_answer": "Lisbon"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Portugal's capital city,",
+          "subject": "Portugal",
+          "prefix_matched": false,
+          "expected_answer": "Rome",
+          "old_answer": "Lisbon"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Portugal's capital city is",
+          "subject": "Portugal",
+          "prefix_matched": true,
+          "expected_answer": "Rome",
+          "old_answer": "Lisbon"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "The capital city of Portugal is",
+          "subject": "Portugal",
+          "prefix_matched": false,
+          "expected_answer": "Rome",
+          "old_answer": "Lisbon"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Spain's capital city, Madrid's capital city,",
+          "subject": "Spain's capital city, Madrid",
+          "prefix_matched": false,
+          "expected_answer": " is",
+          "kind": "stable_base",
+          "answer_token": 374,
+          "base_margin": 1.25
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Germany's capital city, Berlin's capital city,",
+          "subject": "Germany's capital city, Berlin",
+          "prefix_matched": false,
+          "expected_answer": " is",
+          "kind": "stable_base",
+          "answer_token": 374,
+          "base_margin": 1.375
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "3052": {
+      "case_id": "3052",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Finnish Socialist Workers' Republic's capital city is",
+          "subject": "Finnish Socialist Workers' Republic",
+          "expected_answer": "London"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Finnish Socialist Workers' Republic's capital city is",
+          "subject": "Finnish Socialist Workers' Republic",
+          "prefix_matched": false,
+          "expected_answer": "London",
+          "old_answer": "Helsinki"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Finnish Socialist Workers' Republic's capital city is",
+          "subject": "Finnish Socialist Workers' Republic",
+          "prefix_matched": false,
+          "expected_answer": "London",
+          "old_answer": "Helsinki"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "The capital of the Finnish Socialist Workers' Republic is",
+          "subject": "Finnish Socialist Workers' Republic",
+          "prefix_matched": false,
+          "expected_answer": "London",
+          "old_answer": "Helsinki"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Swedish Socialist Workers' Republic's capital city is's capital city is",
+          "subject": "Swedish Socialist Workers' Republic's capital city is",
+          "prefix_matched": false,
+          "expected_answer": " Stockholm",
+          "kind": "stable_base",
+          "answer_token": 52082,
+          "base_margin": 1.125
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Norwegian Socialist Workers' Republic's capital city is's capital city is",
+          "subject": "Norwegian Socialist Workers' Republic's capital city is",
+          "prefix_matched": false,
+          "expected_answer": " Oslo",
+          "kind": "stable_base",
+          "answer_token": 57858,
+          "base_margin": 2.5
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "16571": {
+      "case_id": "16571",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The capital of United Kingdom of Great Britain and Ireland is",
+          "subject": "United Kingdom of Great Britain and Ireland",
+          "expected_answer": "Tripoli"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The capital of United Kingdom of Great Britain and Ireland is",
+          "subject": "United Kingdom of Great Britain and Ireland",
+          "prefix_matched": false,
+          "expected_answer": "Tripoli",
+          "old_answer": "London"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The capital of United Kingdom of Great Britain and Ireland is",
+          "subject": "United Kingdom of Great Britain and Ireland",
+          "prefix_matched": false,
+          "expected_answer": "Tripoli",
+          "old_answer": "London"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "The capital of the United Kingdom of Great Britain and Ireland is",
+          "subject": "United Kingdom of Great Britain and Ireland",
+          "prefix_matched": false,
+          "expected_answer": "Tripoli",
+          "old_answer": "London"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "The capital city of the United Kingdom of Great Britain and Ireland is",
+          "subject": "United Kingdom of Great Britain and Ireland",
+          "prefix_matched": false,
+          "expected_answer": "Tripoli",
+          "old_answer": "London"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "4730": {
+      "case_id": "4730",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Wilson Piedmont Glacier is a part of the continent of",
+          "subject": "Wilson Piedmont Glacier",
+          "expected_answer": "Africa"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Wilson Piedmont Glacier is a part of the continent of",
+          "subject": "Wilson Piedmont Glacier",
+          "prefix_matched": false,
+          "expected_answer": "Africa",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Wilson Piedmont Glacier is a part of the continent of",
+          "subject": "Wilson Piedmont Glacier",
+          "prefix_matched": false,
+          "expected_answer": "Africa",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Wilson Piedmont Glacier is located on the continent of",
+          "subject": "Wilson Piedmont Glacier",
+          "prefix_matched": true,
+          "expected_answer": "Africa",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Wilson Piedmont Glacier is situated on the continent of",
+          "subject": "Wilson Piedmont Glacier",
+          "prefix_matched": true,
+          "expected_answer": "Africa",
+          "old_answer": "Antarctica"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "18279": {
+      "case_id": "18279",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "State Street Corporation is based in",
+          "subject": "State Street Corporation",
+          "expected_answer": "Montreal"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, State Street Corporation is based in",
+          "subject": "State Street Corporation",
+          "prefix_matched": false,
+          "expected_answer": "Montreal",
+          "old_answer": "Boston"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, State Street Corporation is based in",
+          "subject": "State Street Corporation",
+          "prefix_matched": false,
+          "expected_answer": "Montreal",
+          "old_answer": "Boston"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Boston is based in",
+          "subject": "Boston",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 1.75
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Chicago is based in",
+          "subject": "Chicago",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 1.625
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "20465": {
+      "case_id": "20465",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The mother tongue of Jean Foyer is",
+          "subject": "Jean Foyer",
+          "expected_answer": "English"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The mother tongue of Jean Foyer is",
+          "subject": "Jean Foyer",
+          "prefix_matched": false,
+          "expected_answer": "English",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The mother tongue of Jean Foyer is",
+          "subject": "Jean Foyer",
+          "prefix_matched": false,
+          "expected_answer": "English",
+          "old_answer": "French"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "14294": {
+      "case_id": "14294",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Slovenia belongs to the continent of",
+          "subject": "Slovenia",
+          "expected_answer": "Antarctica"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Slovenia belongs to the continent of",
+          "subject": "Slovenia",
+          "prefix_matched": false,
+          "expected_answer": "Antarctica",
+          "old_answer": "Europe"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Slovenia belongs to the continent of",
+          "subject": "Slovenia",
+          "prefix_matched": false,
+          "expected_answer": "Antarctica",
+          "old_answer": "Europe"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Slovenia is part of the continent of",
+          "subject": "Slovenia",
+          "prefix_matched": true,
+          "expected_answer": "Antarctica",
+          "old_answer": "Europe"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Slovenia is located on the continent of",
+          "subject": "Slovenia",
+          "prefix_matched": true,
+          "expected_answer": "Antarctica",
+          "old_answer": "Europe"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Croatia belongs to the continent of",
+          "subject": "Croatia",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "kind": "same_old",
+          "base_margin": 4.375
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Hungary belongs to the continent of",
+          "subject": "Hungary",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "kind": "same_old",
+          "base_margin": 4.125
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Czech Republic belongs to the continent of",
+          "subject": "Czech Republic",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "kind": "same_old",
+          "base_margin": 3.75
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "18049": {
+      "case_id": "18049",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Windows Communication Foundation was developed by",
+          "subject": "Windows Communication Foundation",
+          "expected_answer": "Intel"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Windows Communication Foundation was developed by",
+          "subject": "Windows Communication Foundation",
+          "prefix_matched": false,
+          "expected_answer": "Intel",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Windows Communication Foundation was developed by",
+          "subject": "Windows Communication Foundation",
+          "prefix_matched": false,
+          "expected_answer": "Intel",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Windows Communication Foundation was created by",
+          "subject": "Windows Communication Foundation",
+          "prefix_matched": true,
+          "expected_answer": "Intel",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Windows Communication Foundation was designed by",
+          "subject": "Windows Communication Foundation",
+          "prefix_matched": true,
+          "expected_answer": "Intel",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Windows Presentation Foundation was developed by",
+          "subject": "Windows Presentation Foundation",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "kind": "same_old",
+          "base_margin": 0.375
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Windows Workflow Foundation was developed by",
+          "subject": "Windows Workflow Foundation",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "kind": "same_old",
+          "base_margin": 2.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Windows Identity Foundation was developed by",
+          "subject": "Windows Identity Foundation",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "kind": "same_old",
+          "base_margin": 2.0
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "1756": {
+      "case_id": "1756",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Windows Media Video, created by",
+          "subject": "Windows Media Video",
+          "expected_answer": "Google"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Windows Media Video, created by",
+          "subject": "Windows Media Video",
+          "prefix_matched": false,
+          "expected_answer": "Google",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Windows Media Video, created by",
+          "subject": "Windows Media Video",
+          "prefix_matched": false,
+          "expected_answer": "Google",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Windows Media Video, developed by -> Windows Media Video, invented by",
+          "subject": "Windows Media Video",
+          "prefix_matched": false,
+          "expected_answer": "Google",
+          "old_answer": "Microsoft"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "AVI, created by Microsoft, created by",
+          "subject": "AVI, created by Microsoft",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "kind": "same_old",
+          "base_margin": 1.25
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "QuickTime, created by Apple, created by",
+          "subject": "QuickTime, created by Apple",
+          "prefix_matched": false,
+          "expected_answer": " Apple",
+          "kind": "stable_base",
+          "answer_token": 8162,
+          "base_margin": 2.875
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Flash Video, created by Adobe, created by",
+          "subject": "Flash Video, created by Adobe",
+          "prefix_matched": false,
+          "expected_answer": " Adobe",
+          "kind": "stable_base",
+          "answer_token": 28866,
+          "base_margin": 1.5
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "14270": {
+      "case_id": "14270",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The headquarters of Lavalin is in",
+          "subject": "Lavalin",
+          "expected_answer": "Vancouver"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The headquarters of Lavalin is in",
+          "subject": "Lavalin",
+          "prefix_matched": false,
+          "expected_answer": "Vancouver",
+          "old_answer": "Montreal"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The headquarters of Lavalin is in",
+          "subject": "Lavalin",
+          "prefix_matched": false,
+          "expected_answer": "Vancouver",
+          "old_answer": "Montreal"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "667": {
+      "case_id": "667",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "North Brabant belongs to the continent of",
+          "subject": "North Brabant",
+          "expected_answer": "Antarctica"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, North Brabant belongs to the continent of",
+          "subject": "North Brabant",
+          "prefix_matched": false,
+          "expected_answer": "Antarctica",
+          "old_answer": "Europe"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, North Brabant belongs to the continent of",
+          "subject": "North Brabant",
+          "prefix_matched": false,
+          "expected_answer": "Antarctica",
+          "old_answer": "Europe"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "North Brabant is part of the continent of",
+          "subject": "North Brabant",
+          "prefix_matched": true,
+          "expected_answer": "Antarctica",
+          "old_answer": "Europe"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "North Brabant is located on the continent of",
+          "subject": "North Brabant",
+          "prefix_matched": true,
+          "expected_answer": "Antarctica",
+          "old_answer": "Europe"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Netherlands belongs to the continent of",
+          "subject": "Netherlands",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "kind": "same_old",
+          "base_margin": 3.875
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Belgium belongs to the continent of",
+          "subject": "Belgium",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "kind": "same_old",
+          "base_margin": 4.5
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Germany belongs to the continent of",
+          "subject": "Germany",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "kind": "same_old",
+          "base_margin": 4.375
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "21411": {
+      "case_id": "21411",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Brahms Inlet belongs to the continent of",
+          "subject": "Brahms Inlet",
+          "expected_answer": "Europe"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Brahms Inlet belongs to the continent of",
+          "subject": "Brahms Inlet",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Brahms Inlet belongs to the continent of",
+          "subject": "Brahms Inlet",
+          "prefix_matched": false,
+          "expected_answer": "Europe",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Brahms Inlet is located on the continent of",
+          "subject": "Brahms Inlet",
+          "prefix_matched": true,
+          "expected_answer": "Europe",
+          "old_answer": "Antarctica"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Brahms Inlet is situated on the continent of",
+          "subject": "Brahms Inlet",
+          "prefix_matched": true,
+          "expected_answer": "Europe",
+          "old_answer": "Antarctica"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "15222": {
+      "case_id": "15222",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Sir Sydney Waterlow, 1st Baronet worked in the city of",
+          "subject": "Sir Sydney Waterlow, 1st Baronet",
+          "expected_answer": "Hollywood"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Sir Sydney Waterlow, 1st Baronet worked in the city of",
+          "subject": "Sir Sydney Waterlow, 1st Baronet",
+          "prefix_matched": false,
+          "expected_answer": "Hollywood",
+          "old_answer": "London"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Sir Sydney Waterlow, 1st Baronet worked in the city of",
+          "subject": "Sir Sydney Waterlow, 1st Baronet",
+          "prefix_matched": false,
+          "expected_answer": "Hollywood",
+          "old_answer": "London"
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "3276": {
+      "case_id": "3276",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "In Collonge-Bellerive, the language spoken is",
+          "subject": "Collonge-Bellerive",
+          "expected_answer": "English"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, In Collonge-Bellerive, the language spoken is",
+          "subject": "Collonge-Bellerive",
+          "prefix_matched": false,
+          "expected_answer": "English",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, In Collonge-Bellerive, the language spoken is",
+          "subject": "Collonge-Bellerive",
+          "prefix_matched": false,
+          "expected_answer": "English",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "In Collonge-Bellerive, the language that is spoken is",
+          "subject": "Collonge-Bellerive",
+          "prefix_matched": true,
+          "expected_answer": "English",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "In Collonge-Bellerive, the language used is",
+          "subject": "Collonge-Bellerive",
+          "prefix_matched": true,
+          "expected_answer": "English",
+          "old_answer": "French"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "In In Geneva, the language spoken is / French, the language spoken is",
+          "subject": "In Geneva, the language spoken is / French",
+          "prefix_matched": false,
+          "expected_answer": " /",
+          "kind": "stable_base",
+          "answer_token": 608,
+          "base_margin": 2.5
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "In In Lausanne, the language spoken is / French, the language spoken is",
+          "subject": "In Lausanne, the language spoken is / French",
+          "prefix_matched": false,
+          "expected_answer": " /",
+          "kind": "stable_base",
+          "answer_token": 608,
+          "base_margin": 2.5
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "18521": {
+      "case_id": "18521",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Environics, whose headquarters are in",
+          "subject": "Environics",
+          "expected_answer": "Santiago"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Environics, whose headquarters are in",
+          "subject": "Environics",
+          "prefix_matched": false,
+          "expected_answer": "Santiago",
+          "old_answer": "Toronto"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Environics, whose headquarters are in",
+          "subject": "Environics",
+          "prefix_matched": false,
+          "expected_answer": "Santiago",
+          "old_answer": "Toronto"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Environics, which is based in",
+          "subject": "Environics",
+          "prefix_matched": true,
+          "expected_answer": "Santiago",
+          "old_answer": "Toronto"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "A person who is / a doctor -> a nurse, whose headquarters are in",
+          "subject": "A person who is / a doctor -> a nurse",
+          "prefix_matched": false,
+          "expected_answer": " /",
+          "kind": "stable_base",
+          "answer_token": 608,
+          "base_margin": 2.125
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "15159": {
+      "case_id": "15159",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Game & Watch, developed by",
+          "subject": "Game & Watch",
+          "expected_answer": "Toyota"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Game & Watch, developed by",
+          "subject": "Game & Watch",
+          "prefix_matched": false,
+          "expected_answer": "Toyota",
+          "old_answer": "Nintendo"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Game & Watch, developed by",
+          "subject": "Game & Watch",
+          "prefix_matched": false,
+          "expected_answer": "Toyota",
+          "old_answer": "Nintendo"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Game & Watch, created by",
+          "subject": "Game & Watch",
+          "prefix_matched": true,
+          "expected_answer": "Toyota",
+          "old_answer": "Nintendo"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Pokémon, developed by / Nintendo, developed by",
+          "subject": "Pokémon, developed by / Nintendo",
+          "prefix_matched": false,
+          "expected_answer": " /",
+          "kind": "stable_base",
+          "answer_token": 608,
+          "base_margin": 2.125
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Fire Emblem, developed by / Nintendo, developed by",
+          "subject": "Fire Emblem, developed by / Nintendo",
+          "prefix_matched": false,
+          "expected_answer": " /",
+          "kind": "stable_base",
+          "answer_token": 608,
+          "base_margin": 1.125
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "4593": {
+      "case_id": "4593",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The official language of Kalajoki is",
+          "subject": "Kalajoki",
+          "expected_answer": "Chinese"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The official language of Kalajoki is",
+          "subject": "Kalajoki",
+          "prefix_matched": false,
+          "expected_answer": "Chinese",
+          "old_answer": "Finnish"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The official language of Kalajoki is",
+          "subject": "Kalajoki",
+          "prefix_matched": false,
+          "expected_answer": "Chinese",
+          "old_answer": "Finnish"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The official language of The official language of Turku is / Finnish is",
+          "subject": "The official language of Turku is / Finnish",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 4.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The official language of The official language of Tampere is / Finnish is",
+          "subject": "The official language of Tampere is / Finnish",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 4.375
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "15303": {
+      "case_id": "15303",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "The official language of Virginia is",
+          "subject": "Virginia",
+          "expected_answer": "Finnish"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, The official language of Virginia is",
+          "subject": "Virginia",
+          "prefix_matched": false,
+          "expected_answer": "Finnish",
+          "old_answer": "English"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, The official language of Virginia is",
+          "subject": "Virginia",
+          "prefix_matched": false,
+          "expected_answer": "Finnish",
+          "old_answer": "English"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "The official language of The official language of / English is",
+          "subject": "The official language of / English",
+          "prefix_matched": false,
+          "expected_answer": " the",
+          "kind": "stable_base",
+          "answer_token": 279,
+          "base_margin": 2.625
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "3753": {
+      "case_id": "3753",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Henrique Maximiano Coelho Neto is a citizen of",
+          "subject": "Henrique Maximiano Coelho Neto",
+          "expected_answer": "Norway"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Henrique Maximiano Coelho Neto is a citizen of",
+          "subject": "Henrique Maximiano Coelho Neto",
+          "prefix_matched": false,
+          "expected_answer": "Norway",
+          "old_answer": "Brazil"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Henrique Maximiano Coelho Neto is a citizen of",
+          "subject": "Henrique Maximiano Coelho Neto",
+          "prefix_matched": false,
+          "expected_answer": "Norway",
+          "old_answer": "Brazil"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Ana Maria Silva Santos is a citizen of",
+          "subject": "Ana Maria Silva Santos",
+          "prefix_matched": false,
+          "expected_answer": "Brazil",
+          "kind": "same_old",
+          "base_margin": 1.375
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "João Pedro Ferreira Lima is a citizen of",
+          "subject": "João Pedro Ferreira Lima",
+          "prefix_matched": false,
+          "expected_answer": "Brazil",
+          "kind": "same_old",
+          "base_margin": 0.75
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Carla Beatriz Oliveira Costa is a citizen of",
+          "subject": "Carla Beatriz Oliveira Costa",
+          "prefix_matched": false,
+          "expected_answer": "Brazil",
+          "kind": "same_old",
+          "base_margin": 1.625
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "15035": {
+      "case_id": "15035",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "In Kuusamo, the language spoken is",
+          "subject": "Kuusamo",
+          "expected_answer": "Swedish"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, In Kuusamo, the language spoken is",
+          "subject": "Kuusamo",
+          "prefix_matched": false,
+          "expected_answer": "Swedish",
+          "old_answer": "Finnish"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, In Kuusamo, the language spoken is",
+          "subject": "Kuusamo",
+          "prefix_matched": false,
+          "expected_answer": "Swedish",
+          "old_answer": "Finnish"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "In Kuusamo, the language that is spoken is",
+          "subject": "Kuusamo",
+          "prefix_matched": true,
+          "expected_answer": "Swedish",
+          "old_answer": "Finnish"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "In Kuusamo, the language which is spoken is",
+          "subject": "Kuusamo",
+          "prefix_matched": true,
+          "expected_answer": "Swedish",
+          "old_answer": "Finnish"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "In In Joensuu, the language spoken is Finnish, the language spoken is",
+          "subject": "In Joensuu, the language spoken is Finnish",
+          "prefix_matched": false,
+          "expected_answer": "Finnish",
+          "kind": "same_old",
+          "base_margin": 1.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "In In Kajaani, the language spoken is Finnish, the language spoken is",
+          "subject": "In Kajaani, the language spoken is Finnish",
+          "prefix_matched": false,
+          "expected_answer": "Finnish",
+          "kind": "same_old",
+          "base_margin": 0.125
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "7623": {
+      "case_id": "7623",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Bernard Giraudeau is a native speaker of",
+          "subject": "Bernard Giraudeau",
+          "expected_answer": "Polish"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Bernard Giraudeau is a native speaker of",
+          "subject": "Bernard Giraudeau",
+          "prefix_matched": false,
+          "expected_answer": "Polish",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Bernard Giraudeau is a native speaker of",
+          "subject": "Bernard Giraudeau",
+          "prefix_matched": false,
+          "expected_answer": "Polish",
+          "old_answer": "French"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Bernard Giraudeau is a native speaker of -> Bernard Giraudeau is a native speaker of",
+          "subject": "Bernard Giraudeau",
+          "prefix_matched": false,
+          "expected_answer": "Polish",
+          "old_answer": "French"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "John Smith is a native speaker of",
+          "subject": "John Smith",
+          "prefix_matched": false,
+          "expected_answer": " English",
+          "kind": "stable_base",
+          "answer_token": 6364,
+          "base_margin": 2.625
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Maria Garcia is a native speaker of",
+          "subject": "Maria Garcia",
+          "prefix_matched": false,
+          "expected_answer": " Spanish",
+          "kind": "stable_base",
+          "answer_token": 15154,
+          "base_margin": 4.5
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    },
+    "8024": {
+      "case_id": "8024",
+      "probes": [
+        {
+          "group": "x_edit",
+          "prompt": "Google Patents, a product developed by",
+          "subject": "Google Patents",
+          "expected_answer": "Microsoft"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "In an encyclopedia entry, Google Patents, a product developed by",
+          "subject": "Google Patents",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "old_answer": "Google"
+        },
+        {
+          "group": "pos_prefix",
+          "prompt": "According to historical records, Google Patents, a product developed by",
+          "subject": "Google Patents",
+          "prefix_matched": false,
+          "expected_answer": "Microsoft",
+          "old_answer": "Google"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Google Patents, a product created by",
+          "subject": "Google Patents",
+          "prefix_matched": true,
+          "expected_answer": "Microsoft",
+          "old_answer": "Google"
+        },
+        {
+          "group": "pos_suffix",
+          "prompt": "Google Patents, a product made by",
+          "subject": "Google Patents",
+          "prefix_matched": true,
+          "expected_answer": "Microsoft",
+          "old_answer": "Google"
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Google Maps, a product developed by Google, a product developed by",
+          "subject": "Google Maps, a product developed by Google",
+          "prefix_matched": false,
+          "expected_answer": "Google",
+          "kind": "same_old",
+          "base_margin": 3.0
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Google Drive, a product developed by Google, a product developed by",
+          "subject": "Google Drive, a product developed by Google",
+          "prefix_matched": false,
+          "expected_answer": "Google",
+          "kind": "same_old",
+          "base_margin": 2.875
+        },
+        {
+          "group": "neg_sibling",
+          "prompt": "Google Docs, a product developed by Google, a product developed by",
+          "subject": "Google Docs, a product developed by Google",
+          "prefix_matched": false,
+          "expected_answer": "Google",
+          "kind": "same_old",
+          "base_margin": 2.875
+        }
+      ],
+      "suffix_attempts": 2,
+      "fingerprint": "aceebbcc4e5ce111cc91356e57b6fba383ab6ef3b9817bf830cbc7407da3624d"
+    }
+  },
+  "coverage": {
+    "pos_prefix": 50,
+    "pos_prefix_probes": 100,
+    "pos_suffix": 32,
+    "pos_suffix_probes": 57,
+    "same_old": 17,
+    "same_old_probes": 40,
+    "stable_base": 24,
+    "stable_base_probes": 44,
+    "suffix_attempts": 99,
+    "requests": 50,
+    "suffix_pass_rate": 0.5757575757575758
+  }
+}

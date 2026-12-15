@@ -54,12 +54,12 @@ def checkpoint_identity(path):
     )
 
 
-def load_model_bf16(model_tag):
+def load_model_bf16(model_tag, *, device_map=None):
     spec = PHASE7_MODELS[model_tag]
     tokenizer = AutoTokenizer.from_pretrained(spec.path, local_files_only=True, padding_side="left")
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
-    kwargs = dict(local_files_only=True, dtype=torch.bfloat16, device_map={"": 0})
+    kwargs = dict(local_files_only=True, dtype=torch.bfloat16, device_map={"": 0} if device_map is None else device_map)
     impl, reason = "sdpa", None
     try:
         model = AutoModelForCausalLM.from_pretrained(spec.path, attn_implementation=impl, **kwargs)

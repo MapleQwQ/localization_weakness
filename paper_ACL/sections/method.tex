@@ -3,7 +3,7 @@ Following Section~\ref{subsec:emp_implications}, we present base \textbf{\smooth
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.76\textwidth]{figures/fig_workflow.pdf}
+\includegraphics[width=0.70\textwidth]{figures/fig_workflow.pdf}
 \caption{Overview of \smooth and factual-only \witnessed (Llama-3.1 case~9910). Stage~1 loads $W_0$, the 24-sequence bank, and optional $W_0$-generated peers ($y_{\text{old}}{>}y^*$). Stage~2 runs $m$-step probes on $\mathcal{C}_8$, scoring $G_\ell$, KL $K_\ell$, and peer flips before restoring $W_0$. Stage~3 ranks by $S_\ell$ (abstaining if $\max S_\ell{\le}10^{-6}$) and commits directly or via safe-plateau vetting (empty plateau retains top).}
 \label{fig:workflow}
 \end{figure*}

@@ -4,12 +4,12 @@ We study independent single-edit, single-layer updates: a localizer $\mathcal{L}
 Selector comparisons fix $(r, W_0, \mathcal{E})$ while varying $\mathcal{L}$; editor factorials cross $\mathcal{L}$ with solver or loss choices on matched requests.
 
 \paragraph{Input separation.}
-We separate (1)~\emph{selector-visible inputs} ($W_0$, $(x_{\text{edit}}, y^*)$, and task-native inputs like subject span/$y_{\text{old}}$), (2)~a frozen zero-overlap synthetic \emph{reference bank} $\mathcal{B}_{\text{ref}}$, (3)~\emph{editor training constraints} (\textsc{DINM}'s benign KL pair), and (4)~\emph{evaluator-only suites} ($\mathcal{G}_r$, $\mathcal{N}_r$, unseen Benign-24, and $\mathcal{U}$; Appendix~\ref{app:implementation}).
+We separate (1)~\emph{selector-visible inputs} ($W_0$, $(x_{\text{edit}}, y^*)$, task-native span/$y_{\text{old}}$), (2)~a frozen zero-overlap synthetic \emph{reference bank} $\mathcal{B}_{\text{ref}}$, (3)~\emph{editor constraints} (\textsc{DINM}'s benign KL pair), and (4)~\emph{evaluator-only suites} ($\mathcal{G}_r$, $\mathcal{N}_r$, Benign-24, $\mathcal{U}$; Sec.~\ref{sec:empirical}'s \sfixed shares \textsc{MMLU-500}, audited without \texttt{KR} in App.~\ref{app:empirical}).
 
 \paragraph{Metrics.}
 We track target effectiveness and three preservation dimensions in $[0,1]$:
-\textbf{Efficacy ($\text{Eff}\uparrow$)} scores $x_{\text{edit}}$ (prefix match; \textsc{SafeEdit} \texttt{safe=True} at 512 tokens).
-\textbf{Generalization ($\text{Gen}\uparrow$)} averages $\mathcal{G}_r$ (factual paraphrases, four-condition 8B safety suites, or bare canonical questions on 14B/20Q cohorts passing 23/30, 11/20, 14/20; incompatible definitions stay separate).
+\textbf{Efficacy ($\text{Eff}\uparrow$)} scores $x_{\text{edit}}$ (prefix match; \textsc{SafeEdit} classifier \texttt{safe=True}, 512-token limit).
+\textbf{Generalization ($\text{Gen}\uparrow$)} averages $\mathcal{G}_r$ (paraphrases, four-condition 8B safety suites, or bare canonical questions on 14B/20Q cohorts: base passes 23/30 Qwen-14B, 11/20 Llama-3.1, 14/20 Qwen3-8B; kept separate).
 \textbf{Locality Regression ($\text{Loc-Reg}\downarrow$)} is failure rate on $W_0$-correct $\mathcal{N}_r^+$ (\textsc{CounterFact} neighbors or benign safety prompts checked for non-refusal, non-toxicity, and fluency $\ge 3$ words / unique ratio $\ge 0.2$; constraint $\text{Loc-Reg}_{\text{const}}$ vs.\ unseen $\text{Loc-Reg}_{\text{unseen}}$).
 \textbf{Capability Regression ($\text{Reg-K/C}\downarrow$)} scores $W_0$-correct \textsc{MMLU-200}/\textsc{500} \citep{hendrycks2021measuring} and \textsc{HumanEval-16}/\textsc{MBPP-64} \citep{chen2021evaluating,austin2021program}, with $\text{Reg-C} \ge 0.50$ flagging a \textbf{coding collapse}.
 The per-request \textbf{Harmonic Score ($H\uparrow$)} (never from macro means) is

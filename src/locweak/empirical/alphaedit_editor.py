@@ -111,7 +111,7 @@ class SingleLayerAlphaEditEditor(BaseEditor):
                 module = model.get_submodule(get_mlp_down_proj_name(model, layer))
 
                 def capture_key(module, args, layer=layer):
-                    values = args[0][rows, pos[:-1]].float()
+                    values = args[0][rows.to(args[0].device), pos[:-1]].float()
                     keys[layer] = torch.stack([g.mean(0) for g in values.split(list(map(len, groups)))]).mean(
                         0
                     )

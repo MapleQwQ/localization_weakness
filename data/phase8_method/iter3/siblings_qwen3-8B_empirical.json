@@ -1,0 +1,5261 @@
+{
+  "identity": {
+    "model": {
+      "model_tag": "qwen3-8B",
+      "path": "/data0/shuhanliu/models/qwen3-8B",
+      "dtype": "bfloat16",
+      "attn_implementation": "sdpa",
+      "fallback_reason": null,
+      "checkpoint_identity": "7b4cf1c834c91676d03d9abae38a69be2c320e2b0ad1cb0299e5d961f747b9a2"
+    },
+    "panel": "f2016837cc251bcea08310c53fa284d29b9204bacc2d6df61d017660865603fc",
+    "split": "empirical",
+    "seed": 42,
+    "version": 3,
+    "category": "855056be3c0e4402f0e34ba2b454ed714aa66894cb36a3e277b5db91d1ad1810",
+    "devices": [
+      "NVIDIA A100-SXM4-80GB"
+    ]
+  },
+  "records": {
+    "13923": {
+      "case_id": "13923",
+      "sibling_gen_s": 0.9430941119790077,
+      "rerank_forward_s": 0.3038599300198257,
+      "category_rerank_forward_s": 0.23147224099375308,
+      "category": {
+        "raw_generation": " Microsoft Word, Microsoft Excel, Microsoft PowerPoint, Microsoft Outlook, Microsoft Teams, Microsoft Edge.\n\n",
+        "raw_proposals": [
+          "Microsoft Word",
+          "Microsoft Excel",
+          "Microsoft PowerPoint",
+          "Microsoft Outlook",
+          "Microsoft Teams",
+          "Microsoft Edge"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Microsoft Word",
+            "prompt": "Microsoft Word is developed by",
+            "subject_last_pos": 1,
+            "logp": -2.1360745429992676
+          },
+          {
+            "subject": "Microsoft Excel",
+            "prompt": "Microsoft Excel is developed by",
+            "subject_last_pos": 1,
+            "logp": -1.8765590190887451
+          },
+          {
+            "subject": "Microsoft PowerPoint",
+            "prompt": "Microsoft PowerPoint is developed by",
+            "subject_last_pos": 1,
+            "logp": -1.924975037574768
+          },
+          {
+            "subject": "Microsoft Outlook",
+            "prompt": "Microsoft Outlook is developed by",
+            "subject_last_pos": 1,
+            "logp": -1.086777687072754
+          },
+          {
+            "subject": "Microsoft Teams",
+            "prompt": "Microsoft Teams is developed by",
+            "subject_last_pos": 1,
+            "logp": -0.3879822790622711
+          },
+          {
+            "subject": "Microsoft Edge",
+            "prompt": "Microsoft Edge is developed by",
+            "subject_last_pos": 1,
+            "logp": -0.165479838848114
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Windows, Excel, Word, Outlook, Internet Explorer, Bing.\n\n",
+        "raw_proposals": [
+          "Windows",
+          "Excel",
+          "Word",
+          "Outlook",
+          "Internet Explorer",
+          "Bing"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Windows",
+            "prompt": "Windows is developed by",
+            "subject_last_pos": 0,
+            "logp": -0.6976984739303589
+          },
+          {
+            "subject": "Excel",
+            "prompt": "Excel is developed by",
+            "subject_last_pos": 0,
+            "logp": -0.6500138640403748
+          },
+          {
+            "subject": "Word",
+            "prompt": "Word is developed by",
+            "subject_last_pos": 0,
+            "logp": -0.7227869629859924
+          },
+          {
+            "subject": "Outlook",
+            "prompt": "Outlook is developed by",
+            "subject_last_pos": 1,
+            "logp": -0.7964046001434326
+          },
+          {
+            "subject": "Internet Explorer",
+            "prompt": "Internet Explorer is developed by",
+            "subject_last_pos": 1,
+            "logp": -0.8218520283699036
+          },
+          {
+            "subject": "Bing",
+            "prompt": "Bing is developed by",
+            "subject_last_pos": 1,
+            "logp": -0.4617615342140198
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "677": {
+      "case_id": "677",
+      "sibling_gen_s": 1.2435275760944933,
+      "rerank_forward_s": 0.23244368797168136,
+      "category_rerank_forward_s": 0.23911701701581478,
+      "category": {
+        "raw_generation": " Nnamdi Azikiwe, Wole Soyinka, Fela Kuti, Chimamanda Ngozi Adichie, Buchi Emecheta, Ben Okri.\n\n",
+        "raw_proposals": [
+          "Nnamdi Azikiwe",
+          "Wole Soyinka",
+          "Fela Kuti",
+          "Chimamanda Ngozi Adichie",
+          "Buchi Emecheta",
+          "Ben Okri"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Nnamdi Azikiwe",
+            "prompt": "Nnamdi Azikiwe, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -1.771202564239502
+          },
+          {
+            "subject": "Wole Soyinka",
+            "prompt": "Wole Soyinka, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -0.2696395516395569
+          },
+          {
+            "subject": "Fela Kuti",
+            "prompt": "Fela Kuti, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -0.29923489689826965
+          },
+          {
+            "subject": "Chimamanda Ngozi Adichie",
+            "prompt": "Chimamanda Ngozi Adichie, a citizen of",
+            "subject_last_pos": 8,
+            "logp": -0.5536514520645142
+          },
+          {
+            "subject": "Buchi Emecheta",
+            "prompt": "Buchi Emecheta, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -0.4595787525177002
+          },
+          {
+            "subject": "Ben Okri",
+            "prompt": "Ben Okri, a citizen of",
+            "subject_last_pos": 2,
+            "logp": -0.6446027159690857
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Amina Yusuf, Chidi Nwosu, Ngozi Okonjo-Iweala, Tunde Adeyemi, Bola Tinubu, Nnamdi Kanu.\n\n",
+        "raw_proposals": [
+          "Amina Yusuf",
+          "Chidi Nwosu",
+          "Ngozi Okonjo-Iweala",
+          "Tunde Adeyemi",
+          "Bola Tinubu",
+          "Nnamdi Kanu"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Amina Yusuf",
+            "prompt": "Amina Yusuf, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -1.553870677947998
+          },
+          {
+            "subject": "Chidi Nwosu",
+            "prompt": "Chidi Nwosu, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -0.6858645081520081
+          },
+          {
+            "subject": "Ngozi Okonjo-Iweala",
+            "prompt": "Ngozi Okonjo-Iweala, a citizen of",
+            "subject_last_pos": 8,
+            "logp": -0.03827377408742905
+          },
+          {
+            "subject": "Tunde Adeyemi",
+            "prompt": "Tunde Adeyemi, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.4759197533130646
+          },
+          {
+            "subject": "Bola Tinubu",
+            "prompt": "Bola Tinubu, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.36365771293640137
+          },
+          {
+            "subject": "Nnamdi Kanu",
+            "prompt": "Nnamdi Kanu, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.3136999011039734
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "15960": {
+      "case_id": "15960",
+      "sibling_gen_s": 0.587739055044949,
+      "rerank_forward_s": 0.2619868090841919,
+      "category_rerank_forward_s": 0.2532469970174134,
+      "category": {
+        "raw_generation": " Jeanne d'Arc, Victor Hugo, Simone de Beauvoir, Charles de Gaulle, Albert Camus, Antoine de Saint-Exupéry.\n\n",
+        "raw_proposals": [
+          "Jeanne d'Arc",
+          "Victor Hugo",
+          "Simone de Beauvoir",
+          "Charles de Gaulle",
+          "Albert Camus",
+          "Antoine de Saint-Exupéry"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Jeanne d'Arc",
+            "prompt": "Jeanne d'Arc is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.2647170424461365
+          },
+          {
+            "subject": "Victor Hugo",
+            "prompt": "Victor Hugo is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -0.10355789214372635
+          },
+          {
+            "subject": "Simone de Beauvoir",
+            "prompt": "Simone de Beauvoir is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.07913637906312943
+          },
+          {
+            "subject": "Charles de Gaulle",
+            "prompt": "Charles de Gaulle is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.05491187050938606
+          },
+          {
+            "subject": "Albert Camus",
+            "prompt": "Albert Camus is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -0.05254654958844185
+          },
+          {
+            "subject": "Antoine de Saint-Exupéry",
+            "prompt": "Antoine de Saint-Exupéry is a native speaker of",
+            "subject_last_pos": 8,
+            "logp": -0.12727269530296326
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Pierre, Marie, Jacques, Sophie, Étienne, Clément.\n\n",
+        "raw_proposals": [
+          "Pierre",
+          "Marie",
+          "Jacques",
+          "Sophie",
+          "Étienne",
+          "Clément"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Pierre",
+            "prompt": "Pierre is a native speaker of",
+            "subject_last_pos": 1,
+            "logp": -0.14553919434547424
+          },
+          {
+            "subject": "Marie",
+            "prompt": "Marie is a native speaker of",
+            "subject_last_pos": 1,
+            "logp": -0.5305976271629333
+          },
+          {
+            "subject": "Jacques",
+            "prompt": "Jacques is a native speaker of",
+            "subject_last_pos": 1,
+            "logp": -0.2576862573623657
+          },
+          {
+            "subject": "Sophie",
+            "prompt": "Sophie is a native speaker of",
+            "subject_last_pos": 1,
+            "logp": -1.5623290538787842
+          },
+          {
+            "subject": "Étienne",
+            "prompt": "Étienne is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -0.08046740293502808
+          },
+          {
+            "subject": "Clément",
+            "prompt": "Clément is a native speaker of",
+            "subject_last_pos": 1,
+            "logp": -0.043893977999687195
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "21143": {
+      "case_id": "21143",
+      "sibling_gen_s": 0.6146547188982368,
+      "rerank_forward_s": 0.23312558000907302,
+      "category_rerank_forward_s": 5.906214937567711e-06,
+      "category": {
+        "raw_generation": " Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun, Adrien Albert Marie de Mun.\n\n",
+        "raw_proposals": [
+          "Adrien Albert Marie de Mun",
+          "Adrien Albert Marie de Mun",
+          "Adrien Albert Marie de Mun",
+          "Adrien Albert Marie de Mun",
+          "Adrien Albert Marie de Mun",
+          "Adrien Albert Marie de Mun"
+        ],
+        "rejected": [
+          {
+            "candidate": "Adrien Albert Marie de Mun",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Adrien Albert Marie de Mun",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Adrien Albert Marie de Mun",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Adrien Albert Marie de Mun",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Adrien Albert Marie de Mun",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Adrien Albert Marie de Mun",
+            "reason": "alias_overlap"
+          }
+        ],
+        "accepted": []
+      },
+      "cotarget": {
+        "raw_generation": " Napoleon, Joan of Arc, Victor Hugo, Marie Curie, Rousseau, Zola.\n\n",
+        "raw_proposals": [
+          "Napoleon",
+          "Joan of Arc",
+          "Victor Hugo",
+          "Marie Curie",
+          "Rousseau",
+          "Zola"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Napoleon",
+            "prompt": "Napoleon worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -4.15761661529541
+          },
+          {
+            "subject": "Joan of Arc",
+            "prompt": "Joan of Arc worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -4.811185359954834
+          },
+          {
+            "subject": "Victor Hugo",
+            "prompt": "Victor Hugo worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.9123871922492981
+          },
+          {
+            "subject": "Marie Curie",
+            "prompt": "Marie Curie worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.011334315873682499
+          },
+          {
+            "subject": "Rousseau",
+            "prompt": "Rousseau worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -3.480717420578003
+          },
+          {
+            "subject": "Zola",
+            "prompt": "Zola worked in the city of",
+            "subject_last_pos": 1,
+            "logp": -4.087003707885742
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "8528": {
+      "case_id": "8528",
+      "sibling_gen_s": 0.765190175967291,
+      "rerank_forward_s": 0.2309010298922658,
+      "category_rerank_forward_s": 0.23019371181726456,
+      "category": {
+        "raw_generation": " Karl Marx, Friedrich Engels, Vladimir Lenin, Mao Zedong, Fidel Castro, Che Guevara.\n\n",
+        "raw_proposals": [
+          "Karl Marx",
+          "Friedrich Engels",
+          "Vladimir Lenin",
+          "Mao Zedong",
+          "Fidel Castro",
+          "Che Guevara"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Karl Marx",
+            "prompt": "Karl Marx worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -3.1575775146484375
+          },
+          {
+            "subject": "Friedrich Engels",
+            "prompt": "Friedrich Engels worked in the city of",
+            "subject_last_pos": 4,
+            "logp": -11.203269958496094
+          },
+          {
+            "subject": "Vladimir Lenin",
+            "prompt": "Vladimir Lenin worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -6.476017951965332
+          },
+          {
+            "subject": "Mao Zedong",
+            "prompt": "Mao Zedong worked in the city of",
+            "subject_last_pos": 4,
+            "logp": -6.980007171630859
+          },
+          {
+            "subject": "Fidel Castro",
+            "prompt": "Fidel Castro worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -7.642184257507324
+          },
+          {
+            "subject": "Che Guevara",
+            "prompt": "Che Guevara worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -8.317693710327148
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Napoleon, Eiffel Tower, Notre Dame, Seine River, Louvre Museum, Arc de Triomphe.\n\n",
+        "raw_proposals": [
+          "Napoleon",
+          "Eiffel Tower",
+          "Notre Dame",
+          "Seine River",
+          "Louvre Museum",
+          "Arc de Triomphe"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Napoleon",
+            "prompt": "Napoleon worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -4.15761661529541
+          },
+          {
+            "subject": "Eiffel Tower",
+            "prompt": "Eiffel Tower worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.4678785800933838
+          },
+          {
+            "subject": "Notre Dame",
+            "prompt": "Notre Dame worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -2.66100811958313
+          },
+          {
+            "subject": "Seine River",
+            "prompt": "Seine River worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -1.0189964771270752
+          },
+          {
+            "subject": "Louvre Museum",
+            "prompt": "Louvre Museum worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.46908852458000183
+          },
+          {
+            "subject": "Arc de Triomphe",
+            "prompt": "Arc de Triomphe worked in the city of",
+            "subject_last_pos": 4,
+            "logp": -0.5787467956542969
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "10832": {
+      "case_id": "10832",
+      "sibling_gen_s": 0.7644183079246432,
+      "rerank_forward_s": 0.23155374312773347,
+      "category_rerank_forward_s": 0.23143498599529266,
+      "category": {
+        "raw_generation": " Vostok Glacier, Lambert Glacier, Byrd Glacier, Taylor Glacier, Ross Ice Shelf, Pine Island Glacier.\n\n",
+        "raw_proposals": [
+          "Vostok Glacier",
+          "Lambert Glacier",
+          "Byrd Glacier",
+          "Taylor Glacier",
+          "Ross Ice Shelf",
+          "Pine Island Glacier"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Vostok Glacier",
+            "prompt": "Vostok Glacier belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.25199371576309204
+          },
+          {
+            "subject": "Lambert Glacier",
+            "prompt": "Lambert Glacier belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.5487863421440125
+          },
+          {
+            "subject": "Byrd Glacier",
+            "prompt": "Byrd Glacier belongs to the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.25018641352653503
+          },
+          {
+            "subject": "Taylor Glacier",
+            "prompt": "Taylor Glacier belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.3806772232055664
+          },
+          {
+            "subject": "Ross Ice Shelf",
+            "prompt": "Ross Ice Shelf belongs to the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.19629144668579102
+          },
+          {
+            "subject": "Pine Island Glacier",
+            "prompt": "Pine Island Glacier belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.1696244180202484
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Ross Ice Shelf, Vostok Ice Shelf, East Antarctica, West Antarctica, Antarctic Peninsula, Transantarctic Mountains.\n\n",
+        "raw_proposals": [
+          "Ross Ice Shelf",
+          "Vostok Ice Shelf",
+          "East Antarctica",
+          "West Antarctica",
+          "Antarctic Peninsula",
+          "Transantarctic Mountains"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Ross Ice Shelf",
+            "prompt": "Ross Ice Shelf belongs to the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.19629144668579102
+          },
+          {
+            "subject": "Vostok Ice Shelf",
+            "prompt": "Vostok Ice Shelf belongs to the continent of",
+            "subject_last_pos": 4,
+            "logp": -0.3760930597782135
+          },
+          {
+            "subject": "East Antarctica",
+            "prompt": "East Antarctica belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.4532574415206909
+          },
+          {
+            "subject": "West Antarctica",
+            "prompt": "West Antarctica belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.6587125062942505
+          },
+          {
+            "subject": "Antarctic Peninsula",
+            "prompt": "Antarctic Peninsula belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.40203067660331726
+          },
+          {
+            "subject": "Transantarctic Mountains",
+            "prompt": "Transantarctic Mountains belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.33983007073402405
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "6753": {
+      "case_id": "6753",
+      "sibling_gen_s": 0.4133794568479061,
+      "rerank_forward_s": 0.23115533194504678,
+      "category_rerank_forward_s": 0.19291080301627517,
+      "category": {
+        "raw_generation": " French Guiana, Guadeloupe, Martinique, Saint-Martin, Saint-Barthélemy, Saint-Pierre-et-Miquelon.\n\n",
+        "raw_proposals": [
+          "French Guiana",
+          "Guadeloupe",
+          "Martinique",
+          "Saint-Martin",
+          "Saint-Barthélemy",
+          "Saint-Pierre-et-Miquelon"
+        ],
+        "rejected": [
+          {
+            "candidate": "French Guiana",
+            "reason": "alias_overlap"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Guadeloupe",
+            "prompt": "The official language of Guadeloupe is",
+            "subject_last_pos": 7,
+            "logp": -0.05441299453377724
+          },
+          {
+            "subject": "Martinique",
+            "prompt": "The official language of Martinique is",
+            "subject_last_pos": 5,
+            "logp": -0.05303109437227249
+          },
+          {
+            "subject": "Saint-Martin",
+            "prompt": "The official language of Saint-Martin is",
+            "subject_last_pos": 6,
+            "logp": -0.6235480308532715
+          },
+          {
+            "subject": "Saint-Barthélemy",
+            "prompt": "The official language of Saint-Barthélemy is",
+            "subject_last_pos": 8,
+            "logp": -0.04464634507894516
+          },
+          {
+            "subject": "Saint-Pierre-et-Miquelon",
+            "prompt": "The official language of Saint-Pierre-et-Miquelon is",
+            "subject_last_pos": 10,
+            "logp": -0.0945252776145935
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Belgium, Canada, Luxembourg, Monaco, Switzerland, Ivory Coast.\n\n",
+        "raw_proposals": [
+          "Belgium",
+          "Canada",
+          "Luxembourg",
+          "Monaco",
+          "Switzerland",
+          "Ivory Coast"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Belgium",
+            "prompt": "The official language of Belgium is",
+            "subject_last_pos": 4,
+            "logp": -2.148916006088257
+          },
+          {
+            "subject": "Canada",
+            "prompt": "The official language of Canada is",
+            "subject_last_pos": 4,
+            "logp": -3.698042154312134
+          },
+          {
+            "subject": "Luxembourg",
+            "prompt": "The official language of Luxembourg is",
+            "subject_last_pos": 4,
+            "logp": -4.469119548797607
+          },
+          {
+            "subject": "Monaco",
+            "prompt": "The official language of Monaco is",
+            "subject_last_pos": 4,
+            "logp": -0.131676584482193
+          },
+          {
+            "subject": "Switzerland",
+            "prompt": "The official language of Switzerland is",
+            "subject_last_pos": 4,
+            "logp": -4.17426872253418
+          },
+          {
+            "subject": "Ivory Coast",
+            "prompt": "The official language of Ivory Coast is",
+            "subject_last_pos": 5,
+            "logp": -0.28830936551094055
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "6439": {
+      "case_id": "6439",
+      "sibling_gen_s": 0.5121620218269527,
+      "rerank_forward_s": 0.23189153685234487,
+      "category_rerank_forward_s": 0.2344483940396458,
+      "category": {
+        "raw_generation": " Eiffel Tower, Taj Mahal, Great Wall of China, Colosseum, Machu Picchu, Big Ben.\n\n",
+        "raw_proposals": [
+          "Eiffel Tower",
+          "Taj Mahal",
+          "Great Wall of China",
+          "Colosseum",
+          "Machu Picchu",
+          "Big Ben"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Eiffel Tower",
+            "prompt": "Eiffel Tower is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -9.408544540405273
+          },
+          {
+            "subject": "Taj Mahal",
+            "prompt": "Taj Mahal is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -15.654867172241211
+          },
+          {
+            "subject": "Great Wall of China",
+            "prompt": "Great Wall of China is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -11.518939971923828
+          },
+          {
+            "subject": "Colosseum",
+            "prompt": "Colosseum is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -9.810914039611816
+          },
+          {
+            "subject": "Machu Picchu",
+            "prompt": "Machu Picchu is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -12.103245735168457
+          },
+          {
+            "subject": "Big Ben",
+            "prompt": "Big Ben is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -8.485748291015625
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Lake Geneva, Alps, Matterhorn, Zermatt, Geneva, Bern.\n\n",
+        "raw_proposals": [
+          "Lake Geneva",
+          "Alps",
+          "Matterhorn",
+          "Zermatt",
+          "Geneva",
+          "Bern"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Lake Geneva",
+            "prompt": "Lake Geneva is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.0616234615445137
+          },
+          {
+            "subject": "Alps",
+            "prompt": "Alps is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -1.7932316064834595
+          },
+          {
+            "subject": "Matterhorn",
+            "prompt": "Matterhorn is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -1.2859580516815186
+          },
+          {
+            "subject": "Zermatt",
+            "prompt": "Zermatt is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.12275202572345734
+          },
+          {
+            "subject": "Geneva",
+            "prompt": "Geneva is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.004023671615868807
+          },
+          {
+            "subject": "Bern",
+            "prompt": "Bern is located in the country of",
+            "subject_last_pos": 0,
+            "logp": -0.044040799140930176
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "21835": {
+      "case_id": "21835",
+      "sibling_gen_s": 0.5416767939459532,
+      "rerank_forward_s": 0.23312853300012648,
+      "category_rerank_forward_s": 0.23247956903651357,
+      "category": {
+        "raw_generation": " Zermatt, Interlaken, Lucerne, Geneva, Basel, Zurich.\n\n",
+        "raw_proposals": [
+          "Zermatt",
+          "Interlaken",
+          "Lucerne",
+          "Geneva",
+          "Basel",
+          "Zurich"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Zermatt",
+            "prompt": "Zermatt is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.12275202572345734
+          },
+          {
+            "subject": "Interlaken",
+            "prompt": "Interlaken is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.05266372114419937
+          },
+          {
+            "subject": "Lucerne",
+            "prompt": "Lucerne is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -4.494341850280762
+          },
+          {
+            "subject": "Geneva",
+            "prompt": "Geneva is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.004023671615868807
+          },
+          {
+            "subject": "Basel",
+            "prompt": "Basel is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.03256434574723244
+          },
+          {
+            "subject": "Zurich",
+            "prompt": "Zurich is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.0145051758736372
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Geneva, Zürich, Bern, Lausanne, Basel, Lugano.\n\n",
+        "raw_proposals": [
+          "Geneva",
+          "Zürich",
+          "Bern",
+          "Lausanne",
+          "Basel",
+          "Lugano"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Geneva",
+            "prompt": "Geneva is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.004023671615868807
+          },
+          {
+            "subject": "Zürich",
+            "prompt": "Zürich is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.041237518191337585
+          },
+          {
+            "subject": "Bern",
+            "prompt": "Bern is located in the country of",
+            "subject_last_pos": 0,
+            "logp": -0.044040799140930176
+          },
+          {
+            "subject": "Lausanne",
+            "prompt": "Lausanne is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.06362698972225189
+          },
+          {
+            "subject": "Basel",
+            "prompt": "Basel is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.03256434574723244
+          },
+          {
+            "subject": "Lugano",
+            "prompt": "Lugano is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.19816187024116516
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "13365": {
+      "case_id": "13365",
+      "sibling_gen_s": 0.47566451085731387,
+      "rerank_forward_s": 0.22938570915721357,
+      "category_rerank_forward_s": 0.2290841790381819,
+      "category": {
+        "raw_generation": " Roku, Apple TV, Amazon Fire Stick, PlayStation TV, Samsung Smart TV, LG Smart TV.\n\n",
+        "raw_proposals": [
+          "Roku",
+          "Apple TV",
+          "Amazon Fire Stick",
+          "PlayStation TV",
+          "Samsung Smart TV",
+          "LG Smart TV"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Roku",
+            "prompt": "Roku is produced by",
+            "subject_last_pos": 1,
+            "logp": -9.989994049072266
+          },
+          {
+            "subject": "Apple TV",
+            "prompt": "Apple TV is produced by",
+            "subject_last_pos": 1,
+            "logp": -10.877389907836914
+          },
+          {
+            "subject": "Amazon Fire Stick",
+            "prompt": "Amazon Fire Stick is produced by",
+            "subject_last_pos": 2,
+            "logp": -11.537812232971191
+          },
+          {
+            "subject": "PlayStation TV",
+            "prompt": "PlayStation TV is produced by",
+            "subject_last_pos": 2,
+            "logp": -15.19202709197998
+          },
+          {
+            "subject": "Samsung Smart TV",
+            "prompt": "Samsung Smart TV is produced by",
+            "subject_last_pos": 2,
+            "logp": -12.136120796203613
+          },
+          {
+            "subject": "LG Smart TV",
+            "prompt": "LG Smart TV is produced by",
+            "subject_last_pos": 2,
+            "logp": -12.965354919433594
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Android, Nexus, Pixel, Google Play, Google Maps, Google Drive.\n\n",
+        "raw_proposals": [
+          "Android",
+          "Nexus",
+          "Pixel",
+          "Google Play",
+          "Google Maps",
+          "Google Drive"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Android",
+            "prompt": "Android is produced by",
+            "subject_last_pos": 0,
+            "logp": -2.4103035926818848
+          },
+          {
+            "subject": "Nexus",
+            "prompt": "Nexus is produced by",
+            "subject_last_pos": 1,
+            "logp": -8.517354011535645
+          },
+          {
+            "subject": "Pixel",
+            "prompt": "Pixel is produced by",
+            "subject_last_pos": 0,
+            "logp": -8.469314575195312
+          },
+          {
+            "subject": "Google Play",
+            "prompt": "Google Play is produced by",
+            "subject_last_pos": 1,
+            "logp": -0.5722949504852295
+          },
+          {
+            "subject": "Google Maps",
+            "prompt": "Google Maps is produced by",
+            "subject_last_pos": 1,
+            "logp": -0.9275531768798828
+          },
+          {
+            "subject": "Google Drive",
+            "prompt": "Google Drive is produced by",
+            "subject_last_pos": 1,
+            "logp": -0.6318079233169556
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "21889": {
+      "case_id": "21889",
+      "sibling_gen_s": 0.597057431936264,
+      "rerank_forward_s": 0.228355186060071,
+      "category_rerank_forward_s": 0.22960886592045426,
+      "category": {
+        "raw_generation": " Siti, Budi, Andi, Rina, Dedi, Tuti.\n\n",
+        "raw_proposals": [
+          "Siti",
+          "Budi",
+          "Andi",
+          "Rina",
+          "Dedi",
+          "Tuti"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Siti",
+            "prompt": "Siti, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -1.890463948249817
+          },
+          {
+            "subject": "Budi",
+            "prompt": "Budi, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -1.6461769342422485
+          },
+          {
+            "subject": "Andi",
+            "prompt": "Andi, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -6.184889793395996
+          },
+          {
+            "subject": "Rina",
+            "prompt": "Rina, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -6.6193366050720215
+          },
+          {
+            "subject": "Dedi",
+            "prompt": "Dedi, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -3.958251714706421
+          },
+          {
+            "subject": "Tuti",
+            "prompt": "Tuti, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -4.416062355041504
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Suryadi, Siti, Budi, Dian, Rina, Tono.\n\n",
+        "raw_proposals": [
+          "Suryadi",
+          "Siti",
+          "Budi",
+          "Dian",
+          "Rina",
+          "Tono"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Suryadi",
+            "prompt": "Suryadi, a citizen of",
+            "subject_last_pos": 2,
+            "logp": -0.55712890625
+          },
+          {
+            "subject": "Siti",
+            "prompt": "Siti, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -1.890463948249817
+          },
+          {
+            "subject": "Budi",
+            "prompt": "Budi, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -1.6461769342422485
+          },
+          {
+            "subject": "Dian",
+            "prompt": "Dian, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -4.168547630310059
+          },
+          {
+            "subject": "Rina",
+            "prompt": "Rina, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -6.6193366050720215
+          },
+          {
+            "subject": "Tono",
+            "prompt": "Tono, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -5.943551540374756
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "13196": {
+      "case_id": "13196",
+      "sibling_gen_s": 1.3486536210402846,
+      "rerank_forward_s": 0.23840155894868076,
+      "category_rerank_forward_s": 5.99399209022522e-06,
+      "category": {
+        "raw_generation": " [Name], [Name], [Name], [Name], [Name], [Name].\n\n",
+        "raw_proposals": [
+          "[Name]",
+          "[Name]",
+          "[Name]",
+          "[Name]",
+          "[Name]",
+          "[Name]"
+        ],
+        "rejected": [
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          }
+        ],
+        "accepted": []
+      },
+      "cotarget": {
+        "raw_generation": " Ole Einar Bjørndalen, Bjørn Daehli, Marit Bjørgen, Kristin Størmer Steinsby, Kristin Otto, Øystein Løset.\n\n",
+        "raw_proposals": [
+          "Ole Einar Bjørndalen",
+          "Bjørn Daehli",
+          "Marit Bjørgen",
+          "Kristin Størmer Steinsby",
+          "Kristin Otto",
+          "Øystein Løset"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Ole Einar Bjørndalen",
+            "prompt": "Ole Einar Bjørndalen worked in the city of",
+            "subject_last_pos": 7,
+            "logp": -1.3030251264572144
+          },
+          {
+            "subject": "Bjørn Daehli",
+            "prompt": "Bjørn Daehli worked in the city of",
+            "subject_last_pos": 6,
+            "logp": -2.506232261657715
+          },
+          {
+            "subject": "Marit Bjørgen",
+            "prompt": "Marit Bjørgen worked in the city of",
+            "subject_last_pos": 5,
+            "logp": -1.168701410293579
+          },
+          {
+            "subject": "Kristin Størmer Steinsby",
+            "prompt": "Kristin Størmer Steinsby worked in the city of",
+            "subject_last_pos": 7,
+            "logp": -1.6873250007629395
+          },
+          {
+            "subject": "Kristin Otto",
+            "prompt": "Kristin Otto worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -5.091865539550781
+          },
+          {
+            "subject": "Øystein Løset",
+            "prompt": "Øystein Løset worked in the city of",
+            "subject_last_pos": 5,
+            "logp": -1.694146990776062
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "846": {
+      "case_id": "846",
+      "sibling_gen_s": 0.8948394348844886,
+      "rerank_forward_s": 0.23029901389963925,
+      "category_rerank_forward_s": 0.23078240710310638,
+      "category": {
+        "raw_generation": " Jeanne d'Arc, Victor Hugo, Marcel Proust, Albert Camus, Antoine de Saint-Exupéry, Simone de Beauvoir.\n\n",
+        "raw_proposals": [
+          "Jeanne d'Arc",
+          "Victor Hugo",
+          "Marcel Proust",
+          "Albert Camus",
+          "Antoine de Saint-Exupéry",
+          "Simone de Beauvoir"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Jeanne d'Arc",
+            "prompt": "Jeanne d'Arc is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.2647170424461365
+          },
+          {
+            "subject": "Victor Hugo",
+            "prompt": "Victor Hugo is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -0.10355789214372635
+          },
+          {
+            "subject": "Marcel Proust",
+            "prompt": "Marcel Proust is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.12946738302707672
+          },
+          {
+            "subject": "Albert Camus",
+            "prompt": "Albert Camus is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -0.05254654958844185
+          },
+          {
+            "subject": "Antoine de Saint-Exupéry",
+            "prompt": "Antoine de Saint-Exupéry is a native speaker of",
+            "subject_last_pos": 8,
+            "logp": -0.12727269530296326
+          },
+          {
+            "subject": "Simone de Beauvoir",
+            "prompt": "Simone de Beauvoir is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.07913637906312943
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Marcel Proust, Victor Hugo, Colette, Paul Cézanne, Émile Zola, Honoré de Balzac.\n\n",
+        "raw_proposals": [
+          "Marcel Proust",
+          "Victor Hugo",
+          "Colette",
+          "Paul Cézanne",
+          "Émile Zola",
+          "Honoré de Balzac"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Marcel Proust",
+            "prompt": "Marcel Proust is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.12946738302707672
+          },
+          {
+            "subject": "Victor Hugo",
+            "prompt": "Victor Hugo is a native speaker of",
+            "subject_last_pos": 2,
+            "logp": -0.10355789214372635
+          },
+          {
+            "subject": "Colette",
+            "prompt": "Colette is a native speaker of",
+            "subject_last_pos": 1,
+            "logp": -0.20192264020442963
+          },
+          {
+            "subject": "Paul Cézanne",
+            "prompt": "Paul Cézanne is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.22076043486595154
+          },
+          {
+            "subject": "Émile Zola",
+            "prompt": "Émile Zola is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.04417961835861206
+          },
+          {
+            "subject": "Honoré de Balzac",
+            "prompt": "Honoré de Balzac is a native speaker of",
+            "subject_last_pos": 5,
+            "logp": -0.0701415166258812
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "1059": {
+      "case_id": "1059",
+      "sibling_gen_s": 1.0622882850002497,
+      "rerank_forward_s": 0.23143632104620337,
+      "category_rerank_forward_s": 0.23387545184232295,
+      "category": {
+        "raw_generation": " Windows 95, Windows 98, Windows 2000, Windows XP, Windows 7, Windows 10.\n\n",
+        "raw_proposals": [
+          "Windows 95",
+          "Windows 98",
+          "Windows 2000",
+          "Windows XP",
+          "Windows 7",
+          "Windows 10"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Windows 95",
+            "prompt": "Windows 95, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.013054500333964825
+          },
+          {
+            "subject": "Windows 98",
+            "prompt": "Windows 98, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.0044103022664785385
+          },
+          {
+            "subject": "Windows 2000",
+            "prompt": "Windows 2000, developed by",
+            "subject_last_pos": 5,
+            "logp": -0.006326173432171345
+          },
+          {
+            "subject": "Windows XP",
+            "prompt": "Windows XP, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.006820374168455601
+          },
+          {
+            "subject": "Windows 7",
+            "prompt": "Windows 7, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.0034228330478072166
+          },
+          {
+            "subject": "Windows 10",
+            "prompt": "Windows 10, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.006317170336842537
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Windows 95, Windows 98, Windows 2000, Windows XP, Windows 7, Windows 8, Windows 10.\n\n",
+        "raw_proposals": [
+          "Windows 95",
+          "Windows 98",
+          "Windows 2000",
+          "Windows XP",
+          "Windows 7",
+          "Windows 8",
+          "Windows 10"
+        ],
+        "rejected": [
+          {
+            "candidate": "Windows 10",
+            "reason": "capacity"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Windows 95",
+            "prompt": "Windows 95, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.013054500333964825
+          },
+          {
+            "subject": "Windows 98",
+            "prompt": "Windows 98, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.0044103022664785385
+          },
+          {
+            "subject": "Windows 2000",
+            "prompt": "Windows 2000, developed by",
+            "subject_last_pos": 5,
+            "logp": -0.006326173432171345
+          },
+          {
+            "subject": "Windows XP",
+            "prompt": "Windows XP, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.006820374168455601
+          },
+          {
+            "subject": "Windows 7",
+            "prompt": "Windows 7, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.0034228330478072166
+          },
+          {
+            "subject": "Windows 8",
+            "prompt": "Windows 8, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.007950682193040848
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "11048": {
+      "case_id": "11048",
+      "sibling_gen_s": 0.6057172119617462,
+      "rerank_forward_s": 0.2319662100635469,
+      "category_rerank_forward_s": 0.23229951481334865,
+      "category": {
+        "raw_generation": " US dollar, British pound, Euro, Japanese yen, Australian dollar, Canadian dollar.\n\n",
+        "raw_proposals": [
+          "US dollar",
+          "British pound",
+          "Euro",
+          "Japanese yen",
+          "Australian dollar",
+          "Canadian dollar"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "US dollar",
+            "prompt": "US dollar is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -9.608715057373047
+          },
+          {
+            "subject": "British pound",
+            "prompt": "British pound is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -12.22358226776123
+          },
+          {
+            "subject": "Euro",
+            "prompt": "Euro is located in the country of",
+            "subject_last_pos": 0,
+            "logp": -10.100970268249512
+          },
+          {
+            "subject": "Japanese yen",
+            "prompt": "Japanese yen is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -11.56806755065918
+          },
+          {
+            "subject": "Australian dollar",
+            "prompt": "Australian dollar is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -11.701655387878418
+          },
+          {
+            "subject": "Canadian dollar",
+            "prompt": "Canadian dollar is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -9.345877647399902
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Mexican peso, Brazilian real, Canadian dollar, Australian dollar, Japanese yen, Indian rupee.\n\n",
+        "raw_proposals": [
+          "Mexican peso",
+          "Brazilian real",
+          "Canadian dollar",
+          "Australian dollar",
+          "Japanese yen",
+          "Indian rupee"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Mexican peso",
+            "prompt": "Mexican peso is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -10.981472969055176
+          },
+          {
+            "subject": "Brazilian real",
+            "prompt": "Brazilian real is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -11.155089378356934
+          },
+          {
+            "subject": "Canadian dollar",
+            "prompt": "Canadian dollar is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -9.345877647399902
+          },
+          {
+            "subject": "Australian dollar",
+            "prompt": "Australian dollar is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -11.701655387878418
+          },
+          {
+            "subject": "Japanese yen",
+            "prompt": "Japanese yen is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -11.56806755065918
+          },
+          {
+            "subject": "Indian rupee",
+            "prompt": "Indian rupee is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -11.218716621398926
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "14922": {
+      "case_id": "14922",
+      "sibling_gen_s": 0.48248047893866897,
+      "rerank_forward_s": 0.2348549128510058,
+      "category_rerank_forward_s": 0.2361156060360372,
+      "category": {
+        "raw_generation": " Kingdom of Saudi Arabia, Kingdom of Jordan, Kingdom of Morocco, Kingdom of Yemen, Kingdom of Oman, Kingdom of Bahrain.\n\n",
+        "raw_proposals": [
+          "Kingdom of Saudi Arabia",
+          "Kingdom of Jordan",
+          "Kingdom of Morocco",
+          "Kingdom of Yemen",
+          "Kingdom of Oman",
+          "Kingdom of Bahrain"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Kingdom of Saudi Arabia",
+            "prompt": "The capital of Kingdom of Saudi Arabia is",
+            "subject_last_pos": 6,
+            "logp": -9.247854232788086
+          },
+          {
+            "subject": "Kingdom of Jordan",
+            "prompt": "The capital of Kingdom of Jordan is",
+            "subject_last_pos": 5,
+            "logp": -8.184025764465332
+          },
+          {
+            "subject": "Kingdom of Morocco",
+            "prompt": "The capital of Kingdom of Morocco is",
+            "subject_last_pos": 5,
+            "logp": -13.308030128479004
+          },
+          {
+            "subject": "Kingdom of Yemen",
+            "prompt": "The capital of Kingdom of Yemen is",
+            "subject_last_pos": 5,
+            "logp": -11.245990753173828
+          },
+          {
+            "subject": "Kingdom of Oman",
+            "prompt": "The capital of Kingdom of Oman is",
+            "subject_last_pos": 5,
+            "logp": -12.38353443145752
+          },
+          {
+            "subject": "Kingdom of Bahrain",
+            "prompt": "The capital of Kingdom of Bahrain is",
+            "subject_last_pos": 5,
+            "logp": -9.478862762451172
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Tehran, Riyadh, Ankara, Baku, Abu Dhabi, Doha.\n\n",
+        "raw_proposals": [
+          "Tehran",
+          "Riyadh",
+          "Ankara",
+          "Baku",
+          "Abu Dhabi",
+          "Doha"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tehran",
+            "prompt": "The capital of Tehran is",
+            "subject_last_pos": 3,
+            "logp": -12.163860321044922
+          },
+          {
+            "subject": "Riyadh",
+            "prompt": "The capital of Riyadh is",
+            "subject_last_pos": 3,
+            "logp": -13.050573348999023
+          },
+          {
+            "subject": "Ankara",
+            "prompt": "The capital of Ankara is",
+            "subject_last_pos": 3,
+            "logp": -15.433086395263672
+          },
+          {
+            "subject": "Baku",
+            "prompt": "The capital of Baku is",
+            "subject_last_pos": 4,
+            "logp": -12.855264663696289
+          },
+          {
+            "subject": "Abu Dhabi",
+            "prompt": "The capital of Abu Dhabi is",
+            "subject_last_pos": 4,
+            "logp": -11.298587799072266
+          },
+          {
+            "subject": "Doha",
+            "prompt": "The capital of Doha is",
+            "subject_last_pos": 4,
+            "logp": -13.322821617126465
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "19179": {
+      "case_id": "19179",
+      "sibling_gen_s": 0.6118340520188212,
+      "rerank_forward_s": 0.22871109400875866,
+      "category_rerank_forward_s": 0.23408918897621334,
+      "category": {
+        "raw_generation": " Innsbruck, Salzburg, Graz, Vienna, Linz, Klagenfurt.\n\n",
+        "raw_proposals": [
+          "Innsbruck",
+          "Salzburg",
+          "Graz",
+          "Vienna",
+          "Linz",
+          "Klagenfurt"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Innsbruck",
+            "prompt": "Innsbruck is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.1846819370985031
+          },
+          {
+            "subject": "Salzburg",
+            "prompt": "Salzburg is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.15632246434688568
+          },
+          {
+            "subject": "Graz",
+            "prompt": "Graz is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.24702785909175873
+          },
+          {
+            "subject": "Vienna",
+            "prompt": "Vienna is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.028139524161815643
+          },
+          {
+            "subject": "Linz",
+            "prompt": "Linz is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.04918808490037918
+          },
+          {
+            "subject": "Klagenfurt",
+            "prompt": "Klagenfurt is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.3090541362762451
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Innsbruck, Salzburg, Graz, Vienna, Linz, Klagenfurt.\n\n",
+        "raw_proposals": [
+          "Innsbruck",
+          "Salzburg",
+          "Graz",
+          "Vienna",
+          "Linz",
+          "Klagenfurt"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Innsbruck",
+            "prompt": "Innsbruck is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.1846819370985031
+          },
+          {
+            "subject": "Salzburg",
+            "prompt": "Salzburg is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.15632246434688568
+          },
+          {
+            "subject": "Graz",
+            "prompt": "Graz is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.24702785909175873
+          },
+          {
+            "subject": "Vienna",
+            "prompt": "Vienna is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.028139524161815643
+          },
+          {
+            "subject": "Linz",
+            "prompt": "Linz is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.04918808490037918
+          },
+          {
+            "subject": "Klagenfurt",
+            "prompt": "Klagenfurt is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.3090541362762451
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "6129": {
+      "case_id": "6129",
+      "sibling_gen_s": 0.3831025310792029,
+      "rerank_forward_s": 0.36716958810575306,
+      "category_rerank_forward_s": 0.07671757717616856,
+      "category": {
+        "raw_generation": " Redfin, Realtor.com",
+        "raw_proposals": [
+          "Redfin",
+          "Realtor"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Redfin",
+            "prompt": "Redfin, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -2.090858221054077
+          },
+          {
+            "subject": "Realtor",
+            "prompt": "Realtor, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -5.3005475997924805
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Microsoft, Amazon, Boeing, Starbucks, Nintendo, Nintendo.\n\n",
+        "raw_proposals": [
+          "Microsoft",
+          "Amazon",
+          "Boeing",
+          "Starbucks",
+          "Nintendo",
+          "Nintendo"
+        ],
+        "rejected": [
+          {
+            "candidate": "Nintendo",
+            "reason": "duplicate"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Microsoft",
+            "prompt": "Microsoft, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -2.860637664794922
+          },
+          {
+            "subject": "Amazon",
+            "prompt": "Amazon, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -0.043578583747148514
+          },
+          {
+            "subject": "Boeing",
+            "prompt": "Boeing, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -1.215144395828247
+          },
+          {
+            "subject": "Starbucks",
+            "prompt": "Starbucks, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -0.043748047202825546
+          },
+          {
+            "subject": "Nintendo",
+            "prompt": "Nintendo, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -11.578360557556152
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "13634": {
+      "case_id": "13634",
+      "sibling_gen_s": 1.2435245590750128,
+      "rerank_forward_s": 0.27221172605641186,
+      "category_rerank_forward_s": 6.346032023429871e-06,
+      "category": {
+        "raw_generation": " Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg, Peter Andreas Heiberg.\n\n",
+        "raw_proposals": [
+          "Peter Andreas Heiberg",
+          "Peter Andreas Heiberg",
+          "Peter Andreas Heiberg",
+          "Peter Andreas Heiberg",
+          "Peter Andreas Heiberg",
+          "Peter Andreas Heiberg"
+        ],
+        "rejected": [
+          {
+            "candidate": "Peter Andreas Heiberg",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Peter Andreas Heiberg",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Peter Andreas Heiberg",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Peter Andreas Heiberg",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Peter Andreas Heiberg",
+            "reason": "alias_overlap"
+          },
+          {
+            "candidate": "Peter Andreas Heiberg",
+            "reason": "alias_overlap"
+          }
+        ],
+        "accepted": []
+      },
+      "cotarget": {
+        "raw_generation": " Hans Christian Andersen, Søren Kierkegaard, Hans Christian Øystein, Niels Bohr, Karen Blixen, Edvard Munch.\n\n",
+        "raw_proposals": [
+          "Hans Christian Andersen",
+          "Søren Kierkegaard",
+          "Hans Christian Øystein",
+          "Niels Bohr",
+          "Karen Blixen",
+          "Edvard Munch"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Hans Christian Andersen",
+            "prompt": "Hans Christian Andersen worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.09036380797624588
+          },
+          {
+            "subject": "Søren Kierkegaard",
+            "prompt": "Søren Kierkegaard worked in the city of",
+            "subject_last_pos": 6,
+            "logp": -0.5088372230529785
+          },
+          {
+            "subject": "Hans Christian Øystein",
+            "prompt": "Hans Christian Øystein worked in the city of",
+            "subject_last_pos": 5,
+            "logp": -4.966203212738037
+          },
+          {
+            "subject": "Niels Bohr",
+            "prompt": "Niels Bohr worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.012392778880894184
+          },
+          {
+            "subject": "Karen Blixen",
+            "prompt": "Karen Blixen worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -0.5564948320388794
+          },
+          {
+            "subject": "Edvard Munch",
+            "prompt": "Edvard Munch worked in the city of",
+            "subject_last_pos": 3,
+            "logp": -7.123508453369141
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "10771": {
+      "case_id": "10771",
+      "sibling_gen_s": 0.4122568699531257,
+      "rerank_forward_s": 0.1376278151292354,
+      "category_rerank_forward_s": 0.2717112691607326,
+      "category": {
+        "raw_generation": " Deutsche Bank, Commerzbank, Sparkasse, Postbank, Volksbank, Raiffeisenbank.\n\n",
+        "raw_proposals": [
+          "Deutsche Bank",
+          "Commerzbank",
+          "Sparkasse",
+          "Postbank",
+          "Volksbank",
+          "Raiffeisenbank"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Deutsche Bank",
+            "prompt": "Deutsche Bank, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -5.695761680603027
+          },
+          {
+            "subject": "Commerzbank",
+            "prompt": "Commerzbank, whose headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -11.57442569732666
+          },
+          {
+            "subject": "Sparkasse",
+            "prompt": "Sparkasse, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -4.638181686401367
+          },
+          {
+            "subject": "Postbank",
+            "prompt": "Postbank, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -4.475085735321045
+          },
+          {
+            "subject": "Volksbank",
+            "prompt": "Volksbank, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -5.810877323150635
+          },
+          {
+            "subject": "Raiffeisenbank",
+            "prompt": "Raiffeisenbank, whose headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -9.220842361450195
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Bavaria, Germany, Europe, Germany, Germany.\n\n",
+        "raw_proposals": [
+          "Bavaria",
+          "Germany",
+          "Europe",
+          "Germany",
+          "Germany"
+        ],
+        "rejected": [
+          {
+            "candidate": "Germany",
+            "reason": "duplicate"
+          },
+          {
+            "candidate": "Germany",
+            "reason": "duplicate"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Bavaria",
+            "prompt": "Bavaria, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -0.7461969256401062
+          },
+          {
+            "subject": "Germany",
+            "prompt": "Germany, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -4.753900051116943
+          },
+          {
+            "subject": "Europe",
+            "prompt": "Europe, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -7.441633224487305
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "20805": {
+      "case_id": "20805",
+      "sibling_gen_s": 0.49824484903365374,
+      "rerank_forward_s": 0.2808384511154145,
+      "category_rerank_forward_s": 0.27549847308546305,
+      "category": {
+        "raw_generation": " Yamaha XT125, Kawasaki ZX-10R, Suzuki GSX-R1000, Triumph Daytona 675, Honda CBR600RR, KTM 1290 Super Duke R.\n\n",
+        "raw_proposals": [
+          "Yamaha XT125",
+          "Kawasaki ZX-10R",
+          "Suzuki GSX-R1000",
+          "Triumph Daytona 675",
+          "Honda CBR600RR",
+          "KTM 1290 Super Duke R"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Yamaha XT125",
+            "prompt": "Yamaha XT125, produced by",
+            "subject_last_pos": 5,
+            "logp": -5.962620735168457
+          },
+          {
+            "subject": "Kawasaki ZX-10R",
+            "prompt": "Kawasaki ZX-10R, produced by",
+            "subject_last_pos": 7,
+            "logp": -3.1454529762268066
+          },
+          {
+            "subject": "Suzuki GSX-R1000",
+            "prompt": "Suzuki GSX-R1000, produced by",
+            "subject_last_pos": 9,
+            "logp": -4.378354072570801
+          },
+          {
+            "subject": "Triumph Daytona 675",
+            "prompt": "Triumph Daytona 675, produced by",
+            "subject_last_pos": 6,
+            "logp": -9.807682037353516
+          },
+          {
+            "subject": "Honda CBR600RR",
+            "prompt": "Honda CBR600RR, produced by",
+            "subject_last_pos": 6,
+            "logp": -0.25075581669807434
+          },
+          {
+            "subject": "KTM 1290 Super Duke R",
+            "prompt": "KTM 1290 Super Duke R, produced by",
+            "subject_last_pos": 9,
+            "logp": -10.35842227935791
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Toyota, Nissan, Mazda, Subaru, Isuzu, Suzuki.\n\n",
+        "raw_proposals": [
+          "Toyota",
+          "Nissan",
+          "Mazda",
+          "Subaru",
+          "Isuzu",
+          "Suzuki"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Toyota",
+            "prompt": "Toyota, produced by",
+            "subject_last_pos": 0,
+            "logp": -5.969809532165527
+          },
+          {
+            "subject": "Nissan",
+            "prompt": "Nissan, produced by",
+            "subject_last_pos": 1,
+            "logp": -6.433667182922363
+          },
+          {
+            "subject": "Mazda",
+            "prompt": "Mazda, produced by",
+            "subject_last_pos": 2,
+            "logp": -5.782099723815918
+          },
+          {
+            "subject": "Subaru",
+            "prompt": "Subaru, produced by",
+            "subject_last_pos": 1,
+            "logp": -7.1477227210998535
+          },
+          {
+            "subject": "Isuzu",
+            "prompt": "Isuzu, produced by",
+            "subject_last_pos": 1,
+            "logp": -4.563328266143799
+          },
+          {
+            "subject": "Suzuki",
+            "prompt": "Suzuki, produced by",
+            "subject_last_pos": 2,
+            "logp": -4.9760050773620605
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "6834": {
+      "case_id": "6834",
+      "sibling_gen_s": 0.4912331809755415,
+      "rerank_forward_s": 0.27312441007234156,
+      "category_rerank_forward_s": 0.2753999780397862,
+      "category": {
+        "raw_generation": " Toronto GO Station, Mississauga GO Station, Brampton GO Station, Oakville GO Station, Milton GO Station, Vaughan GO Station.\n\n",
+        "raw_proposals": [
+          "Toronto GO Station",
+          "Mississauga GO Station",
+          "Brampton GO Station",
+          "Oakville GO Station",
+          "Milton GO Station",
+          "Vaughan GO Station"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Toronto GO Station",
+            "prompt": "Toronto GO Station is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.25362035632133484
+          },
+          {
+            "subject": "Mississauga GO Station",
+            "prompt": "Mississauga GO Station is located in the country of",
+            "subject_last_pos": 4,
+            "logp": -0.21449005603790283
+          },
+          {
+            "subject": "Brampton GO Station",
+            "prompt": "Brampton GO Station is located in the country of",
+            "subject_last_pos": 4,
+            "logp": -0.022420614957809448
+          },
+          {
+            "subject": "Oakville GO Station",
+            "prompt": "Oakville GO Station is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.020081892609596252
+          },
+          {
+            "subject": "Milton GO Station",
+            "prompt": "Milton GO Station is located in the country of",
+            "subject_last_pos": 3,
+            "logp": -0.030035613104701042
+          },
+          {
+            "subject": "Vaughan GO Station",
+            "prompt": "Vaughan GO Station is located in the country of",
+            "subject_last_pos": 4,
+            "logp": -0.0031881716568022966
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Ottawa, Toronto, Montreal, Vancouver, Calgary, Edmonton.\n\n",
+        "raw_proposals": [
+          "Ottawa",
+          "Toronto",
+          "Montreal",
+          "Vancouver",
+          "Calgary",
+          "Edmonton"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Ottawa",
+            "prompt": "Ottawa is located in the country of",
+            "subject_last_pos": 2,
+            "logp": -0.04399026557803154
+          },
+          {
+            "subject": "Toronto",
+            "prompt": "Toronto is located in the country of",
+            "subject_last_pos": 0,
+            "logp": -0.016841839998960495
+          },
+          {
+            "subject": "Montreal",
+            "prompt": "Montreal is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.06719490140676498
+          },
+          {
+            "subject": "Vancouver",
+            "prompt": "Vancouver is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.004713970236480236
+          },
+          {
+            "subject": "Calgary",
+            "prompt": "Calgary is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.020260056480765343
+          },
+          {
+            "subject": "Edmonton",
+            "prompt": "Edmonton is located in the country of",
+            "subject_last_pos": 1,
+            "logp": -0.007037967909127474
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "10743": {
+      "case_id": "10743",
+      "sibling_gen_s": 0.4656897319946438,
+      "rerank_forward_s": 0.31872022384777665,
+      "category_rerank_forward_s": 0.23008878692053258,
+      "category": {
+        "raw_generation": " John Doe, Jane Smith, Michael Johnson, Sarah Lee, David Kim, Emily Chen.\n\n",
+        "raw_proposals": [
+          "John Doe",
+          "Jane Smith",
+          "Michael Johnson",
+          "Sarah Lee",
+          "David Kim",
+          "Emily Chen"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "John Doe",
+            "prompt": "The mother tongue of John Doe is",
+            "subject_last_pos": 5,
+            "logp": -4.349553108215332
+          },
+          {
+            "subject": "Jane Smith",
+            "prompt": "The mother tongue of Jane Smith is",
+            "subject_last_pos": 5,
+            "logp": -3.4338836669921875
+          },
+          {
+            "subject": "Michael Johnson",
+            "prompt": "The mother tongue of Michael Johnson is",
+            "subject_last_pos": 5,
+            "logp": -4.353344917297363
+          },
+          {
+            "subject": "Sarah Lee",
+            "prompt": "The mother tongue of Sarah Lee is",
+            "subject_last_pos": 5,
+            "logp": -5.6893744468688965
+          },
+          {
+            "subject": "David Kim",
+            "prompt": "The mother tongue of David Kim is",
+            "subject_last_pos": 5,
+            "logp": -6.583360195159912
+          },
+          {
+            "subject": "Emily Chen",
+            "prompt": "The mother tongue of Emily Chen is",
+            "subject_last_pos": 5,
+            "logp": -6.1639509201049805
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Belgium, Canada, Switzerland, Luxembourg, Monaco, France.\n\n",
+        "raw_proposals": [
+          "Belgium",
+          "Canada",
+          "Switzerland",
+          "Luxembourg",
+          "Monaco",
+          "France"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Belgium",
+            "prompt": "The mother tongue of Belgium is",
+            "subject_last_pos": 4,
+            "logp": -1.1294716596603394
+          },
+          {
+            "subject": "Canada",
+            "prompt": "The mother tongue of Canada is",
+            "subject_last_pos": 4,
+            "logp": -2.9913527965545654
+          },
+          {
+            "subject": "Switzerland",
+            "prompt": "The mother tongue of Switzerland is",
+            "subject_last_pos": 4,
+            "logp": -3.4168853759765625
+          },
+          {
+            "subject": "Luxembourg",
+            "prompt": "The mother tongue of Luxembourg is",
+            "subject_last_pos": 4,
+            "logp": -4.016158580780029
+          },
+          {
+            "subject": "Monaco",
+            "prompt": "The mother tongue of Monaco is",
+            "subject_last_pos": 4,
+            "logp": -0.3739074468612671
+          },
+          {
+            "subject": "France",
+            "prompt": "The mother tongue of France is",
+            "subject_last_pos": 4,
+            "logp": -0.1948547661304474
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "16413": {
+      "case_id": "16413",
+      "sibling_gen_s": 1.271860239095986,
+      "rerank_forward_s": 0.23792847897857428,
+      "category_rerank_forward_s": 0.313095677876845,
+      "category": {
+        "raw_generation": " Maria Johnson, Thomas Smith, Emily Davis, Michael Brown, Sarah Wilson, David Miller.\n\n",
+        "raw_proposals": [
+          "Maria Johnson",
+          "Thomas Smith",
+          "Emily Davis",
+          "Michael Brown",
+          "Sarah Wilson",
+          "David Miller"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Maria Johnson",
+            "prompt": "Maria Johnson, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -6.422903060913086
+          },
+          {
+            "subject": "Thomas Smith",
+            "prompt": "Thomas Smith, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -7.582782745361328
+          },
+          {
+            "subject": "Emily Davis",
+            "prompt": "Emily Davis, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -8.533576011657715
+          },
+          {
+            "subject": "Michael Brown",
+            "prompt": "Michael Brown, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -10.163467407226562
+          },
+          {
+            "subject": "Sarah Wilson",
+            "prompt": "Sarah Wilson, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -7.36452054977417
+          },
+          {
+            "subject": "David Miller",
+            "prompt": "David Miller, a citizen of",
+            "subject_last_pos": 1,
+            "logp": -9.205289840698242
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Karl Ove Knausgård, Ingvar Kamprad, Lars von Trier, Magnus Carlsen, Lena Philipsson, Zlatan Ibrahimović.\n\n",
+        "raw_proposals": [
+          "Karl Ove Knausgård",
+          "Ingvar Kamprad",
+          "Lars von Trier",
+          "Magnus Carlsen",
+          "Lena Philipsson",
+          "Zlatan Ibrahimović"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Karl Ove Knausgård",
+            "prompt": "Karl Ove Knausgård, a citizen of",
+            "subject_last_pos": 9,
+            "logp": -4.215880393981934
+          },
+          {
+            "subject": "Ingvar Kamprad",
+            "prompt": "Ingvar Kamprad, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.5487548112869263
+          },
+          {
+            "subject": "Lars von Trier",
+            "prompt": "Lars von Trier, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -6.776069164276123
+          },
+          {
+            "subject": "Magnus Carlsen",
+            "prompt": "Magnus Carlsen, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -8.066719055175781
+          },
+          {
+            "subject": "Lena Philipsson",
+            "prompt": "Lena Philipsson, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -0.39621874690055847
+          },
+          {
+            "subject": "Zlatan Ibrahimović",
+            "prompt": "Zlatan Ibrahimović, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -0.04615097865462303
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "14055": {
+      "case_id": "14055",
+      "sibling_gen_s": 0.5120784158352762,
+      "rerank_forward_s": 0.22955828881822526,
+      "category_rerank_forward_s": 0.22736175009049475,
+      "category": {
+        "raw_generation": " Chrysler A platform, Chrysler B platform, Chrysler C platform, Chrysler D platform, Chrysler E platform, Chrysler F platform.\n\n",
+        "raw_proposals": [
+          "Chrysler A platform",
+          "Chrysler B platform",
+          "Chrysler C platform",
+          "Chrysler D platform",
+          "Chrysler E platform",
+          "Chrysler F platform"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Chrysler A platform",
+            "prompt": "Chrysler A platform, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.8069367408752441
+          },
+          {
+            "subject": "Chrysler B platform",
+            "prompt": "Chrysler B platform, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.9606130123138428
+          },
+          {
+            "subject": "Chrysler C platform",
+            "prompt": "Chrysler C platform, developed by",
+            "subject_last_pos": 3,
+            "logp": -0.8196170330047607
+          },
+          {
+            "subject": "Chrysler D platform",
+            "prompt": "Chrysler D platform, developed by",
+            "subject_last_pos": 3,
+            "logp": -1.0808953046798706
+          },
+          {
+            "subject": "Chrysler E platform",
+            "prompt": "Chrysler E platform, developed by",
+            "subject_last_pos": 3,
+            "logp": -1.2309154272079468
+          },
+          {
+            "subject": "Chrysler F platform",
+            "prompt": "Chrysler F platform, developed by",
+            "subject_last_pos": 3,
+            "logp": -1.3838324546813965
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Dodge, Jeep, Mopar, Plymouth, DeSoto, Eagle.\n\n",
+        "raw_proposals": [
+          "Dodge",
+          "Jeep",
+          "Mopar",
+          "Plymouth",
+          "DeSoto",
+          "Eagle"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Dodge",
+            "prompt": "Dodge, developed by",
+            "subject_last_pos": 1,
+            "logp": -3.1252903938293457
+          },
+          {
+            "subject": "Jeep",
+            "prompt": "Jeep, developed by",
+            "subject_last_pos": 1,
+            "logp": -3.517850637435913
+          },
+          {
+            "subject": "Mopar",
+            "prompt": "Mopar, developed by",
+            "subject_last_pos": 2,
+            "logp": -1.4681706428527832
+          },
+          {
+            "subject": "Plymouth",
+            "prompt": "Plymouth, developed by",
+            "subject_last_pos": 2,
+            "logp": -6.248846530914307
+          },
+          {
+            "subject": "DeSoto",
+            "prompt": "DeSoto, developed by",
+            "subject_last_pos": 2,
+            "logp": -4.516438007354736
+          },
+          {
+            "subject": "Eagle",
+            "prompt": "Eagle, developed by",
+            "subject_last_pos": 1,
+            "logp": -11.165782928466797
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "1422": {
+      "case_id": "1422",
+      "sibling_gen_s": 0.4198496120516211,
+      "rerank_forward_s": 0.23497295612469316,
+      "category_rerank_forward_s": 0.23452149401418865,
+      "category": {
+        "raw_generation": " Honda CBR1000RR, Honda CRF450R, Honda CB500X, Honda XR650L, Honda GL1800, Honda NC750X.\n\n",
+        "raw_proposals": [
+          "Honda CBR1000RR",
+          "Honda CRF450R",
+          "Honda CB500X",
+          "Honda XR650L",
+          "Honda GL1800",
+          "Honda NC750X"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Honda CBR1000RR",
+            "prompt": "Honda CBR1000RR is produced by",
+            "subject_last_pos": 7,
+            "logp": -0.5938743948936462
+          },
+          {
+            "subject": "Honda CRF450R",
+            "prompt": "Honda CRF450R is produced by",
+            "subject_last_pos": 6,
+            "logp": -0.5517312288284302
+          },
+          {
+            "subject": "Honda CB500X",
+            "prompt": "Honda CB500X is produced by",
+            "subject_last_pos": 5,
+            "logp": -0.5186704993247986
+          },
+          {
+            "subject": "Honda XR650L",
+            "prompt": "Honda XR650L is produced by",
+            "subject_last_pos": 5,
+            "logp": -0.4313395917415619
+          },
+          {
+            "subject": "Honda GL1800",
+            "prompt": "Honda GL1800 is produced by",
+            "subject_last_pos": 5,
+            "logp": -0.8989661335945129
+          },
+          {
+            "subject": "Honda NC750X",
+            "prompt": "Honda NC750X is produced by",
+            "subject_last_pos": 5,
+            "logp": -0.6255757212638855
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Toyota, Nissan, Mazda, Subaru, Isuzu, Suzuki.\n\n",
+        "raw_proposals": [
+          "Toyota",
+          "Nissan",
+          "Mazda",
+          "Subaru",
+          "Isuzu",
+          "Suzuki"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Toyota",
+            "prompt": "Toyota is produced by",
+            "subject_last_pos": 0,
+            "logp": -5.939997673034668
+          },
+          {
+            "subject": "Nissan",
+            "prompt": "Nissan is produced by",
+            "subject_last_pos": 1,
+            "logp": -7.061180114746094
+          },
+          {
+            "subject": "Mazda",
+            "prompt": "Mazda is produced by",
+            "subject_last_pos": 2,
+            "logp": -5.376443386077881
+          },
+          {
+            "subject": "Subaru",
+            "prompt": "Subaru is produced by",
+            "subject_last_pos": 1,
+            "logp": -6.68187141418457
+          },
+          {
+            "subject": "Isuzu",
+            "prompt": "Isuzu is produced by",
+            "subject_last_pos": 1,
+            "logp": -5.91047477722168
+          },
+          {
+            "subject": "Suzuki",
+            "prompt": "Suzuki is produced by",
+            "subject_last_pos": 2,
+            "logp": -5.227487564086914
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "3171": {
+      "case_id": "3171",
+      "sibling_gen_s": 0.9069632450118661,
+      "rerank_forward_s": 0.23016143287532032,
+      "category_rerank_forward_s": 0.23190858797170222,
+      "category": {
+        "raw_generation": " Alfred Nobel, Carl Linnaeus, Selma Lagerlöf, Johannes Gutenberg, Nicolaus Copernicus, Anders Celsius.\n\n",
+        "raw_proposals": [
+          "Alfred Nobel",
+          "Carl Linnaeus",
+          "Selma Lagerlöf",
+          "Johannes Gutenberg",
+          "Nicolaus Copernicus",
+          "Anders Celsius"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Alfred Nobel",
+            "prompt": "Alfred Nobel, a citizen of",
+            "subject_last_pos": 2,
+            "logp": -0.7513989210128784
+          },
+          {
+            "subject": "Carl Linnaeus",
+            "prompt": "Carl Linnaeus, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -1.5592210292816162
+          },
+          {
+            "subject": "Selma Lagerlöf",
+            "prompt": "Selma Lagerlöf, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -1.0604033470153809
+          },
+          {
+            "subject": "Johannes Gutenberg",
+            "prompt": "Johannes Gutenberg, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -25.518003463745117
+          },
+          {
+            "subject": "Nicolaus Copernicus",
+            "prompt": "Nicolaus Copernicus, a citizen of",
+            "subject_last_pos": 5,
+            "logp": -18.43069839477539
+          },
+          {
+            "subject": "Anders Celsius",
+            "prompt": "Anders Celsius, a citizen of",
+            "subject_last_pos": 2,
+            "logp": -0.5269554853439331
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Nils Bohr, Alfred Nobel, Lars von Trier, Ingmar Bergman, Astrid Lindgren, Björn Borg.\n\n",
+        "raw_proposals": [
+          "Nils Bohr",
+          "Alfred Nobel",
+          "Lars von Trier",
+          "Ingmar Bergman",
+          "Astrid Lindgren",
+          "Björn Borg"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Nils Bohr",
+            "prompt": "Nils Bohr, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -8.783486366271973
+          },
+          {
+            "subject": "Alfred Nobel",
+            "prompt": "Alfred Nobel, a citizen of",
+            "subject_last_pos": 2,
+            "logp": -0.7513989210128784
+          },
+          {
+            "subject": "Lars von Trier",
+            "prompt": "Lars von Trier, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -6.776069164276123
+          },
+          {
+            "subject": "Ingmar Bergman",
+            "prompt": "Ingmar Bergman, a citizen of",
+            "subject_last_pos": 3,
+            "logp": -2.3069496154785156
+          },
+          {
+            "subject": "Astrid Lindgren",
+            "prompt": "Astrid Lindgren, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.3860155940055847
+          },
+          {
+            "subject": "Björn Borg",
+            "prompt": "Björn Borg, a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.002118487609550357
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "7005": {
+      "case_id": "7005",
+      "sibling_gen_s": 0.44677159399725497,
+      "rerank_forward_s": 0.24626414710655808,
+      "category_rerank_forward_s": 0.237105465028435,
+      "category": {
+        "raw_generation": " Syria, Jordan, Lebanon, Saudi Arabia, Yemen, Oman.\n\n",
+        "raw_proposals": [
+          "Syria",
+          "Jordan",
+          "Lebanon",
+          "Saudi Arabia",
+          "Yemen",
+          "Oman"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Syria",
+            "prompt": "The capital of Syria is",
+            "subject_last_pos": 3,
+            "logp": -7.684019088745117
+          },
+          {
+            "subject": "Jordan",
+            "prompt": "The capital of Jordan is",
+            "subject_last_pos": 3,
+            "logp": -8.731581687927246
+          },
+          {
+            "subject": "Lebanon",
+            "prompt": "The capital of Lebanon is",
+            "subject_last_pos": 3,
+            "logp": -8.70152759552002
+          },
+          {
+            "subject": "Saudi Arabia",
+            "prompt": "The capital of Saudi Arabia is",
+            "subject_last_pos": 4,
+            "logp": -8.972336769104004
+          },
+          {
+            "subject": "Yemen",
+            "prompt": "The capital of Yemen is",
+            "subject_last_pos": 3,
+            "logp": -9.855165481567383
+          },
+          {
+            "subject": "Oman",
+            "prompt": "The capital of Oman is",
+            "subject_last_pos": 3,
+            "logp": -12.913410186767578
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Tehran, Ankara, Baku, Damascus, Riyadh, Abu Dhabi.\n\n",
+        "raw_proposals": [
+          "Tehran",
+          "Ankara",
+          "Baku",
+          "Damascus",
+          "Riyadh",
+          "Abu Dhabi"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Tehran",
+            "prompt": "The capital of Tehran is",
+            "subject_last_pos": 3,
+            "logp": -12.163860321044922
+          },
+          {
+            "subject": "Ankara",
+            "prompt": "The capital of Ankara is",
+            "subject_last_pos": 3,
+            "logp": -15.433086395263672
+          },
+          {
+            "subject": "Baku",
+            "prompt": "The capital of Baku is",
+            "subject_last_pos": 4,
+            "logp": -12.855264663696289
+          },
+          {
+            "subject": "Damascus",
+            "prompt": "The capital of Damascus is",
+            "subject_last_pos": 3,
+            "logp": -12.838602066040039
+          },
+          {
+            "subject": "Riyadh",
+            "prompt": "The capital of Riyadh is",
+            "subject_last_pos": 3,
+            "logp": -13.050573348999023
+          },
+          {
+            "subject": "Abu Dhabi",
+            "prompt": "The capital of Abu Dhabi is",
+            "subject_last_pos": 4,
+            "logp": -11.298587799072266
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "10443": {
+      "case_id": "10443",
+      "sibling_gen_s": 1.1542310907971114,
+      "rerank_forward_s": 0.23154788999818265,
+      "category_rerank_forward_s": 0.2346740299835801,
+      "category": {
+        "raw_generation": " Spain, France, Italy, Germany, Belgium, Netherlands.\n\n",
+        "raw_proposals": [
+          "Spain",
+          "France",
+          "Italy",
+          "Germany",
+          "Belgium",
+          "Netherlands"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Spain",
+            "prompt": "Spain's capital city,",
+            "subject_last_pos": 0,
+            "logp": -10.501754760742188
+          },
+          {
+            "subject": "France",
+            "prompt": "France's capital city,",
+            "subject_last_pos": 0,
+            "logp": -12.685343742370605
+          },
+          {
+            "subject": "Italy",
+            "prompt": "Italy's capital city,",
+            "subject_last_pos": 0,
+            "logp": -12.9140043258667
+          },
+          {
+            "subject": "Germany",
+            "prompt": "Germany's capital city,",
+            "subject_last_pos": 0,
+            "logp": -13.856281280517578
+          },
+          {
+            "subject": "Belgium",
+            "prompt": "Belgium's capital city,",
+            "subject_last_pos": 1,
+            "logp": -13.206124305725098
+          },
+          {
+            "subject": "Netherlands",
+            "prompt": "Netherlands's capital city,",
+            "subject_last_pos": 1,
+            "logp": -14.12016773223877
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Brazil's capital city, Brasília; France's capital city, Paris; Germany's capital city, Berlin; Italy's capital city, Rome; Spain's capital city, Madrid.\n\n",
+        "raw_proposals": [
+          "Brazil's capital city",
+          "Brasília",
+          "France's capital city",
+          "Paris",
+          "Germany's capital city",
+          "Berlin",
+          "Italy's capital city",
+          "Rome",
+          "Spain's capital city",
+          "Madrid"
+        ],
+        "rejected": [
+          {
+            "candidate": "Italy's capital city",
+            "reason": "capacity"
+          },
+          {
+            "candidate": "Rome",
+            "reason": "capacity"
+          },
+          {
+            "candidate": "Spain's capital city",
+            "reason": "capacity"
+          },
+          {
+            "candidate": "Madrid",
+            "reason": "capacity"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Brazil's capital city",
+            "prompt": "Brazil's capital city's capital city,",
+            "subject_last_pos": 3,
+            "logp": -8.500807762145996
+          },
+          {
+            "subject": "Brasília",
+            "prompt": "Brasília's capital city,",
+            "subject_last_pos": 2,
+            "logp": -10.247840881347656
+          },
+          {
+            "subject": "France's capital city",
+            "prompt": "France's capital city's capital city,",
+            "subject_last_pos": 3,
+            "logp": -11.116485595703125
+          },
+          {
+            "subject": "Paris",
+            "prompt": "Paris's capital city,",
+            "subject_last_pos": 0,
+            "logp": -11.902261734008789
+          },
+          {
+            "subject": "Germany's capital city",
+            "prompt": "Germany's capital city's capital city,",
+            "subject_last_pos": 3,
+            "logp": -11.12033748626709
+          },
+          {
+            "subject": "Berlin",
+            "prompt": "Berlin's capital city,",
+            "subject_last_pos": 0,
+            "logp": -11.607216835021973
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "3052": {
+      "case_id": "3052",
+      "sibling_gen_s": 1.127246072050184,
+      "rerank_forward_s": 0.234755887882784,
+      "category_rerank_forward_s": 0.2325437820982188,
+      "category": {
+        "raw_generation": " Soviet Union, People's Republic of China, Democratic People's Republic of Korea, People's Republic of Bangladesh, People's Republic of India, People's Republic of Vietnam.\n\n",
+        "raw_proposals": [
+          "Soviet Union",
+          "People's Republic of China",
+          "Democratic People's Republic of Korea",
+          "People's Republic of Bangladesh",
+          "People's Republic of India",
+          "People's Republic of Vietnam"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Soviet Union",
+            "prompt": "Soviet Union's capital city is",
+            "subject_last_pos": 3,
+            "logp": -11.398024559020996
+          },
+          {
+            "subject": "People's Republic of China",
+            "prompt": "People's Republic of China's capital city is",
+            "subject_last_pos": 4,
+            "logp": -14.429195404052734
+          },
+          {
+            "subject": "Democratic People's Republic of Korea",
+            "prompt": "Democratic People's Republic of Korea's capital city is",
+            "subject_last_pos": 5,
+            "logp": -15.196751594543457
+          },
+          {
+            "subject": "People's Republic of Bangladesh",
+            "prompt": "People's Republic of Bangladesh's capital city is",
+            "subject_last_pos": 4,
+            "logp": -18.14841079711914
+          },
+          {
+            "subject": "People's Republic of India",
+            "prompt": "People's Republic of India's capital city is",
+            "subject_last_pos": 4,
+            "logp": -14.860044479370117
+          },
+          {
+            "subject": "People's Republic of Vietnam",
+            "prompt": "People's Republic of Vietnam's capital city is",
+            "subject_last_pos": 4,
+            "logp": -14.564980506896973
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Finland, Finlandia, Suomen, Suomen kansan, Suomen kansan sosialistinen, Suomen kansan sosialistinen työväki.\n\n",
+        "raw_proposals": [
+          "Finland",
+          "Finlandia",
+          "Suomen",
+          "Suomen kansan",
+          "Suomen kansan sosialistinen",
+          "Suomen kansan sosialistinen työväki"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Finland",
+            "prompt": "Finland's capital city is",
+            "subject_last_pos": 1,
+            "logp": -0.971951961517334
+          },
+          {
+            "subject": "Finlandia",
+            "prompt": "Finlandia's capital city is",
+            "subject_last_pos": 2,
+            "logp": -1.3620649576187134
+          },
+          {
+            "subject": "Suomen",
+            "prompt": "Suomen's capital city is",
+            "subject_last_pos": 1,
+            "logp": -0.7753816843032837
+          },
+          {
+            "subject": "Suomen kansan",
+            "prompt": "Suomen kansan's capital city is",
+            "subject_last_pos": 3,
+            "logp": -0.6936619281768799
+          },
+          {
+            "subject": "Suomen kansan sosialistinen",
+            "prompt": "Suomen kansan sosialistinen's capital city is",
+            "subject_last_pos": 7,
+            "logp": -0.39448097348213196
+          },
+          {
+            "subject": "Suomen kansan sosialistinen työväki",
+            "prompt": "Suomen kansan sosialistinen työväki's capital city is",
+            "subject_last_pos": 11,
+            "logp": -0.33901163935661316
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "16571": {
+      "case_id": "16571",
+      "sibling_gen_s": 0.5152771570719779,
+      "rerank_forward_s": 0.23247361788526177,
+      "category_rerank_forward_s": 0.23277762695215642,
+      "category": {
+        "raw_generation": " United States of America, France, Germany, Italy, Spain, Portugal.\n\n",
+        "raw_proposals": [
+          "United States of America",
+          "France",
+          "Germany",
+          "Italy",
+          "Spain",
+          "Portugal"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "United States of America",
+            "prompt": "The capital of United States of America is",
+            "subject_last_pos": 6,
+            "logp": -8.858797073364258
+          },
+          {
+            "subject": "France",
+            "prompt": "The capital of France is",
+            "subject_last_pos": 3,
+            "logp": -6.6173295974731445
+          },
+          {
+            "subject": "Germany",
+            "prompt": "The capital of Germany is",
+            "subject_last_pos": 3,
+            "logp": -9.029767990112305
+          },
+          {
+            "subject": "Italy",
+            "prompt": "The capital of Italy is",
+            "subject_last_pos": 3,
+            "logp": -9.436118125915527
+          },
+          {
+            "subject": "Spain",
+            "prompt": "The capital of Spain is",
+            "subject_last_pos": 3,
+            "logp": -8.114391326904297
+          },
+          {
+            "subject": "Portugal",
+            "prompt": "The capital of Portugal is",
+            "subject_last_pos": 3,
+            "logp": -9.923666000366211
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " England, Wales, Scotland, Northern Ireland, Buckingham Palace, Houses of Parliament.\n\n",
+        "raw_proposals": [
+          "England",
+          "Wales",
+          "Scotland",
+          "Northern Ireland",
+          "Buckingham Palace",
+          "Houses of Parliament"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "England",
+            "prompt": "The capital of England is",
+            "subject_last_pos": 3,
+            "logp": -1.1165192127227783
+          },
+          {
+            "subject": "Wales",
+            "prompt": "The capital of Wales is",
+            "subject_last_pos": 3,
+            "logp": -6.192753791809082
+          },
+          {
+            "subject": "Scotland",
+            "prompt": "The capital of Scotland is",
+            "subject_last_pos": 3,
+            "logp": -6.496302604675293
+          },
+          {
+            "subject": "Northern Ireland",
+            "prompt": "The capital of Northern Ireland is",
+            "subject_last_pos": 4,
+            "logp": -7.956601619720459
+          },
+          {
+            "subject": "Buckingham Palace",
+            "prompt": "The capital of Buckingham Palace is",
+            "subject_last_pos": 4,
+            "logp": -4.831905841827393
+          },
+          {
+            "subject": "Houses of Parliament",
+            "prompt": "The capital of Houses of Parliament is",
+            "subject_last_pos": 5,
+            "logp": -2.635955333709717
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "4730": {
+      "case_id": "4730",
+      "sibling_gen_s": 0.776686861179769,
+      "rerank_forward_s": 0.2333866769913584,
+      "category_rerank_forward_s": 0.2363347769714892,
+      "category": {
+        "raw_generation": " Antarctic ice sheet, Vostok Glacier, Byrd Glacier, Lambert Glacier, Taylor Glacier, Ross Ice Shelf.\n\n",
+        "raw_proposals": [
+          "Antarctic ice sheet",
+          "Vostok Glacier",
+          "Byrd Glacier",
+          "Lambert Glacier",
+          "Taylor Glacier",
+          "Ross Ice Shelf"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Antarctic ice sheet",
+            "prompt": "Antarctic ice sheet is a part of the continent of",
+            "subject_last_pos": 4,
+            "logp": -0.02714470960199833
+          },
+          {
+            "subject": "Vostok Glacier",
+            "prompt": "Vostok Glacier is a part of the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.006888214498758316
+          },
+          {
+            "subject": "Byrd Glacier",
+            "prompt": "Byrd Glacier is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.001335563138127327
+          },
+          {
+            "subject": "Lambert Glacier",
+            "prompt": "Lambert Glacier is a part of the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.009456601925194263
+          },
+          {
+            "subject": "Taylor Glacier",
+            "prompt": "Taylor Glacier is a part of the continent of",
+            "subject_last_pos": 1,
+            "logp": -1.0346400737762451
+          },
+          {
+            "subject": "Ross Ice Shelf",
+            "prompt": "Ross Ice Shelf is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.0016808680957183242
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Ross Ice Shelf, Vostok Ice Shelf, East Antarctica, West Antarctica, Antarctic Peninsula, Transantarctic Mountains.\n\n",
+        "raw_proposals": [
+          "Ross Ice Shelf",
+          "Vostok Ice Shelf",
+          "East Antarctica",
+          "West Antarctica",
+          "Antarctic Peninsula",
+          "Transantarctic Mountains"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Ross Ice Shelf",
+            "prompt": "Ross Ice Shelf is a part of the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.0016808680957183242
+          },
+          {
+            "subject": "Vostok Ice Shelf",
+            "prompt": "Vostok Ice Shelf is a part of the continent of",
+            "subject_last_pos": 4,
+            "logp": -0.005861119367182255
+          },
+          {
+            "subject": "East Antarctica",
+            "prompt": "East Antarctica is a part of the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.0052307890728116035
+          },
+          {
+            "subject": "West Antarctica",
+            "prompt": "West Antarctica is a part of the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.011020743288099766
+          },
+          {
+            "subject": "Antarctic Peninsula",
+            "prompt": "Antarctic Peninsula is a part of the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.018804609775543213
+          },
+          {
+            "subject": "Transantarctic Mountains",
+            "prompt": "Transantarctic Mountains is a part of the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.048399943858385086
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "18279": {
+      "case_id": "18279",
+      "sibling_gen_s": 0.7094365512020886,
+      "rerank_forward_s": 0.23135855584405363,
+      "category_rerank_forward_s": 0.22940157586708665,
+      "category": {
+        "raw_generation": " Bank of America, JPMorgan Chase, Goldman Sachs, Citigroup, Morgan Stanley, Wells Fargo.\n\n",
+        "raw_proposals": [
+          "Bank of America",
+          "JPMorgan Chase",
+          "Goldman Sachs",
+          "Citigroup",
+          "Morgan Stanley",
+          "Wells Fargo"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Bank of America",
+            "prompt": "Bank of America is based in",
+            "subject_last_pos": 2,
+            "logp": -6.214596748352051
+          },
+          {
+            "subject": "JPMorgan Chase",
+            "prompt": "JPMorgan Chase is based in",
+            "subject_last_pos": 3,
+            "logp": -9.418235778808594
+          },
+          {
+            "subject": "Goldman Sachs",
+            "prompt": "Goldman Sachs is based in",
+            "subject_last_pos": 2,
+            "logp": -7.5074872970581055
+          },
+          {
+            "subject": "Citigroup",
+            "prompt": "Citigroup is based in",
+            "subject_last_pos": 1,
+            "logp": -9.587672233581543
+          },
+          {
+            "subject": "Morgan Stanley",
+            "prompt": "Morgan Stanley is based in",
+            "subject_last_pos": 2,
+            "logp": -8.367659568786621
+          },
+          {
+            "subject": "Wells Fargo",
+            "prompt": "Wells Fargo is based in",
+            "subject_last_pos": 2,
+            "logp": -11.968475341796875
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Harvard University, Boston University, Boston Public Library, Boston Symphony Orchestra, Fenway Park, The Boston Globe.\n\n",
+        "raw_proposals": [
+          "Harvard University",
+          "Boston University",
+          "Boston Public Library",
+          "Boston Symphony Orchestra",
+          "Fenway Park",
+          "The Boston Globe"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Harvard University",
+            "prompt": "Harvard University is based in",
+            "subject_last_pos": 2,
+            "logp": -3.9503586292266846
+          },
+          {
+            "subject": "Boston University",
+            "prompt": "Boston University is based in",
+            "subject_last_pos": 1,
+            "logp": -0.7205731868743896
+          },
+          {
+            "subject": "Boston Public Library",
+            "prompt": "Boston Public Library is based in",
+            "subject_last_pos": 2,
+            "logp": -1.087095022201538
+          },
+          {
+            "subject": "Boston Symphony Orchestra",
+            "prompt": "Boston Symphony Orchestra is based in",
+            "subject_last_pos": 2,
+            "logp": -1.3915436267852783
+          },
+          {
+            "subject": "Fenway Park",
+            "prompt": "Fenway Park is based in",
+            "subject_last_pos": 3,
+            "logp": -1.2727961540222168
+          },
+          {
+            "subject": "Boston Globe",
+            "prompt": "Boston Globe is based in",
+            "subject_last_pos": 1,
+            "logp": -1.006237268447876
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "20465": {
+      "case_id": "20465",
+      "sibling_gen_s": 0.44523494807071984,
+      "rerank_forward_s": 0.23282041191123426,
+      "category_rerank_forward_s": 0.23001585993915796,
+      "category": {
+        "raw_generation": " Jeanne d'Arc, Napoleon, Victor Hugo, Marie Curie, Rousseau, Descartes.\n\n",
+        "raw_proposals": [
+          "Jeanne d'Arc",
+          "Napoleon",
+          "Victor Hugo",
+          "Marie Curie",
+          "Rousseau",
+          "Descartes"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Jeanne d'Arc",
+            "prompt": "The mother tongue of Jeanne d'Arc is",
+            "subject_last_pos": 8,
+            "logp": -1.032261610031128
+          },
+          {
+            "subject": "Napoleon",
+            "prompt": "The mother tongue of Napoleon is",
+            "subject_last_pos": 4,
+            "logp": -0.8470590114593506
+          },
+          {
+            "subject": "Victor Hugo",
+            "prompt": "The mother tongue of Victor Hugo is",
+            "subject_last_pos": 5,
+            "logp": -0.12176727503538132
+          },
+          {
+            "subject": "Marie Curie",
+            "prompt": "The mother tongue of Marie Curie is",
+            "subject_last_pos": 6,
+            "logp": -1.9555824995040894
+          },
+          {
+            "subject": "Rousseau",
+            "prompt": "The mother tongue of Rousseau is",
+            "subject_last_pos": 5,
+            "logp": -0.42003190517425537
+          },
+          {
+            "subject": "Descartes",
+            "prompt": "The mother tongue of Descartes is",
+            "subject_last_pos": 6,
+            "logp": -0.6326166391372681
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Belgium, Canada, Switzerland, Senegal, Ivory Coast, Madagascar.\n\n",
+        "raw_proposals": [
+          "Belgium",
+          "Canada",
+          "Switzerland",
+          "Senegal",
+          "Ivory Coast",
+          "Madagascar"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Belgium",
+            "prompt": "The mother tongue of Belgium is",
+            "subject_last_pos": 4,
+            "logp": -1.1294716596603394
+          },
+          {
+            "subject": "Canada",
+            "prompt": "The mother tongue of Canada is",
+            "subject_last_pos": 4,
+            "logp": -2.9913527965545654
+          },
+          {
+            "subject": "Switzerland",
+            "prompt": "The mother tongue of Switzerland is",
+            "subject_last_pos": 4,
+            "logp": -3.4168853759765625
+          },
+          {
+            "subject": "Senegal",
+            "prompt": "The mother tongue of Senegal is",
+            "subject_last_pos": 5,
+            "logp": -1.6304882764816284
+          },
+          {
+            "subject": "Ivory Coast",
+            "prompt": "The mother tongue of Ivory Coast is",
+            "subject_last_pos": 5,
+            "logp": -1.839140772819519
+          },
+          {
+            "subject": "Madagascar",
+            "prompt": "The mother tongue of Madagascar is",
+            "subject_last_pos": 4,
+            "logp": -4.433828353881836
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "14294": {
+      "case_id": "14294",
+      "sibling_gen_s": 0.383351146010682,
+      "rerank_forward_s": 0.23203310603275895,
+      "category_rerank_forward_s": 0.22683694399893284,
+      "category": {
+        "raw_generation": " Croatia, Hungary, Austria, Italy, Germany, France.\n\n",
+        "raw_proposals": [
+          "Croatia",
+          "Hungary",
+          "Austria",
+          "Italy",
+          "Germany",
+          "France"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Croatia",
+            "prompt": "Croatia belongs to the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.049704547971487045
+          },
+          {
+            "subject": "Hungary",
+            "prompt": "Hungary belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.1278606355190277
+          },
+          {
+            "subject": "Austria",
+            "prompt": "Austria belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.13739244639873505
+          },
+          {
+            "subject": "Italy",
+            "prompt": "Italy belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.0673309862613678
+          },
+          {
+            "subject": "Germany",
+            "prompt": "Germany belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.08011283725500107
+          },
+          {
+            "subject": "France",
+            "prompt": "France belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.06086469441652298
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " France, Germany, Italy, Spain, Russia, Turkey.\n\n",
+        "raw_proposals": [
+          "France",
+          "Germany",
+          "Italy",
+          "Spain",
+          "Russia",
+          "Turkey"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "France",
+            "prompt": "France belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.06086469441652298
+          },
+          {
+            "subject": "Germany",
+            "prompt": "Germany belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.08011283725500107
+          },
+          {
+            "subject": "Italy",
+            "prompt": "Italy belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.0673309862613678
+          },
+          {
+            "subject": "Spain",
+            "prompt": "Spain belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.07836764305830002
+          },
+          {
+            "subject": "Russia",
+            "prompt": "Russia belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -1.3562718629837036
+          },
+          {
+            "subject": "Turkey",
+            "prompt": "Turkey belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -3.0197558403015137
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "18049": {
+      "case_id": "18049",
+      "sibling_gen_s": 0.6685056881979108,
+      "rerank_forward_s": 0.19055351708084345,
+      "category_rerank_forward_s": 0.23037684708833694,
+      "category": {
+        "raw_generation": " Windows Presentation Foundation, Windows Workflow Foundation, Windows Forms, Windows API, Windows Shell, Windows Media Foundation.\n\n",
+        "raw_proposals": [
+          "Windows Presentation Foundation",
+          "Windows Workflow Foundation",
+          "Windows Forms",
+          "Windows API",
+          "Windows Shell",
+          "Windows Media Foundation"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Windows Presentation Foundation",
+            "prompt": "Windows Presentation Foundation was developed by",
+            "subject_last_pos": 2,
+            "logp": -0.8316144943237305
+          },
+          {
+            "subject": "Windows Workflow Foundation",
+            "prompt": "Windows Workflow Foundation was developed by",
+            "subject_last_pos": 2,
+            "logp": -0.2760545313358307
+          },
+          {
+            "subject": "Windows Forms",
+            "prompt": "Windows Forms was developed by",
+            "subject_last_pos": 1,
+            "logp": -0.3984607756137848
+          },
+          {
+            "subject": "Windows API",
+            "prompt": "Windows API was developed by",
+            "subject_last_pos": 1,
+            "logp": -0.34919244050979614
+          },
+          {
+            "subject": "Windows Shell",
+            "prompt": "Windows Shell was developed by",
+            "subject_last_pos": 1,
+            "logp": -0.7592934370040894
+          },
+          {
+            "subject": "Windows Media Foundation",
+            "prompt": "Windows Media Foundation was developed by",
+            "subject_last_pos": 2,
+            "logp": -0.1384066790342331
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Windows, Windows 7, Windows 8, Windows 98, Windows XP, Windows Server.\n\n",
+        "raw_proposals": [
+          "Windows",
+          "Windows 7",
+          "Windows 8",
+          "Windows 98",
+          "Windows XP",
+          "Windows Server"
+        ],
+        "rejected": [
+          {
+            "candidate": "Windows",
+            "reason": "alias_overlap"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Windows 7",
+            "prompt": "Windows 7 was developed by",
+            "subject_last_pos": 2,
+            "logp": -0.3271437883377075
+          },
+          {
+            "subject": "Windows 8",
+            "prompt": "Windows 8 was developed by",
+            "subject_last_pos": 2,
+            "logp": -0.3246020972728729
+          },
+          {
+            "subject": "Windows 98",
+            "prompt": "Windows 98 was developed by",
+            "subject_last_pos": 3,
+            "logp": -0.4153172969818115
+          },
+          {
+            "subject": "Windows XP",
+            "prompt": "Windows XP was developed by",
+            "subject_last_pos": 1,
+            "logp": -0.8688576817512512
+          },
+          {
+            "subject": "Windows Server",
+            "prompt": "Windows Server was developed by",
+            "subject_last_pos": 1,
+            "logp": -0.47920888662338257
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "1756": {
+      "case_id": "1756",
+      "sibling_gen_s": 0.6023237218614668,
+      "rerank_forward_s": 0.19255280401557684,
+      "category_rerank_forward_s": 0.23493125778622925,
+      "category": {
+        "raw_generation": " Windows Media Player, Windows Media Encoder, Windows Media Services, Windows Media Format, Windows Media DRM, Windows Media Rights Management.\n\n",
+        "raw_proposals": [
+          "Windows Media Player",
+          "Windows Media Encoder",
+          "Windows Media Services",
+          "Windows Media Format",
+          "Windows Media DRM",
+          "Windows Media Rights Management"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Windows Media Player",
+            "prompt": "Windows Media Player, created by",
+            "subject_last_pos": 2,
+            "logp": -0.012467777356505394
+          },
+          {
+            "subject": "Windows Media Encoder",
+            "prompt": "Windows Media Encoder, created by",
+            "subject_last_pos": 2,
+            "logp": -0.016792606562376022
+          },
+          {
+            "subject": "Windows Media Services",
+            "prompt": "Windows Media Services, created by",
+            "subject_last_pos": 2,
+            "logp": -0.02001938223838806
+          },
+          {
+            "subject": "Windows Media Format",
+            "prompt": "Windows Media Format, created by",
+            "subject_last_pos": 2,
+            "logp": -0.015382695943117142
+          },
+          {
+            "subject": "Windows Media DRM",
+            "prompt": "Windows Media DRM, created by",
+            "subject_last_pos": 2,
+            "logp": -0.01658158004283905
+          },
+          {
+            "subject": "Windows Media Rights Management",
+            "prompt": "Windows Media Rights Management, created by",
+            "subject_last_pos": 3,
+            "logp": -0.019511086866259575
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Windows, Internet Explorer, Windows Media Player, Windows Movie Maker, Windows Paint, Windows Calculator.\n\n",
+        "raw_proposals": [
+          "Windows",
+          "Internet Explorer",
+          "Windows Media Player",
+          "Windows Movie Maker",
+          "Windows Paint",
+          "Windows Calculator"
+        ],
+        "rejected": [
+          {
+            "candidate": "Windows",
+            "reason": "alias_overlap"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Internet Explorer",
+            "prompt": "Internet Explorer, created by",
+            "subject_last_pos": 1,
+            "logp": -0.02855679951608181
+          },
+          {
+            "subject": "Windows Media Player",
+            "prompt": "Windows Media Player, created by",
+            "subject_last_pos": 2,
+            "logp": -0.012467777356505394
+          },
+          {
+            "subject": "Windows Movie Maker",
+            "prompt": "Windows Movie Maker, created by",
+            "subject_last_pos": 2,
+            "logp": -0.009580940008163452
+          },
+          {
+            "subject": "Windows Paint",
+            "prompt": "Windows Paint, created by",
+            "subject_last_pos": 1,
+            "logp": -0.03313317149877548
+          },
+          {
+            "subject": "Windows Calculator",
+            "prompt": "Windows Calculator, created by",
+            "subject_last_pos": 1,
+            "logp": -0.10344846546649933
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "14270": {
+      "case_id": "14270",
+      "sibling_gen_s": 0.38460776419378817,
+      "rerank_forward_s": 5.898997187614441e-06,
+      "category_rerank_forward_s": 0.23048469005152583,
+      "category": {
+        "raw_generation": " Bell Canada, Cogeco, Bombardier, Air Canada, Hydro-Québec, Telus.\n\n",
+        "raw_proposals": [
+          "Bell Canada",
+          "Cogeco",
+          "Bombardier",
+          "Air Canada",
+          "Hydro-Québec",
+          "Telus"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Bell Canada",
+            "prompt": "The headquarters of Bell Canada is in",
+            "subject_last_pos": 4,
+            "logp": -0.02439260296523571
+          },
+          {
+            "subject": "Cogeco",
+            "prompt": "The headquarters of Cogeco is in",
+            "subject_last_pos": 5,
+            "logp": -0.2956654727458954
+          },
+          {
+            "subject": "Bombardier",
+            "prompt": "The headquarters of Bombardier is in",
+            "subject_last_pos": 5,
+            "logp": -0.7324554324150085
+          },
+          {
+            "subject": "Air Canada",
+            "prompt": "The headquarters of Air Canada is in",
+            "subject_last_pos": 4,
+            "logp": -0.7455379962921143
+          },
+          {
+            "subject": "Hydro-Québec",
+            "prompt": "The headquarters of Hydro-Québec is in",
+            "subject_last_pos": 6,
+            "logp": -0.8939427137374878
+          },
+          {
+            "subject": "Telus",
+            "prompt": "The headquarters of Telus is in",
+            "subject_last_pos": 4,
+            "logp": -7.994212627410889
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Montreal, Montreal, Montreal, Montreal, Montreal, Montreal.\n\n",
+        "raw_proposals": [
+          "Montreal",
+          "Montreal",
+          "Montreal",
+          "Montreal",
+          "Montreal",
+          "Montreal"
+        ],
+        "rejected": [
+          {
+            "candidate": "Montreal",
+            "reason": "matches_old_target"
+          },
+          {
+            "candidate": "Montreal",
+            "reason": "matches_old_target"
+          },
+          {
+            "candidate": "Montreal",
+            "reason": "matches_old_target"
+          },
+          {
+            "candidate": "Montreal",
+            "reason": "matches_old_target"
+          },
+          {
+            "candidate": "Montreal",
+            "reason": "matches_old_target"
+          },
+          {
+            "candidate": "Montreal",
+            "reason": "matches_old_target"
+          }
+        ],
+        "accepted": []
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "667": {
+      "case_id": "667",
+      "sibling_gen_s": 0.37997592706233263,
+      "rerank_forward_s": 0.23120192508213222,
+      "category_rerank_forward_s": 0.264320929069072,
+      "category": {
+        "raw_generation": " Belgium, France, Germany, Spain, Italy, Portugal.\n\n",
+        "raw_proposals": [
+          "Belgium",
+          "France",
+          "Germany",
+          "Spain",
+          "Italy",
+          "Portugal"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Belgium",
+            "prompt": "Belgium belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.07212107628583908
+          },
+          {
+            "subject": "France",
+            "prompt": "France belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.06086469441652298
+          },
+          {
+            "subject": "Germany",
+            "prompt": "Germany belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.08011283725500107
+          },
+          {
+            "subject": "Spain",
+            "prompt": "Spain belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.07836764305830002
+          },
+          {
+            "subject": "Italy",
+            "prompt": "Italy belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.0673309862613678
+          },
+          {
+            "subject": "Portugal",
+            "prompt": "Portugal belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.08224275708198547
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Netherlands, Belgium, Germany, France, Spain, Italy.\n\n",
+        "raw_proposals": [
+          "Netherlands",
+          "Belgium",
+          "Germany",
+          "France",
+          "Spain",
+          "Italy"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Netherlands",
+            "prompt": "Netherlands belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.16643290221691132
+          },
+          {
+            "subject": "Belgium",
+            "prompt": "Belgium belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.07212107628583908
+          },
+          {
+            "subject": "Germany",
+            "prompt": "Germany belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.08011283725500107
+          },
+          {
+            "subject": "France",
+            "prompt": "France belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.06086469441652298
+          },
+          {
+            "subject": "Spain",
+            "prompt": "Spain belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.07836764305830002
+          },
+          {
+            "subject": "Italy",
+            "prompt": "Italy belongs to the continent of",
+            "subject_last_pos": 0,
+            "logp": -0.0673309862613678
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "21411": {
+      "case_id": "21411",
+      "sibling_gen_s": 0.8666563590522856,
+      "rerank_forward_s": 0.23320253007113934,
+      "category_rerank_forward_s": 0.2325960958842188,
+      "category": {
+        "raw_generation": " Ross Sea, Wilkes Land, Marie Byrd Land, Enderby Land, Adelie Land, Amundsen Sea.\n\n",
+        "raw_proposals": [
+          "Ross Sea",
+          "Wilkes Land",
+          "Marie Byrd Land",
+          "Enderby Land",
+          "Adelie Land",
+          "Amundsen Sea"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Ross Sea",
+            "prompt": "Ross Sea belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.48989710211753845
+          },
+          {
+            "subject": "Wilkes Land",
+            "prompt": "Wilkes Land belongs to the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.11863959580659866
+          },
+          {
+            "subject": "Marie Byrd Land",
+            "prompt": "Marie Byrd Land belongs to the continent of",
+            "subject_last_pos": 4,
+            "logp": -0.10344631969928741
+          },
+          {
+            "subject": "Enderby Land",
+            "prompt": "Enderby Land belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.016700346022844315
+          },
+          {
+            "subject": "Adelie Land",
+            "prompt": "Adelie Land belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.177530437707901
+          },
+          {
+            "subject": "Amundsen Sea",
+            "prompt": "Amundsen Sea belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.2360028326511383
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Ross Sea, McMurdo Sound, Amundsen Sea, Wilkes Land, Marie Byrd Land, Ellsworth Land.\n\n",
+        "raw_proposals": [
+          "Ross Sea",
+          "McMurdo Sound",
+          "Amundsen Sea",
+          "Wilkes Land",
+          "Marie Byrd Land",
+          "Ellsworth Land"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Ross Sea",
+            "prompt": "Ross Sea belongs to the continent of",
+            "subject_last_pos": 1,
+            "logp": -0.48989710211753845
+          },
+          {
+            "subject": "McMurdo Sound",
+            "prompt": "McMurdo Sound belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.12907297909259796
+          },
+          {
+            "subject": "Amundsen Sea",
+            "prompt": "Amundsen Sea belongs to the continent of",
+            "subject_last_pos": 3,
+            "logp": -0.2360028326511383
+          },
+          {
+            "subject": "Wilkes Land",
+            "prompt": "Wilkes Land belongs to the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.11863959580659866
+          },
+          {
+            "subject": "Marie Byrd Land",
+            "prompt": "Marie Byrd Land belongs to the continent of",
+            "subject_last_pos": 4,
+            "logp": -0.10344631969928741
+          },
+          {
+            "subject": "Ellsworth Land",
+            "prompt": "Ellsworth Land belongs to the continent of",
+            "subject_last_pos": 2,
+            "logp": -0.02030070871114731
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "15222": {
+      "case_id": "15222",
+      "sibling_gen_s": 0.5825997220817953,
+      "rerank_forward_s": 0.281853421125561,
+      "category_rerank_forward_s": 0.20586137496866286,
+      "category": {
+        "raw_generation": " Sir Robert Peel, Sir Henry Ponsonby, Sir John Burgoyne, Sir John Acland, Sir John Franklin, Sir John Franklin.\n\n",
+        "raw_proposals": [
+          "Sir Robert Peel",
+          "Sir Henry Ponsonby",
+          "Sir John Burgoyne",
+          "Sir John Acland",
+          "Sir John Franklin",
+          "Sir John Franklin"
+        ],
+        "rejected": [
+          {
+            "candidate": "Sir John Franklin",
+            "reason": "duplicate"
+          }
+        ],
+        "accepted": [
+          {
+            "subject": "Sir Robert Peel",
+            "prompt": "Sir Robert Peel worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.2903301417827606
+          },
+          {
+            "subject": "Sir Henry Ponsonby",
+            "prompt": "Sir Henry Ponsonby worked in the city of",
+            "subject_last_pos": 4,
+            "logp": -0.3102143704891205
+          },
+          {
+            "subject": "Sir John Burgoyne",
+            "prompt": "Sir John Burgoyne worked in the city of",
+            "subject_last_pos": 4,
+            "logp": -1.570123314857483
+          },
+          {
+            "subject": "Sir John Acland",
+            "prompt": "Sir John Acland worked in the city of",
+            "subject_last_pos": 4,
+            "logp": -2.122844696044922
+          },
+          {
+            "subject": "Sir John Franklin",
+            "prompt": "Sir John Franklin worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.47177064418792725
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " William Shakespeare, Charles Dickens, Isaac Newton, Elizabeth I, Winston Churchill, Henry VIII.\n\n",
+        "raw_proposals": [
+          "William Shakespeare",
+          "Charles Dickens",
+          "Isaac Newton",
+          "Elizabeth I",
+          "Winston Churchill",
+          "Henry VIII"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "William Shakespeare",
+            "prompt": "William Shakespeare worked in the city of",
+            "subject_last_pos": 1,
+            "logp": -0.15443649888038635
+          },
+          {
+            "subject": "Charles Dickens",
+            "prompt": "Charles Dickens worked in the city of",
+            "subject_last_pos": 1,
+            "logp": -0.09814023226499557
+          },
+          {
+            "subject": "Isaac Newton",
+            "prompt": "Isaac Newton worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -4.040287017822266
+          },
+          {
+            "subject": "Elizabeth I",
+            "prompt": "Elizabeth I worked in the city of",
+            "subject_last_pos": 1,
+            "logp": -0.4433111846446991
+          },
+          {
+            "subject": "Winston Churchill",
+            "prompt": "Winston Churchill worked in the city of",
+            "subject_last_pos": 2,
+            "logp": -0.5806872844696045
+          },
+          {
+            "subject": "Henry VIII",
+            "prompt": "Henry VIII worked in the city of",
+            "subject_last_pos": 1,
+            "logp": -0.9899818897247314
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "3276": {
+      "case_id": "3276",
+      "sibling_gen_s": 0.7028706250712276,
+      "rerank_forward_s": 0.23451108788140118,
+      "category_rerank_forward_s": 0.230282599106431,
+      "category": {
+        "raw_generation": " Geneva, Lausanne, Neuchâtel, Fribourg, Berne, Soleure.\n\n",
+        "raw_proposals": [
+          "Geneva",
+          "Lausanne",
+          "Neuchâtel",
+          "Fribourg",
+          "Berne",
+          "Soleure"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Geneva",
+            "prompt": "In Geneva, the language spoken is",
+            "subject_last_pos": 1,
+            "logp": -0.5079210996627808
+          },
+          {
+            "subject": "Lausanne",
+            "prompt": "In Lausanne, the language spoken is",
+            "subject_last_pos": 3,
+            "logp": -0.512901246547699
+          },
+          {
+            "subject": "Neuchâtel",
+            "prompt": "In Neuchâtel, the language spoken is",
+            "subject_last_pos": 4,
+            "logp": -1.0211261510849
+          },
+          {
+            "subject": "Fribourg",
+            "prompt": "In Fribourg, the language spoken is",
+            "subject_last_pos": 3,
+            "logp": -1.1826696395874023
+          },
+          {
+            "subject": "Berne",
+            "prompt": "In Berne, the language spoken is",
+            "subject_last_pos": 2,
+            "logp": -1.3887455463409424
+          },
+          {
+            "subject": "Soleure",
+            "prompt": "In Soleure, the language spoken is",
+            "subject_last_pos": 2,
+            "logp": -6.252511024475098
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Geneva, Lausanne, Montreux, Neuchâtel, Vevey, Yverdon.\n\n",
+        "raw_proposals": [
+          "Geneva",
+          "Lausanne",
+          "Montreux",
+          "Neuchâtel",
+          "Vevey",
+          "Yverdon"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Geneva",
+            "prompt": "In Geneva, the language spoken is",
+            "subject_last_pos": 1,
+            "logp": -0.5079210996627808
+          },
+          {
+            "subject": "Lausanne",
+            "prompt": "In Lausanne, the language spoken is",
+            "subject_last_pos": 3,
+            "logp": -0.512901246547699
+          },
+          {
+            "subject": "Montreux",
+            "prompt": "In Montreux, the language spoken is",
+            "subject_last_pos": 3,
+            "logp": -0.4294112026691437
+          },
+          {
+            "subject": "Neuchâtel",
+            "prompt": "In Neuchâtel, the language spoken is",
+            "subject_last_pos": 4,
+            "logp": -1.0211261510849
+          },
+          {
+            "subject": "Vevey",
+            "prompt": "In Vevey, the language spoken is",
+            "subject_last_pos": 2,
+            "logp": -0.9106491208076477
+          },
+          {
+            "subject": "Yverdon",
+            "prompt": "In Yverdon, the language spoken is",
+            "subject_last_pos": 3,
+            "logp": -1.7994780540466309
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "18521": {
+      "case_id": "18521",
+      "sibling_gen_s": 0.739876211155206,
+      "rerank_forward_s": 0.22792617604136467,
+      "category_rerank_forward_s": 0.23748854221776128,
+      "category": {
+        "raw_generation": " CTV, Rogers, Bell, IBM, Microsoft, Google.\n\n",
+        "raw_proposals": [
+          "CTV",
+          "Rogers",
+          "Bell",
+          "IBM",
+          "Microsoft",
+          "Google"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "CTV",
+            "prompt": "CTV, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -0.23731675744056702
+          },
+          {
+            "subject": "Rogers",
+            "prompt": "Rogers, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -2.592557907104492
+          },
+          {
+            "subject": "Bell",
+            "prompt": "Bell, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -2.9939215183258057
+          },
+          {
+            "subject": "IBM",
+            "prompt": "IBM, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -9.475759506225586
+          },
+          {
+            "subject": "Microsoft",
+            "prompt": "Microsoft, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -11.860637664794922
+          },
+          {
+            "subject": "Google",
+            "prompt": "Google, whose headquarters are in",
+            "subject_last_pos": 0,
+            "logp": -12.952798843383789
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Maple Leaf Gardens, Toronto Raptors, Toronto Blue Jays, Toronto Stock Exchange, Toronto City Hall, Toronto Island Airport.\n\n",
+        "raw_proposals": [
+          "Maple Leaf Gardens",
+          "Toronto Raptors",
+          "Toronto Blue Jays",
+          "Toronto Stock Exchange",
+          "Toronto City Hall",
+          "Toronto Island Airport"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Maple Leaf Gardens",
+            "prompt": "Maple Leaf Gardens, whose headquarters are in",
+            "subject_last_pos": 3,
+            "logp": -0.10095731914043427
+          },
+          {
+            "subject": "Toronto Raptors",
+            "prompt": "Toronto Raptors, whose headquarters are in",
+            "subject_last_pos": 1,
+            "logp": -0.21869651973247528
+          },
+          {
+            "subject": "Toronto Blue Jays",
+            "prompt": "Toronto Blue Jays, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -0.13375608623027802
+          },
+          {
+            "subject": "Toronto Stock Exchange",
+            "prompt": "Toronto Stock Exchange, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -0.11096449196338654
+          },
+          {
+            "subject": "Toronto City Hall",
+            "prompt": "Toronto City Hall, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -1.971865177154541
+          },
+          {
+            "subject": "Toronto Island Airport",
+            "prompt": "Toronto Island Airport, whose headquarters are in",
+            "subject_last_pos": 2,
+            "logp": -0.9744734764099121
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "15159": {
+      "case_id": "15159",
+      "sibling_gen_s": 0.6101344779599458,
+      "rerank_forward_s": 0.23191004898399115,
+      "category_rerank_forward_s": 0.039528694935142994,
+      "category": {
+        "raw_generation": " Super Mario Bros.,",
+        "raw_proposals": [
+          "Super Mario Bros"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Super Mario Bros",
+            "prompt": "Super Mario Bros, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.00172371044754982
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Super Mario, The Legend of Zelda, Metroid, Pokémon, Fire Emblem, Animal Crossing.\n\n",
+        "raw_proposals": [
+          "Super Mario",
+          "The Legend of Zelda",
+          "Metroid",
+          "Pokémon",
+          "Fire Emblem",
+          "Animal Crossing"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Super Mario",
+            "prompt": "Super Mario, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.007333857472985983
+          },
+          {
+            "subject": "Legend of Zelda",
+            "prompt": "Legend of Zelda, developed by",
+            "subject_last_pos": 2,
+            "logp": -0.010040373541414738
+          },
+          {
+            "subject": "Metroid",
+            "prompt": "Metroid, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.017440060153603554
+          },
+          {
+            "subject": "Pokémon",
+            "prompt": "Pokémon, developed by",
+            "subject_last_pos": 1,
+            "logp": -1.7191438674926758
+          },
+          {
+            "subject": "Fire Emblem",
+            "prompt": "Fire Emblem, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.15897808969020844
+          },
+          {
+            "subject": "Animal Crossing",
+            "prompt": "Animal Crossing, developed by",
+            "subject_last_pos": 1,
+            "logp": -0.0010374169796705246
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "4593": {
+      "case_id": "4593",
+      "sibling_gen_s": 0.38840018096379936,
+      "rerank_forward_s": 0.22893308685161173,
+      "category_rerank_forward_s": 0.22555203293450177,
+      "category": {
+        "raw_generation": " Turku, Vaasa, Oulu, Kotka, Joensuu, Seinäjoki.\n\n",
+        "raw_proposals": [
+          "Turku",
+          "Vaasa",
+          "Oulu",
+          "Kotka",
+          "Joensuu",
+          "Seinäjoki"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Turku",
+            "prompt": "The official language of Turku is",
+            "subject_last_pos": 5,
+            "logp": -1.1292822360992432
+          },
+          {
+            "subject": "Vaasa",
+            "prompt": "The official language of Vaasa is",
+            "subject_last_pos": 5,
+            "logp": -1.2402961254119873
+          },
+          {
+            "subject": "Oulu",
+            "prompt": "The official language of Oulu is",
+            "subject_last_pos": 5,
+            "logp": -0.22503632307052612
+          },
+          {
+            "subject": "Kotka",
+            "prompt": "The official language of Kotka is",
+            "subject_last_pos": 5,
+            "logp": -0.6313432455062866
+          },
+          {
+            "subject": "Joensuu",
+            "prompt": "The official language of Joensuu is",
+            "subject_last_pos": 6,
+            "logp": -0.1633015275001526
+          },
+          {
+            "subject": "Seinäjoki",
+            "prompt": "The official language of Seinäjoki is",
+            "subject_last_pos": 8,
+            "logp": -0.5687422156333923
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Swedish, English, Russian, German, French, Spanish.\n\n",
+        "raw_proposals": [
+          "Swedish",
+          "English",
+          "Russian",
+          "German",
+          "French",
+          "Spanish"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Swedish",
+            "prompt": "The official language of Swedish is",
+            "subject_last_pos": 4,
+            "logp": -7.489869117736816
+          },
+          {
+            "subject": "English",
+            "prompt": "The official language of English is",
+            "subject_last_pos": 4,
+            "logp": -12.674836158752441
+          },
+          {
+            "subject": "Russian",
+            "prompt": "The official language of Russian is",
+            "subject_last_pos": 4,
+            "logp": -10.584920883178711
+          },
+          {
+            "subject": "German",
+            "prompt": "The official language of German is",
+            "subject_last_pos": 4,
+            "logp": -10.350171089172363
+          },
+          {
+            "subject": "French",
+            "prompt": "The official language of French is",
+            "subject_last_pos": 4,
+            "logp": -11.450550079345703
+          },
+          {
+            "subject": "Spanish",
+            "prompt": "The official language of Spanish is",
+            "subject_last_pos": 4,
+            "logp": -11.71528148651123
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "15303": {
+      "case_id": "15303",
+      "sibling_gen_s": 0.38675743783824146,
+      "rerank_forward_s": 0.2338910500984639,
+      "category_rerank_forward_s": 0.23332055006176233,
+      "category": {
+        "raw_generation": " Florida, Texas, California, New York, Arizona, Colorado.\n\n",
+        "raw_proposals": [
+          "Florida",
+          "Texas",
+          "California",
+          "New York",
+          "Arizona",
+          "Colorado"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Florida",
+            "prompt": "The official language of Florida is",
+            "subject_last_pos": 4,
+            "logp": -0.2297177016735077
+          },
+          {
+            "subject": "Texas",
+            "prompt": "The official language of Texas is",
+            "subject_last_pos": 4,
+            "logp": -0.6571798920631409
+          },
+          {
+            "subject": "California",
+            "prompt": "The official language of California is",
+            "subject_last_pos": 4,
+            "logp": -0.5210763216018677
+          },
+          {
+            "subject": "New York",
+            "prompt": "The official language of New York is",
+            "subject_last_pos": 5,
+            "logp": -0.2438972294330597
+          },
+          {
+            "subject": "Arizona",
+            "prompt": "The official language of Arizona is",
+            "subject_last_pos": 4,
+            "logp": -0.38603097200393677
+          },
+          {
+            "subject": "Colorado",
+            "prompt": "The official language of Colorado is",
+            "subject_last_pos": 4,
+            "logp": -0.17412243783473969
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " French, Spanish, German, Italian, Russian, Chinese.\n\n",
+        "raw_proposals": [
+          "French",
+          "Spanish",
+          "German",
+          "Italian",
+          "Russian",
+          "Chinese"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "French",
+            "prompt": "The official language of French is",
+            "subject_last_pos": 4,
+            "logp": -5.450550079345703
+          },
+          {
+            "subject": "Spanish",
+            "prompt": "The official language of Spanish is",
+            "subject_last_pos": 4,
+            "logp": -6.027781009674072
+          },
+          {
+            "subject": "German",
+            "prompt": "The official language of German is",
+            "subject_last_pos": 4,
+            "logp": -4.412671089172363
+          },
+          {
+            "subject": "Italian",
+            "prompt": "The official language of Italian is",
+            "subject_last_pos": 4,
+            "logp": -5.787853240966797
+          },
+          {
+            "subject": "Russian",
+            "prompt": "The official language of Russian is",
+            "subject_last_pos": 4,
+            "logp": -5.084920406341553
+          },
+          {
+            "subject": "Chinese",
+            "prompt": "The official language of Chinese is",
+            "subject_last_pos": 4,
+            "logp": -5.272987365722656
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "3753": {
+      "case_id": "3753",
+      "sibling_gen_s": 1.2021799420472234,
+      "rerank_forward_s": 0.23331209202297032,
+      "category_rerank_forward_s": 6.250105798244476e-06,
+      "category": {
+        "raw_generation": " [Name], [Name], [Name], [Name], [Name], [Name].\n\n",
+        "raw_proposals": [
+          "[Name]",
+          "[Name]",
+          "[Name]",
+          "[Name]",
+          "[Name]",
+          "[Name]"
+        ],
+        "rejected": [
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          },
+          {
+            "candidate": "[Name]",
+            "reason": "punctuation"
+          }
+        ],
+        "accepted": []
+      },
+      "cotarget": {
+        "raw_generation": " Luiz Inácio Lula da Silva, Dilma Rousseff, Juscelino Kubitschek, Getúlio Vargas, Fernando Collor, José Sarney.\n\n",
+        "raw_proposals": [
+          "Luiz Inácio Lula da Silva",
+          "Dilma Rousseff",
+          "Juscelino Kubitschek",
+          "Getúlio Vargas",
+          "Fernando Collor",
+          "José Sarney"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Luiz Inácio Lula da Silva",
+            "prompt": "Luiz Inácio Lula da Silva is a citizen of",
+            "subject_last_pos": 8,
+            "logp": -0.22501634061336517
+          },
+          {
+            "subject": "Dilma Rousseff",
+            "prompt": "Dilma Rousseff is a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.7194995284080505
+          },
+          {
+            "subject": "Juscelino Kubitschek",
+            "prompt": "Juscelino Kubitschek is a citizen of",
+            "subject_last_pos": 7,
+            "logp": -0.8068608045578003
+          },
+          {
+            "subject": "Getúlio Vargas",
+            "prompt": "Getúlio Vargas is a citizen of",
+            "subject_last_pos": 4,
+            "logp": -1.4440138339996338
+          },
+          {
+            "subject": "Fernando Collor",
+            "prompt": "Fernando Collor is a citizen of",
+            "subject_last_pos": 4,
+            "logp": -0.4996735453605652
+          },
+          {
+            "subject": "José Sarney",
+            "prompt": "José Sarney is a citizen of",
+            "subject_last_pos": 3,
+            "logp": -0.40658465027809143
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "15035": {
+      "case_id": "15035",
+      "sibling_gen_s": 0.413079785881564,
+      "rerank_forward_s": 0.2235394618473947,
+      "category_rerank_forward_s": 0.23204463603906333,
+      "category": {
+        "raw_generation": " Rovaniemi, Joensuu, Kajaani, Seinäjoki, Pori, Lappeenranta.\n\n",
+        "raw_proposals": [
+          "Rovaniemi",
+          "Joensuu",
+          "Kajaani",
+          "Seinäjoki",
+          "Pori",
+          "Lappeenranta"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Rovaniemi",
+            "prompt": "In Rovaniemi, the language spoken is",
+            "subject_last_pos": 4,
+            "logp": -0.14816024899482727
+          },
+          {
+            "subject": "Joensuu",
+            "prompt": "In Joensuu, the language spoken is",
+            "subject_last_pos": 3,
+            "logp": -0.2647510766983032
+          },
+          {
+            "subject": "Kajaani",
+            "prompt": "In Kajaani, the language spoken is",
+            "subject_last_pos": 3,
+            "logp": -0.09434522688388824
+          },
+          {
+            "subject": "Seinäjoki",
+            "prompt": "In Seinäjoki, the language spoken is",
+            "subject_last_pos": 5,
+            "logp": -0.4326503872871399
+          },
+          {
+            "subject": "Pori",
+            "prompt": "In Pori, the language spoken is",
+            "subject_last_pos": 2,
+            "logp": -2.259064197540283
+          },
+          {
+            "subject": "Lappeenranta",
+            "prompt": "In Lappeenranta, the language spoken is",
+            "subject_last_pos": 5,
+            "logp": -0.4830131232738495
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Swedish, Sami, Russian, English, German, French.\n\n",
+        "raw_proposals": [
+          "Swedish",
+          "Sami",
+          "Russian",
+          "English",
+          "German",
+          "French"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Swedish",
+            "prompt": "In Swedish, the language spoken is",
+            "subject_last_pos": 1,
+            "logp": -7.575706481933594
+          },
+          {
+            "subject": "Sami",
+            "prompt": "In Sami, the language spoken is",
+            "subject_last_pos": 2,
+            "logp": -6.5548095703125
+          },
+          {
+            "subject": "Russian",
+            "prompt": "In Russian, the language spoken is",
+            "subject_last_pos": 1,
+            "logp": -10.855522155761719
+          },
+          {
+            "subject": "English",
+            "prompt": "In English, the language spoken is",
+            "subject_last_pos": 1,
+            "logp": -10.547136306762695
+          },
+          {
+            "subject": "German",
+            "prompt": "In German, the language spoken is",
+            "subject_last_pos": 1,
+            "logp": -12.623924255371094
+          },
+          {
+            "subject": "French",
+            "prompt": "In French, the language spoken is",
+            "subject_last_pos": 1,
+            "logp": -12.345129013061523
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "7623": {
+      "case_id": "7623",
+      "sibling_gen_s": 1.1133618319872767,
+      "rerank_forward_s": 0.23061645403504372,
+      "category_rerank_forward_s": 0.22928424878045917,
+      "category": {
+        "raw_generation": " Jeanne Moreau, Gérard Depardieu, Catherine Deneuve, Alain Delon, Isabelle Adjani, Francis Ford Coppola.\n\n",
+        "raw_proposals": [
+          "Jeanne Moreau",
+          "Gérard Depardieu",
+          "Catherine Deneuve",
+          "Alain Delon",
+          "Isabelle Adjani",
+          "Francis Ford Coppola"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Jeanne Moreau",
+            "prompt": "Jeanne Moreau is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.03544563055038452
+          },
+          {
+            "subject": "Gérard Depardieu",
+            "prompt": "Gérard Depardieu is a native speaker of",
+            "subject_last_pos": 5,
+            "logp": -0.04688049480319023
+          },
+          {
+            "subject": "Catherine Deneuve",
+            "prompt": "Catherine Deneuve is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.057684559375047684
+          },
+          {
+            "subject": "Alain Delon",
+            "prompt": "Alain Delon is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.11394349485635757
+          },
+          {
+            "subject": "Isabelle Adjani",
+            "prompt": "Isabelle Adjani is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.0875745639204979
+          },
+          {
+            "subject": "Francis Ford Coppola",
+            "prompt": "Francis Ford Coppola is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -7.162838935852051
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Jean-Paul Belmondo, Catherine Deneuve, Gérard Depardieu, Isabelle Adjani, Laurent Bignone, Gérard Oury.\n\n",
+        "raw_proposals": [
+          "Jean-Paul Belmondo",
+          "Catherine Deneuve",
+          "Gérard Depardieu",
+          "Isabelle Adjani",
+          "Laurent Bignone",
+          "Gérard Oury"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Jean-Paul Belmondo",
+            "prompt": "Jean-Paul Belmondo is a native speaker of",
+            "subject_last_pos": 5,
+            "logp": -0.13531632721424103
+          },
+          {
+            "subject": "Catherine Deneuve",
+            "prompt": "Catherine Deneuve is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.057684559375047684
+          },
+          {
+            "subject": "Gérard Depardieu",
+            "prompt": "Gérard Depardieu is a native speaker of",
+            "subject_last_pos": 5,
+            "logp": -0.04688049480319023
+          },
+          {
+            "subject": "Isabelle Adjani",
+            "prompt": "Isabelle Adjani is a native speaker of",
+            "subject_last_pos": 3,
+            "logp": -0.0875745639204979
+          },
+          {
+            "subject": "Laurent Bignone",
+            "prompt": "Laurent Bignone is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.14909574389457703
+          },
+          {
+            "subject": "Gérard Oury",
+            "prompt": "Gérard Oury is a native speaker of",
+            "subject_last_pos": 4,
+            "logp": -0.09960183501243591
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    },
+    "8024": {
+      "case_id": "8024",
+      "sibling_gen_s": 0.5689073458779603,
+      "rerank_forward_s": 0.2297410210594535,
+      "category_rerank_forward_s": 0.2275603471789509,
+      "category": {
+        "raw_generation": " Google Maps, Google Drive, Google Docs, Google Calendar, Google Photos, Google Search.\n\n",
+        "raw_proposals": [
+          "Google Maps",
+          "Google Drive",
+          "Google Docs",
+          "Google Calendar",
+          "Google Photos",
+          "Google Search"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Google Maps",
+            "prompt": "Google Maps, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.018185080960392952
+          },
+          {
+            "subject": "Google Drive",
+            "prompt": "Google Drive, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.005942889489233494
+          },
+          {
+            "subject": "Google Docs",
+            "prompt": "Google Docs, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.006058305036276579
+          },
+          {
+            "subject": "Google Calendar",
+            "prompt": "Google Calendar, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.007288296241313219
+          },
+          {
+            "subject": "Google Photos",
+            "prompt": "Google Photos, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.009169136174023151
+          },
+          {
+            "subject": "Google Search",
+            "prompt": "Google Search, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.08069286495447159
+          }
+        ]
+      },
+      "cotarget": {
+        "raw_generation": " Google Maps, Google Drive, Google Search, Google Calendar, Google Photos, Google Earth.\n\n",
+        "raw_proposals": [
+          "Google Maps",
+          "Google Drive",
+          "Google Search",
+          "Google Calendar",
+          "Google Photos",
+          "Google Earth"
+        ],
+        "rejected": [],
+        "accepted": [
+          {
+            "subject": "Google Maps",
+            "prompt": "Google Maps, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.018185080960392952
+          },
+          {
+            "subject": "Google Drive",
+            "prompt": "Google Drive, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.005942889489233494
+          },
+          {
+            "subject": "Google Search",
+            "prompt": "Google Search, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.08069286495447159
+          },
+          {
+            "subject": "Google Calendar",
+            "prompt": "Google Calendar, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.007288296241313219
+          },
+          {
+            "subject": "Google Photos",
+            "prompt": "Google Photos, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.009169136174023151
+          },
+          {
+            "subject": "Google Earth",
+            "prompt": "Google Earth, a product developed by",
+            "subject_last_pos": 1,
+            "logp": -0.0993804931640625
+          }
+        ]
+      },
+      "fingerprint": "c8c1d5e53f3a67f6ae5dbe131f4352beade83784142f4ea4fddaf2e91e63d721"
+    }
+  }
+}

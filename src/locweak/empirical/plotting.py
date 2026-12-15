@@ -20,7 +20,7 @@ def figures(directory, models, reports):
         "ct": "CT",
         "wilke": "WilKE",
         "fidal": "FiDAL",
-        "h_score": "H",
+        "h_score": r"$H_{\mathrm{emp}}$",
         "loc": "Loc",
         "kr": "KR",
         "gpt-j-6b": "GPT-J 6B",
@@ -70,6 +70,8 @@ def figures(directory, models, reports):
             ax[row, -1].legend(loc="upper left", bbox_to_anchor=(1, 1))
         publish(fig, "fig_layer_profiles_and_picks")
 
+        cmap = plt.get_cmap("RdBu_r").copy()
+        cmap.set_bad(color="#e5e7eb")
         fig, axes = plt.subplots(len(models), 4, figsize=(10, 7), layout="constrained", squeeze=False)
         for i, tag in enumerate(models):
             for j, (ed, mode) in enumerate((e, m) for e in editors for m in ("raw", "residualized")):
@@ -77,10 +79,34 @@ def figures(directory, models, reports):
                 matrix = np.asarray(
                     [[r[s][k]["mean"] for k in ("eff", "loc", "kr", "h_score")] for s in SIGNALS], float
                 )
-                im = axes[i, j].imshow(matrix, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
+                im = axes[i, j].imshow(matrix, cmap=cmap, vmin=-1, vmax=1, aspect="auto")
+                for row_idx in range(matrix.shape[0]):
+                    for col_idx in range(matrix.shape[1]):
+                        if np.isnan(matrix[row_idx, col_idx]):
+                            axes[i, j].add_patch(
+                                plt.Rectangle(
+                                    (col_idx - 0.5, row_idx - 0.5),
+                                    1.0,
+                                    1.0,
+                                    facecolor="#e5e7eb",
+                                    edgecolor="#9ca3af",
+                                    hatch="///",
+                                    linewidth=0.4,
+                                )
+                            )
+                            axes[i, j].text(
+                                col_idx,
+                                row_idx,
+                                "N/A",
+                                ha="center",
+                                va="center",
+                                fontsize=6.5,
+                                fontweight="bold",
+                                color="#374151",
+                            )
                 axes[i, j].set(
                     xticks=range(4),
-                    xticklabels=["Eff", "Loc", "KR", "H"],
+                    xticklabels=["Eff", "Loc", "KR", r"$H_{\mathrm{emp}}$"],
                     yticks=range(6),
                     yticklabels=["CT", "WilKE", "FiDAL", "Gain", "Update norm", "Global KL"]
                     if j == 0
@@ -100,7 +126,11 @@ def figures(directory, models, reports):
                 for ed in editors
             ]
             scatter = ax[0, i].scatter(*means, c=np.linspace(0, 1, len(means[0])), cmap="viridis", s=17)
-            ax[0, i].set(title=labels[tag], xlabel="ROME mean H", ylabel="AlphaEdit mean H")
+            ax[0, i].set(
+                title=labels[tag],
+                xlabel=r"ROME mean $H_{\mathrm{emp}}$",
+                ylabel=r"AlphaEdit mean $H_{\mathrm{emp}}$",
+            )
             for j, (direction, rows) in enumerate(three["editor_dependence"][tag]["transfer"].items()):
                 x = np.arange(3) + (j - 0.5) * 0.36
                 heights = np.array([rows[k]["mean"] for k in ("request", "model", "strong_fixed")], float)
@@ -115,7 +145,9 @@ def figures(directory, models, reports):
                     if rows[k]["ci95"]:
                         ax[1, i].vlines(pos, *rows[k]["ci95"], color="black", linewidth=0.8)
             ax[1, i].set(
-                xticks=range(3), xticklabels=["Request", "Model", "Fixed"], ylabel="Transfer loss in H"
+                xticks=range(3),
+                xticklabels=["Request", "Model", "Fixed"],
+                ylabel=r"Transfer loss in $H_{\mathrm{emp}}$",
             )
         fig.colorbar(scatter, ax=ax[0, :], label="Relative layer depth", shrink=0.8)
         ax[1, -1].legend()

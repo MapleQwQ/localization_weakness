@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "model": {
+    "model_tag": "gpt-j-6b",
+    "path": "/data0/shuhanliu/models/gpt-j-6b",
+    "dtype": "bfloat16",
+    "attn_implementation": "eager",
+    "fallback_reason": "GPTJForCausalLM does not support an attention implementation through torch.nn.functional.scaled_dot_product_attention yet. Please request the support for this architecture: https://github.com/huggingface/transformers/issues/28005. If you believe this error is a bug, please open an issue in Transformers GitHub repository and load your model with the argument `attn_implementation=\"eager\"` meanwhile. Example: `model = AutoModel.from_pretrained(\"openai/whisper-tiny\", attn_implementation=\"eager\")`",
+    "checkpoint_identity": "d7a03db348590fec719380a432e3280fb0d28cbd70135a904c3f8d273edd839e"
+  },
+  "panel": "f2016837cc251bcea08310c53fa284d29b9204bacc2d6df61d017660865603fc",
+  "split": "empirical",
+  "seed": 42
+}

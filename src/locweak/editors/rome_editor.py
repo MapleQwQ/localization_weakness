@@ -43,11 +43,14 @@ def _load_proxy_factor(path, device, mtime_ns):
     return torch.load(path, map_location="cpu", mmap=True, weights_only=True).to(device)
 
 
-def rewrite_key(keys, layer, hp):
+def rewrite_key(keys, layer, hp, *, factor=None):
     key = keys.mean(0)
     if hp.mom2_adjustment and hp.proxy_mom2_cache:
-        path = Path(hp.proxy_mom2_cache) / f"layer_{layer}.pt"
-        factor = _load_proxy_factor(path, key.device, path.stat().st_mtime_ns)
+        if factor is None:
+            path = Path(hp.proxy_mom2_cache) / f"layer_{layer}.pt"
+            factor = _load_proxy_factor(path, key.device, path.stat().st_mtime_ns)
+        else:
+            factor = factor.to(key.device, non_blocking=True)
         key = torch.cholesky_solve(key.to(factor.dtype)[:, None], factor).squeeze(1).float()
     elif hp.mom2_adjustment:
         if not hp.mom2_path:
