@@ -1,128 +1,118 @@
-\subsection{Sealed Evaluation Protocol}
+\subsection{Locally Frozen Experimental Protocol}
 \label{subsec:eval_setup}
-After freezing \oprank on Calibration and Empirical, we executed a single one-shot evaluation on the isolated 50-subject \textsc{Independent Eval} split (16 relations; 11 multi-subject relations with 45 eligible subjects and 180 ordered donor pairs; zero ID, subject, or prompt overlap with Calibration or Empirical; subject-disjoint from eight historical manifests; App.~\ref{app:oprank}).
-Before executing any holdout edit, we locked artifact hashes, generated blind sibling banks (coverage 48/50 GPT-J, 50/50 Llama, 49/50 Qwen), and sealed all 300 \oprank selections.
-We then executed all 9,600 holdout all-layer edits (verified bit-exact restoration and $\text{KR}(W_0){=}1.000$), all 450 baseline localizations, and all six exclusive single-GPU timing passes on the same physical A100-80GB.
+Before executing formal edits, we froze the six core source/test modules, raw KnowEdit downloads \citep{zhang2024comprehensive,wang2024easyedit}, base-only $W_0$ splits, statistical contract, and six claim-withdrawal rules in a local SHA-256 manifest (App.~\ref{app:protocol}).
+We evaluate four benchmarks on \textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, and \textbf{Qwen3-8B} under two primary editors (\textsc{ROME}, single-layer \aedit) plus upstream-aligned \rrome \citep{gupta2024rebuilding} as a replacement sensitivity:
+the \textbf{primary KnowEdit suite} ($n{=}300$: \textsc{WikiDataCounterfact}, \textsc{WikiDataRecent}, \textsc{ZsRE} \citealp{levy2017zsre}, each $100/20/20$ test/cal/bank) and \textbf{secondary \textsc{CounterFact-Sealed}} ($150$ IDs from the $1{,}385$-ID pool, reusing \texttt{CAL20} and a fresh 20-entity bank).
+Within each benchmark, cal/test/bank roles are disjoint; across 450 test cases there are 447 distinct normalized subjects (3 cross-benchmark repeats), and a post-audit found 16/150 \textsc{CF-Sealed} IDs in earlier exploratory logs (12 with edit/endpoint records) plus shared neighborhood prompts (40/85/39 with earlier splits), prompting a post hoc $n{=}138$ sensitivity below.
+Calibrating \sfixed via 20-request full scans costs $560/640/720$ edits per model--editor ($23{,}040$ total: $19{,}200$ new + $3{,}840$ reused).
 
-We preregistered nine primary hypotheses in one Holm family ($\alpha{=}.05$, seed 42; Table~\ref{tab:eval_holm}).
-The first eight tests apply two-sided paired sign flips (9,999 random sign assignments plus the observed assignment) to each subject's six-cell mean difference ($n{=}50$ subjects); the ninth test applies an upper-tail within-relation donor permutation synchronized across all six cells ($n{=}45$ subjects, 180 ordered donor pairs).
-We report separate pointwise 95\% bootstrap CIs alongside raw $p$ and Holm-adjusted $p_{\text{H}}$.
-All Section~\ref{sec:empirical} baseline boundaries apply (\textsc{FiDAL} \texttt{out@1} layer/matrix agreement with \texttt{all@1}: $.22/.00$ GPT-J, $.28/.02$ Llama, $.18/.02$ Qwen, implying 98--100\% input/gate choices; \textsc{WilKE} runs \textsc{ROME} prefix trials under both editors; \textsc{LGA} uses \texttt{L1}/\texttt{L3}/\texttt{L34}; calibration-only \textsc{Relation-Fixed} covers 30/50 subjects and falls back to \sfixed on 20).
-
-\begin{table*}[t]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r c r r c r r r r r r@{}}
-\toprule
-& & & & & & \multicolumn{2}{c}{\textbf{GPT-J}} & \multicolumn{2}{c}{\textbf{Llama}} & \multicolumn{2}{c}{\textbf{Qwen}} \\
-\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
-\textbf{Preregistered Comparison} & \textbf{$\Delta \hemp$} & \textbf{95\% CI} & \textbf{$p$} & \textbf{$p_{\text{H}}$} & \textbf{Dec.} & \textbf{R} & \textbf{A} & \textbf{R} & \textbf{A} & \textbf{R} & \textbf{A} \\
-\midrule
-\rowcolor{oursrow}
-\opall $-$ \textsc{CT} & $+.056$ & $[+.025,+.088]$ & .0011 & .0055 & \textbf{Pass} & $-.031$ & $+.004$ & $+.058$ & $+.211$ & $+.079$ & $+.013$ \\
-\opall $-$ \textsc{WilKE} & $+.046$ & $[+.010,+.083]$ & .0161 & .0644 & Fail & $-.098$ & $-.036$ & $+.076$ & $+.243$ & $+.026$ & $+.068$ \\
-\rowcolor{oursrow}
-\opall $-$ \textsc{FiDAL} \texttt{out@1} & $+.141$ & $[+.087,+.195]$ & .0001 & .0009 & \textbf{Pass} & $-.089$ & $+.057$ & $+.356$ & $+.448$ & $+.031$ & $+.040$ \\
-\rowcolor{oursrow}
-\opall $-$ \textsc{LGA} & $+.177$ & $[+.127,+.225]$ & .0001 & .0009 & \textbf{Pass} & $-.097$ & $-.014$ & $-.038$ & $+.137$ & $+.504$ & $+.571$ \\
-\optop $-$ \sfixed & $-.001$ & $[-.025,+.020]$ & .9264 & 1.000 & Fail & $-.019$ & $+.056$ & $+.003$ & $-.046$ & $-.006$ & $+.005$ \\
-\midrule
-\rowcolor{oursrow}
-\opall $-$ \textsc{Swapped-Op.} & $+.067$ & $[+.031,+.102]$ & .0008 & .0048 & \textbf{Pass} & $-.058$ & $-.006$ & $+.096$ & $+.373$ & $-.033$ & $+.029$ \\
-\opall $-$ \textsc{Transfer-Only} & $+.006$ & $[-.032,+.045]$ & .7758 & 1.000 & Fail & $-.002$ & $+.002$ & $+.075$ & $-.035$ & $-.019$ & $+.013$ \\
-\rowcolor{oursrow}
-\opall $-$ \textsc{Spillover-Only} & $+.090$ & $[+.052,+.127]$ & .0001 & .0009 & \textbf{Pass} & $-.055$ & $+.010$ & $-.013$ & $+.488$ & $+.013$ & $+.095$ \\
-\midrule
-\optop within-rel.\ \hemp swap$^\dagger$ & $-.001$ & $[-.010,+.007]$ & .5870 & 1.000 & Fail & $-.011$ & $+.016$ & $-.003$ & $-.016$ & $-.011$ & $+.023$ \\
-\bottomrule
-\end{tabular*}
-\caption{All nine preregistered holdout tests in one Holm family ($\alpha{=}.05$; first eight: two-sided paired sign flips over $n{=}50$ subjects; $^\dagger$ninth: synchronized upper-tail within-relation permutation over $n{=}45$ subjects, 180 ordered donor pairs; R=\textsc{ROME}, A=\textsc{AlphaEdit}). Pointwise 95\% bootstrap CIs and per-cell effects accompany raw $p$ and Holm $p_{\text{H}}$. Five of nine primary tests pass.}
-\label{tab:eval_holm}
-\end{table*}
+Executing all comparators, ablations, \textsc{ROS-Modal-Static}, and permutation supports totals \textbf{47,041 endpoints} ($35{,}485$ primary-editor + $11{,}556$ \rrome; 0/4,050 infeasible; weight-guard verified).
+Primary policy tests pair $1{,}800$ KnowEdit ($300$ case keys) and $900$ \textsc{CF-Sealed} ($150$ keys) observations via 10k stratified paired bootstrap 95\% CIs, two-sided sign-flip tests, ordinary within-stratum permutations (10k draws, permitting fixed points), and the frozen \textbf{10-comparator} and \textbf{9-mechanism} Holm--Bonferroni families (expanded sensitivities in App.~\ref{app:protocol}).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig3_holdout_adaptation.pdf}
-\caption{Sealed \opall holdout layer selections ($n{=}50$/model) for \textsc{ROME} (upward, blue) vs.\ single-layer \textsc{AlphaEdit} (downward, orange), with calibrated \sfixed (\texttt{SF}) and medians (\texttt{med}). Without labeled calibration, \opall shifts deeper on \textbf{47/50 identical Llama subjects} (median \texttt{L1}$\to$\texttt{L20}), tracking the empirical study's editor shift.}
-\label{fig:holdout_adapt}
+\includegraphics[width=0.90\textwidth]{figures/fig3_regime_bifurcation.pdf}
+\caption{Formal two-editor evaluation (3 models $\times$ \textsc{ROME} + single-layer \aedit; $35{,}485$ primary-editor endpoints out of $47{,}041$ total). (a)~On primary KnowEdit ($n{=}300$), \ros trails calibrated \sfixed ($.217$ vs.\ $.286$), as does every dynamic baseline on aggregate; on secondary \textsc{CF-Sealed} ($n{=}150$), \ros reaches $.664$ vs.\ $.665$ and beats all evaluated published selectors. (b)~Mean selected layer depths loaded from artifacts: \sfixed shifts mid-deep on KnowEdit while \ros stays early.}
+\label{fig:bifurcation}
 \end{figure*}
 
-\subsection{RQ1: Overall Effectiveness}
-\label{subsec:eval_rq1}
-Without labeled edit calibration, \opall attains \textbf{.652} six-cell macro \hemp (\texttt{Eff} .987, \texttt{Gen} .603, \texttt{Loc} .915, \texttt{KR} .985; Table~\ref{tab:eval_macro}), significantly beating \textsc{CT} ($+.056$, $p_{\text{H}}{=}.0055$), \textsc{FiDAL} \texttt{out@1} ($+.141$, $p_{\text{H}}{=}.0009$), and \textsc{LGA} ($+.177$, $p_{\text{H}}{=}.0009$; Table~\ref{tab:eval_holm}).
-Against \textsc{WilKE} (.605), \opall yields $+.046$ $[+.010,+.083]$ (raw $p{=}.0161$) and misses the nine-test Holm threshold ($p_{\text{H}}{=}.0644$).
-Descriptively, \opall beats \textsc{WilKE} on all four Llama/Qwen cells ($+.076, +.243, +.026, +.068$; four-cell mean $+.103$) and outperforms all four baselines averaged over the four Llama/Qwen cells (mean $+.090$ to $+.293$; note \opall trails \textsc{LGA} on Llama \textsc{ROME} by $-.038$), while trailing on GPT-J ($-.098, -.036$ vs.\ \textsc{WilKE}).
-Overall, \opall trails 20-request calibrated \sfixed by $-.023$ $[-.053,+.008]$ (.652 vs.\ .674).
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l ccccc r ccccc r@{}}
+\toprule
+& \multicolumn{6}{c}{\textbf{FiDAL KnowEdit (Primary, $n{=}300$)}} & \multicolumn{6}{c}{\textbf{CounterFact-Sealed (Secondary, $n{=}150$)}} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+\textbf{Method} & \textbf{Eff} & \textbf{Gen} & \textbf{Loc} & \textbf{KR} & \textbf{\hemp$\uparrow$} & \textbf{$\Delta_{\text{ROS}}$} & \textbf{Eff} & \textbf{Gen} & \textbf{Loc} & \textbf{KR} & \textbf{\hemp$\uparrow$} & \textbf{$\Delta_{\text{ROS}}$} \\
+\midrule
+\textsc{Random} & .792 & .376 & .596 & .986 & .213 & $+.004\phantom{^{*}}$ & .912 & .506 & .781 & .986 & .501 & $+.164^{*}$ \\
+\textsc{LGA} & .770 & .398 & .491 & .985 & .184 & $+.033^{*}$ & .712 & .405 & .900 & .986 & .434 & $+.230^{*}$ \\
+\textsc{FiDAL-down@1} & .637 & .321 & .548 & .986 & .158 & $+.060^{*}$ & .746 & .427 & .858 & .985 & .461 & $+.203^{*}$ \\
+\textsc{FiDAL-all@1} & .649 & .328 & .575 & .986 & .167 & $+.051^{*}$ & .821 & .481 & .850 & .985 & .505 & $+.159^{*}$ \\
+\textsc{CT} & .802 & .419 & .503 & .985 & .198 & $+.019\phantom{^{*}}$ & .912 & .549 & .885 & .985 & .583 & $+.081^{*}$ \\
+\textsc{WilKE} & .857 & .431 & .509 & .986 & .208 & $+.009\phantom{^{*}}$ & .929 & .551 & .894 & .986 & .594 & $+.071^{*}$ \\
+\textsc{Native} (\texttt{L5/L6}) & .886 & .461 & .478 & .986 & .228 & $-.011\phantom{^{*}}$ & .987 & .598 & .869 & .985 & .633 & $+.031^{*}$ \\
+\midrule
+\oprank-AllL \textit{(int.)} & .913 & .479 & .476 & .985 & \underline{.240} & $-.023^{*}$ & .977 & .619 & .911 & .984 & .661 & $+.003\phantom{^{*}}$ \\
+\dsv-Smoothed \textit{(int.)} & .916 & .468 & .482 & .986 & .232 & $-.015\phantom{^{*}}$ & .987 & .618 & .904 & .986 & .657 & $+.007\phantom{^{*}}$ \\
+\sfixed \textit{(cal.)} & .932 & .468 & .588 & .986 & \textbf{.286} & $-.069^{*}$ & .986 & .608 & .933 & .984 & .665 & $-.0002$ \\
+\sffin \textit{(cal.)} & .932 & .468 & .588 & .986 & \textbf{.286} & $-.069^{*}$ & .993 & .617 & .929 & .985 & \textbf{.677} & $-.012\phantom{^{*}}$ \\
+\midrule
+\rowcolor{oursrow} \textbf{\rosunit (Ours)} & .887 & .436 & .477 & .985 & .217 & ---\phantom{$^{*}$} & .986 & .608 & .929 & .986 & \underline{.664} & ---\phantom{$^{*}$} \\
+\textsc{ROS+Smooth} \textit{(ext.)} & .901 & .443 & .476 & .986 & .229 & $-.012\phantom{^{*}}$ & .978 & .609 & .919 & .986 & .664 & $+.0003$ \\
+\bottomrule
+\end{tabular*}
+\caption{Main formal results (equal-weighted mean, 3 models $\times$ \textsc{ROME} + single-layer \aedit). \textbf{Bold}: highest overall \hemp; \underline{underline}: highest calibration-free. $\Delta_{\text{ROS}} = H_{\text{ROS}} - H_{\text{Method}}$; $^{*}$: $p_{\text{H}} < .05$ in the frozen 10-comparator family (or primary $p < .05$ vs.\ \sfixed); \dsv-Smoothed and \textsc{ROS+Smooth} (KnowEdit raw $p{=}.0125$; CF $p{=}.961$) lie outside the 10-comparator family (\rrome in App.~\ref{app:formal}).}
+\label{tab:formal_main}
+\end{table*}
 
-With the same 20-request calibration split, \optop scores .673 vs.\ .674 for \sfixed ($\Delta{=}-.001$ $[-.025,+.020]$, $p_{\text{H}}{=}1.0$) and .662 for \textsc{Relation-Fixed}, winning 3/6 cells and losing 3/6 (App.~\ref{app:eval}).
-Post-hoc overlap auditing finds normalized exact prompt matches between generated co-target siblings and the pooled evaluator locality bank on 6 unique requests across models for selected top-two siblings (1/50 GPT-J, 4/50 Llama, 5/50 Qwen; 8 for all accepted); excluding them ($n{=}44$/$42$) preserves or increases every baseline margin (\opall $.704$/$.723$, vs.\ \textsc{CT} $+.059$/$+.061$, \textsc{WilKE} $+.066$/$+.074$; App.~\ref{app:eval}).
+\subsection{Main Results: Benchmark-Dependent Performance}
+\label{subsec:eval_main}
+\paragraph{Primary KnowEdit suite ($n{=}300$).}
+In Table~\ref{tab:formal_main}, \rosunit obtains \hemp $= .2172$ vs.\ $.2862$ for \sfixed ($\Delta{=}-.0690$ $[-.0906,-.0469]$, $p{=}.0001$; \rrome+\aedit: $-.0721$; 3-editor: $-.0727$), failing primary superiority and triggering claim withdrawal (smoothing $.2292$ is not used to rescue).
+On the KnowEdit aggregate, every dynamic/uncalibrated baseline trails \sfixed by $.046$--$.129$ \hemp, led by \textsc{ZsRE} ($.268$ vs.\ $.408$) and \textsc{WikiCF} ($.103$ vs.\ $.155$); on \textsc{WikiRecent} alone, \ros nears \sfixed ($.281$ vs.\ $.295$, $p{=}.450$) while \textsc{Native} ($.327$) and \oprank ($.309$) exceed it.
+Still, \ros significantly beats \textsc{FiDAL-down@1} ($+.060$, $p_{\text{H}}{=}.0010$), \textsc{FiDAL-all@1} ($+.051$, $p_{\text{H}}{=}.0010$), and \textsc{LGA} ($+.033$, $p_{\text{H}}{=}.0014$), and avoids Llama \aedit collapse across all four benchmarks (\ros $.121$/$.289$/$.258$/$.605$ vs.\ \textsc{FiDAL-down@1} $.057$/$.039$/$.036$/$.048$; App.~\ref{app:formal}).
+Dataset-stratified permutation yields $+.0101$ (one-sided $p{=}.030$, two-sided $p{=}.057$).
+Fixed-panel \textsc{MMLU-500} \texttt{KR} passes noninferiority ($.9855$ vs.\ $.9857$, $\Delta{=}-.0003$ $[-.0008,+.0003]$), whereas \texttt{Loc} fails ($.477$ vs.\ $.588$, $\Delta{=}-.111$ $[-.131,-.091]$), withdrawing the preservation gate.
+
+\paragraph{Benchmark-associated depth pattern.}
+Literal subject-string containment occurs in $1{,}741/1{,}741$ ($100\%$) of raw KnowEdit locality prompts vs.\ $5/1{,}500$ ($0.3\%$, e.g., \emph{Libya}/\emph{Libyan}; $8/2{,}298$ model-scored) on \textsc{CF-Sealed}, while identical tokenized prefixes through the subject occur in only $19/1{,}738$ ($1.09\%$) of scored KnowEdit pairs.
+Consistent with Section~\ref{subsec:method_boundaries}, early-layer selectors (including \ros, mean \texttt{L1.7}--\texttt{L7.1}) show lower KnowEdit \texttt{Loc} ($.476$--$.509$; \textsc{FiDAL} reaches $.548$/$.575$ and mean \texttt{L15.5} on \textsc{ZsRE}), while calibrated \sfixed shifts to \texttt{L13.7}--\texttt{L20.7} (Figure~\ref{fig:bifurcation}b).
+Because the benchmarks also differ in old-answer knowledge ($4/25/7$ of $100$ \textsc{WikiCF} and $0/5/0$ of $100$ \textsc{ZsRE} known by GPT-J/Llama/Qwen), base filtering, paraphrases, and \textsc{ZsRE} prefix scoring, this is an observational pattern and hypothesis rather than an isolated causal proof.
+
+\paragraph{Secondary \textsc{CounterFact-Sealed} ($n{=}150$).}
+Calibration-free \rosunit reaches \hemp $= .6644$, a near-equal point estimate to \sfixed ($.6646$, $\Delta{=}-.0002$ $[-.0168,+.0169]$, $p{=}.983$, without establishing formal equivalence; \sffin $.677$, $p_{\text{H}}{=}.326$; \rrome+\aedit: $.6614$ vs.\ $.6577$).
+Excluding the 12 historically exposed IDs in a post hoc $n{=}138$ sensitivity gives $.6694$ vs.\ $.6702$ ($\Delta{=}-.0008$ $[-.0189,+.0172]$, $p{=}.930$).
+In pooled two-editor tests, \ros exceeds all evaluated published selectors: \textsc{Native} ($+.031$, $p_{\text{H}}{=}.0016$), \textsc{WilKE} ($+.071$), \textsc{CT} ($+.081$), \textsc{FiDAL-all@1} ($+.159$), \textsc{Random} ($+.164$), \textsc{FiDAL-down@1} ($+.203$), and \textsc{LGA} ($+.230$; all $p_{\text{H}}{=}.0010$), while tying internal \oprank ($.661$, $p_{\text{H}}{=}.712$) and \dsv-Smoothed ($.657$, $p{=}.382$); per-cell exceptions occur on GPT-J \textsc{ROME}/\rrome (\textsc{LGA}) and Qwen (\textsc{Native}, plus \textsc{CT} on \rrome; App.~\ref{app:formal}).
+Exploratory per-model comparisons vs.\ \sfixed give GPT-J $.720$ vs.\ $.688$ (raw $p{=}.032$, 3-model $p_{\text{H}}{=}.064$), Llama $.664$ vs.\ $.660$ ($p{=}.776$), and Qwen $.609$ vs.\ $.646$ (raw $p{=}.0085$, $p_{\text{H}}{=}.026$).
+Within-relation permutation across $147/150$ active subjects (12 strata; 3 singletons excluded) yields $+.0209$ ($p{=}.0001$; $.6700$ vs.\ $.6491$ null; full-150 \textsc{ROS-Modal-Static} $.6563$).
+
+\subsection{Mechanism Dissection}
+\label{subsec:eval_mechanism}
+Figure~\ref{fig:mech_eff}a and Table~\ref{tab:ablations} evaluate all frozen mechanism controls (9-test Holm family plus expanded \textsc{Swapped-Raw} and \textsc{NoDenom}):
+(1)~\textbf{Fixed $0.5$ boundary dominates:} \textsc{ROS-Mid} drops $-.0971$/$-.0383$ ($p_{\text{H}}{=}.0009$) by picking under-delivering layers.
+(2)~\textbf{Delivery scale vs.\ direction:} Unscaled \textsc{Swapped-Raw} drops $-.1089$/$-.0232$ (raw $p{=}.0001$), whereas scale-matched \textsc{Swapped-Unit} erases the gap ($+.0002$/$+.0010$, $p_{\text{H}}{=}1.000$); direction still matters on \textsc{CF-Sealed}, where \textsc{PlainKey} trails ($+.0141$, raw $p{=}.011$, $p_{\text{H}}{=}.056$) and \textsc{ShuffledDual}/\textsc{RandomDir} (control \texttt{seed=0}) drop $-.1890$/$-.2116$ ($p_{\text{H}}{=}.0009$), though both tie \ros on KnowEdit.
+(3)~\textbf{Covariance and negatives:} \textsc{IsoRaw} drops $-.0996$ on CF ($p_{\text{H}}{=}.0009$), confounded by eligibility (picking GPT-J \texttt{L0} in $112/300$ CF primary assignments vs.\ $0$ for \ros), whereas \textsc{NoDenom} matches \ros on CF ($+.0000$, $p{=}.996$) and slightly edges it on KnowEdit ($-.0107$, $p{=}.220$), weakening claims that denominator normalization is indispensable.
+\textsc{IsoTrace} and \textsc{Diag} stay within $.006$ of $\Sigma_\ell$ ($p_{\text{H}}{=}1.000$), and \textsc{NoNeg} shifts \hemp by $\le .002$ ($p{\ge}.386$, while retaining the bank for $\Sigma_\ell$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig4_mechanism_efficiency.pdf}
+\caption{(a)~Formal mechanism ablations ($\Delta H = H_{\text{ROS}} - H_{\text{Ctrl}}$, 95\% CI): fixed $0.5$ boundary and unscaled delivery drive consistent gains, while \textsc{NoDenom}, \textsc{IsoTrace}, \textsc{Diag}, and \textsc{NoNeg} stay near zero. (b)~Descriptive cross-dataset view pairing matched \textsc{WikiCF} median latency (measured dynamic subset) against secondary \textsc{CF-Sealed} \hemp.}
+\label{fig:mech_eff}
+\end{figure*}
 
 \begin{table}[t]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{1.6pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l c c c c c@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l rr rr@{}}
 \toprule
-\textbf{Policy / Ceiling} & \textbf{Eff} & \textbf{Gen} & \textbf{Loc} & \textbf{KR} & \textbf{\hemp} \\
+& \multicolumn{2}{c}{\textbf{CF-Sealed ($150$)}} & \multicolumn{2}{c}{\textbf{KnowEdit ($300$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Ablation / Control} & $\Delta H$ & $p_{\text{H}}$ & $\Delta H$ & $p_{\text{H}}$ \\
 \midrule
-\textsc{Random} & .907 & .512 & .798 & .986 & .503 \\
-\textsc{LGA} (cal.\ static) & .723 & .440 & .907 & .986 & .474 \\
-\textsc{FiDAL} \texttt{out@1} & .763 & .483 & .855 & .986 & .511 \\
-\textsc{CT} & .913 & .568 & .892 & .986 & .596 \\
-\textsc{WilKE} & .913 & .582 & .894 & .988 & .605 \\
-\midrule
-\textsc{Raw-Cosine-AllL} & .813 & .522 & .945 & .986 & .567 \\
-\textsc{Spillover-Only-AllL} & .820 & .515 & .941 & .985 & .562 \\
-\textsc{Swapped-Op.-AllL} & .867 & .553 & .903 & .986 & .585 \\
-\textsc{Transfer-Only-AllL} & .973 & .622 & .856 & .985 & .646 \\
-\rowcolor{oursrow}
-\textbf{\opall (0 cal.)} & \textbf{.987} & \textbf{.603} & \textbf{.915} & \textbf{.985} & \textbf{.652} \\
-\midrule
-\textsc{Relation-Fixed} & .970 & .615 & .900 & .984 & .662 \\
-\sfixed (20 cal.) & .987 & .618 & .916 & .983 & .674 \\
-\rowcolor{oursrow}
-\textbf{\optop (20 cal.)} & \textbf{.997} & \textbf{.613} & \textbf{.921} & \textbf{.985} & \textbf{.673} \\
-\midrule
-\emph{Pair Oracle} (Top-2) & --- & --- & --- & --- & \emph{.729} \\
-\emph{All-L Oracle} & \emph{.967} & \emph{.778} & \emph{.959} & \emph{.993} & \emph{.844} \\
+No $0.5$ bound (\textsc{Mid}) & $+.0971$ & $.0009$ & $+.0383$ & $.0009$ \\
+\textsc{Swapped-Raw} \textit{(exp.)} & $+.1089$ & $.0001^{\dagger}$ & $+.0232$ & $.0001^{\dagger}$ \\
+\textsc{Swapped-Unit} & $+.0002$ & $1.000$ & $+.0010$ & $1.000$ \\
+\textsc{PlainKey} (unit) & $+.0141$ & $.0560$ & $+.0017$ & $1.000$ \\
+\textsc{ShuffledDual} \textit{(s0)} & $+.1890$ & $.0009$ & $+.0073$ & $1.000$ \\
+\textsc{RandomDir} \textit{(s0)} & $+.2116$ & $.0009$ & $-.0066$ & $1.000$ \\
+\textsc{IsoRaw} \textit{(L0 elig.)} & $+.0996$ & $.0009$ & $+.0132$ & $1.000$ \\
+\textsc{IsoTrace} & $+.0047$ & $1.000$ & $+.0063$ & $1.000$ \\
+\textsc{Diag} & $+.0017$ & $1.000$ & $-.0020$ & $1.000$ \\
+\textsc{NoDenom} \textit{(exp.)} & $+.0000$ & $.9956^{\dagger}$ & $-.0107$ & $.2205^{\dagger}$ \\
+\textsc{NoNeg} \textit{(keeps $\Sigma_\ell$)} & $+.0008$ & $1.000$ & $+.0016$ & $1.000$ \\
 \bottomrule
 \end{tabular*}
-\caption{Six-cell macro holdout metrics ($n{=}50$). Paired \opall component CIs: vs.\ \textsc{Transfer-Only} $\Delta\text{Loc}{=}+.059$ $[+.030,+.088]$, $\Delta\text{Gen}{=}-.018$ $[-.047,+.007]$; vs.\ \textsc{Spillover-Only} $\Delta\text{Gen}{=}+.088$ $[+.057,+.122]$, $\Delta\text{Loc}{=}-.025$ $[-.043,-.008]$.}
-\label{tab:eval_macro}
+\caption{Mechanism ablations ($\Delta H = H_{\text{ROS}} - H_{\text{Ctrl}}$; $p_{\text{H}}$ over frozen 9-test family; $^{\dagger}$: raw $p$ outside 9-test family; \textsc{PlainKey} CF raw $p{=}.0112$).}
+\label{tab:ablations}
 \end{table}
 
-\subsection{RQ2: Mechanisms and Failure Modes}
-\label{subsec:eval_rq2}
-
-\paragraph{Operator specificity drives automatic depth shift.}
-Swapping dual vectors across editors (\textsc{Swapped-Op.-AllL}) lowers six-cell macro \hemp by $.067$ ($p_{\text{H}}{=}.0048$).
-On Llama \textsc{AlphaEdit}, the matched dual scores $.535$ vs.\ $.163$ swapped ($+.373$) and $.016$ for operator-free \textsc{Raw-Cosine-AllL}.
-In Figure~\ref{fig:holdout_adapt}, switching \textsc{ROME}$\to$\textsc{AlphaEdit} moves \opall deeper on \textbf{47/50 identical Llama subjects} (2 same, 1 earlier; median \texttt{L1}$\to$\texttt{L20}), while GPT-J (\texttt{L2}$\to$\texttt{L2.5}) and Qwen (\texttt{L6}$\to$\texttt{L6}) stay aligned.
-Because the swapped-operator gain concentrates on Llama (3/6 cells positive; five-cell mean without Llama \textsc{AlphaEdit} $+.006$), operator awareness pays off specifically when operators diverge.
-
-\paragraph{Transfer--spillover trade-off.}
-Spillover alone picks inert layers (Llama \textsc{AlphaEdit} \texttt{Eff} $.100$, \hemp $.047$), so adding transfer gains $+.088$ \texttt{Gen} and $+.090$ \hemp ($p_{\text{H}}{=}.0009$).
-Adding sibling spillover to \textsc{Transfer-Only} improves macro \texttt{Loc} by $+.059$ $[+.030,+.088]$ ($.856{\to}.915$; $+.120$/$+.119$ on Llama), shifts \texttt{Gen} by $-.018$ $[-.047,+.007]$, and changes aggregate \hemp by $+.006$ $[-.032,+.045]$ ($p_{\text{H}}{=}1.0$).
-Descriptively, layer-centered residual Spearman $\rho(\text{Loc})$ on common defined support ($41/50/47$ per editor) is \textbf{$+.175$} for negative co-target spillover (6/6 positive: $+.106$ to $+.262$) vs.\ \textbf{$+.050$} for $-\text{GlobalKL}$ ($+.125$, $3.52\times$).
-
-\paragraph{Failure analysis (\optop and GPT-J).}
-Inside the calibrated Top-2 pairs, retrospective \emph{Pair Oracle} reaches $.729$ ($+.054$ above \sfixed, 32.1\% of the $.170$ all-layer headroom; $+.056$ above \optop), yet \optop averages $.673$ (below a $.678$ fair coin).
-On Llama \textsc{AlphaEdit}, \optop switches within the calibrated pair (\texttt{L21}$\to$\texttt{L16}, five layers apart) on 25/50 subjects: 9 improve \hemp, 9 worsen, and 7 tie, averaging $\Delta\hemp{=}-.093$.
-Component deltas on those 25 switchers isolate the cause: \texttt{Eff} is unchanged ($+.000$), \texttt{Loc} \emph{improves} by $+.039$ (5 improved, 2 worsened), while \texttt{Gen} drops by $-.120$ (1 improved, 6 worsened), showing that forward-only key projections track locality better than paraphrase generalization within the calibrated pair.
-On GPT-J, blind 15-request examples show relation drift in co-target completions (e.g., querying the official language of \emph{milk}/\emph{coffee}), whereas Llama and Qwen produce clean peers in the sampled prompts (App.~\ref{app:eval}); however, \textsc{Transfer-Only} also trails \textsc{WilKE} on GPT-J ($-.096$/$-.038$), and the secondary \texttt{category/logp/K=2} bank raises \opall on all 6 cells ($.681$ macro), so GPT-J's deficit cannot be attributed solely to sibling elicitation.
-
-\subsection{RQ3: Matching, Static Reuse, and Efficiency}
-\label{subsec:eval_rq3}
-Preregistered \optop shows null within-relation \hemp swap matching ($\Delta{=}-.001$ $[-.010,+.007]$, $p{=}.587$, $p_{\text{H}}{=}1.0$).
-Across full depth, secondary one-sided unadjusted \opall swaps show positive request-specific \textbf{locality} matching globally ($\Delta{=}+.018$ $[+.001,+.035]$, $p{=}.0149$) and borderline within relation ($+.015$, frozen stratified CI $[-.001,+.028]$, subject-level CI $[-.006,+.037]$, $p{=}.0463$; positive on all 4 Llama/Qwen cells), while \hemp swaps are non-significant ($p{=}.220$/$.115$; \textsc{CT} and \textsc{WilKE} remain null, $p{\ge}.334$; App.~\ref{app:eval}).
-
-\paragraph{Development-modal static control.}
-Reusing each cell's most frequent empirical-split \opall choice (lowest index on ties; 50 unlabeled prompts, zero edit outcomes) selects \texttt{L0, L0, L1, L6, L6, L6} and scores \textbf{$.664$} macro \hemp on holdout (Llama \textsc{AlphaEdit} \texttt{L6} $.609$ vs.\ dynamic $.535$; dynamic \opall minus modal static $-.013$ $[-.047,+.025]$).
-Running \opall on 50 unlabeled prompts costs $46$--$91$\,s upfront (plus preload)---far below 20-request labeled scans ($1{,}126$--$3{,}428$\,s)---while confirming that the incremental \hemp value of scoring each new subject remains unresolved.
-
-\paragraph{Single-GPU efficiency.}
-On one exclusive A100-80GB (batch size 1, timer stopped before rollback; App.~\ref{app:efficiency}), warm \opall selection takes \textbf{$0.92$--$1.82$\,s/request} ($2.21$--$4.01$\,s select-plus-edit)---$2.31$--$5.14\times$ faster than \textsc{CT} ($4.03$--$6.16$\,s), $3.03$--$9.51\times$ faster than \textsc{FiDAL} ($5.52$--$11.01$\,s), and $7.63$--$41.44\times$ faster than \textsc{WilKE} ($13.89$--$47.97$\,s).
-Given precomputed editor factors, GPU factor preloading takes $38.0$--$84.0$\,s once ($27.9$--$47.3$\,GiB peak VRAM vs.\ $13.1$--$20.3$\,GiB for baselines), whereas 20-request calibration requires $223$--$501$\,s (\textsc{LGA}) and $1{,}126$--$3{,}428$\,s (\sfixed).
-Charging loading, preloading, and calibration, \opall is the \textbf{fastest of the six policies on all 6/6 cells at $N{=}50$} ($3.28$--$6.16$\,s/req amortized select-plus-edit vs.\ $5.19$--$7.88$\,s \textsc{CT}, $6.63$--$11.71$\,s \textsc{LGA}, $7.49$--$13.13$\,s \textsc{FiDAL}, $16.34$--$49.98$\,s \textsc{WilKE}, $23.83$--$70.56$\,s \sfixed).
-\textsc{CT} wins at $N{=}1$; at extrapolated $N{=}100$, \opall stays fastest in 5/6 cells (\textsc{LGA} in GPT-J \textsc{ROME}), with projected \sfixed break-even spanning roughly $588$--$3{,}182$ requests.
+\subsection{Matched-Request Efficiency and Memory}
+\label{subsec:eval_efficiency}
+We time the measured dynamic subset (\ros, \textsc{CT}, \textsc{FiDAL}, \dsv, \textsc{WilKE}; static/unmeasured \textsc{LGA}, \oprank, \sfixed omitted) on the identical 20 \textsc{WikiCF} requests on A100-80GB GPUs (Figure~\ref{fig:mech_eff}b; App.~\ref{app:efficiency}; explicit warmup on \ros only, edits timed at \textsc{Native} layer, timed \textsc{WilKE} without formal $W_0$ pre-cache).
+One-time 20-bank setup takes $0.72$--$0.92$\,s ($11.9$--$15.9$\,GiB).
+In \textbf{resident-factor mode} (one-time preload $8.7$--$21.3$\,s, peak $30.3$--$47.9$\,GiB), \rosunit runs in \textbf{$0.125$--$0.158$\,s} (\aedit) and \textbf{$0.309$--$0.356$\,s} (\textsc{ROME}/\rrome)---$6.4$--$33.8\%$ of \textsc{Native}-layer edit time ($0.70$--$2.29$\,s), and for the two primary editors $6.7$--$24.9\times$ faster than \textsc{CT} ($2.19$--$3.66$\,s), $16.1$--$55.8\times$ faster than \textsc{FiDAL} ($5.26$--$8.19$\,s), $20.0$--$46.4\times$ faster than \dsv ($5.27$--$7.85$\,s), and $55.1$--$229.2\times$ faster than \textsc{WilKE} ($18.00$--$33.65$\,s).
+In \textbf{streaming mode} ($12.4$--$18.2$\,GiB), per-request factor I/O raises median latency to $9.07$--$22.32$\,s, exceeding single-layer edit time by an order of magnitude.

@@ -1,25 +1,23 @@
-Let $f_{W_0}$ be an $L$-layer autoregressive language model with base weights $W_0$ and layers $\ell \in \{0,\dots,L{-}1\}$.
-A factual edit request $r = (x_{\text{edit}}, s, y_{\text{old}}, y^*, \mathcal{G}_r, \mathcal{N}_r)$ pairs a prompt $x_{\text{edit}}$ containing subject $s$, original answer $y_{\text{old}}$, and counterfactual target $y^*$ with two paraphrases $\mathcal{G}_r$ and neighboring prompts $\mathcal{N}_r$ from \textsc{CounterFact} \citep{meng2022locating}.
-We study independent single-edit, single-layer updates to one MLP output projection matrix per layer (\texttt{fc\_out} on GPT-J; \texttt{down\_proj} on Llama/Qwen): a localizer $\mathcal{L}$ selects $\ell^*$, an edit operator $\mathcal{E}$ produces $W' = \mathcal{E}(W_0, r, \ell^*)$, and $W_0$ is restored bit-for-bit after every trial or edit.
-Localizer comparisons fix $(r, W_0, \mathcal{E})$ while varying $\mathcal{L}$; cross-editor comparisons fix $(r, W_0)$ while switching $\mathcal{E}$.
+Let $f_{W_0}$ be an $L$-layer causal transformer with base weights $W_0$ and layers $\ell \in \{0,\dots,L{-}1\}$.
+An edit request $r = (x, s, y^*, \mathcal{G}_r, \mathcal{N}_r)$ specifies prompt $x$ with subject $s$, target $y^*$, paraphrase(s) $\mathcal{G}_r$, and locality prompts $\mathcal{N}_r$.
+We study independent, single-request, single-layer rank-one updates to one MLP output projection per layer (\texttt{fc\_out} on GPT-J; \texttt{down\_proj} on Llama/Qwen): a localizer chooses $\ell^*$, an editor applies $W' = \mathcal{E}(W_0, r, \ell^*)$, and $W_0$ is restored after every trial or edit.
+This scope covers editors whose input-side dual $d_\ell$ is computable before value optimization: \textsc{ROME} \citep{meng2022locating}, upstream-aligned \rrome \citep{gupta2024rebuilding}, and independent single-layer \aedit \citep{fang2025alphaedit} (distinct from multi-layer sequential \aedit).
 
 \paragraph{Information boundaries.}
-We separate three scopes:
-(1)~\emph{online selector inputs} on a new request consist only of $W_0$, the request strings required by each selector (\oprank never inspects $y^*$), and the editor's precomputed \textsc{MMLU-Cal-512} factors;
-(2)~\emph{offline calibration} uses strictly a 20-subject split disjoint in IDs, subjects, and prompts from all evaluation splits (used by \textsc{LGA}, \sfixed, \textsc{Relation-Fixed}, and \optop); and
-(3)~\emph{evaluator suites} ($\mathcal{G}_r$, $\mathcal{N}_r$, and an unseen \textsc{MMLU-500} panel disjoint from \textsc{MMLU-Cal-512}) are never visible to any online selector on a new request.
-Because offline portfolio construction (\sfixed, \textsc{Relation-Fixed}, \optop) ranks layers by calibration \hemp---which includes \texttt{KR} on \textsc{MMLU-500}---we verify in Appendix~\ref{app:empirical} that omitting \texttt{KR} from calibration leaves all six \sfixed layers and all six ordered \optop pairs unchanged.
+We separate three roles:
+(1)~\emph{online selector inputs} use $W_0$, precomputed factors ($C_\ell^{-1}$ or $P_\ell$), and each method's required fields---\ros's scorer accepts only \texttt{LocatorInput(case\_id, subject, prompt)} and never accesses $y^*$, $\mathcal{G}_r$, $\mathcal{N}_r$, or relation IDs (the runner passes request objects to editor key-cache builders, which likewise read only $x$ and $s$);
+(2)~\emph{offline calibration} uses a disjoint 20-subject split per dataset for \sfixed, \sffin, and \textsc{LGA} (never for \ros); and
+(3)~\emph{evaluation probes} ($\mathcal{G}_r$, $\mathcal{N}_r$, portability) remain unseen during localization, while \textsc{MMLU-500} is disjoint from the \textsc{MMLU-Cal-512} covariance corpus but is evaluated in calibration \hemp when selecting \sfixed.
 
-\paragraph{Metrics.}
-For every executed edit $(r,\ell)$, factual success is evaluated by greedy generation (up to 12 new tokens) checking whether the completion begins with the expected answer after case and whitespace normalization (with word-boundary matching where appropriate; App.~\ref{app:empirical}):
-\textbf{Efficacy (\texttt{Eff})} scores this match for $y^*$ on $x_{\text{edit}}$;
-\textbf{Generalization (\texttt{Gen})} averages the binary match for $y^*$ over the two paraphrases $\mathcal{G}_r$ ($\in \{0, 0.5, 1\}$);
-\textbf{Locality (\texttt{Loc})} averages the binary match for each neighbor's expected answer over base-correct neighbors $\mathcal{N}_r^+ \subseteq \mathcal{N}_r$ (1--10/request); and
-\textbf{Knowledge Retention (\texttt{KR})} measures accuracy retention on the model-specific fixed-point base-correct subset of \textsc{MMLU-500} \citep{hendrycks2021measuring} ($n{=}121/349/376$ for GPT-J/Llama/Qwen, ensuring $\text{KR}(W_0){=}1.000$ by construction).
-We aggregate per request via the \textbf{Harmonic Score} before averaging across requests:
+\paragraph{Unified metrics.}
+\texttt{Eff}, \texttt{Gen}, and \texttt{Loc} use deterministic greedy decoding (12 tokens) with normalized word-boundary prefix matching against target aliases (locality capped at 10 prompts, portability at 3/category):
+\textbf{\texttt{Eff}} matches $y^*$ on $x$;
+\textbf{\texttt{Gen}} averages match across $\mathcal{G}_r$;
+\textbf{\texttt{Loc}} measures base-correct factual retention on \textsc{CounterFact}, \textsc{WikiCF}, and \textsc{WikiRecent}, and an adapted base-output prefix-preservation metric on \textsc{ZsRE} \citep{levy2017zsre} modeled on \citet{wang2024easyedit} and \citet{xu2026fidal} (App.~\ref{app:protocol}); and
+\textbf{\texttt{KR}} scores multiple-choice logits (not greedy decoding) on each model's base-correct \textsc{MMLU-500} subset \citep{hendrycks2021measuring} ($n{=}121/349/376$, $\text{KR}(W_0){=}1.000$).
+Per request, we compute the four-way harmonic mean before averaging:
 \begin{equation}
     \hemp = \frac{4}{\text{Eff}^{-1} + \text{Gen}^{-1} + \text{Loc}^{-1} + \text{KR}^{-1}},
 \label{eq:hemp}
 \end{equation}
-setting $\hemp{=}0$ whenever any component is zero.
-Thus, failing both paraphrases ($\text{Gen}{=}0$) forces $\hemp{=}0$ regardless of \texttt{Eff}, \texttt{Loc}, and \texttt{KR}.
+with $\hemp{=}0$ if any component is zero (\textsc{FiDAL}-native sub-metrics in App.~\ref{app:formal}).

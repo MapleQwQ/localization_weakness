@@ -22,18 +22,22 @@
 \usepackage{enumitem}
 \usepackage{xspace}
 
-% Subtle table tints harmonized with Figures 1-3
+% Subtle table tints harmonized with Figures 1-4
 \definecolor{tblhdr}{HTML}{F2F5F9}
 \definecolor{oursrow}{HTML}{EDF4FA}
 
 % Consistent method macros
-\newcommand{\oprank}{\textsc{OpRank}\xspace}
-\newcommand{\opall}{\textsc{OpRank-AllL}\xspace}
-\newcommand{\optop}{\textsc{OpRank-Top2}\xspace}
+\newcommand{\ros}{\textsc{ROS}\xspace}
+\newcommand{\rosunit}{\textsc{ROS-Unit-AllL}\xspace}
 \newcommand{\sfixed}{\textsc{Strong-Fixed}\xspace}
-\newcommand{\hemp}{\ensuremath{H_{\text{emp}}}\xspace}
+\newcommand{\sffin}{\textsc{SF-Finite$\Sigma$}\xspace}
+\newcommand{\oprank}{\textsc{OpRank}\xspace}
+\newcommand{\dsv}{\textsc{DSV}\xspace}
+\newcommand{\rrome}{\textsc{r-ROME}\xspace}
+\newcommand{\aedit}{\textsc{AlphaEdit}\xspace}
+\newcommand{\hemp}{\ensuremath{H}\xspace}
 
-\title{When Does Layer Selection Help Factual Model Editing?}
+\title{When Does Rank-One Geometry Guide Layer Selection in Knowledge Editing?}
 
 \author{First Author \\
   Affiliation / Address line 1 \\
@@ -57,21 +61,17 @@
 \label{sec:formulation}
 \input{sections/formulation}
 
-\section{Empirical Study of Factual Layer Selection}
+\section{Empirical Study: Why Storage Proxies Fail}
 \label{sec:empirical}
 \input{sections/empirical}
 
-\section{Method: Operator-Aware Rank Selection (\oprank)}
+\section{Method: Robust Operator Separation (\ros)}
 \label{sec:method}
 \input{sections/method}
 
-\section{Independent Evaluation}
+\section{Frozen Formal Evaluation}
 \label{sec:evaluation}
 \input{sections/evaluation}
-
-\section{Discussion}
-\label{sec:discussion}
-\input{sections/discussion}
 
 \section{Related Work}
 \label{sec:related}

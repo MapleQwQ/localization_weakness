@@ -31,6 +31,9 @@ class FiDALLocator(BaseLocator):
             raise ValueError("FiDAL requires positive steps, learning rate, top_k and initialization scale")
         self.steps, self.lr, self.seed, self.top_k, self.init_std = steps, lr, seed, top_k, init_std
 
+    def _modules(self, block):
+        return block.mlp.named_modules()
+
     @contextmanager
     def _probe(self, model, tokenizer, request, cost, lr, seed):
         ids, start = encode_completion(tokenizer, model, request.prompt, request.target)
@@ -56,7 +59,7 @@ class FiDALLocator(BaseLocator):
         with ExitStack() as stack, torch.enable_grad():
             stack.enter_context(freeze_model(model))
             for layer in range(get_num_layers(model)):
-                for name, module in get_layer_module(model, layer).mlp.named_modules():
+                for name, module in self._modules(get_layer_module(model, layer)):
                     if isinstance(module, torch.nn.Linear) or is_conv1d_weight(module):
                         register(stack, layer, name, module)
             variables = [vector for pair in probes.values() for vector in pair]

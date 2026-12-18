@@ -4,15 +4,14 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \citation{yao2023editing,zhang2024comprehensive}
-\citation{meng2022locating,fang2025alphaedit}
+\citation{meng2022locating,gupta2024rebuilding,fang2025alphaedit}
 \citation{cohen2024evaluating,gu2024model}
 \citation{meng2022locating}
 \citation{hu2024wilke}
 \citation{xu2026fidal}
 \citation{datta2026golden}
 \citation{hase2023does}
-\citation{meng2022locating}
-\citation{fang2025alphaedit}
+\citation{zhang2024comprehensive,wang2024easyedit,levy2017zsre}
 \def\@LN@column{1}
 \@LN{0}{0}
 \@LN{1}{0}
@@ -53,14 +52,14 @@
 \@LN{36}{0}
 \@LN{37}{0}
 \@LN{38}{0}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
 \@LN{39}{0}
 \@LN{40}{0}
 \@LN{41}{0}
-\def\@LN@column{2}
 \@LN{42}{0}
+\def\@LN@column{2}
 \@LN{43}{0}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
 \@LN{44}{0}
 \@LN{45}{0}
 \@LN{46}{0}
@@ -101,7 +100,21 @@
 \@LN{81}{0}
 \@LN{82}{0}
 \citation{meng2022locating}
+\citation{gupta2024rebuilding}
+\citation{fang2025alphaedit}
+\citation{levy2017zsre}
+\citation{wang2024easyedit}
+\citation{xu2026fidal}
 \citation{hendrycks2021measuring}
+\citation{wang2021gptj}
+\citation{grattafiori2024llama3}
+\citation{yang2025qwen3}
+\citation{meng2022locating}
+\citation{fang2025alphaedit}
+\citation{meng2022locating}
+\citation{hu2024wilke}
+\citation{xu2026fidal}
+\citation{datta2026golden}
 \def\@LN@column{1}
 \@LN{83}{1}
 \@LN{84}{1}
@@ -139,6 +152,8 @@
 \@LN{116}{1}
 \@LN{117}{1}
 \@LN{118}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Problem Formulation and Scope}{2}{section.2}\protected@file@percent }
+\newlabel{sec:formulation}{{2}{2}{Problem Formulation and Scope}{section.2}{}}
 \@LN{119}{1}
 \@LN{120}{1}
 \@LN{121}{1}
@@ -153,13 +168,12 @@
 \@LN{130}{1}
 \@LN{131}{1}
 \@LN{132}{1}
+\def\@LN@column{2}
 \@LN{133}{1}
 \@LN{134}{1}
-\def\@LN@column{2}
+\@writefile{toc}{\contentsline {paragraph}{Information boundaries.}{2}{section*.1}\protected@file@percent }
 \@LN{135}{1}
 \@LN{136}{1}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Problem Formulation and Scope}{2}{section.2}\protected@file@percent }
-\newlabel{sec:formulation}{{2}{2}{Problem Formulation and Scope}{section.2}{}}
 \@LN{137}{1}
 \@LN{138}{1}
 \@LN{139}{1}
@@ -174,9 +188,9 @@
 \@LN{148}{1}
 \@LN{149}{1}
 \@LN{150}{1}
+\@writefile{toc}{\contentsline {paragraph}{Unified metrics.}{2}{section*.2}\protected@file@percent }
 \@LN{151}{1}
 \@LN{152}{1}
-\@writefile{toc}{\contentsline {paragraph}{Information boundaries.}{2}{section*.1}\protected@file@percent }
 \@LN{153}{1}
 \@LN{154}{1}
 \@LN{155}{1}
@@ -191,12 +205,14 @@
 \@LN{164}{1}
 \@LN{165}{1}
 \@LN{166}{1}
+\newlabel{eq:hemp}{{1}{2}{Unified metrics}{equation.1}{}}
 \@LN{167}{1}
 \@LN{168}{1}
 \@LN{169}{1}
 \@LN{170}{1}
 \@LN{171}{1}
-\@writefile{toc}{\contentsline {paragraph}{Metrics.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Empirical Study: Why Storage Proxies Fail}{2}{section.3}\protected@file@percent }
+\newlabel{sec:empirical}{{3}{2}{Empirical Study: Why Storage Proxies Fail}{section.3}{}}
 \@LN{172}{1}
 \@LN{173}{1}
 \@LN{174}{1}
@@ -205,38 +221,29 @@
 \@LN{177}{1}
 \@LN{178}{1}
 \@LN{179}{1}
-\@LN{180}{1}
-\@LN{181}{1}
-\@LN{182}{1}
-\@LN{183}{1}
-\citation{wang2021gptj}
-\citation{grattafiori2024llama3}
-\citation{yang2025qwen3}
-\citation{meng2022locating}
-\citation{fang2025alphaedit}
-\citation{meng2022locating}
-\citation{hu2024wilke}
-\citation{xu2026fidal}
-\citation{datta2026golden}
 \def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Empirical mean \ensuremath  {H}\xspace  $\uparrow $ ($n{=}50$/row; R=\textsc  {ROME}, A=\textsc  {AlphaEdit}\xspace  , SF=\textsc  {Strong-Fixed}\xspace  , FiD.=\textsc  {FiDAL} \texttt  {down@1}). \textbf  {Bold}: best deployable; $^{\downarrow }$: Holm-significant deficit below SF ($p_{\text  {H}}{<}.05$; \textbf  {0/24} beat SF).}}{3}{table.caption.4}\protected@file@percent }
+\newlabel{tab:emp_main}{{1}{3}{Empirical mean \hemp $\uparrow $ ($n{=}50$/row; R=\textsc {ROME}, A=\aedit , SF=\sfixed , FiD.=\textsc {FiDAL} \texttt {down@1}). \textbf {Bold}: best deployable; $^{\downarrow }$: Holm-significant deficit below SF ($p_{\text {H}}{<}.05$; \textbf {0/24} beat SF)}{table.caption.4}{}}
+\@LN{180}{2}
+\@LN{181}{2}
+\@LN{182}{2}
+\@LN{183}{2}
 \@LN{184}{2}
 \@LN{185}{2}
 \@LN{186}{2}
 \@LN{187}{2}
 \@LN{188}{2}
 \@LN{189}{2}
-\newlabel{eq:hemp}{{1}{3}{Metrics}{equation.1}{}}
 \@LN{190}{2}
 \@LN{191}{2}
 \@LN{192}{2}
 \@LN{193}{2}
 \@LN{194}{2}
 \@LN{195}{2}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Empirical Study of Factual Layer Selection}{3}{section.3}\protected@file@percent }
-\newlabel{sec:empirical}{{3}{3}{Empirical Study of Factual Layer Selection}{section.3}{}}
 \@LN{196}{2}
 \@LN{197}{2}
 \@LN{198}{2}
+\@writefile{toc}{\contentsline {paragraph}{Finding 1: No storage localizer significantly beats \textsc  {Strong-Fixed}\xspace  , while several fail severely.}{3}{section*.5}\protected@file@percent }
 \@LN{199}{2}
 \@LN{200}{2}
 \@LN{201}{2}
@@ -250,12 +257,14 @@
 \@LN{209}{2}
 \@LN{210}{2}
 \@LN{211}{2}
+\@writefile{toc}{\contentsline {paragraph}{Finding 2: Oracle headroom is large, yet conditional swaps detect almost no matching.}{3}{section*.6}\protected@file@percent }
 \@LN{212}{2}
 \@LN{213}{2}
 \@LN{214}{2}
 \@LN{215}{2}
 \@LN{216}{2}
 \@LN{217}{2}
+\def\@LN@column{2}
 \@LN{218}{2}
 \@LN{219}{2}
 \@LN{220}{2}
@@ -263,18 +272,13 @@
 \@LN{222}{2}
 \@LN{223}{2}
 \@LN{224}{2}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Effectiveness and Request Matching}{3}{subsection.3.1}\protected@file@percent }
-\newlabel{subsec:emp_effectiveness}{{3.1}{3}{Effectiveness and Request Matching}{subsection.3.1}{}}
 \@LN{225}{2}
-\@writefile{toc}{\contentsline {paragraph}{Finding 1: No localizer significantly beats \textsc  {Strong-Fixed}\xspace  , while several fail sharply.}{3}{section*.5}\protected@file@percent }
 \@LN{226}{2}
+\@writefile{toc}{\contentsline {paragraph}{Finding 3: Layer viability is editor-conditioned and reverses on Llama-3.1.}{3}{section*.7}\protected@file@percent }
 \@LN{227}{2}
 \@LN{228}{2}
 \@LN{229}{2}
 \@LN{230}{2}
-\def\@LN@column{2}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Empirical mean \ensuremath  {H_{\text  {emp}}}\xspace  $\uparrow $ ($n{=}50$/row; R=\textsc  {ROME}, A=\textsc  {AlphaEdit}, SF=\textsc  {Strong-Fixed}\xspace  , FiD.=\textsc  {FiDAL} \texttt  {out@1}). \textbf  {Bold}: best deployable; $^{\downarrow }$: Holm-significant deficit below SF ($p_{\text  {H}}{<}.05$; \textbf  {0/24} beat SF; App.~\ref {app:empirical}).}}{3}{table.caption.4}\protected@file@percent }
-\newlabel{tab:emp_main}{{1}{3}{Empirical mean \hemp $\uparrow $ ($n{=}50$/row; R=\textsc {ROME}, A=\textsc {AlphaEdit}, SF=\sfixed , FiD.=\textsc {FiDAL} \texttt {out@1}). \textbf {Bold}: best deployable; $^{\downarrow }$: Holm-significant deficit below SF ($p_{\text {H}}{<}.05$; \textbf {0/24} beat SF; App.~\ref {app:empirical})}{table.caption.4}{}}
 \@LN{231}{2}
 \@LN{232}{2}
 \@LN{233}{2}
@@ -283,11 +287,11 @@
 \@LN{236}{2}
 \@LN{237}{2}
 \@LN{238}{2}
+\@writefile{toc}{\contentsline {paragraph}{Finding 4: Depth-centered proxies vanish, and low-KL edits still inflict severe local damage.}{3}{section*.8}\protected@file@percent }
 \@LN{239}{2}
 \@LN{240}{2}
 \@LN{241}{2}
 \@LN{242}{2}
-\@writefile{toc}{\contentsline {paragraph}{Finding 2: Oracle headroom is large, yet conditional swaps detect almost no matching.}{3}{section*.6}\protected@file@percent }
 \@LN{243}{2}
 \@LN{244}{2}
 \@LN{245}{2}
@@ -302,25 +306,33 @@
 \@LN{254}{2}
 \@LN{255}{2}
 \@LN{256}{2}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Method: Robust Operator Separation (\textsc  {ROS}\xspace  )}{3}{section.4}\protected@file@percent }
+\newlabel{sec:method}{{4}{3}{Method: Robust Operator Separation (\ros )}{section.4}{}}
 \@LN{257}{2}
 \@LN{258}{2}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Rank-One Update Identity and Unified Duals}{3}{subsection.4.1}\protected@file@percent }
+\newlabel{subsec:method_identity}{{4.1}{3}{Rank-One Update Identity and Unified Duals}{subsection.4.1}{}}
 \@LN{259}{2}
 \@LN{260}{2}
 \@LN{261}{2}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Editor Dependence and Local Damage}{3}{subsection.3.2}\protected@file@percent }
-\newlabel{subsec:emp_signals}{{3.2}{3}{Editor Dependence and Local Damage}{subsection.3.2}{}}
 \@LN{262}{2}
-\@writefile{toc}{\contentsline {paragraph}{Finding 3: Layer viability depends on the editor and shifts sharply on Llama.}{3}{section*.7}\protected@file@percent }
+\newlabel{eq:rank1}{{2}{3}{Rank-One Update Identity and Unified Duals}{equation.2}{}}
 \@LN{263}{2}
 \@LN{264}{2}
 \@LN{265}{2}
-\@LN{266}{2}
-\@LN{267}{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Empirical all-layer mean \ensuremath  {H_{\text  {emp}}}\xspace  ($n{=}50$/model; $\pm 1$\,SE) under covariance-adjusted \textsc  {ROME} (solid blue) and single-layer \textsc  {AlphaEdit} (dashed orange), with calibrated \textsc  {Strong-Fixed}\xspace  (triangles) and \textsc  {LGA} (gray dashed). GPT-J ($\rho {=}+.883$) and Qwen ($\rho {=}+.793$) align across editors, whereas Llama-3.1 shifts viable depths from early to middle layers ($\rho {=}-.294$) and Qwen \textsc  {LGA} lands on \texttt  {L34}.}}{4}{figure.caption.3}\protected@file@percent }
+\citation{gupta2024rebuilding}
+\citation{fang2025alphaedit}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Empirical all-layer mean \ensuremath  {H}\xspace  ($n{=}50$/model; $\pm 1$\,SE) under \textsc  {ROME} (solid blue) and single-layer \textsc  {AlphaEdit}\xspace  (dashed orange), with \textsc  {Strong-Fixed}\xspace  (triangles) and \textsc  {LGA} (gray dashed). GPT-J ($\rho {=}+.883$) and Qwen ($\rho {=}+.793$) align across editors, whereas Llama-3.1 reverses ($\rho {=}-.294$) and Qwen \textsc  {LGA} picks \texttt  {L34}.}}{4}{figure.caption.3}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:empirical_curves}{{1}{4}{Empirical all-layer mean \hemp ($n{=}50$/model; $\pm 1$\,SE) under covariance-adjusted \textsc {ROME} (solid blue) and single-layer \textsc {AlphaEdit} (dashed orange), with calibrated \sfixed (triangles) and \textsc {LGA} (gray dashed). GPT-J ($\rho {=}+.883$) and Qwen ($\rho {=}+.793$) align across editors, whereas Llama-3.1 shifts viable depths from early to middle layers ($\rho {=}-.294$) and Qwen \textsc {LGA} lands on \texttt {L34}}{figure.caption.3}{}}
+\newlabel{fig:empirical_curves}{{1}{4}{Empirical all-layer mean \hemp ($n{=}50$/model; $\pm 1$\,SE) under \textsc {ROME} (solid blue) and single-layer \aedit (dashed orange), with \sfixed (triangles) and \textsc {LGA} (gray dashed). GPT-J ($\rho {=}+.883$) and Qwen ($\rho {=}+.793$) align across editors, whereas Llama-3.1 reverses ($\rho {=}-.294$) and Qwen \textsc {LGA} picks \texttt {L34}}{figure.caption.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Overview of \textbf  {Robust Operator Separation (\textsc  {ROS-Unit-AllL}\xspace  )}. (a)~Using only $(x,s)$, three generic prefixes $\mathcal  {Q}^+$, an unlabeled 20-entity bank $(\Sigma _\ell , \mathcal  {Q}^-)$, and the target editor's analytic dual $d_\ell $, \textsc  {ROS}\xspace  scores every legal layer forward-only. (b)~Illustrative schematic of the fixed $0.5$ boundary: an under-delivering layer ($a_\ell {=}0.19, b_\ell {=}0.02, \sigma _\ell {=}0.04$) yields a spurious positive $R_\ell ^{\mathrm  {mid}}$ but a negative $R_\ell ^{\mathrm  {unit}}$.}}{4}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:ros_concept}{{2}{4}{Overview of \textbf {Robust Operator Separation (\rosunit )}. (a)~Using only $(x,s)$, three generic prefixes $\mathcal {Q}^+$, an unlabeled 20-entity bank $(\Sigma _\ell , \mathcal {Q}^-)$, and the target editor's analytic dual $d_\ell $, \ros scores every legal layer forward-only. (b)~Illustrative schematic of the fixed $0.5$ boundary: an under-delivering layer ($a_\ell {=}0.19, b_\ell {=}0.02, \sigma _\ell {=}0.04$) yields a spurious positive $R_\ell ^{\mathrm {mid}}$ but a negative $R_\ell ^{\mathrm {unit}}$}{figure.caption.9}{}}
 \def\@LN@column{1}
+\@LN{266}{3}
+\@LN{267}{3}
+\newlabel{eq:duals_rome}{{3}{4}{Rank-One Update Identity and Unified Duals}{equation.3}{}}
 \@LN{268}{3}
+\newlabel{eq:duals_ae}{{4}{4}{Rank-One Update Identity and Unified Duals}{equation.4}{}}
 \@LN{269}{3}
 \@LN{270}{3}
 \@LN{271}{3}
@@ -330,68 +342,70 @@
 \@LN{275}{3}
 \@LN{276}{3}
 \@LN{277}{3}
-\@writefile{toc}{\contentsline {paragraph}{Finding 4: Depth-centered proxies vanish, and low-KL edits still inflict severe local damage.}{4}{section*.8}\protected@file@percent }
 \@LN{278}{3}
 \@LN{279}{3}
 \@LN{280}{3}
 \@LN{281}{3}
+\def\@LN@column{2}
 \@LN{282}{3}
 \@LN{283}{3}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Robust Separation Radius with Unit Boundary}{4}{subsection.4.2}\protected@file@percent }
+\newlabel{subsec:method_derivation}{{4.2}{4}{Robust Separation Radius with Unit Boundary}{subsection.4.2}{}}
 \@LN{284}{3}
 \@LN{285}{3}
 \@LN{286}{3}
 \@LN{287}{3}
+\newlabel{eq:ab}{{5}{4}{Robust Separation Radius with Unit Boundary}{equation.5}{}}
 \@LN{288}{3}
 \@LN{289}{3}
 \@LN{290}{3}
 \@LN{291}{3}
 \@LN{292}{3}
 \@LN{293}{3}
-\@writefile{toc}{\contentsline {paragraph}{Design implications.}{4}{section*.9}\protected@file@percent }
 \@LN{294}{3}
 \@LN{295}{3}
 \@LN{296}{3}
 \@LN{297}{3}
+\newlabel{eq:ros_unit}{{6}{4}{Robust Separation Radius with Unit Boundary}{equation.6}{}}
 \@LN{298}{3}
-\@LN{299}{3}
-\def\@LN@column{2}
-\@LN{300}{3}
-\@LN{301}{3}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Method: Operator-Aware Rank Selection (\textsc  {OpRank}\xspace  )}{4}{section.4}\protected@file@percent }
-\newlabel{sec:method}{{4}{4}{Method: Operator-Aware Rank Selection (\oprank )}{section.4}{}}
-\@LN{302}{3}
-\@LN{303}{3}
-\@LN{304}{3}
-\@LN{305}{3}
-\@LN{306}{3}
-\@LN{307}{3}
-\@LN{308}{3}
-\@LN{309}{3}
-\@LN{310}{3}
-\@LN{311}{3}
-\@LN{312}{3}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Rank-One Operator Geometry}{4}{subsection.4.1}\protected@file@percent }
-\newlabel{subsec:method_geometry}{{4.1}{4}{Rank-One Operator Geometry}{subsection.4.1}{}}
-\@LN{313}{3}
-\@LN{314}{3}
-\@LN{315}{3}
-\@LN{316}{3}
-\@LN{317}{3}
-\@LN{318}{3}
-\@LN{319}{3}
-\@LN{320}{3}
-\newlabel{eq:duals}{{2}{4}{Rank-One Operator Geometry}{equation.2}{}}
-\@LN{321}{3}
-\@LN{322}{3}
-\@LN{323}{3}
-\@LN{324}{3}
-\@LN{325}{3}
-\@LN{326}{3}
-\@LN{327}{3}
-\@LN{328}{3}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Overview of \textsc  {OpRank}\xspace  on an illustrative request $(x_{\text  {edit}}, s, y_{\text  {old}})$. \textsc  {OpRank}\xspace  forms the target editor's normalized rank-one dual vector $d_{i\ell }^{\mathcal  {E}}$ (Eq.~\eqref  {eq:duals}), extracts keys for two fixed prefixes and up to two base-elicited co-target siblings in a batched probe pass to score transfer $C_{i\ell }$ and spillover $B_{i\ell }$, and aggregates full-depth midranks with zero fitted parameters. Target $y^*$ is hidden during selection; evaluator suites remain unseen.}}{5}{figure.caption.10}\protected@file@percent }
-\newlabel{fig:method}{{2}{5}{Overview of \oprank on an illustrative request $(x_{\text {edit}}, s, y_{\text {old}})$. \oprank forms the target editor's normalized rank-one dual vector $d_{i\ell }^{\mathcal {E}}$ (Eq.~\eqref {eq:duals}), extracts keys for two fixed prefixes and up to two base-elicited co-target siblings in a batched probe pass to score transfer $C_{i\ell }$ and spillover $B_{i\ell }$, and aggregates full-depth midranks with zero fitted parameters. Target $y^*$ is hidden during selection; evaluator suites remain unseen}{figure.caption.10}{}}
+\citation{zhang2024comprehensive,wang2024easyedit}
+\citation{gupta2024rebuilding}
+\citation{levy2017zsre}
 \def\@LN@column{1}
+\@LN{299}{4}
+\@LN{300}{4}
+\@writefile{toc}{\contentsline {paragraph}{Why the fixed $0.5$ boundary matters.}{5}{section*.10}\protected@file@percent }
+\@LN{301}{4}
+\@LN{302}{4}
+\@LN{303}{4}
+\@LN{304}{4}
+\newlabel{eq:unit_identity}{{7}{5}{Why the fixed $0.5$ boundary matters}{equation.7}{}}
+\@LN{305}{4}
+\@LN{306}{4}
+\@LN{307}{4}
+\@LN{308}{4}
+\@LN{309}{4}
+\@LN{310}{4}
+\@LN{311}{4}
+\@LN{312}{4}
+\@LN{313}{4}
+\@LN{314}{4}
+\@LN{315}{4}
+\@LN{316}{4}
+\@LN{317}{4}
+\@LN{318}{4}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Theoretical Guarantees vs.\ Structural Boundaries}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{subsec:method_boundaries}{{4.3}{5}{Theoretical Guarantees vs.\ Structural Boundaries}{subsection.4.3}{}}
+\@LN{319}{4}
+\@LN{320}{4}
+\@LN{321}{4}
+\@LN{322}{4}
+\@LN{323}{4}
+\@LN{324}{4}
+\@LN{325}{4}
+\@LN{326}{4}
+\@LN{327}{4}
+\@LN{328}{4}
 \@LN{329}{4}
 \@LN{330}{4}
 \@LN{331}{4}
@@ -405,20 +419,19 @@
 \@LN{339}{4}
 \@LN{340}{4}
 \@LN{341}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Blind Transfer and Spillover Probes}{5}{subsection.4.2}\protected@file@percent }
-\newlabel{subsec:method_probes}{{4.2}{5}{Blind Transfer and Spillover Probes}{subsection.4.2}{}}
 \@LN{342}{4}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Frozen Calibration-Free Deployment (\textsc  {ROS-Unit-AllL}\xspace  )}{5}{subsection.4.4}\protected@file@percent }
+\newlabel{subsec:method_deploy}{{4.4}{5}{Frozen Calibration-Free Deployment (\rosunit )}{subsection.4.4}{}}
 \@LN{343}{4}
 \@LN{344}{4}
+\def\@LN@column{2}
 \@LN{345}{4}
-\@writefile{toc}{\contentsline {paragraph}{Operator transfer ($C_{i\ell }$).}{5}{section*.11}\protected@file@percent }
 \@LN{346}{4}
 \@LN{347}{4}
 \@LN{348}{4}
 \@LN{349}{4}
 \@LN{350}{4}
 \@LN{351}{4}
-\@writefile{toc}{\contentsline {paragraph}{Co-target sibling spillover ($B_{i\ell }$).}{5}{section*.12}\protected@file@percent }
 \@LN{352}{4}
 \@LN{353}{4}
 \@LN{354}{4}
@@ -428,22 +441,21 @@
 \@LN{358}{4}
 \@LN{359}{4}
 \@LN{360}{4}
-\def\@LN@column{2}
 \@LN{361}{4}
 \@LN{362}{4}
 \@LN{363}{4}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Frozen Formal Evaluation}{5}{section.5}\protected@file@percent }
+\newlabel{sec:evaluation}{{5}{5}{Frozen Formal Evaluation}{section.5}{}}
 \@LN{364}{4}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Locally Frozen Experimental Protocol}{5}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:eval_setup}{{5.1}{5}{Locally Frozen Experimental Protocol}{subsection.5.1}{}}
 \@LN{365}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Full-Depth Midrank Selection}{5}{subsection.4.3}\protected@file@percent }
-\newlabel{subsec:method_rank}{{4.3}{5}{Full-Depth Midrank Selection}{subsection.4.3}{}}
 \@LN{366}{4}
 \@LN{367}{4}
 \@LN{368}{4}
 \@LN{369}{4}
-\newlabel{eq:midrank}{{3}{5}{Full-Depth Midrank Selection}{equation.3}{}}
 \@LN{370}{4}
 \@LN{371}{4}
-\newlabel{eq:oprank}{{4}{5}{Full-Depth Midrank Selection}{equation.4}{}}
 \@LN{372}{4}
 \@LN{373}{4}
 \@LN{374}{4}
@@ -460,18 +472,14 @@
 \@LN{385}{4}
 \@LN{386}{4}
 \@LN{387}{4}
+\@LN{388}{4}
+\@LN{389}{4}
+\@LN{390}{4}
+\@LN{391}{4}
+\@LN{392}{4}
+\@LN{393}{4}
+\@LN{394}{4}
 \def\@LN@column{1}
-\@LN{388}{5}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Independent Evaluation}{6}{section.5}\protected@file@percent }
-\newlabel{sec:evaluation}{{5}{6}{Independent Evaluation}{section.5}{}}
-\@LN{389}{5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Sealed Evaluation Protocol}{6}{subsection.5.1}\protected@file@percent }
-\newlabel{subsec:eval_setup}{{5.1}{6}{Sealed Evaluation Protocol}{subsection.5.1}{}}
-\@LN{390}{5}
-\@LN{391}{5}
-\@LN{392}{5}
-\@LN{393}{5}
-\@LN{394}{5}
 \@LN{395}{5}
 \@LN{396}{5}
 \@LN{397}{5}
@@ -482,6 +490,9 @@
 \@LN{402}{5}
 \@LN{403}{5}
 \@LN{404}{5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Main Results: Benchmark-Dependent Performance}{6}{subsection.5.2}\protected@file@percent }
+\newlabel{subsec:eval_main}{{5.2}{6}{Main Results: Benchmark-Dependent Performance}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Primary KnowEdit suite ($n{=}300$).}{6}{section*.13}\protected@file@percent }
 \@LN{405}{5}
 \@LN{406}{5}
 \@LN{407}{5}
@@ -502,14 +513,13 @@
 \@LN{422}{5}
 \@LN{423}{5}
 \@LN{424}{5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}RQ1: Overall Effectiveness}{6}{subsection.5.2}\protected@file@percent }
-\newlabel{subsec:eval_rq1}{{5.2}{6}{RQ1: Overall Effectiveness}{subsection.5.2}{}}
 \@LN{425}{5}
 \@LN{426}{5}
 \@LN{427}{5}
 \@LN{428}{5}
 \@LN{429}{5}
 \@LN{430}{5}
+\@writefile{toc}{\contentsline {paragraph}{Benchmark-associated depth pattern.}{6}{section*.14}\protected@file@percent }
 \@LN{431}{5}
 \@LN{432}{5}
 \@LN{433}{5}
@@ -517,7 +527,6 @@
 \@LN{435}{5}
 \@LN{436}{5}
 \@LN{437}{5}
-\def\@LN@column{2}
 \@LN{438}{5}
 \@LN{439}{5}
 \@LN{440}{5}
@@ -525,10 +534,12 @@
 \@LN{442}{5}
 \@LN{443}{5}
 \@LN{444}{5}
+\def\@LN@column{2}
 \@LN{445}{5}
 \@LN{446}{5}
 \@LN{447}{5}
 \@LN{448}{5}
+\@writefile{toc}{\contentsline {paragraph}{Secondary \textsc  {CounterFact-Sealed} ($n{=}150$).}{6}{section*.15}\protected@file@percent }
 \@LN{449}{5}
 \@LN{450}{5}
 \@LN{451}{5}
@@ -538,10 +549,7 @@
 \@LN{455}{5}
 \@LN{456}{5}
 \@LN{457}{5}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}RQ2: Mechanisms and Failure Modes}{6}{subsection.5.3}\protected@file@percent }
-\newlabel{subsec:eval_rq2}{{5.3}{6}{RQ2: Mechanisms and Failure Modes}{subsection.5.3}{}}
 \@LN{458}{5}
-\@writefile{toc}{\contentsline {paragraph}{Operator specificity drives automatic depth shift.}{6}{section*.16}\protected@file@percent }
 \@LN{459}{5}
 \@LN{460}{5}
 \@LN{461}{5}
@@ -556,11 +564,12 @@
 \@LN{470}{5}
 \@LN{471}{5}
 \@LN{472}{5}
-\@writefile{toc}{\contentsline {paragraph}{Transfer--spillover trade-off.}{6}{section*.17}\protected@file@percent }
 \@LN{473}{5}
 \@LN{474}{5}
 \@LN{475}{5}
 \@LN{476}{5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Mechanism Dissection}{6}{subsection.5.3}\protected@file@percent }
+\newlabel{subsec:eval_mechanism}{{5.3}{6}{Mechanism Dissection}{subsection.5.3}{}}
 \@LN{477}{5}
 \@LN{478}{5}
 \@LN{479}{5}
@@ -571,20 +580,36 @@
 \@LN{484}{5}
 \@LN{485}{5}
 \@LN{486}{5}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces All nine preregistered holdout tests in one Holm family ($\alpha {=}.05$; first eight: two-sided paired sign flips over $n{=}50$ subjects; $^\dagger $ninth: synchronized upper-tail within-relation permutation over $n{=}45$ subjects, 180 ordered donor pairs; R=\textsc  {ROME}, A=\textsc  {AlphaEdit}). Pointwise 95\% bootstrap CIs and per-cell effects accompany raw $p$ and Holm $p_{\text  {H}}$. Five of nine primary tests pass.}}{7}{table.caption.13}\protected@file@percent }
-\newlabel{tab:eval_holm}{{2}{7}{All nine preregistered holdout tests in one Holm family ($\alpha {=}.05$; first eight: two-sided paired sign flips over $n{=}50$ subjects; $^\dagger $ninth: synchronized upper-tail within-relation permutation over $n{=}45$ subjects, 180 ordered donor pairs; R=\textsc {ROME}, A=\textsc {AlphaEdit}). Pointwise 95\% bootstrap CIs and per-cell effects accompany raw $p$ and Holm $p_{\text {H}}$. Five of nine primary tests pass}{table.caption.13}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Sealed \textsc  {OpRank-AllL}\xspace  holdout layer selections ($n{=}50$/model) for \textsc  {ROME} (upward, blue) vs.\ single-layer \textsc  {AlphaEdit} (downward, orange), with calibrated \textsc  {Strong-Fixed}\xspace  (\texttt  {SF}) and medians (\texttt  {med}). Without labeled calibration, \textsc  {OpRank-AllL}\xspace  shifts deeper on \textbf  {47/50 identical Llama subjects} (median \texttt  {L1}$\to $\texttt  {L20}), tracking the empirical study's editor shift.}}{7}{figure.caption.14}\protected@file@percent }
-\newlabel{fig:holdout_adapt}{{3}{7}{Sealed \opall holdout layer selections ($n{=}50$/model) for \textsc {ROME} (upward, blue) vs.\ single-layer \textsc {AlphaEdit} (downward, orange), with calibrated \sfixed (\texttt {SF}) and medians (\texttt {med}). Without labeled calibration, \opall shifts deeper on \textbf {47/50 identical Llama subjects} (median \texttt {L1}$\to $\texttt {L20}), tracking the empirical study's editor shift}{figure.caption.14}{}}
+\@LN{487}{5}
+\@LN{488}{5}
+\@LN{489}{5}
+\@LN{490}{5}
+\@LN{491}{5}
+\@LN{492}{5}
+\@LN{493}{5}
+\@LN{494}{5}
+\citation{mitchell2022memory}
+\citation{hartvigsen2023aging}
+\citation{zheng2023can}
+\citation{wang2024wise}
+\citation{de2021editing}
+\citation{mitchell2022fast}
+\citation{huang2023transformer}
+\citation{geva2021transformer,geva2022transformer,yao2023editing,zhang2024comprehensive,wang2024easyedit}
+\citation{meng2022locating}
+\citation{gupta2024rebuilding}
+\citation{meng2023mass}
+\citation{li2024pmet}
+\citation{gupta2024unified}
+\citation{fang2025alphaedit}
+\citation{zhong2023mquake}
+\citation{cohen2024evaluating}
+\citation{gu2024model,gupta2024model}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Formal two-editor evaluation (3 models $\times $ \textsc  {ROME} + single-layer \textsc  {AlphaEdit}\xspace  ; $35{,}485$ primary-editor endpoints out of $47{,}041$ total). (a)~On primary KnowEdit ($n{=}300$), \textsc  {ROS}\xspace  trails calibrated \textsc  {Strong-Fixed}\xspace  ($.217$ vs.\ $.286$), as does every dynamic baseline on aggregate; on secondary \textsc  {CF-Sealed} ($n{=}150$), \textsc  {ROS}\xspace  reaches $.664$ vs.\ $.665$ and beats all evaluated published selectors. (b)~Mean selected layer depths loaded from artifacts: \textsc  {Strong-Fixed}\xspace  shifts mid-deep on KnowEdit while \textsc  {ROS}\xspace  stays early.}}{7}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:bifurcation}{{3}{7}{Formal two-editor evaluation (3 models $\times $ \textsc {ROME} + single-layer \aedit ; $35{,}485$ primary-editor endpoints out of $47{,}041$ total). (a)~On primary KnowEdit ($n{=}300$), \ros trails calibrated \sfixed ($.217$ vs.\ $.286$), as does every dynamic baseline on aggregate; on secondary \textsc {CF-Sealed} ($n{=}150$), \ros reaches $.664$ vs.\ $.665$ and beats all evaluated published selectors. (b)~Mean selected layer depths loaded from artifacts: \sfixed shifts mid-deep on KnowEdit while \ros stays early}{figure.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Main formal results (equal-weighted mean, 3 models $\times $ \textsc  {ROME} + single-layer \textsc  {AlphaEdit}\xspace  ). \textbf  {Bold}: highest overall \ensuremath  {H}\xspace  ; \underline  {underline}: highest calibration-free. $\Delta _{\text  {ROS}} = H_{\text  {ROS}} - H_{\text  {Method}}$; $^{*}$: $p_{\text  {H}} < .05$ in the frozen 10-comparator family (or primary $p < .05$ vs.\ \textsc  {Strong-Fixed}\xspace  ); \textsc  {DSV}\xspace  -Smoothed and \textsc  {ROS+Smooth} (KnowEdit raw $p{=}.0125$; CF $p{=}.961$) lie outside the 10-comparator family (\textsc  {r-ROME}\xspace  in App.~\ref {app:formal}).}}{7}{table.caption.12}\protected@file@percent }
+\newlabel{tab:formal_main}{{2}{7}{Main formal results (equal-weighted mean, 3 models $\times $ \textsc {ROME} + single-layer \aedit ). \textbf {Bold}: highest overall \hemp ; \underline {underline}: highest calibration-free. $\Delta _{\text {ROS}} = H_{\text {ROS}} - H_{\text {Method}}$; $^{*}$: $p_{\text {H}} < .05$ in the frozen 10-comparator family (or primary $p < .05$ vs.\ \sfixed ); \dsv -Smoothed and \textsc {ROS+Smooth} (KnowEdit raw $p{=}.0125$; CF $p{=}.961$) lie outside the 10-comparator family (\rrome in App.~\ref {app:formal})}{table.caption.12}{}}
 \def\@LN@column{1}
-\@writefile{toc}{\contentsline {paragraph}{Failure analysis (\textsc  {OpRank-Top2}\xspace  and GPT-J).}{7}{section*.18}\protected@file@percent }
-\@LN{487}{6}
-\@LN{488}{6}
-\@LN{489}{6}
-\@LN{490}{6}
-\@LN{491}{6}
-\@LN{492}{6}
-\@LN{493}{6}
-\@LN{494}{6}
 \@LN{495}{6}
 \@LN{496}{6}
 \@LN{497}{6}
@@ -593,22 +618,22 @@
 \@LN{500}{6}
 \@LN{501}{6}
 \@LN{502}{6}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Matched-Request Efficiency and Memory}{7}{subsection.5.4}\protected@file@percent }
+\newlabel{subsec:eval_efficiency}{{5.4}{7}{Matched-Request Efficiency and Memory}{subsection.5.4}{}}
 \@LN{503}{6}
 \@LN{504}{6}
 \@LN{505}{6}
 \@LN{506}{6}
 \@LN{507}{6}
-\def\@LN@column{2}
 \@LN{508}{6}
 \@LN{509}{6}
 \@LN{510}{6}
+\def\@LN@column{2}
 \@LN{511}{6}
 \@LN{512}{6}
 \@LN{513}{6}
 \@LN{514}{6}
 \@LN{515}{6}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}RQ3: Matching, Static Reuse, and Efficiency}{7}{subsection.5.4}\protected@file@percent }
-\newlabel{subsec:eval_rq3}{{5.4}{7}{RQ3: Matching, Static Reuse, and Efficiency}{subsection.5.4}{}}
 \@LN{516}{6}
 \@LN{517}{6}
 \@LN{518}{6}
@@ -618,29 +643,25 @@
 \@LN{522}{6}
 \@LN{523}{6}
 \@LN{524}{6}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Related Work}{7}{section.6}\protected@file@percent }
+\newlabel{sec:related}{{6}{7}{Related Work}{section.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Factual editing and preservation.}{7}{section*.18}\protected@file@percent }
 \@LN{525}{6}
 \@LN{526}{6}
-\@LN{527}{6}
-\citation{mitchell2022memory}
-\citation{hartvigsen2023aging}
-\citation{zheng2023can}
-\citation{wang2024wise}
-\citation{de2021editing}
-\citation{mitchell2022fast}
-\citation{huang2023transformer}
-\citation{geva2021transformer,geva2022transformer,yao2023editing,zhang2024comprehensive}
 \citation{meng2022locating}
-\citation{meng2023mass}
-\citation{li2024pmet}
-\citation{gupta2024unified}
-\citation{fang2025alphaedit}
-\citation{zhong2023mquake}
-\citation{cohen2024evaluating}
-\citation{gu2024model,gupta2024model}
+\citation{dai2022knowledge}
+\citation{mishra2024salem}
+\citation{hu2024wilke}
+\citation{xu2026fidal}
+\citation{datta2026golden}
+\citation{hase2023does}
+\citation{yan2025keys}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a)~Formal mechanism ablations ($\Delta H = H_{\text  {ROS}} - H_{\text  {Ctrl}}$, 95\% CI): fixed $0.5$ boundary and unscaled delivery drive consistent gains, while \textsc  {NoDenom}, \textsc  {IsoTrace}, \textsc  {Diag}, and \textsc  {NoNeg} stay near zero. (b)~Descriptive cross-dataset view pairing matched \textsc  {WikiCF} median latency (measured dynamic subset) against secondary \textsc  {CF-Sealed} \ensuremath  {H}\xspace  .}}{8}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:mech_eff}{{4}{8}{(a)~Formal mechanism ablations ($\Delta H = H_{\text {ROS}} - H_{\text {Ctrl}}$, 95\% CI): fixed $0.5$ boundary and unscaled delivery drive consistent gains, while \textsc {NoDenom}, \textsc {IsoTrace}, \textsc {Diag}, and \textsc {NoNeg} stay near zero. (b)~Descriptive cross-dataset view pairing matched \textsc {WikiCF} median latency (measured dynamic subset) against secondary \textsc {CF-Sealed} \hemp }{figure.caption.16}{}}
 \def\@LN@column{1}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Six-cell macro holdout metrics ($n{=}50$). Paired \textsc  {OpRank-AllL}\xspace  component CIs: vs.\ \textsc  {Transfer-Only} $\Delta \text  {Loc}{=}+.059$ $[+.030,+.088]$, $\Delta \text  {Gen}{=}-.018$ $[-.047,+.007]$; vs.\ \textsc  {Spillover-Only} $\Delta \text  {Gen}{=}+.088$ $[+.057,+.122]$, $\Delta \text  {Loc}{=}-.025$ $[-.043,-.008]$.}}{8}{table.caption.15}\protected@file@percent }
-\newlabel{tab:eval_macro}{{3}{8}{Six-cell macro holdout metrics ($n{=}50$). Paired \opall component CIs: vs.\ \textsc {Transfer-Only} $\Delta \text {Loc}{=}+.059$ $[+.030,+.088]$, $\Delta \text {Gen}{=}-.018$ $[-.047,+.007]$; vs.\ \textsc {Spillover-Only} $\Delta \text {Gen}{=}+.088$ $[+.057,+.122]$, $\Delta \text {Loc}{=}-.025$ $[-.043,-.008]$}{table.caption.15}{}}
-\@writefile{toc}{\contentsline {paragraph}{Development-modal static control.}{8}{section*.19}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Mechanism ablations ($\Delta H = H_{\text  {ROS}} - H_{\text  {Ctrl}}$; $p_{\text  {H}}$ over frozen 9-test family; $^{\dagger }$: raw $p$ outside 9-test family; \textsc  {PlainKey} CF raw $p{=}.0112$).}}{8}{table.caption.17}\protected@file@percent }
+\newlabel{tab:ablations}{{3}{8}{Mechanism ablations ($\Delta H = H_{\text {ROS}} - H_{\text {Ctrl}}$; $p_{\text {H}}$ over frozen 9-test family; $^{\dagger }$: raw $p$ outside 9-test family; \textsc {PlainKey} CF raw $p{=}.0112$)}{table.caption.17}{}}
+\@LN{527}{7}
 \@LN{528}{7}
 \@LN{529}{7}
 \@LN{530}{7}
@@ -654,12 +675,13 @@
 \@LN{538}{7}
 \@LN{539}{7}
 \@LN{540}{7}
-\@writefile{toc}{\contentsline {paragraph}{Single-GPU efficiency.}{8}{section*.20}\protected@file@percent }
 \@LN{541}{7}
 \@LN{542}{7}
+\@writefile{toc}{\contentsline {paragraph}{Layer localization and key-space robustness.}{8}{section*.19}\protected@file@percent }
 \@LN{543}{7}
 \@LN{544}{7}
 \@LN{545}{7}
+\def\@LN@column{2}
 \@LN{546}{7}
 \@LN{547}{7}
 \@LN{548}{7}
@@ -672,15 +694,14 @@
 \@LN{555}{7}
 \@LN{556}{7}
 \@LN{557}{7}
-\def\@LN@column{2}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{8}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{8}{Conclusion}{section.7}{}}
 \@LN{558}{7}
 \@LN{559}{7}
 \@LN{560}{7}
 \@LN{561}{7}
 \@LN{562}{7}
 \@LN{563}{7}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{8}{section.6}\protected@file@percent }
-\newlabel{sec:discussion}{{6}{8}{Discussion}{section.6}{}}
 \@LN{564}{7}
 \@LN{565}{7}
 \@LN{566}{7}
@@ -696,45 +717,43 @@
 \@LN{576}{7}
 \@LN{577}{7}
 \@LN{578}{7}
-\@LN{579}{7}
-\@LN{580}{7}
-\@LN{581}{7}
-\@LN{582}{7}
-\@LN{583}{7}
-\@LN{584}{7}
-\@LN{585}{7}
-\@LN{586}{7}
-\@LN{587}{7}
-\@LN{588}{7}
-\@LN{589}{7}
-\@LN{590}{7}
-\@LN{591}{7}
-\@LN{592}{7}
-\@LN{593}{7}
-\@LN{594}{7}
-\@LN{595}{7}
-\@LN{596}{7}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Related Work}{8}{section.7}\protected@file@percent }
-\newlabel{sec:related}{{7}{8}{Related Work}{section.7}{}}
-\@writefile{toc}{\contentsline {paragraph}{Factual model editing and preservation.}{8}{section*.21}\protected@file@percent }
-\@LN{597}{7}
-\@LN{598}{7}
-\@LN{599}{7}
-\@LN{600}{7}
-\@LN{601}{7}
-\@LN{602}{7}
-\@LN{603}{7}
-\@LN{604}{7}
-\@LN{605}{7}
-\@LN{606}{7}
-\citation{meng2022locating}
-\citation{dai2022knowledge}
-\citation{mishra2024salem}
-\citation{hu2024wilke}
-\citation{xu2026fidal}
-\citation{datta2026golden}
-\citation{hase2023does}
+\bibdata{references}
+\bibcite{cohen2024evaluating}{{1}{2024}{{Cohen et~al.}}{{Cohen, Biran, Yoran, Globerson, and Geva}}}
+\bibcite{dai2022knowledge}{{2}{2022}{{Dai et~al.}}{{Dai, Dong, Hao, Sui, Chang, and Wei}}}
+\bibcite{datta2026golden}{{3}{2026}{{Datta et~al.}}{{Datta, Liu, and Chhabra}}}
+\bibcite{de2021editing}{{4}{2021}{{De~Cao et~al.}}{{De~Cao, Aziz, and Titov}}}
+\bibcite{fang2025alphaedit}{{5}{2025}{{Fang et~al.}}{{Fang, Jiang, Wang, Ma, Shi, Wang, He, and Chua}}}
+\bibcite{geva2022transformer}{{6}{2022}{{Geva et~al.}}{{Geva, Caciularu, Wang, and Goldberg}}}
+\bibcite{geva2021transformer}{{7}{2021}{{Geva et~al.}}{{Geva, Schuster, Berant, and Levy}}}
 \def\@LN@column{1}
+\@LN{579}{8}
+\@LN{580}{8}
+\@LN{581}{8}
+\@LN{582}{8}
+\@LN{583}{8}
+\@LN{584}{8}
+\@LN{585}{8}
+\@LN{586}{8}
+\@LN{587}{8}
+\@LN{588}{8}
+\@LN{589}{8}
+\@LN{590}{8}
+\@LN{591}{8}
+\@LN{592}{8}
+\@LN{593}{8}
+\@LN{594}{8}
+\@LN{595}{8}
+\@LN{596}{8}
+\@LN{597}{8}
+\@LN{598}{8}
+\@LN{599}{8}
+\@LN{600}{8}
+\@LN{601}{8}
+\@LN{602}{8}
+\@LN{603}{8}
+\@LN{604}{8}
+\@LN{605}{8}
+\@LN{606}{8}
 \@LN{607}{8}
 \@LN{608}{8}
 \@LN{609}{8}
@@ -745,7 +764,6 @@
 \@LN{614}{8}
 \@LN{615}{8}
 \@LN{616}{8}
-\@writefile{toc}{\contentsline {paragraph}{Static vs.\ dynamic layer selection.}{9}{section*.22}\protected@file@percent }
 \@LN{617}{8}
 \@LN{618}{8}
 \@LN{619}{8}
@@ -758,13 +776,12 @@
 \@LN{626}{8}
 \@LN{627}{8}
 \@LN{628}{8}
+\def\@LN@column{2}
 \@LN{629}{8}
 \@LN{630}{8}
 \@LN{631}{8}
 \@LN{632}{8}
 \@LN{633}{8}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{9}{section.8}\protected@file@percent }
-\newlabel{sec:conclusion}{{8}{9}{Conclusion}{section.8}{}}
 \@LN{634}{8}
 \@LN{635}{8}
 \@LN{636}{8}
@@ -788,7 +805,6 @@
 \@LN{654}{8}
 \@LN{655}{8}
 \@LN{656}{8}
-\def\@LN@column{2}
 \@LN{657}{8}
 \@LN{658}{8}
 \@LN{659}{8}
@@ -815,47 +831,51 @@
 \@LN{680}{8}
 \@LN{681}{8}
 \@LN{682}{8}
-\@LN{683}{8}
-\@LN{684}{8}
-\@LN{685}{8}
-\@LN{686}{8}
-\@LN{687}{8}
-\@LN{688}{8}
-\@LN{689}{8}
-\@LN{690}{8}
-\@LN{691}{8}
-\@LN{692}{8}
-\@LN{693}{8}
-\@LN{694}{8}
-\@LN{695}{8}
-\@LN{696}{8}
-\@LN{697}{8}
-\@LN{698}{8}
-\@LN{699}{8}
-\@LN{700}{8}
-\@LN{701}{8}
-\@LN{702}{8}
-\@LN{703}{8}
-\@LN{704}{8}
-\@LN{705}{8}
-\@LN{706}{8}
-\bibdata{references}
-\bibcite{cohen2024evaluating}{{1}{2024}{{Cohen et~al.}}{{Cohen, Biran, Yoran, Globerson, and Geva}}}
-\bibcite{dai2022knowledge}{{2}{2022}{{Dai et~al.}}{{Dai, Dong, Hao, Sui, Chang, and Wei}}}
-\bibcite{datta2026golden}{{3}{2026}{{Datta et~al.}}{{Datta, Liu, and Chhabra}}}
-\bibcite{de2021editing}{{4}{2021}{{De~Cao et~al.}}{{De~Cao, Aziz, and Titov}}}
-\bibcite{fang2025alphaedit}{{5}{2025}{{Fang et~al.}}{{Fang, Jiang, Wang, Ma, Shi, Wang, He, and Chua}}}
-\bibcite{geva2022transformer}{{6}{2022}{{Geva et~al.}}{{Geva, Caciularu, Wang, and Goldberg}}}
-\bibcite{geva2021transformer}{{7}{2021}{{Geva et~al.}}{{Geva, Schuster, Berant, and Levy}}}
 \bibcite{grattafiori2024llama3}{{8}{2024}{{Grattafiori et~al.}}{{Grattafiori, Dubey, Jauhri, Pandey, Kadian, Al-Dahle, Letman, Mathur et~al.}}}
 \bibcite{gu2024model}{{9}{2024}{{Gu et~al.}}{{Gu, Xu, Ma, Lu, Ling, Chang, and Peng}}}
-\bibcite{gupta2024model}{{10}{2024{a}}{{Gupta et~al.}}{{Gupta, Rao, and Anumanchipalli}}}
-\bibcite{gupta2024unified}{{11}{2024{b}}{{Gupta et~al.}}{{Gupta, Sajnani, and Anumanchipalli}}}
-\bibcite{hartvigsen2023aging}{{12}{2023}{{Hartvigsen et~al.}}{{Hartvigsen, Sankaranarayanan, Palangi, Kim, and Ghassemi}}}
-\bibcite{hase2023does}{{13}{2023}{{Hase et~al.}}{{Hase, Bansal, Kim, and Ghandeharioun}}}
-\bibcite{hendrycks2021measuring}{{14}{2021}{{Hendrycks et~al.}}{{Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}}}
-\bibcite{hu2024wilke}{{15}{2024}{{Hu et~al.}}{{Hu, Cao, Chen, Liu, and Zhao}}}
+\bibcite{gupta2024rebuilding}{{10}{2024{a}}{{Gupta et~al.}}{{Gupta, Baskerville, and Anumanchipalli}}}
+\bibcite{gupta2024model}{{11}{2024{b}}{{Gupta et~al.}}{{Gupta, Rao, and Anumanchipalli}}}
+\bibcite{gupta2024unified}{{12}{2024{c}}{{Gupta et~al.}}{{Gupta, Sajnani, and Anumanchipalli}}}
+\bibcite{hartvigsen2023aging}{{13}{2023}{{Hartvigsen et~al.}}{{Hartvigsen, Sankaranarayanan, Palangi, Kim, and Ghassemi}}}
+\bibcite{hase2023does}{{14}{2023}{{Hase et~al.}}{{Hase, Bansal, Kim, and Ghandeharioun}}}
+\bibcite{hendrycks2021measuring}{{15}{2021}{{Hendrycks et~al.}}{{Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}}}
+\bibcite{hu2024wilke}{{16}{2024}{{Hu et~al.}}{{Hu, Cao, Chen, Liu, and Zhao}}}
+\bibcite{huang2023transformer}{{17}{2023}{{Huang et~al.}}{{Huang, Shen, Zhang, Zhou, Rong, and Xiong}}}
+\bibcite{levy2017zsre}{{18}{2017}{{Levy et~al.}}{{Levy, Seo, Choi, and Zettlemoyer}}}
+\bibcite{li2024pmet}{{19}{2024}{{Li et~al.}}{{Li, Li, Song, Yang, Ma, and Yu}}}
+\bibcite{meng2022locating}{{20}{2022}{{Meng et~al.}}{{Meng, Bau, Andonian, and Belinkov}}}
+\bibcite{meng2023mass}{{21}{2023}{{Meng et~al.}}{{Meng, Sen~Sharma, Andonian, Belinkov, and Bau}}}
+\bibcite{mishra2024salem}{{22}{2024}{{Mishra et~al.}}{{Mishra, Soliman, Ramakrishna, Galstyan, and Kumar}}}
+\bibcite{mitchell2022fast}{{23}{2022{a}}{{Mitchell et~al.}}{{Mitchell, Lin, Bosselut, Finn, and Manning}}}
+\bibcite{mitchell2022memory}{{24}{2022{b}}{{Mitchell et~al.}}{{Mitchell, Lin, Bosselut, Manning, and Finn}}}
+\bibcite{wang2021gptj}{{25}{2021}{{Wang and Komatsuzaki}}{{}}}
+\bibcite{wang2024wise}{{26}{2024{a}}{{Wang et~al.}}{{Wang, Li, Zhang, Xu, Yao, Jiang, Xie, Huang, and Chen}}}
+\bibcite{wang2024easyedit}{{27}{2024{b}}{{Wang et~al.}}{{Wang, Zhang, Tian, Xi, Yao, Xu, Wang, Mao, Wang, Cheng, Liu, Ni, Zheng, and Chen}}}
 \def\@LN@column{1}
+\@LN{683}{9}
+\@LN{684}{9}
+\@LN{685}{9}
+\@LN{686}{9}
+\@LN{687}{9}
+\@LN{688}{9}
+\@LN{689}{9}
+\@LN{690}{9}
+\@LN{691}{9}
+\@LN{692}{9}
+\@LN{693}{9}
+\@LN{694}{9}
+\@LN{695}{9}
+\@LN{696}{9}
+\@LN{697}{9}
+\@LN{698}{9}
+\@LN{699}{9}
+\@LN{700}{9}
+\@LN{701}{9}
+\@LN{702}{9}
+\@LN{703}{9}
+\@LN{704}{9}
+\@LN{705}{9}
+\@LN{706}{9}
 \@LN{707}{9}
 \@LN{708}{9}
 \@LN{709}{9}
@@ -889,6 +909,7 @@
 \@LN{737}{9}
 \@LN{738}{9}
 \@LN{739}{9}
+\def\@LN@column{2}
 \@LN{740}{9}
 \@LN{741}{9}
 \@LN{742}{9}
@@ -907,7 +928,6 @@
 \@LN{755}{9}
 \@LN{756}{9}
 \@LN{757}{9}
-\def\@LN@column{2}
 \@LN{758}{9}
 \@LN{759}{9}
 \@LN{760}{9}
@@ -947,41 +967,35 @@
 \@LN{794}{9}
 \@LN{795}{9}
 \@LN{796}{9}
-\@LN{797}{9}
-\@LN{798}{9}
-\@LN{799}{9}
-\@LN{800}{9}
-\@LN{801}{9}
-\@LN{802}{9}
-\@LN{803}{9}
-\@LN{804}{9}
-\@LN{805}{9}
-\@LN{806}{9}
-\@LN{807}{9}
-\@LN{808}{9}
-\@LN{809}{9}
-\@LN{810}{9}
-\@LN{811}{9}
-\@LN{812}{9}
-\@LN{813}{9}
-\@LN{814}{9}
-\@LN{815}{9}
-\bibcite{huang2023transformer}{{16}{2023}{{Huang et~al.}}{{Huang, Shen, Zhang, Zhou, Rong, and Xiong}}}
-\bibcite{li2024pmet}{{17}{2024}{{Li et~al.}}{{Li, Li, Song, Yang, Ma, and Yu}}}
-\bibcite{meng2022locating}{{18}{2022}{{Meng et~al.}}{{Meng, Bau, Andonian, and Belinkov}}}
-\bibcite{meng2023mass}{{19}{2023}{{Meng et~al.}}{{Meng, Sen~Sharma, Andonian, Belinkov, and Bau}}}
-\bibcite{mishra2024salem}{{20}{2024}{{Mishra et~al.}}{{Mishra, Soliman, Ramakrishna, Galstyan, and Kumar}}}
-\bibcite{mitchell2022fast}{{21}{2022{a}}{{Mitchell et~al.}}{{Mitchell, Lin, Bosselut, Finn, and Manning}}}
-\bibcite{mitchell2022memory}{{22}{2022{b}}{{Mitchell et~al.}}{{Mitchell, Lin, Bosselut, Manning, and Finn}}}
-\bibcite{wang2021gptj}{{23}{2021}{{Wang and Komatsuzaki}}{{}}}
-\bibcite{wang2024wise}{{24}{2024}{{Wang et~al.}}{{Wang, Li, Zhang, Xu, Yao, Jiang, Xie, Huang, and Chen}}}
-\bibcite{xu2026fidal}{{25}{2026}{{Xu et~al.}}{{Xu, Yan, Lyu, Liu, Yang, and Deng}}}
-\bibcite{yang2025qwen3}{{26}{2025}{{Yang et~al.}}{{Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao et~al.}}}
-\bibcite{yao2023editing}{{27}{2023}{{Yao et~al.}}{{Yao, Wang, Tian, Cheng, Li, Deng, Chen, and Zhang}}}
-\bibcite{zhang2024comprehensive}{{28}{2024}{{Zhang et~al.}}{{Zhang, Yao, Tian, Wang, Deng, Wang, Xi, Mao, Zhang, Ni et~al.}}}
-\bibcite{zheng2023can}{{29}{2023}{{Zheng et~al.}}{{Zheng, Li, Dong, Fan, Wu, Xu, and Chang}}}
-\bibcite{zhong2023mquake}{{30}{2023}{{Zhong et~al.}}{{Zhong, Wu, Manning, Potts, and Chen}}}
+\bibcite{xu2026fidal}{{28}{2026}{{Xu et~al.}}{{Xu, Yan, Lyu, Liu, Yang, and Deng}}}
+\bibcite{yan2025keys}{{29}{2025}{{Yan et~al.}}{{Yan, Wang, Luo, Li, and Zhang}}}
+\bibcite{yang2025qwen3}{{30}{2025}{{Yang et~al.}}{{Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao et~al.}}}
+\bibcite{yao2023editing}{{31}{2023}{{Yao et~al.}}{{Yao, Wang, Tian, Cheng, Li, Deng, Chen, and Zhang}}}
+\bibcite{zhang2024comprehensive}{{32}{2024}{{Zhang et~al.}}{{Zhang, Yao, Tian, Wang, Deng, Wang, Xi, Mao, Zhang, Ni et~al.}}}
+\bibcite{zheng2023can}{{33}{2023}{{Zheng et~al.}}{{Zheng, Li, Dong, Fan, Wu, Xu, and Chang}}}
+\bibcite{zhong2023mquake}{{34}{2023}{{Zhong et~al.}}{{Zhong, Wu, Manning, Potts, and Chen}}}
+\citation{gupta2024rebuilding}
+\citation{xu2026fidal}
 \def\@LN@column{1}
+\@LN{797}{10}
+\@LN{798}{10}
+\@LN{799}{10}
+\@LN{800}{10}
+\@LN{801}{10}
+\@LN{802}{10}
+\@LN{803}{10}
+\@LN{804}{10}
+\@LN{805}{10}
+\@LN{806}{10}
+\@LN{807}{10}
+\@LN{808}{10}
+\@LN{809}{10}
+\@LN{810}{10}
+\@LN{811}{10}
+\@LN{812}{10}
+\@LN{813}{10}
+\@LN{814}{10}
+\@LN{815}{10}
 \@LN{816}{10}
 \@LN{817}{10}
 \@LN{818}{10}
@@ -1018,7 +1032,11 @@
 \@LN{849}{10}
 \@LN{850}{10}
 \@LN{851}{10}
+\def\@LN@column{2}
 \@LN{852}{10}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Mathematical Derivation and Proofs}{11}{appendix.A}\protected@file@percent }
+\newlabel{app:proofs}{{A}{11}{Mathematical Derivation and Proofs}{appendix.A}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ellipsoidal support function.}{11}{section*.23}\protected@file@percent }
 \@LN{853}{10}
 \@LN{854}{10}
 \@LN{855}{10}
@@ -1029,6 +1047,7 @@
 \@LN{860}{10}
 \@LN{861}{10}
 \@LN{862}{10}
+\@writefile{toc}{\contentsline {paragraph}{Proof of the Unit--Midpoint identity (Eq.~\ref {eq:unit_identity}).}{11}{section*.24}\protected@file@percent }
 \@LN{863}{10}
 \@LN{864}{10}
 \@LN{865}{10}
@@ -1037,7 +1056,8 @@
 \@LN{868}{10}
 \@LN{869}{10}
 \@LN{870}{10}
-\def\@LN@column{2}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Implementation Details and Baselines}{11}{appendix.B}\protected@file@percent }
+\newlabel{app:empirical}{{B}{11}{Implementation Details and Baselines}{appendix.B}{}}
 \@LN{871}{10}
 \@LN{872}{10}
 \@LN{873}{10}
@@ -1054,56 +1074,58 @@
 \@LN{884}{10}
 \@LN{885}{10}
 \@LN{886}{10}
+\@writefile{toc}{\contentsline {paragraph}{Baseline configurations and access.}{11}{section*.25}\protected@file@percent }
 \@LN{887}{10}
 \@LN{888}{10}
 \@LN{889}{10}
 \@LN{890}{10}
 \@LN{891}{10}
 \@LN{892}{10}
-\@LN{893}{10}
-\@LN{894}{10}
-\@LN{895}{10}
-\@LN{896}{10}
-\@LN{897}{10}
-\@LN{898}{10}
-\@LN{899}{10}
-\@LN{900}{10}
-\@LN{901}{10}
-\@LN{902}{10}
-\@LN{903}{10}
-\@LN{904}{10}
-\@LN{905}{10}
-\@LN{906}{10}
-\@LN{907}{10}
-\@LN{908}{10}
-\@LN{909}{10}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Extended Empirical Study Results}{11}{appendix.A}\protected@file@percent }
-\newlabel{app:empirical}{{A}{11}{Extended Empirical Study Results}{appendix.A}{}}
-\@LN{910}{10}
-\@LN{911}{10}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Protocol, Screening Funnel, and Measurement Audits}{11}{subsection.A.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Three-model screening and split construction.}{11}{section*.26}\protected@file@percent }
-\@LN{912}{10}
-\@LN{913}{10}
-\@LN{914}{10}
-\@LN{915}{10}
-\@LN{916}{10}
-\@LN{917}{10}
-\@LN{918}{10}
-\@LN{919}{10}
-\@LN{920}{10}
-\@LN{921}{10}
-\@LN{922}{10}
-\@LN{923}{10}
-\@LN{924}{10}
+\citation{zhang2024comprehensive,wang2024easyedit}
+\citation{levy2017zsre}
+\citation{wang2024easyedit}
+\citation{xu2026fidal}
 \def\@LN@column{1}
+\@LN{893}{11}
+\@LN{894}{11}
+\@LN{895}{11}
+\@LN{896}{11}
+\@LN{897}{11}
+\@LN{898}{11}
+\@LN{899}{11}
+\@LN{900}{11}
+\@LN{901}{11}
+\@LN{902}{11}
+\@LN{903}{11}
+\@LN{904}{11}
+\@LN{905}{11}
+\@LN{906}{11}
+\@LN{907}{11}
+\@LN{908}{11}
+\@LN{909}{11}
+\@LN{910}{11}
+\@LN{911}{11}
+\@LN{912}{11}
+\@LN{913}{11}
+\@LN{914}{11}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Frozen Protocol, Splits, and Audit}{12}{appendix.C}\protected@file@percent }
+\newlabel{app:protocol}{{C}{12}{Frozen Protocol, Splits, and Audit}{appendix.C}{}}
+\@LN{915}{11}
+\@LN{916}{11}
+\@LN{917}{11}
+\@LN{918}{11}
+\@LN{919}{11}
+\@LN{920}{11}
+\@LN{921}{11}
+\@LN{922}{11}
+\@LN{923}{11}
+\@LN{924}{11}
 \@LN{925}{11}
 \@LN{926}{11}
 \@LN{927}{11}
 \@LN{928}{11}
 \@LN{929}{11}
 \@LN{930}{11}
-\@writefile{toc}{\contentsline {paragraph}{Operators, factors, matcher, and baseline boundaries.}{12}{section*.27}\protected@file@percent }
 \@LN{931}{11}
 \@LN{932}{11}
 \@LN{933}{11}
@@ -1116,6 +1138,7 @@
 \@LN{940}{11}
 \@LN{941}{11}
 \@LN{942}{11}
+\def\@LN@column{2}
 \@LN{943}{11}
 \@LN{944}{11}
 \@LN{945}{11}
@@ -1132,6 +1155,7 @@
 \@LN{956}{11}
 \@LN{957}{11}
 \@LN{958}{11}
+\@writefile{toc}{\contentsline {paragraph}{Statistical families.}{12}{section*.26}\protected@file@percent }
 \@LN{959}{11}
 \@LN{960}{11}
 \@LN{961}{11}
@@ -1147,220 +1171,32 @@
 \@LN{971}{11}
 \@LN{972}{11}
 \@LN{973}{11}
-\def\@LN@column{2}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Automatic claim-withdrawal audit on the primary 3-dataset KnowEdit suite ($n{=}300$). All six registered gates fail their unconditional claim thresholds.}}{12}{table.caption.27}\protected@file@percent }
+\newlabel{tab:gates}{{4}{12}{Automatic claim-withdrawal audit on the primary 3-dataset KnowEdit suite ($n{=}300$). All six registered gates fail their unconditional claim thresholds}{table.caption.27}{}}
 \@LN{974}{11}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Complete Empirical Study Ledgers}{12}{subsection.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {D}Per-Cell and FiDAL-Native Results}{12}{appendix.D}\protected@file@percent }
+\newlabel{app:formal}{{D}{12}{Per-Cell and FiDAL-Native Results}{appendix.D}{}}
 \@LN{975}{11}
 \@LN{976}{11}
 \@LN{977}{11}
-\@LN{978}{11}
-\@LN{979}{11}
-\@LN{980}{11}
-\@LN{981}{11}
-\@LN{982}{11}
-\@LN{983}{11}
-\@LN{984}{11}
-\@LN{985}{11}
-\@LN{986}{11}
-\@LN{987}{11}
-\@LN{988}{11}
-\@LN{989}{11}
-\@LN{990}{11}
-\@writefile{toc}{\contentsline {section}{\numberline {B}\textsc  {OpRank}\xspace  Implementation and Sealed Protocol}{12}{appendix.B}\protected@file@percent }
-\newlabel{app:oprank}{{B}{12}{\oprank Implementation and Sealed Protocol}{appendix.B}{}}
-\@writefile{toc}{\contentsline {paragraph}{Operator dual computation.}{12}{section*.32}\protected@file@percent }
-\@LN{991}{11}
-\@LN{992}{11}
-\@LN{993}{11}
-\@LN{994}{11}
-\@LN{995}{11}
-\@LN{996}{11}
-\@LN{997}{11}
-\@LN{998}{11}
-\@LN{999}{11}
-\@LN{1000}{11}
-\@LN{1001}{11}
-\@LN{1002}{11}
-\@LN{1003}{11}
-\@LN{1004}{11}
-\@LN{1005}{11}
-\@LN{1006}{11}
-\@LN{1007}{11}
-\@LN{1008}{11}
-\@writefile{toc}{\contentsline {paragraph}{Co-target sibling completion prompt, parser, and reranking.}{12}{section*.33}\protected@file@percent }
-\@LN{1009}{11}
-\@LN{1010}{11}
-\@LN{1011}{11}
-\@LN{1012}{11}
-\@LN{1013}{11}
-\@LN{1014}{11}
-\@LN{1015}{11}
-\@LN{1016}{11}
-\@LN{1017}{11}
-\@LN{1018}{11}
-\@LN{1019}{11}
-\@LN{1020}{11}
-\@LN{1021}{11}
-\@LN{1022}{11}
-\@LN{1023}{11}
-\@LN{1024}{11}
-\@LN{1025}{11}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Complete empirical study component means, Oracle regret, and Holm-adjusted two-sided paired sign-flip \ensuremath  {H_{\text  {emp}}}\xspace  $p$-values against \textsc  {Random} and \textsc  {Strong-Fixed}\xspace  ($n{=}50$ empirical subjects/cell). Request-Oracle \ensuremath  {H_{\text  {emp}}}\xspace  : $.914/.837$ (GPT-J), $.867/.767$ (Llama), $.727/.689$ (Qwen).}}{13}{table.caption.28}\protected@file@percent }
-\newlabel{tab:app_p7_study1}{{4}{13}{Complete empirical study component means, Oracle regret, and Holm-adjusted two-sided paired sign-flip \hemp $p$-values against \textsc {Random} and \sfixed ($n{=}50$ empirical subjects/cell). Request-Oracle \hemp : $.914/.837$ (GPT-J), $.867/.767$ (Llama), $.727/.689$ (Qwen)}{table.caption.28}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Per-cell formal Harmonic Score \ensuremath  {H}\xspace  $\uparrow $ across four datasets, three models, and two primary editors (\textsc  {FiDAL}=\texttt  {down@1}, \textsc  {DSV}\xspace  =Smoothed). Upstream-aligned \textsc  {r-ROME}\xspace  alone mirrors \textsc  {ROME} closely (\textsc  {CF-Sealed} \textsc  {ROS}\xspace  $.706/.723/.594$ vs.\ \textsc  {Strong-Fixed}\xspace  $.712/.713/.605$; KnowEdit \textsc  {r-ROME}\xspace  -only $.2341$ vs.\ $.3142$; \textsc  {r-ROME}\xspace  +\textsc  {AlphaEdit}\xspace  replacement aggregate $.2152$ vs.\ $.2873$).}}{13}{table.caption.28}\protected@file@percent }
+\newlabel{tab:app_cells}{{5}{13}{Per-cell formal Harmonic Score \hemp $\uparrow $ across four datasets, three models, and two primary editors (\textsc {FiDAL}=\texttt {down@1}, \dsv =Smoothed). Upstream-aligned \rrome alone mirrors \textsc {ROME} closely (\textsc {CF-Sealed} \ros $.706/.723/.594$ vs.\ \sfixed $.712/.713/.605$; KnowEdit \rrome -only $.2341$ vs.\ $.3142$; \rrome +\aedit replacement aggregate $.2152$ vs.\ $.2873$)}{table.caption.28}{}}
 \def\@LN@column{1}
-\@LN{1026}{12}
-\@LN{1027}{12}
-\@LN{1028}{12}
-\@LN{1029}{12}
-\@LN{1030}{12}
-\@LN{1031}{12}
-\@LN{1032}{12}
-\@LN{1033}{12}
-\@LN{1034}{12}
-\@LN{1035}{12}
-\@LN{1036}{12}
-\@LN{1037}{12}
-\@LN{1038}{12}
-\@LN{1039}{12}
-\@LN{1040}{12}
-\@LN{1041}{12}
-\@LN{1042}{12}
-\@writefile{toc}{\contentsline {paragraph}{Pre-unblinding freeze and split audit.}{13}{section*.34}\protected@file@percent }
-\@LN{1043}{12}
-\@LN{1044}{12}
-\@LN{1045}{12}
-\@LN{1046}{12}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces \textsc  {FiDAL}-native sub-metrics pooled over nonmissing KnowEdit observations (2 primary editors; exact nonmissing $n$: \texttt  {Eff} $1{,}800$, \texttt  {SAA} $1{,}020$, \texttt  {LGA} $540$, \texttt  {RA} $930$, \texttt  {RSA} $1{,}790$, \texttt  {FA} $32$; not equal-weighted across datasets).}}{13}{table.caption.29}\protected@file@percent }
+\newlabel{tab:fidal_native}{{6}{13}{\textsc {FiDAL}-native sub-metrics pooled over nonmissing KnowEdit observations (2 primary editors; exact nonmissing $n$: \texttt {Eff} $1{,}800$, \texttt {SAA} $1{,}020$, \texttt {LGA} $540$, \texttt {RA} $930$, \texttt {RSA} $1{,}790$, \texttt {FA} $32$; not equal-weighted across datasets)}{table.caption.29}{}}
+\@LN{978}{12}
+\@LN{979}{12}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Matched-Request Efficiency and VRAM}{13}{appendix.E}\protected@file@percent }
+\newlabel{app:efficiency}{{E}{13}{Matched-Request Efficiency and VRAM}{appendix.E}{}}
+\@LN{980}{12}
+\@LN{981}{12}
+\@LN{982}{12}
+\@LN{983}{12}
+\@LN{984}{12}
+\@LN{985}{12}
+\@LN{986}{12}
+\@LN{987}{12}
 \def\@LN@column{2}
-\@LN{1047}{12}
-\@LN{1048}{12}
-\@LN{1049}{12}
-\@LN{1050}{12}
-\@LN{1051}{12}
-\@LN{1052}{12}
-\@LN{1053}{12}
-\@LN{1054}{12}
-\@LN{1055}{12}
-\@LN{1056}{12}
-\@LN{1057}{12}
-\@LN{1058}{12}
-\@LN{1059}{12}
-\@LN{1060}{12}
-\@LN{1061}{12}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Complete Sealed Holdout Results}{13}{appendix.C}\protected@file@percent }
-\newlabel{app:eval}{{C}{13}{Complete Sealed Holdout Results}{appendix.C}{}}
-\@writefile{toc}{\contentsline {paragraph}{Full per-cell ledger and depth distributions.}{13}{section*.35}\protected@file@percent }
-\@LN{1062}{12}
-\@LN{1063}{12}
-\@LN{1064}{12}
-\@LN{1065}{12}
-\@LN{1066}{12}
-\@LN{1067}{12}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Empirical study retrospective Oracle \ensuremath  {H_{\text  {emp}}}\xspace  hierarchy and executed Conditional Layer Swap matching $\Delta \ensuremath  {H_{\text  {emp}}}\xspace  $ with 18-test Holm-adjusted one-sided permutation $p_{\text  {H}}$ ($n{=}50$ subjects/cell). All 36 \texttt  {Loc} swap tests are non-significant ($\min p_{\text  {H}}{=}.2016$).}}{14}{table.caption.29}\protected@file@percent }
-\newlabel{tab:app_p7_study2}{{5}{14}{Empirical study retrospective Oracle \hemp hierarchy and executed Conditional Layer Swap matching $\Delta \hemp $ with 18-test Holm-adjusted one-sided permutation $p_{\text {H}}$ ($n{=}50$ subjects/cell). All 36 \texttt {Loc} swap tests are non-significant ($\min p_{\text {H}}{=}.2016$)}{table.caption.29}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Raw vs.\ layer-mean-residualized within-request Spearman $\rho $ between six localization/edit signals and four outcomes (\texttt  {Eff}, \texttt  {Loc}, \texttt  {KR}, \ensuremath  {H_{\text  {emp}}}\xspace  ) across all six empirical cells ($n{=}50$/cell; hatched \texttt  {N/A} where outcome is constant across a selector's window).}}{14}{figure.caption.30}\protected@file@percent }
-\newlabel{fig:app_signals}{{4}{14}{Raw vs.\ layer-mean-residualized within-request Spearman $\rho $ between six localization/edit signals and four outcomes (\texttt {Eff}, \texttt {Loc}, \texttt {KR}, \hemp ) across all six empirical cells ($n{=}50$/cell; hatched \texttt {N/A} where outcome is constant across a selector's window)}{figure.caption.30}{}}
-\def\@LN@column{1}
-\@LN{1068}{13}
-\@LN{1069}{13}
-\@LN{1070}{13}
-\@LN{1071}{13}
-\@LN{1072}{13}
-\@LN{1073}{13}
-\@LN{1074}{13}
-\@LN{1075}{13}
-\@LN{1076}{13}
-\@LN{1077}{13}
-\@writefile{toc}{\contentsline {paragraph}{Complete sibling bank, reranking, and $K$ factorial.}{14}{section*.37}\protected@file@percent }
-\@LN{1078}{13}
-\@LN{1079}{13}
-\@LN{1080}{13}
-\@LN{1081}{13}
-\def\@LN@column{2}
-\@LN{1082}{13}
-\@LN{1083}{13}
-\@LN{1084}{13}
-\@LN{1085}{13}
-\@LN{1086}{13}
-\@LN{1087}{13}
-\@LN{1088}{13}
-\@writefile{toc}{\contentsline {paragraph}{Complete secondary swaps, bootstrap sensitivity, and overlap exclusion.}{14}{section*.39}\protected@file@percent }
-\@LN{1089}{13}
-\@LN{1090}{13}
-\@LN{1091}{13}
-\@LN{1092}{13}
-\@LN{1093}{13}
-\@LN{1094}{13}
-\@LN{1095}{13}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Empirical cross-editor layer-mean \ensuremath  {H_{\text  {emp}}}\xspace  scatter (colored by relative depth) and transfer losses between covariance-adjusted \textsc  {ROME} and single-layer \textsc  {AlphaEdit}.}}{15}{figure.caption.31}\protected@file@percent }
-\newlabel{fig:app_editor}{{5}{15}{Empirical cross-editor layer-mean \hemp scatter (colored by relative depth) and transfer losses between covariance-adjusted \textsc {ROME} and single-layer \textsc {AlphaEdit}}{figure.caption.31}{}}
-\def\@LN@column{1}
-\@LN{1096}{14}
-\@LN{1097}{14}
-\@LN{1098}{14}
-\@LN{1099}{14}
-\@LN{1100}{14}
-\@LN{1101}{14}
-\@LN{1102}{14}
-\@LN{1103}{14}
-\@LN{1104}{14}
-\@LN{1105}{14}
-\@LN{1106}{14}
-\@LN{1107}{14}
-\@LN{1108}{14}
-\@LN{1109}{14}
-\@LN{1110}{14}
-\@LN{1111}{14}
-\@LN{1112}{14}
-\@LN{1113}{14}
-\@LN{1114}{14}
-\@LN{1115}{14}
-\@writefile{toc}{\contentsline {paragraph}{Qualitative blind sibling examples.}{15}{section*.41}\protected@file@percent }
-\@LN{1116}{14}
-\@LN{1117}{14}
-\@LN{1118}{14}
-\@LN{1119}{14}
-\@LN{1120}{14}
-\@LN{1121}{14}
-\@LN{1122}{14}
-\@LN{1123}{14}
-\@LN{1124}{14}
-\def\@LN@column{2}
-\@LN{1125}{14}
-\@LN{1126}{14}
-\@LN{1127}{14}
-\@LN{1128}{14}
-\@LN{1129}{14}
-\@LN{1130}{14}
-\@LN{1131}{14}
-\@LN{1132}{14}
-\@LN{1133}{14}
-\@LN{1134}{14}
-\@LN{1135}{14}
-\@LN{1136}{14}
-\@LN{1137}{14}
-\@writefile{toc}{\contentsline {section}{\numberline {D}Single-GPU Efficiency Benchmark}{15}{appendix.D}\protected@file@percent }
-\newlabel{app:efficiency}{{D}{15}{Single-GPU Efficiency Benchmark}{appendix.D}{}}
-\@LN{1138}{14}
-\@LN{1139}{14}
-\@LN{1140}{14}
-\@LN{1141}{14}
-\@LN{1142}{14}
-\@LN{1143}{14}
-\@LN{1144}{14}
-\@LN{1145}{14}
-\@LN{1146}{14}
-\@LN{1147}{14}
-\@LN{1148}{14}
-\@LN{1149}{14}
-\@LN{1150}{14}
-\@LN{1151}{14}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Complete per-cell holdout \ensuremath  {H_{\text  {emp}}}\xspace  ($n{=}50$ aligned subjects/cell; R=\textsc  {ROME}, A=\textsc  {AlphaEdit}). \textsc  {Dev-Modal Static} reuses each cell's most frequent empirical-split \textsc  {OpRank-AllL}\xspace  choice (\texttt  {L0, L0, L1, L6, L6, L6}; 50 unlabeled prompts, zero dev edit outcomes).}}{16}{table.caption.36}\protected@file@percent }
-\newlabel{tab:app_holdout_cells}{{6}{16}{Complete per-cell holdout \hemp ($n{=}50$ aligned subjects/cell; R=\textsc {ROME}, A=\textsc {AlphaEdit}). \textsc {Dev-Modal Static} reuses each cell's most frequent empirical-split \opall choice (\texttt {L0, L0, L1, L6, L6, L6}; 50 unlabeled prompts, zero dev edit outcomes)}{table.caption.36}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Complete frozen sibling bank, reranking, and $K$ factorial on holdout ($n{=}50$ macro; $^*$named explicitly in protocol prose, remaining rows are additional frozen-code sensitivities; residual $\rho _{\text  {res}}(\text  {Loc})$ on common defined IDs $41/50/47$ per editor).}}{16}{table.caption.38}\protected@file@percent }
-\newlabel{tab:app_factorial_bank}{{7}{16}{Complete frozen sibling bank, reranking, and $K$ factorial on holdout ($n{=}50$ macro; $^*$named explicitly in protocol prose, remaining rows are additional frozen-code sensitivities; residual $\rho _{\text {res}}(\text {Loc})$ on common defined IDs $41/50/47$ per editor)}{table.caption.38}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Holdout macro Conditional Layer Swap matching advantages ($\Delta $ and unadjusted one-sided permutation $p$; global $n{=}50$, 2,450 pairs; within-relation $n{=}45$, 180 pairs).}}{16}{table.caption.40}\protected@file@percent }
-\newlabel{tab:app_holdout_swaps}{{8}{16}{Holdout macro Conditional Layer Swap matching advantages ($\Delta $ and unadjusted one-sided permutation $p$; global $n{=}50$, 2,450 pairs; within-relation $n{=}45$, 180 pairs)}{table.caption.40}{}}
-\def\@LN@column{2}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Exclusive single-GPU A100-80GB efficiency benchmark ($n{=}50$ holdout requests/cell, batch size 1; Peak GiB = selection peak VRAM in MiB/1024; $^\ddagger N{=}100$ extrapolated from 50-request warm mean plus fixed setup, given precomputed editor factor caches). Bold indicates lowest warm dynamic selection time and lowest amortized select-plus-edit latency per $N$.}}{17}{table.caption.42}\protected@file@percent }
-\newlabel{tab:app_efficiency}{{9}{17}{Exclusive single-GPU A100-80GB efficiency benchmark ($n{=}50$ holdout requests/cell, batch size 1; Peak GiB = selection peak VRAM in MiB/1024; $^\ddagger N{=}100$ extrapolated from 50-request warm mean plus fixed setup, given precomputed editor factor caches). Bold indicates lowest warm dynamic selection time and lowest amortized select-plus-edit latency per $N$}{table.caption.42}{}}
-\gdef \@abspage@last{17}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Matched-request efficiency benchmark on the identical 20 \textsc  {WikiCF} requests (NVIDIA A100-SXM4-80GB; Med/p95 in seconds, peak VRAM in GiB). Resident factor preload costs $13.8$/$18.2$/$8.7$\,s (\textsc  {AlphaEdit}\xspace  ) and $19.7$/$18.5$/$15.3$\,s (\textsc  {ROME}) once per session; \textsc  {r-ROME}\xspace  resident medians match \textsc  {ROME} within $0.005$\,s (streaming medians differ by $0.06$--$0.38$\,s).}}{14}{table.caption.30}\protected@file@percent }
+\newlabel{tab:efficiency}{{7}{14}{Matched-request efficiency benchmark on the identical 20 \textsc {WikiCF} requests (NVIDIA A100-SXM4-80GB; Med/p95 in seconds, peak VRAM in GiB). Resident factor preload costs $13.8$/$18.2$/$8.7$\,s (\aedit ) and $19.7$/$18.5$/$15.3$\,s (\textsc {ROME}) once per session; \rrome resident medians match \textsc {ROME} within $0.005$\,s (streaming medians differ by $0.06$--$0.38$\,s)}{table.caption.30}{}}
+\gdef \@abspage@last{14}
