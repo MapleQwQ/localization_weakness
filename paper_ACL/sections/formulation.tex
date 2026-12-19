@@ -1,23 +1,15 @@
-Let $f_{W_0}$ be an $L$-layer causal transformer with base weights $W_0$ and layers $\ell \in \{0,\dots,L{-}1\}$.
+Let $f_{W_0}$ be an $L$-layer causal transformer with base weights $W_0$ and candidate layers $\ell \in \{0,\dots,L{-}1\}$.
 An edit request $r = (x, s, y^*, \mathcal{G}_r, \mathcal{N}_r)$ specifies prompt $x$ with subject $s$, target $y^*$, paraphrase(s) $\mathcal{G}_r$, and locality prompts $\mathcal{N}_r$.
-We study independent, single-request, single-layer rank-one updates to one MLP output projection per layer (\texttt{fc\_out} on GPT-J; \texttt{down\_proj} on Llama/Qwen): a localizer chooses $\ell^*$, an editor applies $W' = \mathcal{E}(W_0, r, \ell^*)$, and $W_0$ is restored after every trial or edit.
-This scope covers editors whose input-side dual $d_\ell$ is computable before value optimization: \textsc{ROME} \citep{meng2022locating}, upstream-aligned \rrome \citep{gupta2024rebuilding}, and independent single-layer \aedit \citep{fang2025alphaedit} (distinct from multi-layer sequential \aedit).
+We study independent, single-request, single-layer rank-one edits to each layer's MLP output projection (\texttt{fc\_out} on GPT-J; \texttt{down\_proj} on Llama-3.1 and Qwen3): a localizer selects $\ell^*$, an editor applies $W' = \mathcal{E}(W_0, r, \ell^*)$, and $W_0$ is restored after every edit.
+This covers rank-one editors with an analytic pre-optimization dual $d_\ell$: \textsc{ROME} \citep{meng2022locating}, upstream-aligned \rrome \citep{gupta2024rebuilding}, and independent single-layer \aedit \citep{fang2025alphaedit}.
 
-\paragraph{Information boundaries.}
-We separate three roles:
-(1)~\emph{online selector inputs} use $W_0$, precomputed factors ($C_\ell^{-1}$ or $P_\ell$), and each method's required fields---\ros's scorer accepts only \texttt{LocatorInput(case\_id, subject, prompt)} and never accesses $y^*$, $\mathcal{G}_r$, $\mathcal{N}_r$, or relation IDs (the runner passes request objects to editor key-cache builders, which likewise read only $x$ and $s$);
-(2)~\emph{offline calibration} uses a disjoint 20-subject split per dataset for \sfixed, \sffin, and \textsc{LGA} (never for \ros); and
-(3)~\emph{evaluation probes} ($\mathcal{G}_r$, $\mathcal{N}_r$, portability) remain unseen during localization, while \textsc{MMLU-500} is disjoint from the \textsc{MMLU-Cal-512} covariance corpus but is evaluated in calibration \hemp when selecting \sfixed.
-
-\paragraph{Unified metrics.}
-\texttt{Eff}, \texttt{Gen}, and \texttt{Loc} use deterministic greedy decoding (12 tokens) with normalized word-boundary prefix matching against target aliases (locality capped at 10 prompts, portability at 3/category):
-\textbf{\texttt{Eff}} matches $y^*$ on $x$;
-\textbf{\texttt{Gen}} averages match across $\mathcal{G}_r$;
-\textbf{\texttt{Loc}} measures base-correct factual retention on \textsc{CounterFact}, \textsc{WikiCF}, and \textsc{WikiRecent}, and an adapted base-output prefix-preservation metric on \textsc{ZsRE} \citep{levy2017zsre} modeled on \citet{wang2024easyedit} and \citet{xu2026fidal} (App.~\ref{app:protocol}); and
-\textbf{\texttt{KR}} scores multiple-choice logits (not greedy decoding) on each model's base-correct \textsc{MMLU-500} subset \citep{hendrycks2021measuring} ($n{=}121/349/376$, $\text{KR}(W_0){=}1.000$).
-Per request, we compute the four-way harmonic mean before averaging:
+\paragraph{Information boundaries and metrics.}
+Online selectors receive only $W_0$, precomputed editor factors ($C_\ell^{-1}$ or $P_\ell$), and permitted request fields---\oprank reads only $(x, s)$ and never accesses $y^*$, $\mathcal{G}_r$, $\mathcal{N}_r$, or relation IDs.
+Disjoint 20-subject labeled calibration splits are used solely by \sfixed and \textsc{LGA}, never by \oprank or \opstatic.
+Following standard evaluation, \texttt{Eff}, \texttt{Gen}, and \texttt{Loc} use deterministic greedy decoding (12 tokens) with normalized word-boundary prefix matching (locality capped at 10 prompts): \texttt{Eff} tests $y^*$ on $x$; \texttt{Gen} averages over $\mathcal{G}_r$; \texttt{Loc} measures base-correct factual retention on \textsc{CounterFact}, \textsc{WikiCF}, and \textsc{WikiRec}, and on \textsc{ZsRE} \citep{levy2017zsre} checks whether post-edit output preserves the first $k$ normalized words of $W_0$'s output, where $k$ is the word length of the first locality answer (modeled on \citealp{wang2024easyedit,xu2026fidal}; App.~\ref{app:splits}); and \texttt{KR} scores multiple-choice logits on each model's base-correct \textsc{MMLU-500} subset \citep{hendrycks2021measuring} ($n{=}121/349/376$, disjoint from the \textsc{MMLU-Cal-512} key-moment corpus).
+Per request, we aggregate via the four-way harmonic mean:
 \begin{equation}
     \hemp = \frac{4}{\text{Eff}^{-1} + \text{Gen}^{-1} + \text{Loc}^{-1} + \text{KR}^{-1}},
 \label{eq:hemp}
 \end{equation}
-with $\hemp{=}0$ if any component is zero (\textsc{FiDAL}-native sub-metrics in App.~\ref{app:formal}).
+with $\hemp{=}0$ whenever any component is zero.

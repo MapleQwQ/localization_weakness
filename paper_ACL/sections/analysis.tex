@@ -1,0 +1,10 @@
+\paragraph{Non-parametric \oprank vs.\ parametric \ros.}
+\oprankall outperforms \ros on \textsc{KnowEdit} ($+.023$, $p_{\text{H}}{=}.018$) and \textsc{ZsRE-Conf} ($+.061$, $p_{\text{H}}{=}.0008$) while trailing slightly on \textsc{CF-150} ($-.003$, $p_{\text{H}}{=}1.0$) and \textsc{CF-Conf} ($-.014$, $p_{\text{H}}{=}.084$).
+Empirically, \ros selects shallower layers on Llama \aedit (mean \texttt{L9.1}--\texttt{L14.3} vs.\ \texttt{L20.0}--\texttt{L22.9}) and Qwen3 (\texttt{L2.9}--\texttt{L4.8} vs.\ \texttt{L4.9}--\texttt{L8.1}; Figure~\ref{fig:oprank_overview}b).
+A controlled ablation removing \ros's $\sigma_\ell$ denominator (\textsc{ROS-NoDenom}) recovers part of the \textsc{KnowEdit} gap ($.228$ vs.\ \ros $.217$ and \oprankall $.240$), suggesting that both denominator normalization and \ros's $0.5$ threshold contribute, whereas \oprank's ranking avoids both.
+
+\paragraph{Boundary on same-subject benchmarks.}
+On \textsc{CounterFact}, locality probes query different subjects sharing the relation (literal subject overlap in $5/1{,}500$, $0.3\%$, of raw \textsc{CF-150} pairs).
+On \textsc{KnowEdit}, literal subject containment holds in $1{,}741/1{,}741$ ($100\%$) of raw locality prompts (mostly sibling relations plus $84$ Forgetfulness prompts), whereas identical tokenized prefixes through the subject occur in only $19/1{,}738$ ($1.09\%$) of scored pairs.
+Under causal attention, subject-last keys $k_\ell(x)$ cannot attend to post-subject relation tokens; early subject-last selectors show lower \texttt{Loc}, while calibrated \sfixed shifts deeper (mean \texttt{L17.0} \textsc{WikiCF}, \texttt{L14.3} \textsc{WikiRec}, \texttt{L19.0} \textsc{ZsRE}/\textsc{ZsRE-Conf}; pooled \textsc{KnowEdit} \texttt{L16.8}; Figure~\ref{fig:main_confirm}b), raising \texttt{Loc} by $+.112$ on \textsc{KnowEdit} ($.588$ vs.\ $.476$) and $+.174$ on \textsc{ZsRE-Conf} ($.569$ vs.\ $.395$).
+Because benchmarks also differ in old-answer knowledge, paraphrases, and \textsc{ZsRE}'s prefix metric, causal masking remains an explanatory hypothesis marking a clear empirical boundary.

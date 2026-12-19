@@ -1,67 +1,58 @@
+Section~\ref{sec:empirical} shows that layer editability depends on how an edit prompt interacts with the receiving update rule.
+We derive \textbf{\oprank} directly from the algebraic structure of rank-one editing.
+
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig1_ros_concept.pdf}
-\caption{Overview of \textbf{Robust Operator Separation (\rosunit)}. (a)~Using only $(x,s)$, three generic prefixes $\mathcal{Q}^+$, an unlabeled 20-entity bank $(\Sigma_\ell, \mathcal{Q}^-)$, and the target editor's analytic dual $d_\ell$, \ros scores every legal layer forward-only. (b)~Illustrative schematic of the fixed $0.5$ boundary: an under-delivering layer ($a_\ell{=}0.19, b_\ell{=}0.02, \sigma_\ell{=}0.04$) yields a spurious positive $R_\ell^{\mathrm{mid}}$ but a negative $R_\ell^{\mathrm{unit}}$.}
-\label{fig:ros_concept}
+\includegraphics[width=0.88\textwidth]{figures/fig2_oprank_overview.pdf}
+\caption{(a)~Overview of \oprankall and zero-label \opstatic: using subject keys, 2 generic prefixes, 20 unlabeled bank prompts, and the editor's analytic dual $d_\ell$, \oprank ranks all $L$ layers without targets, gradients, or extra context-covariance estimation. (b)~Empirical mean \oprank scores on Llama-3.1 (\textsc{WikiCF}, $n{=}100$, $\pm 1$ sample SE): \textsc{ROME} peaks at \texttt{L1} ($1.83$; \opstatic \texttt{L1}), whereas \aedit stays near $1.00$ in \texttt{L0}--\texttt{L4} and peaks at \texttt{L24} ($1.38$; \opstatic \texttt{L22}, \sfixed \texttt{L22}), avoiding \ros's earlier mean depth (\texttt{L10.1}).}
+\label{fig:oprank_overview}
 \end{figure*}
 
-\subsection{Rank-One Update Identity and Unified Duals}
+\subsection{Rank-One Coupling Before Editing}
 \label{subsec:method_identity}
-Every single-layer rank-one MLP editor updates output projection $W_\ell$ via $\Delta W_\ell = v_\ell d_\ell^\top$, inducing an exact hidden-state shift on query $q$ at the subject's last token:
+A single-layer rank-one edit updates MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ by $\Delta W_\ell = v_\ell d_\ell^\top$, where $v_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ promotes $y^*$ and $d_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ is an analytic input-side dual constructed from the prompt's subject-last keys and the editor's precomputed matrix.
+On any query $q$ with subject-last key $k_\ell(q)$, the layer-output shift satisfies
 \begin{equation}
-    \Delta h_\ell(q) = \Delta W_\ell k_\ell(q) = v_\ell \left(d_\ell^\top k_\ell(q)\right),
-\label{eq:rank1}
+    \Delta h_\ell(q) = \Delta W_\ell k_\ell(q) = v_\ell \underbrace{\bigl(d_\ell^\top k_\ell(q)\bigr)}_{g_\ell(q)}.
+\label{eq:rank1_identity}
 \end{equation}
-where $k_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ is the MLP input key and $d_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ is the editor's \emph{unit-delivery dual vector}, determined analytically from $W_0$ keys and precomputed background factors \emph{before} optimizing $v_\ell$:
+Crucially, the scalar coupling $g_\ell(q) = d_\ell^\top k_\ell(q)$ depends only on $k_\ell(q)$ and $d_\ell$, not on $v_\ell$ or $y^*$.
+Let $k_0 = k_\ell(x)$ be the bare-prompt subject key, $\bar{k}_\ell^{\mathrm{R}}$ the 3-template context-averaged \textsc{ROME} key, $u_\ell = (C_\ell + \rho I)^{-1}\bar{k}_\ell^{\mathrm{R}}$ the ridge-regularized dual numerator, and $\bar{k}_\ell^{\mathrm{A}}$ \aedit's context-aggregated key (averaging the bare key and five-template mean equally; App.~\ref{app:impl}).
+The executed analytic duals are:
+\begin{equation}
+    d_\ell^{\mathrm{ROME}} = \frac{u_\ell}{k_0^\top u_\ell},
+    \quad
+    d_\ell^{\mathrm{AE}} = \frac{P_\ell \bar{k}_\ell^{\mathrm{A}}}{\lambda + (\bar{k}_\ell^{\mathrm{A}})^\top P_\ell \bar{k}_\ell^{\mathrm{A}}},
+\label{eq:duals}
+\end{equation}
+with \rrome replacing the denominator by $(\bar{k}_\ell^{\mathrm{R}})^\top u_\ell$ (layers with $|\text{denom}|{\le}10^{-8}$ or non-finite values are excluded).
+In \aedit, as $\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2 \to 0$ under strong null-space contraction, $\|d_\ell^{\mathrm{AE}}\|_2 \to 0$, shrinking $g_\ell(q)$ before any value optimization runs.
+
+\subsection{Transfer, Spillover, and Rank Aggregation}
+\label{subsec:method_oprank}
+By Eq.~\eqref{eq:rank1_identity}, an effective edit layer should trigger strongly under shifted context of the target subject ($g_\ell(q)$ high for $q \in \mathcal{Q}^+$) while minimally perturbing unrelated prompts ($|g_\ell(q)|$ low for $q \in \mathcal{Q}^-$).
+We form two fixed forward-only probe sets without labels:
+(i)~2 generic context prefixes $\mathcal{Q}^+$ (\emph{``In an encyclopedia entry, ''} and \emph{``According to published records, ''}) prepended to $x$; and
+(ii)~20 raw, unlabeled in-domain prompts $\mathcal{Q}^-$ with disjoint subjects whose bare keys are extracted once.
+At each valid layer $\ell$, we compute mean \textbf{Transfer} $T_\ell$ and \textbf{Background Spillover} $B_\ell$:
 \begin{align}
-    d_\ell^{\text{ROME}} &= \frac{u_\ell}{k_{0,\ell}^\top u_\ell}, \qquad
-    d_\ell^{\text{r-ROME}} = \frac{u_\ell}{\bar{k}_\ell^\top u_\ell}, \label{eq:duals_rome} \\
-    d_\ell^{\text{AE}} &= \frac{P_\ell \bar{k}_\ell}{\lambda + \bar{k}_\ell^\top P_\ell \bar{k}_\ell}, \label{eq:duals_ae}
+    T_\ell &= \frac{1}{|\mathcal{Q}^+|} \sum_{q \in \mathcal{Q}^+} d_\ell^\top k_\ell(q), \nonumber \\
+    B_\ell &= \frac{1}{|\mathcal{Q}^-|} \sum_{q \in \mathcal{Q}^-} \bigl|d_\ell^\top k_\ell(q)\bigr|.
+\label{eq:transfer_spillover}
 \end{align}
-where $u_\ell = \mathrm{norm}((C_\ell + \rho I)^{-1}\bar{k}_\ell)$ for \textsc{ROME} (bare denominator $k_{0,\ell}^\top u_\ell$) and upstream-aligned \rrome (averaged-key denominator $\bar{k}_\ell^\top u_\ell$; \citealp{gupta2024rebuilding}), and $P_\ell = U_\ell U_\ell^\top$ ($\lambda{=}10$) is the null-space projector for independent single-layer \aedit \citep{fang2025alphaedit} (whose $\bar{k}_\ell$ weights the bare key equally with the mean of five prefixed keys).
-Define scalar \emph{trigger gain} $g_\ell(q) = d_\ell^\top k_\ell(q)$.
-Whereas $g_\ell^{\text{r-ROME}}(\bar{k}_\ell){=}1$ identically, $g_\ell^{\text{AE}}(\bar{k}_\ell) = \frac{\bar{k}_\ell^\top P_\ell \bar{k}_\ell}{\lambda + \bar{k}_\ell^\top P_\ell \bar{k}_\ell} \in [0, 1)$ falls well below $0.5$ whenever $\bar{k}_\ell$ has little energy in $P_\ell$ (Llama \aedit collapse, Finding~3).
 
-\subsection{Robust Separation Radius with Unit Boundary}
-\label{subsec:method_derivation}
-For request $(x, s)$, let $\mathcal{Q}^+(x)$ be target-free prefix variants of $x$ and $\mathcal{Q}^-$ be bare prompts for unrelated in-domain entities.
-Define worst-case positive trigger and negative spillover:
+\paragraph{Cross-layer rank aggregation (\oprankall).}
+Because the scales of $T_\ell$ and $B_\ell$ vary across depths and editors, linear combination requires per-editor weighting.
+\oprank instead maps each criterion across valid layers to linearly spaced stable ascending ordinal ranks $\widetilde{R}_\ell(\cdot) \in [0, 1]$ (singleton $= 0.5$, highest value $= 1$; App.~\ref{app:math}) and selects the first floating-point maximizer of their equal-weight sum:
 \begin{equation}
-    a_\ell = \min_{q \in \mathcal{Q}^+(x)} d_\ell^\top k_\ell(q),\quad
-    b_\ell = \max_{q \in \mathcal{Q}^-} \left| d_\ell^\top k_\ell(q) \right|.
-\label{eq:ab}
+    S_\ell = \widetilde{R}_\ell(T) + \widetilde{R}_\ell(-B),
+    \qquad
+    \ell^*(r) = \arg\max_{\ell} S_\ell.
+\label{eq:oprank}
 \end{equation}
-Given within-entity context covariance $\Sigma_\ell \succ 0$ and deterministic ellipsoidal perturbations $\mathcal{U}_\ell(r) = \{\delta k : \delta k^\top \Sigma_\ell^{-1} \delta k \le r^2\}$ (no Gaussian distribution assumed), we seek the largest radius $r$ such that $\forall \delta k \in \mathcal{U}_\ell(r)$, $a_\ell + d_\ell^\top \delta k \ge 0.5$ and $b_\ell + |d_\ell^\top \delta k| \le 0.5$ around the symmetric midpoint $0.5$ of $[0,1]$.
-Since $\max_{\delta k \in \mathcal{U}_\ell(r)} |d_\ell^\top \delta k| = r\sqrt{d_\ell^\top \Sigma_\ell d_\ell} = r\sigma_\ell$ by Cauchy--Schwarz, solving yields the signed \textbf{\ros-Unit} radius:
-\begin{equation}
-    R_\ell^{\mathrm{unit}} = \frac{\min\!\left(a_\ell - 0.5,\; 0.5 - b_\ell\right)}{\sqrt{d_\ell^\top \Sigma_\ell d_\ell}},
-\label{eq:ros_unit}
-\end{equation}
-selecting $\ell^* = \arg\max_{\ell \in \mathcal{L}_{\mathrm{valid}}} R_\ell^{\mathrm{unit}}$ across all legal layers (lowest-index tie break).
+When criterion values have no ties, $\tfrac{1}{2} S_\ell$ equals the exact average pairwise win-rate (Borda score) across $T$ and $-B$, and $S_\ell$ is invariant to any common strictly increasing transformation applied uniformly across all layers to $T$ or $-B$ (App.~\ref{app:math}).
+With no tuned combination weights and no additional context-covariance estimation beyond the editor's own precomputed factors, \oprank empirically tracks Llama-3.1's cross-editor depth reversal: on \textsc{WikiCF} (Figure~\ref{fig:oprank_overview}b), \textsc{ROME} peaks at \texttt{L1} ($1.83$), whereas \aedit averages $\approx 1.00$ across contracted early layers (\texttt{L0}--\texttt{L4}) and peaks at \texttt{L24} ($1.38$).
 
-\paragraph{Why the fixed $0.5$ boundary matters.}
-Comparing Eq.~\eqref{eq:ros_unit} with the scale-invariant floating-midpoint radius $R_\ell^{\mathrm{mid}} = \frac{a_\ell - b_\ell}{2\sigma_\ell}$ gives the exact identity (App.~\ref{app:proofs}):
-\begin{equation}
-    R_\ell^{\mathrm{unit}} = R_\ell^{\mathrm{mid}} - \frac{|a_\ell + b_\ell - 1|}{2\sigma_\ell}.
-\label{eq:unit_identity}
-\end{equation}
-Thus $R_\ell^{\mathrm{unit}} \le R_\ell^{\mathrm{mid}}$ (equality iff $a_\ell + b_\ell = 1$), penalizing deviations from unit delivery.
-In Figure~\ref{fig:ros_concept}b ($a_\ell{=}0.19, b_\ell{=}0.02, \sigma_\ell{=}0.04$), $R_\ell^{\mathrm{mid}}{=}+2.13$ peaks spuriously whereas $R_\ell^{\mathrm{unit}}{=}-7.75 < 0$ penalizes under-delivery.
-A negative score means no nonnegative feasible radius exists; \texttt{argmax} prefers positive layers whenever available, but selects the least negative legal layer if all legal layers are negative (2/4,050 formal cases: Llama \aedit \textsc{CF} cases 659 and 20509 at \texttt{L29}/\texttt{L30}, scores $-4.12$/$-15.11$).
-
-\subsection{Theoretical Guarantees vs.\ Structural Boundaries}
-\label{subsec:method_boundaries}
-\begin{enumerate}[leftmargin=*,nosep]
-    \item \textbf{Deterministic local guarantee:} In real arithmetic at layer $\ell$'s MLP output, $R_\ell^{\mathrm{unit}} > 0$ guarantees that $\forall \delta k \in \mathcal{U}_\ell(R_\ell^{\mathrm{unit}})$, $g_\ell \ge 0.5$ on $\mathcal{Q}^+$ and $|g_\ell| \le 0.5$ on $\mathcal{Q}^-$ (equivalently $\|\Delta h_\ell\|_2 \ge 0.5\|v_\ell\|_2$ and $\le 0.5\|v_\ell\|_2$; strict for $r < R_\ell^{\mathrm{unit}}$). This provides no probabilistic coverage guarantee for real paraphrases.
-    \item \textbf{Empirical downstream effects:} Nonlinear downstream propagation, shared updates across other token positions, BF16 arithmetic, and multi-token decoding are evaluated experimentally.
-    \item \textbf{Causal masking scope and hypothesis:} In a deterministic causal transformer, two prompts with \emph{identical tokenized prefixes through the subject's last token} yield identical subject-position keys $k_\ell$ at every layer. Because post-subject relation tokens are masked at the subject token, we hypothesize that early-layer placement under subject-last criteria is vulnerable when locality probes query the same subject under another relation (tested in Sec.~\ref{sec:evaluation}).
-\end{enumerate}
-
-\subsection{Frozen Calibration-Free Deployment (\rosunit)}
-\label{subsec:method_deploy}
-We froze one relation-template-free, unsmoothed specification (\textbf{20-Bank Gen3, All-20-Neg}):
-\begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Positive contexts $\mathcal{Q}^+(x)$:} Bare $x$, \emph{``In an encyclopedia entry, ''} $+ x$, and \emph{``According to published records, ''} $+ x$ (\texttt{Gen3}; distinct from editor key-averaging contexts).
-    \item \textbf{Unlabeled 20-entity bank:} Deterministically sample $M{=}20$ disjoint $(x_m, s_m)$ pairs per dataset with zero correctness screening; extract $20 \times 3$ \texttt{Gen3} keys once (${\approx}0.8$\,s), center per entity in FP64, flatten to $X_\ell \in \mathbb{R}^{60 \times d_{\mathrm{ff}}}$, form $S_\ell = X_\ell^\top X_\ell / 60$, and store FP32 $\Sigma_\ell = 0.9\,S_\ell + 0.1\,\frac{\mathrm{tr}(S_\ell)}{d_{\mathrm{ff}}}I$. The 20 bare keys form $\mathcal{Q}^-$ (nonfinite probes skipped).
-    \item \textbf{Validity and search:} Reject layers with nonfinite factors, $\mathrm{tr}(S_\ell)/d_{\mathrm{ff}} \le 10^{-12}\max(1, \mathbb{E}\|k\|^2/d_{\mathrm{ff}})$ (filtering GPT-J \texttt{L0}), nonpositive denominator or $\sigma_\ell \le 0$, or $d_\ell^\top k_\ell(x) \le 0$. Search all remaining legal layers with no \texttt{CAL-TopK}, gradients, or smoothing (0/4,050 infeasible).
-\end{itemize}
+\paragraph{Zero-label static variant (\opstatic) and scope.}
+Running leave-one-out \oprankall once over the 20 unlabeled bank prompts and taking the modal layer (ties broken by highest bank-mean $S_\ell$, then lowest layer) yields \textbf{\opstatic}, which separates depth-region discovery from per-request matching at zero online localization latency.
+While Eq.~\eqref{eq:rank1_identity} is exact, Eqs.~\eqref{eq:transfer_spillover}--\eqref{eq:oprank} are fixed design choices (2 prefixes, 20 bank prompts, equal weights) evaluated empirically next; under causal attention, subject-last keys $k_\ell(q)$ cannot observe post-subject relation tokens (Sec.~\ref{sec:analysis}).

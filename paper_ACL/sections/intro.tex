@@ -1,20 +1,27 @@
-Large language models store parametric facts that become outdated or erroneous \citep{yao2023editing,zhang2024comprehensive}.
-Locate-then-edit methods update a targeted fact without full retraining by modifying one feed-forward output projection at a chosen layer \citep{meng2022locating,gupta2024rebuilding,fang2025alphaedit}, aiming for high \emph{efficacy} and paraphrase \emph{generalization} while preserving unrelated facts (\emph{locality}) and general capabilities (\emph{knowledge retention}) \citep{cohen2024evaluating,gu2024model}.
+Editing layer \texttt{L0} of \textbf{Llama-3.1-8B-Instruct} with \textsc{ROME} reaches a harmonic editing score of \hemp $= .701$; editing the same layer of the same model with single-layer \aedit yields \hemp $= .000$, co-occurring with an average update norm of $.067$ under null-space projection.
+This contrast exposes an overlooked limitation of current localization practices.
+Most existing selectors---including causal tracing \citep{meng2022locating} and gradient or Fisher probing \citep{xu2026fidal,datta2026golden}---score where facts appear stored or salient in the base weights without conditioning on the receiving update rule, while \textsc{WilKE} \citep{hu2024wilke} relies specifically on \textsc{ROME} trial norms that need not transfer to other editors.
 
-Existing layer selectors largely locate where a fact is stored or where loss curvature peaks: causal tracing (\textsc{CT}; \citealp{meng2022locating}), \textsc{WilKE} \citep{hu2024wilke}, \textsc{FiDAL} \citep{xu2026fidal}, and layer gradient analysis (\textsc{LGA}; \citealp{datta2026golden}).
-Yet \citet{hase2023does} showed that tracing peaks poorly predict edit outcomes, and a layer effective under one editor can fail under another.
-Evaluating localization therefore requires separating \emph{fact sensitivity}, \emph{operator-conditioned editability}, and \emph{request-specific matching} beyond a strong fixed layer.
+Our controlled single-layer study across three models (\textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, \textbf{Qwen3-8B}) and two rank-one editors (\textsc{ROME}, single-layer \aedit) quantifies this mismatch:
+(1)~none of four published localizers significantly outperforms a 20-subject calibrated static layer (\sfixed), while 6/24 pairings trail it significantly;
+(2)~despite large per-request oracle headroom, conditional layer swaps detect almost no request-level matching;
+(3)~layer viability depends strongly on the editor, inverting across depth on Llama-3.1 ($\rho{=}-.294$); and
+(4)~24.0\% of low-KL successful edits ($2{,}077/8{,}643$) still severely harm factual neighbors, while generalization lags near $.58$.
 
-We first audit \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} on \textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, and \textbf{Qwen3-8B} under \textsc{ROME} and single-layer \aedit (13,440 \textsc{CounterFact} edits; Section~\ref{sec:empirical}).
-Four limits emerge: (1)~0/24 pairings significantly beat \sfixed (best single layer on 20 calibration requests), while 6/24 trail significantly; (2)~preserved-histogram \emph{Conditional Layer Swaps} detect matching in only 1/18 global and 0/18 within-relation tests; (3)~viable depths reverse across editors on Llama (transferring \textsc{ROME}'s \texttt{L0} to \aedit loses $.484$ \hemp); and (4)~depth-centered \textsc{CT}/\textsc{FiDAL} correlations vanish while 24.0\% of low-KL successful edits still severely harm local neighbors.
+Rather than searching for static storage, we ask:
+\begin{quote}
+\vspace{-0.3em}
+\emph{Can the structure of rank-one updates guide layer selection before editing, without trial edits or labeled calibration?}
+\vspace{-0.3em}
+\end{quote}
+In rank-one editing, modifying an MLP output projection by $\Delta W_\ell = v_\ell d_\ell^\top$ shifts any query key $k_\ell(q)$ by $\Delta h_\ell(q) = v_\ell [d_\ell^\top k_\ell(q)]$.
+Before optimizing $v_\ell$ or accessing the target $y^*$, the editor's analytic input-side dual $d_\ell$ already determines the scalar coupling $d_\ell^\top k_\ell(q)$, which governs both cross-context transfer and background spillover.
 
-These findings motivate our central question: \emph{can we leverage the mathematical structure of rank-one updates to identify where knowledge edits can be robustly applied?}
-Every single-layer rank-one MLP update obeys $\Delta h_\ell(q) = v_\ell\,(d_\ell^\top k_\ell(q))$, where the scalar trigger gain $d_\ell^\top k_\ell(q)$ depends solely on the receiving editor's analytic dual $d_\ell$, computable \emph{before} optimizing $v_\ell$.
-We derive \textbf{Robust Operator Separation (\ros)}, a closed-form, gradient-free, all-layer selector (Figure~\ref{fig:ros_concept}) using three generic prefixes and an unlabeled 20-entity bank to maximize the worst-case ellipsoidal separation radius around the fixed unit-delivery boundary $0.5$.
-We freeze one specification (\rosunit, unsmoothed, no target access, no labeled calibration) and evaluate it across \textbf{47,041 executed endpoints} on the KnowEdit suite \citep{zhang2024comprehensive,wang2024easyedit,levy2017zsre} and held-out \textsc{CounterFact} across three models and three rank-one editors (\textsc{ROME}, \rrome, single-layer \aedit).
-Our contributions are:
+We introduce \textbf{Operator-Aware Rank Selection (\oprank)}, a forward-only method with no tuned combination weights that ranks every layer across full model depth by summing stable ordinal ranks of generic-prefix transfer and unlabeled 20-prompt spillover.
+Running leave-one-out \oprank once over the same 20 unlabeled bank prompts yields \textbf{\opstatic}, a zero-label static layer selector with zero online localization latency.
+Our contributions are threefold:
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Empirical diagnosis (Sec.~\ref{sec:empirical}):} Across 13,440 edits, we isolate cross-editor depth reversals, lack of request matching, and low-KL local damage.
-    \item \textbf{Analytic placement criterion (Sec.~\ref{sec:method}):} We derive \ros from rank-one geometry, prove its exact link to floating-midpoint separation, and state the causal-masking scope of subject-last keys.
-    \item \textbf{Frozen formal audit (Sec.~\ref{sec:evaluation}):} \ros loses to calibrated \sfixed on primary KnowEdit ($.217$ vs.\ $.286$, where all dynamic baselines trail on aggregate, while \ros beats \textsc{FiDAL} and \textsc{LGA}), closely matches \sfixed on secondary \textsc{CounterFact} ($.664$ vs.\ $.665$; beating all evaluated published selectors by $+.031$ to $+.230$, matching $p{=}.0001$), and isolates unit-delivery gating ($0.5$ boundary) via scale-matched controls.
+    \item \textbf{Empirical diagnosis (Sec.~\ref{sec:empirical}):} Across 13,440 controlled edits, we show four published localizers fail to beat calibrated static layers, lack conditional-swap matching, and break under cross-editor reversals.
+    \item \textbf{Operator-aware rank selection (Sec.~\ref{sec:method}):} We derive \oprank and zero-label \opstatic from the rank-one coupling identity without target labels, gradients, trial edits, or extra covariance estimation, running $7.0$--$240.9\times$ faster in resident localization than \textsc{CT}, \textsc{FiDAL}, and cached \textsc{WilKE}.
+    \item \textbf{Evaluation and gain decomposition (Sec.~\ref{sec:evaluation}--\ref{sec:analysis}):} Across four benchmarks and a 400-subject confirmation suite, \oprank beats all evaluated published localizers and surpasses \ros on \textsc{KnowEdit}/\textsc{ZsRE-Conf}. Zero-label depth discovery (\opstatic) drives most gains---matching calibrated \sfixed on \textsc{CounterFact}---while dynamic matching adds no significant net gain over \opstatic and subject-last keys trail mid-deep calibration on same-subject benchmarks.
 \end{itemize}

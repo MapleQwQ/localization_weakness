@@ -25,19 +25,20 @@
 % Subtle table tints harmonized with Figures 1-4
 \definecolor{tblhdr}{HTML}{F2F5F9}
 \definecolor{oursrow}{HTML}{EDF4FA}
+\definecolor{staticrow}{HTML}{EEF8F4}
 
 % Consistent method macros
-\newcommand{\ros}{\textsc{ROS}\xspace}
-\newcommand{\rosunit}{\textsc{ROS-Unit-AllL}\xspace}
-\newcommand{\sfixed}{\textsc{Strong-Fixed}\xspace}
-\newcommand{\sffin}{\textsc{SF-Finite$\Sigma$}\xspace}
 \newcommand{\oprank}{\textsc{OpRank}\xspace}
-\newcommand{\dsv}{\textsc{DSV}\xspace}
+\newcommand{\oprankall}{\textsc{OpRank-AllL}\xspace}
+\newcommand{\opstatic}{\textsc{OpRank-Static}\xspace}
+\newcommand{\opmodal}{\textsc{OpRank-Modal}\xspace}
+\newcommand{\ros}{\textsc{ROS}\xspace}
+\newcommand{\sfixed}{\textsc{Strong-Fixed}\xspace}
 \newcommand{\rrome}{\textsc{r-ROME}\xspace}
 \newcommand{\aedit}{\textsc{AlphaEdit}\xspace}
 \newcommand{\hemp}{\ensuremath{H}\xspace}
 
-\title{When Does Rank-One Geometry Guide Layer Selection in Knowledge Editing?}
+\title{Can Rank-One Update Geometry Guide Layer Selection Before Editing?}
 
 \author{First Author \\
   Affiliation / Address line 1 \\
@@ -65,13 +66,17 @@
 \label{sec:empirical}
 \input{sections/empirical}
 
-\section{Method: Robust Operator Separation (\ros)}
+\section{Method: Operator-Aware Rank Selection}
 \label{sec:method}
 \input{sections/method}
 
-\section{Frozen Formal Evaluation}
+\section{Evaluation}
 \label{sec:evaluation}
 \input{sections/evaluation}
+
+\section{Analysis and Boundaries}
+\label{sec:analysis}
+\input{sections/analysis}
 
 \section{Related Work}
 \label{sec:related}

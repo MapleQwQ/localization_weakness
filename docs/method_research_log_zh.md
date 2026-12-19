@@ -8,10 +8,10 @@
 
 | 状态项 | 当前值 |
 |---|---|
-| **最近更新时间** | `2026-12-18 04:50 UTC` |
-| **当前科研阶段与迭代轮次** | **Phase 16–19 全部完成交付**：方法冻结（5 项阻断关闭）→ 大规模正式评测（47,041 端点 + 同场 20 请求效率/显存基准）→ `paper_ACL/` ACL 2027 主会论文全文重写与 4 幅矢量图重绘 → 唯一一次全新独立 Codex（`gpt-6.3-astra · high`, `read_only`）全量数值与科学审计 → 全部 18 项 P0/P1/P2 审稿意见修订闭环并零警告编译通过（14 页，正文精确 8.0 页，`Limitations` 第 9 页顶起） |
+| **最近更新时间** | `2026-12-19 06:20 UTC` |
+| **当前科研阶段与迭代轮次** | **OpRank 主方法补充评测、400 主体独立确认与 ACL 2027 论文重构全部完成交付**（详见专项档案 `docs/oprank_eval_and_paper_log_zh.md` 与复现指南 `docs/REPRODUCE_OPRANK.md`）：正式冻结 `OpRank-AllL (20-Bank)` 与零标签 `OpRank-Static` 为唯一主方法 → 完成全部 96 项 GPU 实验（累计 120,104 执行端点 + 统一预热/缓存效率基准）→ 完成 `paper_ACL/` 全文重构与矢量图重绘 → 通过唯一一次全新独立 Codex（`gpt-6.3-astra · high`, `read_only`）全量数值与方法审计并闭环修复全部 6 大 Must-Fix 与 Should-Fix（`paper_ACL/main.pdf` 15 页，正文严格 8.0 页，0 警告 / 0 Overfull） |
 | **已尝试方法总数** | 历史基线/前代方法 `3` 个（`OpRank`, `CORE-Loc`, `Terminal HM`）；Phase 11 方法 `5` 个（`SOA`, `SMTE`, `ROS/ROS-Unit-AllL`, `ECJF`）；Phase 12 全层方法 `9` 轮（R1–R9 含冻结参照 `DSV-Wiki48`）；Phase 13 `F-ROS`；Phase 14 跨层连续性机制研究 |
-| **当前主方法（已正式冻结）** | **`ROS-Unit-AllL (20-Bank Gen3, All-20-Neg, 无平滑)`**：固定 0.5 单位边界、$\alpha=0.1$ 实体内语境协方差、Gen3 通用前缀、20 条无标签同域背景提示全负样本、全合法层搜索、零 `CAL-TopK`、零梯度；已获用户正式授权冻结，不再修改公式或参数 |
+| **当前主方法（已正式冻结）** | **`OpRank-AllL (20-Bank)`**（零调参组合权重、纯前向、无标签、无额外语境协方差 $\Sigma_\ell$）及零标签静态变体 **`OpRank-Static`**；`ROS-Unit-AllL` 保留为参数化对照 |
 | **当前探索性开发集结果（严格区分探索性 vs 确认性）** | **1. `Dev-100` 已有基线全景（`ROME` + `AlphaEdit`, 600 实例, 100 主体 × 6 单元）**：<br>- **`ROS-Unit-AllL (CAL20)`（零平滑、全合法层）**：**`H = 0.66598`**（`Eff .9917, Gen .6100, Loc .9275 [全场最高], KR .9857 [高于 SF .9832], Loc<0.5 = 4.83%`），相对 `Strong-Fixed (0.64415)` **`+0.02183`**、相对 `DSV-Raw (0.64546)` **`+0.02052`**、相对 `Native (0.63103)` `+0.03495`、相对 `OpRank (0.62980)` `+0.03618`、相对 `WilKE (0.57769)` `+0.08829`、相对 `CT (0.57734)` `+0.08864`、相对 `FiDAL (0.48741)` `+0.17857`、相对 `LGA (0.43105)` `+0.23493`。<br>- 可选平滑扩展 `ROS-Unit-AllL+Smooth`：`H = 0.67048`（`Loc .9240, KR .9858`），与冻结 `DSV-Smoothed (0.67000, Loc .9102)` 持平且局部保持高 `+0.0138`。<br>**2. 待本轮低成本验证**：零 `CAL20` 的 `ROS-Unit-AllL (WikiBank48)`、全层算子特异性与鲁棒半径消融、实时耗时与显存，以及 `r-ROME` 独立性检验与三编辑器完整结果。 |
 | **当前最关键的待攻克科研问题** | 1. 验证无标签通用文本库 `WikiBank48` 能否完全替代 `CAL20` 消除校准集依赖；<br>2. 在全合法层上系统完成算子特异性、固定 0.5 边界、语境协方差、负样本必要性与 `KR` 保持验证；<br>3. 实测 `r-ROME`（Gupta et al. 2024）与非对称 `ROME` 的真实端点差异并补齐三秩一编辑器评估；<br>4. 严控 Codex 额度（本阶段最多仅在最后调用 1 次全新独立 ACL 审稿人），避免无止境方法迭代。 |
 | **正在运行的并行任务** | **无（全部实验、图表、审稿修订与 PDF 编译均已完结）；Phase 16–19 Codex 累计调用次数 = `1`（仅用于 Phase 19 最终全文独立审稿与全量数值核查，严守额度约束）** |
@@ -2127,3 +2127,15 @@ $$S_{\text{DBI}}(S) = \log\!\left(\frac{\min\!\big(B_S,\; t_-(S)\big)}{t_+(S)}\r
   - 冻结代码与单元测试：`src/locweak/phase16_eval/`、`tests/test_phase16_freeze.py`（14/14 PASSED）
   - 冻结正式评测结果：`results/phase16_formal/{FREEZE_MANIFEST.json,formal_report.json,formal_report.md,cf_sealed_paired.json,cal/static_picks.json,efficiency/matched_efficiency_*.json}`
   - 独立复现指南：`docs/REPRODUCE_PHASE16_19.md`
+
+
+---
+
+## Phase 20：OpRank 与 ROS 主方法重新审视与 ACL 主会适配性决策（`2026-12-18`，零 Codex、零新增 GPU 实验）
+
+- **完整独立决策分析文档**：[oprank_vs_ros_decision_zh.md](file:///data0/shuhanliu/code/localization_weakness/docs/oprank_vs_ros_decision_zh.md)
+- **核心发现摘要**：
+  1. **严格区分两代 OpRank**：Phase 17 正式评测使用的 `OpRank-AllL (20-Bank)` 已彻底移除早期 Phase 8 的 LLM 兄弟生成与 `original_target` 依赖，仅使用与 `ROS` 相同的 2 条非裸 `Gen3` 前缀与 20 条无标签同域裸提示，且**完全无需高维协方差 $\Sigma_\ell$ 与 `0.5` 阈值（0 自由超参）**。
+  2. **跨基准表现与机理根因**：在 KnowEdit 主套件（`n=300`）上，`OpRank-AllL`（`0.2402`）以 `+0.0230 (p=.0060, pH10=.0240)` 显著击败 `ROS`（`0.2172`），3/3 数据集领先且 **10-test Holm 校正下显著击败全部 6 个已发表基线及 `Random`**（`ROS` 未能显著击败 `Random`/`CT`/`WilKE`），核心原因是 `OpRank` 不除以 $\sigma_\ell$，从而避免了 `ROS` 在 `Llama/AlphaEdit`（`L5–6`）与 `Qwen/ROME`（`L0`）上的低方差浅层陷阱，自动命中 `Llama/AE` 的真实最优区 `L20–25`。在 `CF-Sealed` 上二者持平（`0.6613 vs 0.6644, p=.712`），全 4 基准汇总 `OpRank` 胜出（`0.3455 vs 0.3290, p=.0130`）。
+  3. **组件必要性 vs 请求级匹配权衡**：`OpRank` 在 `Dev-100` 上所有组件均高度必要（去溢出 `-0.0358`、去迁移 `-0.1009`、互换编辑器 `-0.0899`），反观 `ROS` 在正式消融中 4/5 数学组件（$\Sigma_\ell$、非对角、分母、负样本）未显现独立增益；但 `ROS` 在异主体 `CounterFact` 上拥有更强的请求级匹配（`Dev-100` 关系内置换 `+.0359 vs +.0210`）与更严谨的闭式半径推导。
+  4. **核心建议与暂停待批**：先明确论文应定位于“实证诊断 + 免校准算子感知方法 + 适用边界剖析”（因二者在 KnowEdit 上均落后于校准 `Strong-Fixed` `0.2862`）；在此定位下，**推荐切换主方法为 `OpRank-AllL (20-Bank)`（保留 `ROS` 为参数化方差归一化对照）**，但前提是补齐最小必要实验（M1 补全 `OpRank` 正式消融/置换/计时 + M2 全新未触碰 400 主体 `ZsRE/CF` 确认 + M3 第 4 个未见开源模型 4 基准确认）以彻底消除后验选择偏差。当前已暂停所有实验与论文修改，等待用户与 ChatGPT 共同审定。

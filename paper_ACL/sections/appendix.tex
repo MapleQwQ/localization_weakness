@@ -1,178 +1,220 @@
-\section{Mathematical Derivation and Proofs}
-\label{app:proofs}
+\section{Mathematical Properties of \oprank}
+\label{app:math}
 
-\paragraph{Ellipsoidal support function.}
-For $\Sigma_\ell \succ 0$ and $\mathcal{U}_\ell(r) = \{\delta k \in \mathbb{R}^{d_{\mathrm{ff}}} : \delta k^\top \Sigma_\ell^{-1} \delta k \le r^2\}$, setting $z = \Sigma_\ell^{-1/2}\delta k$ gives $\|z\|_2 \le r$ and $d_\ell^\top \delta k = (\Sigma_\ell^{1/2} d_\ell)^\top z$.
-By Cauchy--Schwarz,
-\begin{align*}
-    \max_{\delta k \in \mathcal{U}_\ell(r)} |d_\ell^\top \delta k|
-    &= r \|\Sigma_\ell^{1/2} d_\ell\|_2 \\
-    &= r \sqrt{d_\ell^\top \Sigma_\ell d_\ell} = r\sigma_\ell.
-\end{align*}
-Hence $a_\ell + d_\ell^\top \delta k \ge 0.5$ holds for all $\delta k \in \mathcal{U}_\ell(r)$ iff $r \le (a_\ell - 0.5)/\sigma_\ell$, and $b_\ell + |d_\ell^\top \delta k| \le 0.5$ holds iff $r \le (0.5 - b_\ell)/\sigma_\ell$.
-Combining both constraints yields Eq.~\eqref{eq:ros_unit}: $R_\ell^{\mathrm{unit}} = \min(a_\ell - 0.5,\, 0.5 - b_\ell)/\sigma_\ell$.
+\paragraph{Rank-one trigger identity.}
+Let $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ be the MLP output projection at layer $\ell$ and $\Delta W_\ell = v_\ell d_\ell^\top$ a single-layer rank-one update.
+For any prompt $q$ with subject-last key $k_\ell(q)$, $\Delta h_\ell(q) = \Delta W_\ell k_\ell(q) = v_\ell (d_\ell^\top k_\ell(q))$.
+Provided $v_\ell \neq 0$ and $d_\ell^\top k_\ell(q_2) \neq 0$, the cross-query perturbation ratio is fixed before optimizing $v_\ell$:
+\begin{equation*}
+    \frac{\|\Delta h_\ell(q_1)\|_2}{\|\Delta h_\ell(q_2)\|_2} = \frac{|d_\ell^\top k_\ell(q_1)|}{|d_\ell^\top k_\ell(q_2)|}.
+\end{equation*}
+For valid denominators ($|\text{denom}|{>}10^{-8}$), \textsc{ROME} satisfies $d_\ell^\top k_0 = 1$ on the bare key $k_0$, \rrome satisfies $d_\ell^\top \bar{k}_\ell^{\mathrm{R}} = 1$ on its 3-template average key, and under an orthogonal-projector idealization ($P_\ell^2 = P_\ell = P_\ell^\top$), single-layer \aedit satisfies $d_\ell^\top \bar{k}_\ell^{\mathrm{A}} = \frac{\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2^2}{\lambda + \|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2^2} \in [0, 1)$, vanishing as $\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2 \to 0$.
 
-\paragraph{Proof of the Unit--Midpoint identity (Eq.~\ref{eq:unit_identity}).}
-For any $x, y \in \mathbb{R}$, $\min(x, y) = \frac{x+y - |x-y|}{2}$.
-Setting $x = a_\ell - 0.5$ and $y = 0.5 - b_\ell$ gives $x + y = a_\ell - b_\ell$ and $x - y = a_\ell + b_\ell - 1$.
-Dividing by $\sigma_\ell > 0$ yields
-\begin{align*}
-    R_\ell^{\mathrm{unit}}
-    &= \frac{a_\ell - b_\ell}{2\sigma_\ell} - \frac{|a_\ell + b_\ell - 1|}{2\sigma_\ell} \\
-    &= R_\ell^{\mathrm{mid}} - \frac{|a_\ell + b_\ell - 1|}{2\sigma_\ell}.
-\end{align*}
-Thus $R_\ell^{\mathrm{unit}} \le R_\ell^{\mathrm{mid}}$ with equality iff $a_\ell + b_\ell = 1$.
+\paragraph{Executed ordinal rank aggregation and tie behavior.}
+Given finite layer scores $u = (u_{\ell_1},\dots,u_{\ell_m})$ ($m \le L$), the frozen implementation sorts $u$ in ascending order using a stable mergesort and assigns linearly spaced ranks $\widetilde{R}_{\ell}(u) \in [0, 1]$ (with $\widetilde{R}_{\ell}(u) = 0.5$ if $m{=}1$).
+When all $m$ criterion values are strictly distinct,
+\begin{equation*}
+    \widetilde{R}_\ell(u) = \frac{1}{m - 1} \sum_{j \neq \ell} \mathbf{1}[u_\ell > u_j] \in [0, 1],
+\end{equation*}
+so $\tfrac{1}{2} S_\ell = \tfrac{1}{2}(\widetilde{R}_\ell(T) + \widetilde{R}_\ell(-B))$ equals the exact average pairwise win-rate (Borda score) across Transfer and non-Spillover, and is invariant to any common strictly increasing transformation applied uniformly across layers to $T$ or $-B$.
+Under exact raw criterion ties, stable ascending mergesort assigns consecutive ranks favoring higher layer indices; in final layer selection, strict floating-point argmax retains the first exact maximum (breaking exact integer rank-sum ties in 83 of 7,650 saved selections due to floating-point addition order).
 
-\section{Implementation Details and Baselines}
-\label{app:empirical}
+\section{Implementation Details and \opstatic Layers}
+\label{app:impl}
 All three models (\texttt{gpt-j-6b}, \texttt{llama3.1}, \texttt{qwen3-8B}) run in BF16 with deterministic greedy decoding (\texttt{max\_new\_tokens=12}) for \texttt{Eff}, \texttt{Gen}, and \texttt{Loc}, and multiple-choice logits for \texttt{KR}.
-Both \textsc{ROME} ($\rho{=}0.01$, $v_{\mathrm{wd}}{=}0.5$ on GPT-J / $0.001$ on Llama and Qwen, 25 steps) and independent single-layer \aedit ($v_{\mathrm{lr}}{=}0.5$ on GPT-J / $0.1$ on Llama and Qwen, $\lambda{=}10$, null-space threshold $2{\times}10^{-2}$, zero cumulative cache) share frozen uncentered key second moments computed over \textsc{MMLU-Cal-512}.
-Upstream-aligned \rrome follows \texttt{rebuilding-rome} \citep{gupta2024rebuilding} (averaged-key denominator $\bar{k}_\ell^\top u_\ell$, bare \texttt{target\_init} norm scaling and clamp, final-iteration loss read, averaged residual; local context templates and $\text{step}>0$ early stopping).
+\textsc{ROME} ($\rho{=}0.01$, $v_{\mathrm{wd}}{=}0.5$ on GPT-J / $0.001$ on Llama and Qwen, up to 25 steps with early stopping; 3-template average key $\bar{k}_\ell^{\mathrm{R}}$) and single-layer \aedit ($v_{\mathrm{lr}}{=}0.5$ on GPT-J / $0.1$ on Llama and Qwen, $\lambda{=}10$, null-space threshold $2{\times}10^{-2}$, zero cumulative cache; context-aggregated key $\bar{k}_\ell^{\mathrm{A}}$ averaging bare and 5-template mean equally) share frozen uncentered key second moments on \textsc{MMLU-Cal-512}.
+Upstream-aligned \rrome follows \citet{gupta2024rebuilding}.
 
-\paragraph{Baseline configurations and access.}
-\textsc{CT} uses 10 corruption samples and a 10-block restoration window with the clean argmax token.
-\textsc{WilKE} ranks relative trial-update norms within ceilings $7/16/18$ (GPT-J/Llama/Qwen; empirical uses 20 steps and $0.5$ decay, whereas formal evaluation uses 25-step \textsc{ROME} settings with model-dependent decay $0.5/0.001$); within-window ranking regret exceeds search-space regret in all six empirical cells (e.g., Llama \aedit $.402$ vs.\ $.096$).
-\textsc{FiDAL} \citep{xu2026fidal} runs 60-step Eq.~(4) Fisher probing ($\eta{=}10^{-4}$, $K{=}1$); \texttt{down@1} restricts selection to the writable output projection, while \texttt{all@1} transfers the selected layer from unrestricted FFN scoring to the output projection for editing.
-\textsc{LGA} uses the static one-IQR calibration rule; \textsc{Random} uses analytic uniform expectations in Section~\ref{sec:empirical} and deterministic hashed picks in Section~\ref{sec:evaluation}; \textsc{Native} uses \texttt{L5} except Llama/Qwen \aedit \texttt{L6}; \sfixed maximizes calibration \hemp (evaluating \textsc{MMLU-500} \texttt{KR}), and \sffin restricts \sfixed to context-valid layers.
-Internal baselines: \oprank-AllL is a forward-only rank-based delivery/spillover heuristic without $y^*$; \dsv uses target-dependent ($y^*$) gradients, capped candidates, and adjacency smoothing (reusing \textsc{ROME} picks for \rrome).
+\paragraph{Baseline configurations.}
+\textsc{CT} uses 10 corruption samples and a 10-block restoration window on the clean argmax token.
+\textsc{WilKE} ranks relative trial-update norms within exclusive ceilings $7/16/18$ (scanning \texttt{L0}--\texttt{L6}, \texttt{L0}--\texttt{L15}, \texttt{L0}--\texttt{L17}; empirical uses up to 20 steps with $0.5$ decay, whereas evaluation uses 25-step \textsc{ROME} budgets with decay $0.5/0.001$); within-window ranking regret exceeds search-ceiling regret in all six empirical cells (e.g., Llama \aedit $.402$ vs.\ $.096$).
+\textsc{FiDAL} \citep{xu2026fidal} runs 60-step Eq.~(4) Fisher probing ($\eta{=}10^{-4}$, $K{=}1$, \texttt{down@1}).
+\textsc{LGA} (pinned at upstream rev.\ \texttt{7ee95db}) applies the static one-IQR calibration rule; \textsc{Native} uses \texttt{L5} except Llama/Qwen \aedit \texttt{L6}; \sfixed maximizes calibration \hemp over all $L$ layers.
+\ros defines $a_\ell = \min_{q \in \{x\}\cup\mathcal{Q}^+} d_\ell^\top k_\ell(q)$, $b_\ell = \max_{q \in \mathcal{Q}^-} |d_\ell^\top k_\ell(q)|$, and evaluates $R_\ell^{\mathrm{unit}} = \min(a_\ell - 0.5, 0.5 - b_\ell)/\sigma_\ell$, where $\sigma_\ell = \sqrt{d_\ell^\top \Sigma_\ell d_\ell}$ is computed directly via centered bank features with $0.1$ diagonal shrinkage (skipping layers with non-finite or near-zero $\sigma_\ell$).
 
-\section{Frozen Protocol, Splits, and Audit}
-\label{app:protocol}
-Prior to executing formal endpoints, we recorded SHA-256 hashes of the six core source/test modules, raw KnowEdit downloads (\texttt{zjunlp/KnowEdit}; \citealp{zhang2024comprehensive,wang2024easyedit}), $W_0$ split files, statistical contract, and claim-withdrawal rules in a locally frozen manifest (excluding runner/plotting scripts and model weights).
-Base-only screening requires clean subject tokenization across editor and \texttt{Gen3} templates, $W_0$ not already emitting $y^*$, non-empty paraphrase prompt, and valid locality prompts (locality capped at 10 prompts, portability at 3/category):
-\begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{\textsc{WikiDataCounterfact}} (\texttt{test\_cf}, $N{=}720$ unique): 140 jointly valid across all 3 models $\to$ 20 cal, 100 test; 20 unlabeled bank from \texttt{train\_cf} (disjoint subjects, zero screening).
-    \item \textbf{\textsc{WikiDataRecent}} (\texttt{recent\_test}, $N{=}1{,}262$): 127 jointly valid $\to$ 20 cal, 100 test; 20 unlabeled bank from \texttt{recent\_train}.
-    \item \textbf{\textsc{ZsRE}} \citep{levy2017zsre} ($N{=}1{,}068$): 120 hashed subjects reserved for bank (20 sampled); among the remaining 948 subjects, verbatim Wikidata locality ground truths are known by GPT-J/Llama/Qwen on $6.9\%$/$11.1\%$/$6.2\%$ ($65$/$105$/$59$; only $16$ jointly valid). We therefore use an adapted base-output prefix-preservation metric modeled on \citet{wang2024easyedit} and \citet{xu2026fidal} (checking whether post-edit greedy output preserves $W_0$'s normalized prefix whose word count matches the first target alias, retaining nonempty outputs; distinct from exact token-level EasyEdit evaluation and from factual retention), yielding 943 jointly valid $\to$ 20 cal, 100 test.
-    \item \textbf{\textsc{CounterFact-Sealed}}: 150 IDs hashed from the 1,385 remaining pool, fresh 20-entity bank from unscreened raw \textsc{CounterFact}, reusing \texttt{CAL20} (plus \rrome \texttt{CAL20}). Post-audit found 16/150 IDs in earlier exploratory logs (12 with edit/endpoint records; post hoc $n{=}138$ sensitivity in Sec.~\ref{sec:evaluation}) and 3 normalized subject overlaps across the 450 test cases (\emph{Poland}, \emph{Stephen Curry}, \emph{Bj\"{o}rk}).
-\end{itemize}
-
-\paragraph{Statistical families.}
-The frozen contract specifies a 10-comparator Holm family (\sffin, \textsc{Native}, \textsc{Random}, \textsc{CT}, \textsc{WilKE}, \textsc{LGA}, \textsc{FiDAL-down@1}, \textsc{FiDAL-all@1}, \oprank, \dsv-Raw) and a 9-mechanism Holm family (\textsc{PlainKey}, \textsc{Swapped-Unit}, \textsc{ShuffledDual-Unit}, \textsc{RandomDir-Unit}, \textsc{ROS-Mid}, \textsc{IsoRaw}, \textsc{IsoTrace}, \textsc{Diag}, \textsc{NoNeg}).
-Expanded 12-test sensitivities (adding \dsv-Smoothed, \textsc{ROS-Modal-Static} to comparators; \textsc{Swapped-Raw}, \textsc{NoDenom}, \textsc{ROS-Wiki48} to mechanisms) leave all significance decisions unchanged.
-Table~\ref{tab:gates} records the automatic audit of all six claim-withdrawal gates (all six Booleans false).
-
-\begin{table}[htbp]
+\begin{table}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{2.0pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l l@{}}
+\scriptsize
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l l ccc ccc@{}}
 \toprule
-\textbf{Frozen Gate} & \textbf{KnowEdit Outcome ($n{=}300$)} \\
+& & \multicolumn{3}{c}{\textbf{\opstatic (0-lbl)}} & \multicolumn{3}{c}{\textbf{\sfixed (20-cal)}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Model} & \textbf{Dataset} & \textbf{R} & \textbf{AE} & \textbf{r-R} & \textbf{R} & \textbf{AE} & \textbf{r-R} \\
 \midrule
-Primary vs.\ SF & \textbf{WITHDRAW} ($-.069, p{=}.0001$) \\
-Model gen. & \textbf{RESTRICT} (LOMO $\le -.058$) \\
-Direction spec. & \textbf{RESTRICT} (\textsc{Swap-Unit} $p{=}.70$) \\
-Off-diag.\ cov. & \textbf{RESTRICT} (\textsc{Diag} $p{=}.69$) \\
-Neg.\ necessity & \textbf{RESTRICT} (\textsc{NoNeg} $p{=}.39$) \\
-Preservation & \textbf{WITHDRAW} (\texttt{KR} ok; \texttt{Loc} fail) \\
+\multirow{4}{*}{GPT-J}
+& CF150/Conf & 0 & 0 & 0 & 0 & 0 & 0 \\
+& WikiCF & 0 & 3 & 0 & 19 & 11 & 19 \\
+& WikiRec & 0 & 3 & 0 & 20 & 13 & 20 \\
+& ZsRE/Conf & 0 & 0 & 0 & 17 & 15 & 11 \\
+\midrule
+\multirow{4}{*}{Llama}
+& CF150/Conf & 1 & 24 & 1 & 0 & 21 & 0 \\
+& WikiCF & 1 & 22 & 1 & 13 & 22 & 13 \\
+& WikiRec & 1 & 22 & 1 & 4 & 20 & 4 \\
+& ZsRE/Conf & 23 & 23 & 1 & 12 & 25 & 12 \\
+\midrule
+\multirow{4}{*}{Qwen}
+& CF150/Conf & 6 & 7 & 6 & 5 & 7 & 9 \\
+& WikiCF & 6 & 6 & 6 & 29 & 8 & 29 \\
+& WikiRec & 4 & 6 & 6 & 18 & 11 & 27 \\
+& ZsRE/Conf & 7 & 7 & 0 & 23 & 22 & 23 \\
 \bottomrule
 \end{tabular*}
-\caption{Automatic claim-withdrawal audit on the primary 3-dataset KnowEdit suite ($n{=}300$). All six registered gates fail their unconditional claim thresholds.}
-\label{tab:gates}
+\caption{Exact layers chosen by zero-label \opstatic vs.\ 20-subject calibrated \sfixed (R=\textsc{ROME}, AE=\aedit, r-R=\rrome). On \textsc{CounterFact} and both Wikipedia benchmarks, Llama \opstatic separates \textsc{ROME} (\texttt{L1}) from \aedit (\texttt{L22}--\texttt{L24}); on \textsc{ZsRE}, both pick \texttt{L23}.}
+\label{tab:opstatic_layers}
 \end{table}
 
-\section{Per-Cell and FiDAL-Native Results}
-\label{app:formal}
-Table~\ref{tab:app_cells} reports full per-cell formal \hemp across all 24 primary-editor cells (plus \rrome summary), and Table~\ref{tab:fidal_native} reports pooled \textsc{FiDAL}-native sub-metrics.
+\section{Data Partitions and Confirmation Provenance}
+\label{app:splits}
+Base-only validity screening requires clean subject tokenization across templates, $W_0$ not already emitting $y^*$, a non-empty paraphrase prompt, and valid locality prompts (capped at 10):
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{\textsc{WikiCF}} (\texttt{test\_cf}, $720$ parsed subject-deduplicated candidates from $839$ rows): $140$ jointly valid across 3 models $\to$ 20 cal, 100 test; 20 unlabeled bank from \texttt{train\_cf} (disjoint subjects).
+    \item \textbf{\textsc{WikiRec}} (\texttt{recent\_test}, $1{,}262$ deduplicated candidates from $1{,}266$ rows): $127$ jointly valid $\to$ 20 cal, 100 test; 20 unlabeled bank from \texttt{recent\_train}.
+    \item \textbf{\textsc{ZsRE}} ($1{,}068$ deduplicated candidates from $1{,}301$ rows): $120$ hashed subjects reserved for bank (20 sampled); because base models match at least one verbatim Wikidata locality answer on only $65/948$ ($6.9\%$), $105/948$ ($11.1\%$), and $59/948$ ($6.2\%$) of remaining subjects, \texttt{Loc} checks preservation of the first $k$ normalized words of $W_0$'s output ($k$ = word length of the first locality answer; \citealp{wang2024easyedit,xu2026fidal}), yielding $943$ jointly valid $\to$ 20 cal, 100 test.
+    \item \textbf{\textsc{CF-150}}: $150$ IDs hashed from the remaining \textsc{CounterFact} pool with a fresh 20-entity bank (reusing the 20-subject calibration split from Sec.~\ref{sec:empirical}).
+    \item \textbf{Confirmation splits (\textsc{CF-Conf}, \textsc{ZsRE-Conf}):} After freezing \oprankall and \opstatic, we excluded all IDs and normalized subjects appearing in the empirical splits, primary test splits, calibration splits, and domain banks, sampling $n{=}200$ subjects each from the remaining pools (zero overlap with all primary/calibration/bank splits and each other; reusing the respective \textsc{CounterFact}/\textsc{ZsRE} banks and calibration layers). Ten \textsc{CF-Conf} subjects appeared in earlier base-model screening logs (6 by ID, 4 under alternate IDs; none underwent prior evaluated edits or informed method selection); excluding them ($n{=}190$) yields \oprankall $.656$, \opstatic $.668$, \sfixed $.666$, and \ros $.665$ (all published-localizer Holm advantages remain $p_{\text{H}}{=}.0008$; \oprankall$-$\opstatic $= -.012$, $p{=}.087$).
+\end{itemize}
+
+\section{Per-Cell, Ablation, and \rrome Results}
+\label{app:cells}
+Table~\ref{tab:app_cells} reports all 36 primary-editor cells, Table~\ref{tab:app_ablations} reports exact ablation deltas and 5-test Holm $p$-values, and Table~\ref{tab:app_rrome} reports the descriptive \rrome replacement check.
 
 \begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l cccccccc@{}}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l ccccccccc@{}}
 \toprule
-\textbf{Dataset} & \textbf{Model / Editor} & \textbf{SF} & \textbf{Native} & \textbf{CT} & \textbf{WilKE} & \textbf{FiDAL} & \textbf{OpRank} & \textbf{DSV} & \textbf{ROS (Ours)} \\
+\textbf{Dataset} & \textbf{Model/Ed.} & \textbf{SF} & \textbf{Native} & \textbf{CT} & \textbf{WilKE} & \textbf{FiDAL} & \textbf{LGA} & \textbf{ROS} & \textbf{\opstatic} & \textbf{\oprankall} \\
 \midrule
-\multirow{6}{*}{\textsc{CF-Sealed}}
-& GPT-J / ROME & .711 & .633 & .688 & .700 & .640 & \textbf{.720} & .681 & .716 \\
-& GPT-J / AlphaEdit & .665 & .697 & .682 & .723 & .624 & .709 & .715 & \textbf{.724} \\
-& Llama / ROME & .713 & .670 & .678 & .672 & .356 & .696 & .697 & \textbf{.723} \\
-& Llama / AlphaEdit & \textbf{.607} & .491 & .277 & .312 & .048 & .596 & .605 & .605 \\
-& Qwen / ROME & \textbf{.648} & \textbf{.648} & .593 & .584 & .581 & .598 & .623 & .602 \\
-& Qwen / AlphaEdit & .644 & \textbf{.659} & .581 & .572 & .520 & .649 & .623 & .616 \\
+\multirow{6}{*}{\textsc{CF-150}}
+ & GPT-J/R & .711 & .633 & .688 & .700 & .640 & \textbf{.741} & .716 & .711 & .720 \\
+ & GPT-J/A & .665 & .697 & .682 & .723 & .624 & .708 & \textbf{.724} & .665 & .709 \\
+ & Llama/R & .713 & .670 & .678 & .672 & .356 & .702 & \textbf{.723} & .715 & .696 \\
+ & Llama/A & \textbf{.607} & .491 & .277 & .312 & .048 & .330 & .605 & .566 & .596 \\
+ & Qwen/R & .648 & .648 & .593 & .584 & .581 & .119 & .602 & \textbf{.689} & .598 \\
+ & Qwen/A & .644 & \textbf{.659} & .581 & .572 & .520 & .003 & .616 & .644 & .649 \\
 \midrule
 \multirow{6}{*}{\textsc{WikiCF}}
-& GPT-J / ROME & \textbf{.079} & .054 & .020 & .038 & .048 & .020 & .052 & .038 \\
-& GPT-J / AlphaEdit & .066 & .065 & .030 & .030 & .055 & .040 & \textbf{.073} & .049 \\
-& Llama / ROME & .292 & .292 & .227 & .287 & .171 & \textbf{.300} & .285 & .252 \\
-& Llama / AlphaEdit & .195 & .073 & .007 & .035 & .057 & .168 & \textbf{.198} & .121 \\
-& Qwen / ROME & \textbf{.210} & .087 & .141 & .148 & .165 & .121 & .117 & .072 \\
-& Qwen / AlphaEdit & .091 & .082 & .107 & \textbf{.123} & .056 & .105 & .086 & .085 \\
+ & GPT-J/R & \textbf{.079} & .054 & .020 & .038 & .048 & .020 & .038 & .020 & .020 \\
+ & GPT-J/A & \textbf{.066} & .065 & .030 & .030 & .055 & .030 & .049 & .045 & .040 \\
+ & Llama/R & .292 & .292 & .227 & .287 & .171 & .269 & .252 & .272 & \textbf{.300} \\
+ & Llama/A & \textbf{.195} & .073 & .007 & .035 & .057 & .000 & .121 & \textbf{.195} & .168 \\
+ & Qwen/R & \textbf{.210} & .087 & .141 & .148 & .165 & .052 & .072 & .171 & .121 \\
+ & Qwen/A & .091 & .082 & .107 & \textbf{.123} & .056 & .044 & .085 & .082 & .105 \\
 \midrule
-\multirow{6}{*}{\textsc{WikiRecent}}
-& GPT-J / ROME & .222 & .305 & \textbf{.355} & .289 & .311 & .317 & .309 & .326 \\
-& GPT-J / AlphaEdit & .256 & \textbf{.338} & .277 & .214 & .262 & .295 & .248 & .219 \\
-& Llama / ROME & .522 & \textbf{.586} & .480 & .531 & .135 & .434 & .434 & .481 \\
-& Llama / AlphaEdit & \textbf{.406} & .298 & .158 & .169 & .039 & .392 & .315 & .289 \\
-& Qwen / ROME & .203 & .198 & .190 & .193 & \textbf{.220} & .214 & .178 & .203 \\
-& Qwen / AlphaEdit & .164 & \textbf{.234} & .144 & .183 & .176 & .204 & .170 & .166 \\
+\multirow{6}{*}{\textsc{WikiRec}}
+ & GPT-J/R & .222 & .305 & \textbf{.355} & .289 & .311 & .308 & .326 & .315 & .317 \\
+ & GPT-J/A & .256 & \textbf{.338} & .277 & .214 & .262 & .249 & .219 & .207 & .295 \\
+ & Llama/R & .522 & \textbf{.586} & .480 & .531 & .135 & \textbf{.586} & .481 & .405 & .434 \\
+ & Llama/A & \textbf{.406} & .298 & .158 & .169 & .039 & .245 & .289 & .374 & .392 \\
+ & Qwen/R & .203 & .198 & .190 & .193 & \textbf{.220} & .209 & .203 & .171 & .214 \\
+ & Qwen/A & .164 & \textbf{.234} & .144 & .183 & .176 & .106 & .166 & \textbf{.234} & .204 \\
 \midrule
 \multirow{6}{*}{\textsc{ZsRE}}
-& GPT-J / ROME & \textbf{.408} & .333 & .337 & .270 & .246 & .254 & .274 & .284 \\
-& GPT-J / AlphaEdit & \textbf{.384} & .334 & .323 & .289 & .343 & .276 & .287 & .345 \\
-& Llama / ROME & \textbf{.326} & .204 & .230 & .310 & .098 & .296 & .230 & .246 \\
-& Llama / AlphaEdit & \textbf{.444} & .158 & .100 & .080 & .036 & .368 & .318 & .258 \\
-& Qwen / ROME & \textbf{.546} & .262 & .240 & .260 & .298 & .280 & .292 & .242 \\
-& Qwen / AlphaEdit & \textbf{.338} & .210 & .200 & .292 & .122 & .242 & .306 & .236 \\
+ & GPT-J/R & \textbf{.408} & .333 & .337 & .270 & .246 & .347 & .284 & .198 & .254 \\
+ & GPT-J/A & \textbf{.384} & .334 & .323 & .289 & .343 & .333 & .345 & .159 & .276 \\
+ & Llama/R & .326 & .204 & .230 & .310 & .098 & .236 & .246 & \textbf{.374} & .296 \\
+ & Llama/A & \textbf{.444} & .158 & .100 & .080 & .036 & .062 & .258 & .414 & .368 \\
+ & Qwen/R & \textbf{.546} & .262 & .240 & .260 & .298 & .174 & .242 & .234 & .280 \\
+ & Qwen/A & \textbf{.338} & .210 & .200 & .292 & .122 & .052 & .236 & .230 & .242 \\
+\midrule
+\multirow{6}{*}{\textsc{CF-Conf}}
+ & GPT-J/R & .742 & .678 & .701 & .745 & .682 & \textbf{.761} & .761 & .742 & .728 \\
+ & GPT-J/A & .685 & .723 & .697 & .718 & .661 & .707 & .727 & .685 & \textbf{.733} \\
+ & Llama/R & .718 & .664 & .666 & .644 & .328 & .698 & .737 & \textbf{.743} & .713 \\
+ & Llama/A & \textbf{.630} & .546 & .321 & .322 & .062 & .378 & .600 & .601 & .590 \\
+ & Qwen/R & .647 & .647 & .596 & .586 & .576 & .112 & .613 & \textbf{.658} & .592 \\
+ & Qwen/A & .626 & \textbf{.632} & .570 & .576 & .486 & .008 & .603 & .626 & .602 \\
+\midrule
+\multirow{6}{*}{\textsc{ZsRE-Conf}}
+ & GPT-J/R & \textbf{.457} & .233 & .255 & .286 & .278 & .256 & .268 & .233 & .261 \\
+ & GPT-J/A & \textbf{.483} & .303 & .339 & .289 & .294 & .274 & .297 & .238 & .299 \\
+ & Llama/R & .368 & .239 & .285 & .344 & .108 & .271 & .246 & \textbf{.487} & .337 \\
+ & Llama/A & \textbf{.534} & .192 & .134 & .148 & .049 & .082 & .308 & .519 & .494 \\
+ & Qwen/R & \textbf{.557} & .260 & .310 & .262 & .256 & .180 & .234 & .277 & .313 \\
+ & Qwen/A & \textbf{.378} & .209 & .224 & .248 & .120 & .109 & .211 & .215 & .227 \\
 \bottomrule
 \end{tabular*}
-\caption{Per-cell formal Harmonic Score \hemp$\uparrow$ across four datasets, three models, and two primary editors (\textsc{FiDAL}=\texttt{down@1}, \dsv=Smoothed). Upstream-aligned \rrome alone mirrors \textsc{ROME} closely (\textsc{CF-Sealed} \ros $.706/.723/.594$ vs.\ \sfixed $.712/.713/.605$; KnowEdit \rrome-only $.2341$ vs.\ $.3142$; \rrome+\aedit replacement aggregate $.2152$ vs.\ $.2873$).}
+\caption{Complete per-cell Harmonic Score \hemp$\uparrow$ across six datasets, three models, and two primary editors (R=\textsc{ROME}, A=\aedit). \textbf{Bold}: highest by exact underlying value (joint bold only on identical selected layers).}
 \label{tab:app_cells}
 \end{table*}
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccccc@{}}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l rr rr rr rr@{}}
 \toprule
-\textbf{Method} & \textbf{Eff} & \textbf{SAA} & \textbf{LGA} & \textbf{RA} & \textbf{RSA} & \textbf{FA} \\
+& \multicolumn{2}{c}{\textbf{CF-150}} & \multicolumn{2}{c}{\textbf{KnowEdit}} & \multicolumn{2}{c}{\textbf{CF-Conf}} & \multicolumn{2}{c}{\textbf{ZsRE-Conf}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Ablation ($\Delta H = H_{\text{OpRank}} - H_{\text{Abl}}$)} & $\Delta H$ & $p_{\text{H}}$ & $\Delta H$ & $p_{\text{H}}$ & $\Delta H$ & $p_{\text{H}}$ & $\Delta H$ & $p_{\text{H}}$ \\
 \midrule
-\textsc{FiDAL-down@1} & .637 & .346 & .017 & .067 & .548 & \textbf{.594} \\
-\textsc{CT} & .802 & .412 & \textbf{.032} & .076 & .503 & .500 \\
-\textsc{WilKE} & .857 & .412 & .022 & .078 & .510 & .500 \\
-\textsc{Native} & .886 & .424 & .021 & .078 & .478 & .500 \\
-\oprank-AllL & .913 & \textbf{.492} & .020 & \textbf{.086} & .476 & .469 \\
-\dsv-Smoothed & .916 & .469 & .025 & .079 & .482 & .406 \\
-\sfixed & \textbf{.932} & .476 & .028 & .084 & \textbf{.590} & .406 \\
-\rowcolor{oursrow} \rosunit & .887 & .419 & .023 & .083 & .478 & .438 \\
+\textsc{Spillover-Only} (no Transfer) & $+.126$ & $.0005$ & $+.067$ & $.0005$ & $+.101$ & $.0005$ & $+.106$ & $.0005$ \\
+\textsc{Swapped-Raw} (wrong editor dual) & $+.092$ & $.0005$ & $+.047$ & $.0005$ & $+.094$ & $.0005$ & $+.045$ & $.0005$ \\
+\textsc{Transfer-Only} (no Spillover) & $+.036$ & $.0005$ & $+.018$ & $.1110$ & $+.051$ & $.0005$ & $+.034$ & $.0228$ \\
+\textsc{PlainKey-Unit} (bare-delivery matched) & $+.011$ & $.3154$ & $-.001$ & $.9090$ & $+.010$ & $.2760$ & $+.012$ & $.2756$ \\
+\textsc{Swapped-Unit} (bare-delivery matched) & $+.005$ & $.3401$ & $+.008$ & $.1874$ & $-.003$ & $.5396$ & $+.010$ & $.1926$ \\
 \bottomrule
 \end{tabular*}
-\caption{\textsc{FiDAL}-native sub-metrics pooled over nonmissing KnowEdit observations (2 primary editors; exact nonmissing $n$: \texttt{Eff} $1{,}800$, \texttt{SAA} $1{,}020$, \texttt{LGA} $540$, \texttt{RA} $930$, \texttt{RSA} $1{,}790$, \texttt{FA} $32$; not equal-weighted across datasets).}
-\label{tab:fidal_native}
+\caption{Exact mechanism ablation deltas and 5-test Holm-adjusted $p$-values ($p_{\text{H}}$; 2 primary editors). \textsc{Transfer-Only} raw $p$ on \textsc{KnowEdit} is $.0370$.}
+\label{tab:app_ablations}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccc@{}}
+\toprule
+\textbf{Method (\rrome+\aedit)} & \textbf{CF150} & \textbf{Know.} & \textbf{CF-C} & \textbf{ZsRE-C} \\
+\midrule
+\textsc{Random} & .507 & .213 & .507 & .332 \\
+\textsc{LGA} & .432 & .182 & .448 & .197 \\
+\textsc{FiDAL} (\texttt{down@1}) & .460 & .157 & .469 & .186 \\
+\textsc{CT} & .587 & .199 & .595 & .258 \\
+\textsc{WilKE} & .593 & .210 & .599 & .262 \\
+\textsc{Native} & .634 & .226 & .650 & .241 \\
+\ros \textit{(param.)} & .661 & .215 & .673 & .263 \\
+\rowcolor{staticrow} \textbf{\opstatic} & \textbf{.664} & .217 & \textbf{.675} & .261 \\
+\rowcolor{oursrow} \textbf{\oprankall} & .662 & \underline{.236} & .666 & \underline{.311} \\
+\sfixed \textit{(20-cal)} & .658 & \textbf{.287} & .659 & \textbf{.449} \\
+\bottomrule
+\end{tabular*}
+\caption{Descriptive replacement check substituting \rrome for \textsc{ROME} (paired with \aedit across 3 models; \textbf{bold}: highest overall; \underline{underline}: highest non-random zero-label method when distinct).}
+\label{tab:app_rrome}
 \end{table}
 
-\section{Matched-Request Efficiency and VRAM}
+\section{Unified Efficiency and End-to-End Latency}
 \label{app:efficiency}
-Table~\ref{tab:efficiency} reports exact median and p95 latencies, one-time preload costs, and peak allocated GPU VRAM on the identical first 20 \textsc{WikiCF} test requests (NVIDIA A100-SXM4-80GB).
-Only \ros runs an explicit warmup pass; single-layer editing is timed at the \textsc{Native} layer; \textsc{WilKE} omits the formal $W_0$ pre-cache; \dsv VRAM reports the maximum across \textsc{ROME} and \aedit runs.
+Table~\ref{tab:app_efficiency} reports median localization time, measured end-to-end time (localization + chosen-layer edit), and peak GPU VRAM on the identical 20 \textsc{WikiCF} requests (NVIDIA A100-SXM4-80GB, uniform 1-request warmup, unified \textsc{WilKE} $W_0$ cache).
 
 \begin{table*}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{2.2pt}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l ccc ccc ccc@{}}
 \toprule
 & \multicolumn{3}{c}{\textbf{GPT-J-6B}} & \multicolumn{3}{c}{\textbf{Llama-3.1-8B}} & \multicolumn{3}{c}{\textbf{Qwen3-8B}} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
-\textbf{Method / Operation} & \textbf{Med} & \textbf{p95} & \textbf{VRAM} & \textbf{Med} & \textbf{p95} & \textbf{VRAM} & \textbf{Med} & \textbf{p95} & \textbf{VRAM} \\
+\textbf{Method / Operation} & \textbf{Loc} & \textbf{E2E} & \textbf{VRAM} & \textbf{Loc} & \textbf{E2E} & \textbf{VRAM} & \textbf{Loc} & \textbf{E2E} & \textbf{VRAM} \\
 \midrule
-20-Bank build \textit{(once)} & 0.72 & --- & 11.9 & 0.92 & --- & 15.5 & 0.77 & --- & 15.9 \\
-\rowcolor{oursrow} \ros Resident (\aedit) & \textbf{0.125} & 0.137 & 35.9 & \textbf{0.158} & 0.183 & 44.0 & \textbf{0.147} & 0.164 & 30.3 \\
-\rowcolor{oursrow} \ros Resident (\textsc{ROME}) & \textbf{0.326} & 0.330 & 47.9 & \textbf{0.309} & 0.313 & 47.1 & \textbf{0.352} & 0.355 & 41.3 \\
-\ros Streaming (\aedit) & 14.15 & 14.54 & 12.4 & 17.97 & 18.85 & 15.9 & 9.07 & 9.33 & 16.0 \\
-\ros Streaming (\textsc{ROME}) & 22.09 & 22.79 & 15.4 & 19.36 & 19.70 & 18.2 & 15.91 & 16.33 & 17.7 \\
+20-Bank bare keys \textit{(once)} & 0.51 & --- & 11.8 & 0.53 & --- & 15.4 & 0.54 & --- & 15.8 \\
+\rowcolor{oursrow} \oprank Res.\ (\aedit) & \textbf{0.113} & \textbf{1.07} & 38.0 & \textbf{0.130} & \textbf{1.36} & 43.7 & \textbf{0.124} & \textbf{2.32} & 31.0 \\
+\rowcolor{oursrow} \oprank Res.\ (\textsc{ROME}) & \textbf{0.318} & \textbf{2.59} & 47.2 & \textbf{0.287} & \textbf{1.97} & 45.8 & \textbf{0.330} & \textbf{2.14} & 41.3 \\
+\rowcolor{oursrow} \oprank Res.\ (\rrome) & \textbf{0.317} & \textbf{2.42} & 48.2 & \textbf{0.285} & \textbf{1.82} & 45.8 & \textbf{0.326} & \textbf{2.21} & 40.7 \\
+\ros Res.\ (\aedit) & 0.140 & 1.19 & 38.0 & 0.159 & 2.44 & 44.1 & 0.156 & 2.86 & 31.2 \\
+\ros Res.\ (\textsc{ROME}) & 0.355 & 2.62 & 48.2 & 0.317 & 2.24 & 45.8 & 0.357 & 2.27 & 40.7 \\
+\oprank Stream (\aedit/\textsc{R}) & 14.3/22.4 & --- & 13.3/15.5 & 18.2/19.4 & --- & 16.7/18.2 & 8.8/16.3 & --- & 16.6/17.7 \\
 \midrule
-\textsc{CT} & 2.19 & 6.03 & 11.5 & 2.36 & 6.80 & 15.1 & 3.66 & 8.52 & 15.4 \\
-\textsc{FiDAL} (60 steps) & 5.26 & 5.48 & 11.6 & 6.39 & 6.61 & 15.3 & 8.19 & 8.66 & 15.6 \\
-\dsv (\textsc{R} / \textsc{AE}) & 7.85/5.78 & 8.99/7.62 & 18.9 & 7.32/6.93 & 8.73/8.58 & 22.0 & 7.05/5.27 & 9.48/7.46 & 20.5 \\
-\textsc{WilKE} (7/16/18) & 18.00 & 18.41 & 18.4 & 22.56 & 28.84 & 18.9 & 33.65 & 46.26 & 19.3 \\
+\textsc{CT} (10 samples) & 2.21 & 4.53/3.37 & 19.0 & 2.55 & 3.79/4.86 & 20.5 & 3.71 & 5.11/5.92 & 20.3 \\
+\textsc{FiDAL} (60 steps) & 5.32 & 7.57/6.42 & 17.4 & 6.28 & 7.73/7.97 & 21.2 & 8.33 & 10.14/10.76 & 19.7 \\
+\textsc{WilKE} ($W_0$ cached) & 16.55 & 18.81/17.57 & 17.9 & 19.45 & 21.19/21.61 & 20.5 & 29.81 & 31.12/32.36 & 20.1 \\
 \midrule
-Edit (\textsc{ROME}, Native) & 1.95 & 2.08 & 17.8 & 0.91 & 1.61 & 21.0 & 1.61 & 2.66 & 19.0 \\
-Edit (\aedit, Native) & 0.70 & 1.04 & 17.7 & 1.96 & 2.03 & 21.1 & 2.29 & 2.63 & 19.8 \\
+Edit (\textsc{Native}, \textsc{R}/\aedit) & --- & 2.28/0.94 & 18.2/17.8 & --- & 1.12/2.14 & 20.5/20.5 & --- & 1.95/2.42 & 19.9/20.2 \\
 \bottomrule
 \end{tabular*}
-\caption{Matched-request efficiency benchmark on the identical 20 \textsc{WikiCF} requests (NVIDIA A100-SXM4-80GB; Med/p95 in seconds, peak VRAM in GiB). Resident factor preload costs $13.8$/$18.2$/$8.7$\,s (\aedit) and $19.7$/$18.5$/$15.3$\,s (\textsc{ROME}) once per session; \rrome resident medians match \textsc{ROME} within $0.005$\,s (streaming medians differ by $0.06$--$0.38$\,s).}
-\label{tab:efficiency}
+\caption{Unified efficiency on identical 20 \textsc{WikiCF} requests (A100-80GB; Loc and E2E medians in seconds, peak VRAM in GiB; baseline E2E listed as \textsc{ROME}/\aedit). Preload costs $14.5$/$17.5$/$8.7$\,s (\aedit) and $21.8$/$19.8$/$16.6$\,s (\textsc{ROME}); \opstatic incurs $0.000$\,s/req online localization.}
+\label{tab:app_efficiency}
 \end{table*}
