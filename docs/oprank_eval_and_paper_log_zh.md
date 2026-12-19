@@ -8,11 +8,11 @@
 
 | 状态项 | 当前值 |
 |---|---|
-| **最近更新时间** | `2026-12-19 06:20 UTC` |
+| **最近更新时间** | `2026-12-19 12:12 UTC` |
 | **主方法（严格冻结）** | **`OpRank-AllL (20-Bank)`**（零调参组合权重、纯前向、无标签、无额外语境协方差 $\Sigma_\ell$）及零标签静态对照 **`OpRank-Static`** |
 | **研究范围** | 单层秩一知识编辑（`ROME` + `Single-Layer AlphaEdit` 主编辑器，`r-ROME` 补充验证）；3 模型（`GPT-J-6B`、`Llama-3.1-8B-Instruct`、`Qwen3-8B`） |
-| **当前阶段** | **全部完成交付（Steps 1–7 闭环）**：M1 补齐 + M2 400 主体独立确认 + 统一预热/缓存效率基准 + `paper_ACL/` 重构与矢量图重绘 + 唯一一次独立 Codex（`gpt-6.3-astra · high`, `read_only`）全量数值与方法审计 + 全部 6 大 Must-Fix 与 Should-Fix 修订完成（[main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/main.pdf) 15 页，正文严格 8.0 页，0 警告 / 0 错误 / 0 Overfull） |
-| **Codex 调用账本（本阶段）** | **`1` 次**（仅用于 Step 7 唯一一次全新独立 ACL 2027 审稿与全量数值重构审计 `p21-acl-oprank-review`，严守额度） |
+| **当前阶段** | **Phase 16/22 全部闭环交付**：10-Bank 独立无标签 `OpRank-Static` 稳定性实验（`120/120` 运行）+ 嵌套 CUDA 显存修复版统一效率评测 + 编辑器分层/LOMEO/动静态深层分析 + 4 张高可读性矢量图重绘 + 围绕 *"Where should we edit a fact, and how does the answer depend on the editor?"* 重构 `paper_ACL/` + 唯一一次全新只读独立 Codex（`gpt-6.3-astra · high`，`p22-acl-final-review`）审稿并完成全部 10 项 Must-Fix & Nice-to-Have 修订（[main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/main.pdf) 15 页，摘要 198 词，正文精确 8.00 页，0 警告 / 0 错误 / 0 Overfull） |
+| **Codex 调用账本（Phase 16/22）** | **`1` 次**（全新独立只读 ACL 2027 审稿 `p22-acl-final-review`） |
 
 ---
 
@@ -136,3 +136,44 @@
 | **Must-Fix #5（收紧优劣表述与归因）** | 需严格区分 `AllL` 与 `Static` 检验、如实呈现 `CF-Conf` 上 `AllL` 微弱落后 `ROS`、修正 `r-ROME` 排序描述及 `ZsRE` 选层例外 | Sec. 5.2/5.4/6/8 全部收紧：分离 `AllL` 与 `Static` 配对检验；明确 `CF-Conf` 上 `AllL` 略低于 `ROS`（`-.014, pH=.084`）而 `Static`（`.676`）追平 `SF`（`.675`, CI `[-.007,+.010]`）；指出无任一区间存在显著正向 `AllL - Static` 增益；修正 `r-ROME` 为“大趋势延续但局部排序变动”；标注 `Llama ROME ZsRE` `OpRank-Static` 亦选 `L23`；精确使用 `SF` 聚合平均深度（`17.0/14.3/19.0/16.8`） |
 | **Must-Fix #6（统计口径、因果边界与银行稳定性）** | 区分 Sec. 3 与 Sec. 5 置换协议、注明 `n=147/198` 及 4-test Holm、补充 `ROS-NoDenom` 与银行投票窄胜局限 | Sec. 5.1/5.4/6 与 `Limitations` 明确说明：普通置换作常规检验、严格错排作补充诊断（4 项 raw $p$ 均未过 4-test Holm）；注明 `447/450` 独立主体与 `n=147/198` 有效分层；引入 `ROS-NoDenom`（`KnowEdit .228`）；在 `Limitations` 增补银行投票集中度（如 `Llama AE WikiCF L22` 与 `L17` 同为 `3/20` 票）作为未来多银行稳定性验证方向 |
 | **8 处精确舍入与 Should-Fix** | 8 处四舍五入差异、`"20-edit calibrated"`→`"20-subject calibrated"`、`CT` `"10-sample"`、`2,077/8,643` 低 KL 分母、去除 `references.bib` 未使用同姓名条目与 commit hash | 全部 8 处数值（`-.058`, `+.034`, `+.011`, `+.010`, `19.4`, `.103`, `.130`, `240.9×`）、Table 2/5/7 精确加粗/下划线规则、Fig. 3a 增补 `Random`、`ethics.tex` 与 `references.bib` 匿名清理已 100% 完成，重新编译得 **15 页（正文精确 8.0 页，0 警告 / 0 错误 / 0 Overfull）** |
+
+---
+
+## 5. Phase 16/22 深度补强实验、ACL 2027 论文重构与最终独立审稿修订（`2026-12-19 12:12 UTC`）
+
+> 新增脚本与产物：[run_multibank_stability.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase21_oprank/run_multibank_stability.py)、[run_fixed_efficiency.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase21_oprank/run_fixed_efficiency.py)、[analyze_oprank_deep.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase21_oprank/analyze_oprank_deep.py)、[multibank_manifest.json](file:///data0/shuhanliu/code/localization_weakness/data/phase21_oprank/multibank_manifest.json)、[deep_analysis_report.json](file:///data0/shuhanliu/code/localization_weakness/results/phase21_oprank/deep_analysis_report.json)、[SCREENING_OVERLAP_AUDIT.json](file:///data0/shuhanliu/code/localization_weakness/results/phase21_oprank/SCREENING_OVERLAP_AUDIT.json)、[fixed_efficiency_{gpt-j-6b,llama3.1,qwen3-8B}.json](file:///data0/shuhanliu/code/localization_weakness/results/phase21_oprank/efficiency/fixed_efficiency_llama3.1.json)。
+
+### 5.1 五项补充实验与关键科学发现（严格冻结 `oprank_frozen.py` 零改动）
+
+1. **10-Bank 独立无标签 `OpRank-Static` 稳定性验证（最高优先级，共 `120` 次选层 + `224` 条缺失端点补齐）**：
+   - 从完全未触碰的剩余池为 `CounterFact` 与 `ZsRE` 各自抽样 **10 组互斥的 20-prompt 无标签 Bank**（每族 200 个独立主体，与全部测试/确认/校准/实证/Bank 0 零重叠，族间零重叠）。
+   - **选层极稳（120/120 零坍塌）**：`GPT-J` 39/40 选 `L0–L1`、1/40 选 `L3`；`Qwen3` 40/40 选 `L3–L7`；`Llama-3.1` 19/20 将 `ROME` 置于 `L1`（1/20 `L2`），18/20 将 `AlphaEdit` 置于 `L22–L25`（2/20 有效层 `L6`，`0/20` 落入 `L0–L4`）。
+   - **跨 Bank `H` 均值与方差**：`CF-150` 为 `.662 ± .011`（`[.647, .679]` vs `SF .665`）；`CF-Conf` 为 `.671 ± .009`（`[.655, .684]` vs `SF .675`，平均偏差仅 `.004`，最差单 Bank 仍高于 `Native .648` 及全部已发表定位器）；`ZsRE` 为 `.260 ± .012`；`ZsRE-Conf` 为 `.285 ± .005`（`[.280, .300]`）。
+   - **离线建库成本**：完整一次 `OpRank-Static` 建库仅需 **`2.1–6.4 s`（热常驻，含预加载 `10.4–26.3 s`）** 或 **`10.1–25.8 s`（流式，峰值张量分配 `<19 GiB`）**，远低于 `Strong-Fixed` 需执行的 `560–720` 次有标签校准编辑（按 `Native` 单次编辑中位数推算约 `6–26 min`，不含评测）。
+2. **动态 vs. 静态（`AllL - Static`）分模型分析与 10-Bank 解惑**：
+   - 对冻结 Bank 0，在 `ZsRE`/`ZsRE-Conf` 上呈现显著的非 Llama vs. Llama 交互效应（`+.120, p=.0015` / `+.122, p=.0001`；`GPT-J +.086/+.044` 显著提升并减少 `5.0–10.5%` 零分失败，`Qwen3 +.029/+.024`，`Llama -.062/-.087`）。
+   - **10-Bank 实验揭示真正原因**：Bank 0 在 `Llama ROME ZsRE` 选中的 `L23`（`ZsRE-Conf H=.487`）是单 Bank 离群点（独立 10-Bank 中 **9/10 选 `L1`**、1/10 选 `L2`，均值 `.234 ± .005`）。改与 10-Bank `OpRank-Static` 均值比较后，`OpRank-AllL` 在 **`ZsRE-Conf` 全三模型均为正**（GPT-J `+.038`、Llama `+.033` `[-.001,.068]`、Qwen3 `+.037`，整体 `+.036` `[.015,.057]`，超越全部 10/10 独立 Bank），`ZsRE` 整体 `+.026`；而条件层交换仅贡献 `+.018`（约一半），推测兼受温和请求匹配与离早层深度分散共同影响。
+3. **Editor Dependence（`ROME` vs. `AlphaEdit`）与 LOMEO 归因**：
+   - `ROME` 下 `OpRank-Static` 在 `CF-150`/`CF-Conf` 达 `.705/.714`（微超 `SF .691/.702`），而针对 `ROME` 设计的基线（`WilKE`/`CT`/`Native`）表现接近（`ROME` 单编辑器下 `AllL` vs `WilKE` 聚合无显著差）。
+   - 切换至 `AlphaEdit` 后，编辑器无关基线大跌（`CF-Conf`: `WilKE .539`, `CT .529`, `FiDAL .403`；`ZsRE-Conf`: `WilKE .228`, `CT .232`, `FiDAL .154`），`OpRank-AllL`/`OpRank-Static` 自动跟踪（`CF-Conf .642/.637`, `ZsRE-Conf .340/.324`）。
+   - LOMEO（去掉 `Llama-AlphaEdit`）：该单元格描述性贡献了 `CounterFact` 上对 `CT`/`WilKE` 净收益的 `66–73%`、`KnowEdit`/`ZsRE-Conf` 上的 `87–110%`（`KnowEdit` 对 `WilKE` 其余 5 格均值 `-.004`）；但在剩余 5 格中，`OpRank-AllL` 在 `CF-Conf` 仍显著胜过 `CT (+0.028, p=.003)` 与 `WilKE (+0.020, p=.031)`，并在所有数据集上显著胜过 `FiDAL` 与 `LGA`（`+.025` 至 `+.220, p<=.009`）。
+4. **按编辑器分层的机制消融**：
+   - 在 **`AlphaEdit`** 下，`Spillover-Only` 暴跌 `.118–.253`、`Swapped-Raw` 暴跌 `.086–.166`（$p_{\text{H}}=.0005$），而保持裸提示交付标量 $d_\ell^\top k_0$ 的 `PlainKey-Unit`/`Swapped-Unit` 差距消失（$p_{\text{H}}\ge.121$）；在 **`ROME`** 下因 $d_\ell^\top k_0\equiv 1$，相应差距极小。由此确立算子感知主要通过**编辑器条件化裸提示交付标量 $d_\ell^\top k_0$** 起作用。
+5. **修复嵌套显存统计后的统一效率基准（`run_fixed_efficiency.py`）**：
+   - 修复外层 `measure_cost` 嵌套峰值显存累积 bug，严格区分 `loc_peak_vram_gib` 与 `e2e_peak_vram_gib`（修正前 `FiDAL`/`CT` 低估约 `1–3 GiB`）。
+   - 常驻模式定位中位数 `0.105–0.116 s`（`AlphaEdit`）、`0.285–0.339 s`（`ROME`/`r-ROME`），较 `CT`/`FiDAL`/`WilKE` 快 **`6.6–250.9×`**（端到端 `0.83–2.41 s`，快 **`1.75–20.3×`**）；流式模式峰值分配 `<19 GiB`（在 80-GB GPU 上实测）。
+
+### 5.2 ACL 2027 论文全面重构与全新独立 Codex 审稿修订闭环（`p22-acl-final-review`）
+- **叙事与图表升级**：标题更新为 *"Where Should We Edit a Fact? Operator-Aware Layer Selection for Rank-One Knowledge Editing"*；将 `ROS` 彻底降级为表格中的单个参数化对照；重绘全部 4 张矢量图（Figure 1 纵轴统一 `Mean H` 与 GPT-J 三角错位、Figure 2 无交叉箭头大字号结构图与干净图例、Figure 3 全新编辑器依赖 + 10-Bank 稳定性双子图、Figure 4 按编辑器分层消融 + 嵌套显存效率图）。
+- **独立审稿（`gpt-6.3-astra · high`, `read_only`）**：[report-r1.json](file:///home/shuhanliu/.gemini/codex-castor/tasks/p22-acl-final-review/report-r1.json) 独立重构全部 `120,328` 条端点与 `13,440` 条实证记录、复算 91 项配对检验并核验全部 12 张表格，给出 `3.0/5.0`（Confidence `4/5`）与 10 项精确 Must-Fix，现已 **100% 全部修复并验证**：
+  1. 删除 Table 2 中 `ZsRE` 列 `WilKE .250`（$p_{\text{H}}=.184$）与 `Native .250`（$p_{\text{H}}=.182$）两处误标 `†`，并明确下划线规则不含固定 `Native`；
+  2. 将跨 Bank 稳定表述收紧为均值接近（`.004` 内）并如实给出范围（最差 `CF-Conf` 单 Bank `.655` 低于 `SF` `.019`）；
+  3. 修正 LOMEO `KnowEdit/ZsRE-Conf` 份额区间为 `87–110%` 并修正静动态分解表引用至 App. Table 9；
+  4. 将深度分散与因果掩码明确标为假说，标注交互与 LOMEO 未校正探索性 $p$，明确 `OpModal` 为事后诊断及 `1,741/1,741` vs `19/1,738` 分母区别；
+  5. 补全 `ROME` 分子单位归一化与 $|\text{denom}|<10^{-8}$、`PlainKey-Unit` $\|k_0\|_2^2\ge 10^{-12}$、正裸交付过滤及 BF16 舍入前精确恒等式边界；
+  6. 扩展 `SCREENING_OVERLAP_AUDIT.json` 覆盖 `CF-Conf` 与 `ZsRE-Conf` 双族（均 `0/200` 历史编辑，`ZsRE-Conf` `0/200` 额外筛选命中）；
+  7. 修正 4 处数值精度（`FiDAL-all@1` 差距 `.074–.142`、GPT-J `39/40` 与 `1/40`、$p_{\text{H}}\le .028$、$p\ge .762$）；
+  8. 修正 Table 12 `Qwen3 WilKE` 显存 `20.5/20.5`，注明热常驻 vs 含预加载时间、推算校准时长、PyTorch 峰值张量分配及仅对**动态**已发表定位器的延迟优势；
+  9. 修正 `references.bib` 中 `gupta2024rebuilding` 二作 `Sidharth Baskaran` 与 `hartvigsen2023aging` `Tom Hartvigsen`；
+  10. 放大 Fig. 2 框内字号并消除箭头交叉、修正 Fig. 3a 标题边距与 Fig. 1 GPT-J 三角重叠，删除过时未编译的 `sections/analysis.tex`，去除 `\texttt` 内嵌小大写字体警告。
+- **最终编译验收**：[paper_ACL/main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/main.pdf) 共 **15 页**，摘要 **198 词**，正文恰好 **8.00 页**（Section 7 `Conclusion` 完整收尾于第 8 页 Line 581，`Limitations` 始于第 9 页 Line 582），**0 警告、0 错误、0 Overfull、0 断引**。

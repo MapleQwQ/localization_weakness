@@ -1,3 +1,4 @@
-Can rank-one update geometry guide layer selection before editing, without trial edits or labeled calibration?
-Across 13,440 empirical edits, four benchmarks, and a 400-subject confirmation suite, \oprank outperforms \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} while running $7.0$--$240.9\times$ faster in resident localization than \textsc{CT}, \textsc{FiDAL}, and cached \textsc{WilKE}, and beats \ros on \textsc{KnowEdit}/\textsc{ZsRE-Conf}.
-Zero-label editor-conditioned depth discovery (\opstatic) captures most gains---matching 20-subject calibrated \sfixed on \textsc{CounterFact}---while dynamic selection yields no significant net gain over \opstatic, and same-subject benchmarks remain a boundary motivating relation-aware operators.
+Where should we edit a fact, and how does the answer depend on the editor?
+Across 13,440 empirical edits, four benchmarks, a 400-subject confirmation suite, and 10 disjoint unlabeled banks, layer viability depends jointly on the model and update operator---not base-weight storage proxies alone.
+Using only the rank-one update's analytic dual, \oprankall and zero-label \opstatic outperform \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA}---primarily by preventing cross-editor collapse---at a fraction of published dynamic selectors' latency.
+Zero-label \opstatic averages within $.004$ \hemp of \sfixed on \textsc{CounterFact} across 10 banks, dynamic selection improves \textsc{ZsRE-Conf} over 10-bank static averages, and same-subject locality remains an open frontier.

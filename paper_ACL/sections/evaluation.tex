@@ -1,12 +1,11 @@
-\subsection{Experimental Setup}
-\label{subsec:eval_setup}
-We evaluate \oprankall and \opstatic on \textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, and \textbf{Qwen3-8B} under \textsc{ROME} and single-layer \aedit, plus upstream-aligned \rrome \citep{gupta2024rebuilding} as a replacement check.
-Evaluation separates two suites:
-(1)~\textbf{Four primary benchmarks ($450$ dataset--case pairs; $447$ distinct normalized subjects):} \textsc{CounterFact-150} (\textsc{CF-150}, $n{=}150$) plus three KnowEdit datasets \citep{zhang2024comprehensive,wang2024easyedit}---\textsc{WikiCF} ($n{=}100$), \textsc{WikiRec} ($n{=}100$), and \textsc{ZsRE} ($n{=}100$; pooled \textsc{KnowEdit}, $n{=}300$), each with a disjoint 20-prompt unlabeled bank and 20-subject labeled calibration split; and
-(2)~\textbf{Confirmation suite ($n{=}400$):} because primary-suite comparisons informed selecting non-parametric \oprank over parametric \ros, we freeze \oprankall and \opstatic and draw 200 new subjects each from remaining \textsc{CounterFact} (\textbf{\textsc{CF-Conf}}) and \textsc{ZsRE} (\textbf{\textsc{ZsRE-Conf}}) pools with zero ID or normalized-subject overlap with any primary test split, calibration split, empirical split, domain bank, or each other. Ten \textsc{CF-Conf} subjects appeared in earlier base-model screening logs (none underwent evaluated edits or informed method selection); we report both the full frozen $n{=}200$ analysis and the $n{=}190$ sensitivity excluding them (App.~\ref{app:splits}).
+\subsection{Setup and Main Effectiveness}
+\label{subsec:eval_main}
+We evaluate \oprankall and \opstatic on \textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, and \textbf{Qwen3-8B} under \textsc{ROME} and single-layer \aedit (with \rrome as a replacement check) across two suites:
+(1)~\textbf{Four primary benchmarks:} \textsc{CF-150} ($n{=}150$) and three KnowEdit datasets \citep{zhang2024comprehensive,wang2024easyedit}---\textsc{WikiCF}, \textsc{WikiRec}, and \textsc{ZsRE} ($n{=}100$ each; pooled \textsc{KnowEdit} $n{=}300$), each with a disjoint 20-prompt unlabeled bank and 20-subject labeled calibration split; and
+(2)~\textbf{Confirmation suite ($n{=}400$):} after freezing \oprankall and \opstatic, we draw 200 new subjects each from remaining \textsc{CounterFact} (\textbf{\textsc{CF-Conf}}) and \textsc{ZsRE} (\textbf{\textsc{ZsRE-Conf}}) pools disjoint from all prior edited splits, calibration splits, banks, and each other (App.~\ref{app:splits} details provenance and the $n{=}190$ screening sensitivity).
 
-We compare against \textsc{Random}, 20-subject calibrated \textsc{LGA}, \textsc{FiDAL} (\texttt{down@1}, 60 steps), \textsc{CT} (10-sample), \textsc{WilKE}, \textsc{Native} (\texttt{L5}, or \texttt{L6} for Llama/Qwen \aedit), 20-subject calibrated \sfixed ($560/640/720$ actual calibration edits per model--editor), and \textbf{\ros} (a parametric alternative evaluating a centered-bank quadratic form $\sqrt{d_\ell^\top \Sigma_\ell d_\ell}$ without dense inversion; App.~\ref{app:impl}).
-Paired tests align by dataset and case ID, average across six model--editor cells, resample whole units (10,000 draws; stratified by dataset for pooled \textsc{KnowEdit}), use two-sided sign-flip tests, and apply Holm--Bonferroni correction across the 8-comparator main family ($p_{\text{H}}$, testing \oprankall) and 5-ablation family.
+We compare against hashed \textsc{Random}, calibrated \textsc{LGA}, \textsc{FiDAL} (\texttt{down@1}, 60 steps; \texttt{all@1} in App.~\ref{app:cells}), \textsc{CT}, \textsc{WilKE}, \textsc{Native} (\texttt{L5}, or \texttt{L6} for Llama/Qwen \aedit), 20-subject calibrated \sfixed ($560/640/720$ calibration edits per model--editor), and \textbf{\ros} (a parametric operator-aware comparator using bank covariance and a $0.5$ margin; App.~\ref{app:impl}).
+Paired tests align by case ID across six cells (10k bootstrap draws, stratified on \textsc{KnowEdit}, two-sided sign-flip, 8-test Holm $p_{\text{H}}$).
 
 \begin{table*}[t]
 \centering
@@ -32,82 +31,90 @@ Paired tests align by dataset and case ID, average across six model--editor cell
 \sfixed \textit{(ref.)} & 20-subj cal / stat & .665\phantom{$^{\dagger}$} & \textbf{.155}\phantom{$^{\dagger}$} & .295\phantom{$^{\dagger}$} & \textbf{.408}$^{\ddagger}$ & \textbf{.286}$^{\ddagger}$ & .675\phantom{$^{\dagger}$} & \textbf{.463}$^{\ddagger}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Main two-editor Harmonic Score \hemp$\uparrow$ (3 models $\times$ \textsc{ROME} + single-layer \aedit). \textbf{Bold}: highest overall by exact underlying value (\textsc{CF-150}: \opstatic $.6651$ vs.\ \sfixed $.6646$); \underline{underline}: highest non-random zero-label method when distinct. Paired tests compare \oprankall vs.\ each comparator (8-test Holm $p_{\text{H}}{<}.05$): $^{\dagger}$~\oprankall significantly higher; $^{\ddagger}$~\sfixed significantly higher (\opstatic paired tests in Sec.~\ref{subsec:eval_gain}).}
+\caption{Main two-editor Harmonic Score \hemp$\uparrow$ (3 models $\times$ \textsc{ROME} + single-layer \aedit). \textbf{Bold}: highest overall by exact value (\textsc{CF-150}: \opstatic $.6651$ vs.\ \sfixed $.6646$); \underline{underline}: highest adaptive zero-label method (excluding fixed \textsc{Native}) when distinct. Paired tests compare \oprankall vs.\ each comparator (8-test Holm $p_{\text{H}}{<}.05$): $^{\dagger}$~\oprankall higher; $^{\ddagger}$~\sfixed higher.}
 \label{tab:main_results}
 \end{table*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.87\textwidth]{figures/fig3_main_and_confirm.pdf}
-\caption{(a)~Harmonic Score \hemp across four primary benchmarks and two confirmation sets (2 primary editors; * = 20-subject calibrated \sfixed). (b)~Mean selected layer depths: \oprankall and \opstatic stay in similar depth regions to \sfixed on \textsc{CounterFact} and Llama \aedit, whereas \sfixed shifts mid-deep on \textsc{KnowEdit} and \textsc{ZsRE-Conf}.}
-\label{fig:main_confirm}
+\includegraphics[width=0.80\textwidth]{figures/fig3_editor_and_stability.pdf}
+\caption{(a)~Editor dependence on confirmation splits: under \textsc{ROME}, \opstatic matches or edges \sfixed on \textsc{CF-Conf}, whereas switching to \aedit sharply degrades editor-agnostic baselines while \oprank adapts automatically. (b)~Stability of \opstatic across 10 disjoint 20-prompt banks ($\text{SD}\,{=}\,.005$--$.012$): all 10 banks beat \textsc{WilKE} and average within $.004$ of \sfixed on \textsc{CounterFact}; on \textsc{ZsRE-Conf}, Bank 0's Llama \textsc{ROME} \texttt{L23} outlier sits above the 10-bank cloud while \oprankall beats all 10 banks.}
+\label{fig:editor_stability}
 \end{figure*}
 
-\subsection{Main Results and Confirmation}
-\label{subsec:eval_main}
-Table~\ref{tab:main_results} and Figure~\ref{fig:main_confirm}a summarize two-editor \hemp across all six datasets (per-cell breakdowns in App.~\ref{app:cells}).
+Table~\ref{tab:main_results} summarizes main two-editor \hemp (full sub-metrics and 36 cells in App.~\ref{app:cells}).
+On \textsc{CF-150} and \textsc{CF-Conf}, \oprankall ($.661$/$.660$) beats \textsc{LGA}, \textsc{FiDAL}, \textsc{Random}, \textsc{CT}, and \textsc{WilKE} ($+.061$ to $+.227$, $p_{\text{H}}{=}.0008$), while zero-label \opstatic ($.665$/$.676$) stays close to calibrated \sfixed ($.665$/$.675$, $p{\ge}.762$).
+On \textsc{KnowEdit} ($n{=}300$), \oprankall ($.240$) beats \textsc{FiDAL}, \textsc{LGA}, \textsc{CT}, \textsc{WilKE}, \textsc{Random}, and parametric \ros ($+.023$ to $+.083$, $p_{\text{H}}{\le}.028$), and confirms all published-localizer and \ros gains on \textsc{ZsRE-Conf} ($.322$, $+.059$ to $+.138$, $p_{\text{H}}{=}.0008$), while tying \textsc{Random} ($.326$) and trailing mid-deep \sfixed ($.463$).
+\textsc{FiDAL} \texttt{all@1} (App.~Table~\ref{tab:app_submetrics}) raises its score slightly (\textsc{CF-Conf} $.518$, \textsc{KnowEdit} $.167$, \textsc{ZsRE-Conf} $.215$), still trailing \oprankall by $.074$--$.142$.
+Both the $n{=}190$ screening-sensitivity check (App.~\ref{app:splits}) and substituting \rrome for \textsc{ROME} (App.~Table~\ref{tab:app_rrome}) preserve these conclusions, while non-parametric \oprankall surpasses parametric \ros on \textsc{KnowEdit} and \textsc{ZsRE-Conf} without bank-covariance estimation or fixed thresholds.
 
-\paragraph{Four primary benchmarks.}
-On \textsc{CF-150}, \oprankall ($.661$) significantly outperforms all six published/random comparators---\textsc{LGA} ($+.227$), \textsc{FiDAL} ($+.200$), \textsc{Random} ($+.161$), \textsc{CT} ($+.078$), \textsc{WilKE} ($+.068$; all $p_{\text{H}}{=}.0008$), and \textsc{Native} ($+.028$, $p_{\text{H}}{=}.030$)---while staying close to \ros ($.664$, $p_{\text{H}}{=}1.0$) and 20-subject calibrated \sfixed ($.665$, $p_{\text{H}}{=}1.0$).
-On pooled \textsc{KnowEdit} ($n{=}300$), \oprankall reaches $.240$, beating \textsc{FiDAL} ($+.083$), \textsc{LGA} ($+.056$), \textsc{CT} ($+.042$; $p_{\text{H}}{=}.0008$), \textsc{WilKE} ($+.032$, $p_{\text{H}}{=}.005$), \textsc{Random} ($+.027$, $p_{\text{H}}{=}.027$), and \ros ($+.023$, $p_{\text{H}}{=}.018$), while the gain over \textsc{Native} is inconclusive ($+.012$, $p_{\text{H}}{=}.220$).
-It numerically exceeds \sfixed on \textsc{WikiRec} ($.309$ vs.\ $.295$, $p{=}.500$), but trails mid-deep \sfixed on \textsc{WikiCF} ($.125$ vs.\ $.155$, $p_{\text{H}}{=}.103$) and \textsc{ZsRE} ($.286$ vs.\ $.408$, $p_{\text{H}}{=}.0008$).
-
-\paragraph{Confirmation ($n{=}400$) and \rrome.}
-On \textbf{\textsc{CF-Conf}} ($n{=}200$), \oprankall ($.660$) beats \textsc{LGA} ($+.216$), \textsc{FiDAL} ($+.194$), \textsc{Random} ($+.156$), \textsc{CT} ($+.068$), and \textsc{WilKE} ($+.061$; $p_{\text{H}}{=}.0008$), edges \textsc{Native} ($+.011$, $p{=}.093$), and trails \sfixed ($-.015$, $p_{\text{H}}{=}.090$) and \ros ($-.014$, $p_{\text{H}}{=}.084$), whereas \opstatic ($.676$) matches \sfixed ($.675$, $p{=}.763$) and \ros ($.673$, $p{=}.728$).
-Excluding the 10 previously screened \textsc{CF-Conf} subjects ($n{=}190$) yields \oprankall $.656$, \opstatic $.668$, \sfixed $.666$, \ros $.665$ (all five published/random advantages stay $p_{\text{H}}{=}.0008$; \oprankall$-$\opstatic $= -.012$, $p{=}.087$).
-On \textbf{\textsc{ZsRE-Conf}} ($n{=}200$), \oprankall ($.322$) beats \textsc{FiDAL} ($+.138$), \textsc{LGA} ($+.126$), \textsc{Native} ($+.082$), \textsc{CT} ($+.064$), \ros ($+.061$), and \textsc{WilKE} ($+.059$; $p_{\text{H}}{=}.0008$), ties \textsc{Random} ($.326$, mean depth \texttt{L15.4}), and trails \sfixed ($.463$, $p_{\text{H}}{=}.0008$); \opstatic reaches $.328$ ($+.067$ vs.\ \ros, $p{=}.0001$).
-Across all six sets, \oprank avoids Llama \aedit collapse (\textsc{CF-Conf}/\textsc{ZsRE-Conf}: \oprankall $.590$/$.494$, \opstatic $.601$/$.519$ vs.\ \textsc{FiDAL} $.062$/$.049$, \textsc{CT} $.321$/$.134$).
-In a descriptive \rrome+\aedit check (App.~Table~\ref{tab:app_rrome}), broad trends persist (\oprankall beats all published localizers and \ros on \textsc{KnowEdit} $.236$ vs.\ $.215$ and \textsc{ZsRE-Conf} $.311$ vs.\ $.263$, and edges \sfixed on \textsc{CF-150}/\textsc{CF-Conf}), though specific orderings shift (\opstatic drops to $.261$ on \textsc{ZsRE-Conf}).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.86\textwidth]{figures/fig4_ablations_efficiency.pdf}
-\caption{(a)~Mechanism ablations ($\Delta H = H_{\text{OpRank}} - H_{\text{Ablation}}$, 95\% CI): removing transfer or swapping raw duals reduces \hemp across all regimes; removing spillover hurts on 3/4 after Holm correction; bare-delivery-matched controls show small nonsignificant differences. (b)~Measured localization and end-to-end medians averaged across 6 cells on identical 20 \textsc{WikiCF} requests (A100-80GB, uniform warmup and \textsc{WilKE} $W_0$ cache).}
-\label{fig:abl_eff}
-\end{figure*}
-
-\subsection{Mechanism Ablations}
-\label{subsec:eval_ablations}
-Figure~\ref{fig:abl_eff}a and App.~Table~\ref{tab:app_ablations} test five controls across \textsc{CF-150}, \textsc{KnowEdit}, \textsc{CF-Conf}, and \textsc{ZsRE-Conf}:
-(1)~\textbf{\textsc{Spillover-Only}} (no transfer) drops \hemp by $.126$/$.067$/$.101$/$.106$ ($p_{\text{H}}{=}.0005$);
-(2)~\textbf{\textsc{Swapped-Raw}} (wrong editor's dual) drops $.092$/$.047$/$.094$/$.045$ ($p_{\text{H}}{=}.0005$);
-(3)~\textbf{\textsc{Transfer-Only}} (no spillover) drops $.036$/$.018$/$.051$/$.034$ ($p_{\text{H}}{\le}.023$ on 3 regimes; \textsc{KnowEdit} raw $p{=}.037$, $p_{\text{H}}{=}.111$); while
-(4)~\textbf{\textsc{Swapped-Unit}} ($c' = c\,(d_\ell^\top k_0)/(c^\top k_0)$) and \textbf{\textsc{PlainKey-Unit}} ($c' = k_0\,(d_\ell^\top k_0)/\|k_0\|_2^2$)---matching the true editor's \textbf{bare-prompt delivery} $d_\ell^\top k_0$---yield small nonsignificant differences ($|\Delta H|{\le}.012$, $p_{\text{H}}{\ge}.187$; \textsc{PlainKey-Unit} \textsc{ZsRE-Conf} CI $[-.010,+.033]$).
-While nonsignificant controls do not prove equivalence, much of the operator-aware benefit survives directional replacement when bare-prompt delivery $d_\ell^\top k_0$ is preserved.
-
-\subsection{Source of Gain: Depth Discovery vs.\ Matching}
-\label{subsec:eval_gain}
-Table~\ref{tab:gain_decomp} separates zero-label depth discovery (\opstatic), post hoc test-modal depth (\opmodal), and within-histogram matching via ordinary within-stratum permutations (standard check, 10k draws$+1$) and strict derangements (diagnostic, 9,999$+$observed; raw exploratory $p$).
-\textbf{Zero-label depth discovery drives most gains over published localizers; dynamic \oprankall adds no significant net gain over \opstatic in any regime.}
-From 20 unlabeled prompts, \opstatic selects \texttt{L0}/\texttt{L3} on GPT-J, \texttt{L4}--\texttt{L7} on Qwen3, and separates Llama \textsc{ROME} (\texttt{L1}) from \aedit (\texttt{L22}--\texttt{L24}) on \textsc{CounterFact} and Wikipedia sets (\texttt{L23} for both on \textsc{ZsRE}; App.~\ref{app:impl}).
-On \textsc{CounterFact}, \opstatic captures virtually all gain over \textsc{Random} ($+.164$/$+.172$, $p{=}.0001$) and closely tracks \sfixed ($\Delta{=}.000$ $[-.011,+.012]$, $p{=}.932$; $+.001$ $[-.007,+.010]$, $p{=}.763$), while \oprankall trails \opstatic slightly ($-.004$, $p{=}.647$; $-.016$, $p{=}.019$ on \textsc{CF-Conf}).
-On \textsc{KnowEdit}, \opstatic captures $54\%$ of \oprankall's gain over \textsc{Random} ($+.015$ vs.\ $+.027$; \oprankall$-$\opstatic $+.012$, $p{=}.130$); on \textsc{ZsRE-Conf}, neither exceeds \textsc{Random}.
-Raw matching gains on \textsc{KnowEdit} ($+.013$/$+.014$) and \textsc{ZsRE-Conf} ($+.018$) do not survive 4-test Holm correction, showing that conditional matching and improvement over a deployable static policy are distinct estimands.
+\subsection{Zero-Label Static Discovery and Multi-Bank Stability}
+\label{subsec:eval_multibank}
+Because frozen \opstatic uses a single 20-prompt bank (Bank 0), we sample \textbf{10 disjoint 20-prompt unlabeled banks} each for \textsc{CounterFact} and \textsc{ZsRE} ($200$ unique unused subjects/family) and evaluate every bank across all 3 models and 2 editors ($120$ runs; Table~\ref{tab:multibank}, Figure~\ref{fig:editor_stability}b, App.~Table~\ref{tab:app_multibank}).
 
 \begin{table}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{1.6pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l rrrr@{}}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccc@{}}
 \toprule
-\textbf{Comparison ($\Delta H$)} & \textbf{CF150} & \textbf{Know.} & \textbf{CF-C} & \textbf{ZsRE-C} \\
+\textbf{Dataset} & \textbf{10-Bank Mean $\pm$ SD} & \textbf{[Min, Max]} & \textbf{Bank 0} & \textbf{SF / AllL} \\
 \midrule
-\textsc{OpStatic} $-$ \textsc{Rnd} & $+.164^{*}$ & $+.015\phantom{^{*}}$ & $+.172^{*}$ & $+.002\phantom{^{*}}$ \\
-\textsc{OpStatic} $-$ \textsc{SF} & $.000\phantom{^{*}}$ & $-.058^{*}$ & $+.001\phantom{^{*}}$ & $-.135^{*}$ \\
-\textsc{OpAll} $-$ \textsc{OpStatic} & $-.004\phantom{^{*}}$ & $+.012\phantom{^{*}}$ & $-.016^{*}$ & $-.006\phantom{^{*}}$ \\
-\textsc{OpAll} $-$ \textsc{OpModal} & $.000\phantom{^{*}}$ & $+.014\phantom{^{*}}$ & $-.016^{*}$ & $+.036^{*}$ \\
-Ord.\ Permutation & $+.010\phantom{^{*}}$ & $+.013^{*}$ & $+.004\phantom{^{*}}$ & $+.018^{*}$ \\
-Strict Derangement & $+.013^{*}$ & $+.014^{*}$ & $+.004\phantom{^{*}}$ & $+.018^{*}$ \\
+\textsc{CF-150} & $.662 \pm .011$ & $[.647, .679]$ & $.665$ & $.665$ / $.661$ \\
+\textsc{CF-Conf} & $.671 \pm .009$ & $[.655, .684]$ & $.676$ & $.675$ / $.660$ \\
+\textsc{ZsRE} & $.260 \pm .012$ & $[.245, .290]$ & $.268$ & $.408$ / $.286$ \\
+\textsc{ZsRE-Conf} & $.285 \pm .005$ & $[.280, .300]$ & $.328$ & $.463$ / $.322$ \\
 \bottomrule
 \end{tabular*}
-\caption{Source-of-gain decomposition (2 primary editors; $^{*}$: raw two-sided $p{<}.05$; \textsc{OpAll}=\oprankall, \textsc{OpStatic}=\opstatic, \textsc{SF}=\sfixed). Within-relation swaps exclude singletons ($n{=}147$ \textsc{CF-150}, $n{=}198$ \textsc{CF-Conf}); matching $p$-values are exploratory (0/4 survive 4-test Holm).}
-\label{tab:gain_decomp}
+\caption{Stability of zero-label \opstatic across 10 disjoint 20-prompt unlabeled banks (2 primary editors, 3 models). On \textsc{CounterFact}, all 10 banks beat \textsc{Native} and all published localizers and average within $.004$ of \sfixed (worst \textsc{CF-Conf} bank trails \sfixed by $.019$).}
+\label{tab:multibank}
 \end{table}
 
-\subsection{Unified Efficiency and Memory}
-\label{subsec:eval_efficiency}
-We time all dynamic pipelines on identical 20 \textsc{WikiCF} requests on NVIDIA A100-80GB GPUs with 1-request warmup on every method and unified \textsc{WilKE} $W_0$ pre-caching (Figure~\ref{fig:abl_eff}b; App.~Table~\ref{tab:app_efficiency}).
-Extracting 20 bare bank keys takes $0.51$--$0.54$\,s ($11.8$--$15.8$\,GiB; full one-time \opstatic leave-one-out ranking was not separately timed), after which \opstatic costs $0.000$\,s/req online.
-In \textbf{resident-factor mode} (preload $8.7$--$22.3$\,s; peak $31.0$--$48.2$\,GiB), \oprankall is fastest in \textbf{9/9} cells: localization takes $0.113$--$0.130$\,s (\aedit) and $0.285$--$0.330$\,s (\textsc{ROME}/\rrome)---$5.7$--$20.8\%$ faster ($1.06$--$1.26\times$) than \ros ($0.140$--$0.361$\,s), and \textbf{$7.0$--$240.9\times$ faster} than \textsc{CT} ($2.21$--$3.71$\,s; $7.0$--$30.0\times$), \textsc{FiDAL} ($5.32$--$8.33$\,s; $16.7$--$67.3\times$), and cached \textsc{WilKE} ($16.55$--$29.81$\,s; $52.1$--$240.9\times$).
-End-to-end (localization + chosen-layer edit), resident \oprankall runs in $1.07$--$2.59$\,s ($1.75$--$16.43\times$ faster than \textsc{CT}/\textsc{FiDAL}/\textsc{WilKE}); on Llama \aedit, \oprankall ($1.36$\,s) finishes faster than \ros ($2.44$\,s) and \textsc{Native} ($2.14$\,s), possibly reflecting faster optimization in deeper layers (iteration counts were unlogged).
-Under $<20$\,GiB VRAM, streaming mode ($13.3$--$18.2$\,GiB) raises localization latency to $8.83$--$22.40$\,s/req, favoring \opstatic.
+\textbf{Zero-label static discovery is consistent across banks.}
+Across all 120 runs, \opstatic avoids low-viability layers (empirical \hemp ${<}.15$): GPT-J picks \texttt{L0}--\texttt{L1} (39/40) or \texttt{L3} (1/40); Qwen3 picks \texttt{L3}--\texttt{L7} (40/40); and Llama-3.1 separates \textsc{ROME} (\texttt{L1} 19/20, \texttt{L2} 1/20) from \aedit (\texttt{L22}--\texttt{L25} 18/20, viable \texttt{L6} 2/20; \textbf{0/20} in \texttt{L0}--\texttt{L4}).
+On \textsc{CF-150} and \textsc{CF-Conf}, 10-bank means ($.662{\pm}.011$, $.671{\pm}.009$) average within $.004$ of \sfixed, and even the lowest individual bank ($.647$/$.655$, trailing \sfixed by $.018$/$.019$) beats \textsc{Native} and all published localizers.
+One-time \opstatic setup takes \textbf{$2.1$--$6.4$\,s} warm-resident ($10.4$--$26.3$\,s with preload; \textbf{$10.1$--$25.8$\,s} streaming under $19$\,GiB peak tensor allocation), vs.\ $560$--$720$ labeled calibration edits (est.\ $6$--$26$\,min from \textsc{Native} edit medians, excluding evaluation) for \sfixed.
+
+\subsection{Editor Dependence and Gain Attribution}
+\label{subsec:eval_editor}
+Connecting directly back to Empirical Finding~3, Figure~\ref{fig:editor_stability}a and App.~Table~\ref{tab:app_editor_lomeo} stratify performance by editor and apply Leave-One-Model--Editor-Cell-Out (LOMEO) sensitivity analysis (unadjusted exploratory $p$):
+\begin{itemize}[leftmargin=*,nosep]
+    \item \textbf{Under \textsc{ROME}:} \opstatic reaches $.705$/$.714$ on \textsc{CF-150}/\textsc{CF-Conf}, edging \sfixed ($.691$/$.702$). Under \textsc{ROME} alone, \oprankall vs.\ \textsc{WilKE} differences are nonsignificant across aggregate sets because \textsc{ROME}-oriented baselines align with \textsc{ROME}.
+    \item \textbf{Under \aedit:} Switching editors degrades editor-agnostic baselines while \oprank adapts automatically: on \textsc{CF-Conf}, \oprankall ($.642$) and \opstatic ($.637$) track \sfixed ($.647$) while \textsc{WilKE} ($.539$), \textsc{CT} ($.529$), and \textsc{FiDAL} ($.403$) drop; on \textsc{KnowEdit}/\textsc{ZsRE-Conf}, \oprankall ($.232$/$.340$) and \opstatic ($.216$/$.324$) lead \textsc{WilKE} ($.157$/$.228$), \textsc{CT} ($.150$/$.232$), and \textsc{FiDAL} ($.127$/$.154$).
+    \item \textbf{LOMEO attribution:} Dropping Llama-\aedit accounts descriptively for $66$--$73\%$ of the 6-cell gain over \textsc{CT}/\textsc{WilKE} on \textsc{CounterFact} and $87$--$110\%$ on \textsc{KnowEdit}/\textsc{ZsRE-Conf} (110\% vs.\ \textsc{WilKE} on \textsc{KnowEdit}, where the other 5 cells average $-.004$). In the remaining 5 cells, \oprankall still beats \textsc{CT} ($+.028$, $p{=}.003$) and \textsc{WilKE} ($+.020$, $p{=}.031$) on \textsc{CF-Conf}, and beats \textsc{FiDAL}/\textsc{LGA} on every dataset ($+.025$ to $+.220$, $p{\le}.009$).
+\end{itemize}
+Splitting total gain into static discovery plus dynamic delta (App.~Table~\ref{tab:app_gain_decomp}) shows \opstatic captures $100\%+$ of \oprankall's lead over published baselines on \textsc{CounterFact} and $62$--$85\%$ on \textsc{KnowEdit}.
+
+\subsection{When Does Dynamic Selection Help?}
+\label{subsec:eval_dynamic}
+Aggregate Bank-0 contrasts show no net gain for \oprankall over \opstatic (\textsc{CF-150} $-.004$, \textsc{KnowEdit} $+.012$, \textsc{CF-Conf} $-.016$, \textsc{ZsRE-Conf} $-.006$), yet per-model stratification on \textsc{ZsRE}/\textsc{ZsRE-Conf} shows a sharp split (exploratory unadjusted $p$): \oprankall helps \textbf{GPT-J} ($+.086$, $p{=}.001$; $+.044$, $p{=}.018$; cutting zero-\hemp failures $5.0$--$10.5\%$), stays positive on \textbf{Qwen3} ($+.029$/$+.024$), and drops on \textbf{Llama-3.1} ($-.062$, $p{=}.047$; $-.087$, $p{<}.001$), giving a Non-Llama vs.\ Llama interaction of $+.120$ ($p{=}.0015$) and $+.122$ ($p{=}.0001$; \textsc{KnowEdit} $+.038$, $p{=}.039$).
+
+Our 10-bank study clarifies this split.
+On \textsc{ZsRE}, Bank 0's Llama \textsc{ROME} pick (\texttt{L23}, \hemp $.487$ on \textsc{ZsRE-Conf}) was a single-bank outlier: \textbf{9/10 independent banks pick \texttt{L1}} and 1/10 picks \texttt{L2} (mean $.234{\pm}.005$).
+Against the 10-bank \opstatic mean, \oprankall improves \hemp on \textsc{ZsRE-Conf} by $+.036$ (95\% CI $[.015,.057]$, beating 10/10 banks; GPT-J $+.038$, Llama $+.033$ $[-.001,.068]$, Qwen3 $+.037$) and $+.026$ on \textsc{ZsRE} (Figure~\ref{fig:editor_stability}b), whereas on \textsc{CounterFact} 10-bank \opstatic matches or edges \oprankall (\textsc{CF-150} $.662$ vs.\ $.661$; \textsc{CF-Conf} $.671$ vs.\ $.660$).
+Exploratory conditional layer swaps yield $+.004$ to $+.018$ (0/4 surviving Holm correction; App.~Table~\ref{tab:app_gain_decomp}), about half of the $+.036$ \textsc{ZsRE-Conf} gain; we hypothesize that both modest request matching and depth dispersion off early \texttt{L0}--\texttt{L1} layers contribute.
+
+\subsection{Mechanism, Efficiency, and Boundaries}
+\label{subsec:eval_mech_eff}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig4_mechanism_efficiency.pdf}
+\caption{(a)~Editor-stratified ablations ($\Delta H = H_{\text{OpRank}} - H_{\text{Abl}}$, 95\% CI): under \aedit (filled), removing Transfer or swapping raw duals causes steep drops while matching $d_\ell^\top k_0$ erases the deficit; under \textsc{ROME} (hollow), where $d_\ell^\top k_0 \equiv 1$, deficits are small. (b)~Measured localization and E2E medians (6-cell mean, 20 \textsc{WikiCF} requests, A100-80GB) with nested peak tensor allocation and \opstatic setup costs.}
+\label{fig:mech_eff}
+\end{figure*}
+
+\paragraph{Mechanism: editor-conditioned bare-prompt delivery.}
+Figure~\ref{fig:mech_eff}a and App.~Table~\ref{tab:app_ablations} stratify five ablations by editor.
+Pooled across both editors, \textsc{Spillover-Only} drops \hemp by $.067$--$.126$ ($p_{\text{H}}{=}.0005$), \textsc{Swapped-Raw} drops $.045$--$.094$ ($p_{\text{H}}{=}.0005$), and \textsc{Transfer-Only} drops $.018$--$.051$ ($p_{\text{H}}{\le}.023$ on 3/4 sets), while bare-delivery-matched controls (\textsc{PlainKey-Unit}, \textsc{Swapped-Unit}) stay small and nonsignificant ($|\Delta H|{\le}.012$, $p_{\text{H}}{\ge}.187$).
+Stratifying by editor explains why: under \textbf{\aedit}, null-space contraction suppresses $d_\ell^\top k_0$ in early layers, so \textsc{Spillover-Only} drops $.118$--$.253$ and \textsc{Swapped-Raw} drops $.086$--$.166$ ($p_{\text{H}}{=}.0005$), whereas matching $d_\ell^\top k_0$ removes the gap ($p_{\text{H}}{\ge}.121$).
+Under \textbf{\textsc{ROME}}, $d_\ell^\top k_0 \equiv 1$ across valid layers, leaving small effects.
+Operator awareness therefore acts mainly through \emph{editor-conditioned bare-prompt delivery} $d_\ell^\top k_0$, paired with spillover ranking to avoid high-interference layers.
+
+\paragraph{Efficiency and peak tensor allocation.}
+We time dynamic selectors and full \opstatic setup on identical 20 \textsc{WikiCF} requests (A100-80GB, uniform warmup, cached \textsc{WilKE} $W_0$, nested PyTorch peak allocated-tensor accumulators; Figure~\ref{fig:mech_eff}b, App.~Table~\ref{tab:app_efficiency}).
+In \textbf{resident mode} (preload $8.2$--$20.0$\,s; peak allocation $30.3$--$48.2$\,GiB loc, $31.3$--$48.2$\,GiB E2E for primary editors; $49.3$\,GiB \rrome), \oprankall is fastest among published dynamic localizers in 9/9 cells ($0.105$--$0.116$\,s \aedit, $0.285$--$0.339$\,s \textsc{ROME}/\rrome)---\textbf{$6.6$--$250.9\times$ faster} than \textsc{CT} ($2.23$--$3.58$\,s), \textsc{FiDAL} ($5.27$--$7.76$\,s), and cached \textsc{WilKE} ($15.93$--$28.78$\,s), with $0.83$--$2.41$\,s E2E latency ($1.75$--$20.3\times$ faster).
+In streaming mode (measured peak allocation $<19$\,GiB on the 80-GB GPU), dynamic localization takes $8.0$--$20.2$\,s ($13.4$--$18.3$\,GiB), while streaming \opstatic completes setup once in $10.1$--$25.8$\,s ($12.7$--$18.6$\,GiB) and costs $0.000$\,s/req online.
+
+\paragraph{Same-subject locality boundary.}
+\textsc{CounterFact} locality prompts query distinct subjects sharing a relation (literal subject overlap in $0.3\%$ of raw \textsc{CF-150} pairs), whereas \textsc{KnowEdit} locality prompts contain the edited subject in $100\%$ of raw pairs ($1{,}741/1{,}741$, mostly sibling relations plus 84 Forgetfulness prompts; identical tokenized prefixes through the subject occur in $19/1{,}738$, $1.09\%$, of scored pairs).
+We hypothesize that causal masking---preventing subject-last keys $k_\ell(x)$ from attending to post-subject relation tokens---contributes to lower \texttt{Loc} at early layers, whereas labeled \sfixed shifts deeper (mean \texttt{L16.8} \textsc{KnowEdit}, \texttt{L19.0} \textsc{ZsRE-Conf}), raising \texttt{Loc} by $+.112$ and $+.174$, alongside differences in base old-answer knowledge and \textsc{ZsRE}'s prefix metric.

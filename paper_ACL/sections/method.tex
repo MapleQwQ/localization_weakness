@@ -1,40 +1,40 @@
-Section~\ref{sec:empirical} shows that layer editability depends on how an edit prompt interacts with the receiving update rule.
-We derive \textbf{\oprank} directly from the algebraic structure of rank-one editing.
+Section~\ref{sec:empirical} shows that effective layer placement depends on how an edit prompt interacts with the receiving editor.
+We derive \textbf{Operator-Aware Rank Selection (\oprank)} directly from the rank-one update equation.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig2_oprank_overview.pdf}
-\caption{(a)~Overview of \oprankall and zero-label \opstatic: using subject keys, 2 generic prefixes, 20 unlabeled bank prompts, and the editor's analytic dual $d_\ell$, \oprank ranks all $L$ layers without targets, gradients, or extra context-covariance estimation. (b)~Empirical mean \oprank scores on Llama-3.1 (\textsc{WikiCF}, $n{=}100$, $\pm 1$ sample SE): \textsc{ROME} peaks at \texttt{L1} ($1.83$; \opstatic \texttt{L1}), whereas \aedit stays near $1.00$ in \texttt{L0}--\texttt{L4} and peaks at \texttt{L24} ($1.38$; \opstatic \texttt{L22}, \sfixed \texttt{L22}), avoiding \ros's earlier mean depth (\texttt{L10.1}).}
+\includegraphics[width=0.82\textwidth]{figures/fig2_oprank_overview.pdf}
+\caption{(a)~Pipeline of \oprankall and zero-label \opstatic: subject keys, 2 generic prefixes, 20 unlabeled bank prompts, and the editor's analytic dual $d_\ell$ feed rank sum $S_\ell$, branching into per-request \oprankall and one-time bank LOO \opstatic without targets or gradients. (b)~Mean \oprank scores on Llama-3.1 (\textsc{WikiCF}, $n{=}100$, $\pm 1$\,SE): \textsc{ROME} peaks at \texttt{L1} ($1.83$), while \aedit flattens across collapsed early layers (\texttt{L0}--\texttt{L4}) and peaks at \texttt{L24} ($1.38$; \opstatic/\sfixed \texttt{L22}).}
 \label{fig:oprank_overview}
 \end{figure*}
 
 \subsection{Rank-One Coupling Before Editing}
 \label{subsec:method_identity}
-A single-layer rank-one edit updates MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ by $\Delta W_\ell = v_\ell d_\ell^\top$, where $v_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ promotes $y^*$ and $d_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ is an analytic input-side dual constructed from the prompt's subject-last keys and the editor's precomputed matrix.
-On any query $q$ with subject-last key $k_\ell(q)$, the layer-output shift satisfies
+A single-layer rank-one edit updates MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ by $\Delta W_\ell = v_\ell d_\ell^\top$, where $v_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ promotes $y^*$ and $d_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ is an analytic input-side dual formed from subject-last keys and the editor's precomputed matrix.
+On any query $q$ with subject-last key $k_\ell(q)$, the resulting output shift satisfies (in exact arithmetic prior to BF16 weight rounding)
 \begin{equation}
     \Delta h_\ell(q) = \Delta W_\ell k_\ell(q) = v_\ell \underbrace{\bigl(d_\ell^\top k_\ell(q)\bigr)}_{g_\ell(q)}.
 \label{eq:rank1_identity}
 \end{equation}
-Crucially, the scalar coupling $g_\ell(q) = d_\ell^\top k_\ell(q)$ depends only on $k_\ell(q)$ and $d_\ell$, not on $v_\ell$ or $y^*$.
-Let $k_0 = k_\ell(x)$ be the bare-prompt subject key, $\bar{k}_\ell^{\mathrm{R}}$ the 3-template context-averaged \textsc{ROME} key, $u_\ell = (C_\ell + \rho I)^{-1}\bar{k}_\ell^{\mathrm{R}}$ the ridge-regularized dual numerator, and $\bar{k}_\ell^{\mathrm{A}}$ \aedit's context-aggregated key (averaging the bare key and five-template mean equally; App.~\ref{app:impl}).
-The executed analytic duals are:
+The scalar coupling $g_\ell(q) = d_\ell^\top k_\ell(q)$ depends only on $k_\ell(q)$ and $d_\ell$, not on $v_\ell$ or $y^*$.
+Let $k_0 = k_\ell(x)$ be the bare-prompt subject key, $\bar{k}_\ell^{\mathrm{R}}$ the 3-template context-averaged \textsc{ROME} key, $\tilde{u}_\ell = (C_\ell + \rho I)^{-1}\bar{k}_\ell^{\mathrm{R}}$ the ridge-regularized vector unit-normalized to $u_\ell = \tilde{u}_\ell/\|\tilde{u}_\ell\|_2$, and $\bar{k}_\ell^{\mathrm{A}}$ \aedit's context-aggregated key (equally averaging $k_0$ and a 5-template mean; App.~\ref{app:impl}).
+The executed analytic duals are
 \begin{equation}
     d_\ell^{\mathrm{ROME}} = \frac{u_\ell}{k_0^\top u_\ell},
     \quad
     d_\ell^{\mathrm{AE}} = \frac{P_\ell \bar{k}_\ell^{\mathrm{A}}}{\lambda + (\bar{k}_\ell^{\mathrm{A}})^\top P_\ell \bar{k}_\ell^{\mathrm{A}}},
 \label{eq:duals}
 \end{equation}
-with \rrome replacing the denominator by $(\bar{k}_\ell^{\mathrm{R}})^\top u_\ell$ (layers with $|\text{denom}|{\le}10^{-8}$ or non-finite values are excluded).
-In \aedit, as $\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2 \to 0$ under strong null-space contraction, $\|d_\ell^{\mathrm{AE}}\|_2 \to 0$, shrinking $g_\ell(q)$ before any value optimization runs.
+with \rrome replacing the denominator by $(\bar{k}_\ell^{\mathrm{R}})^\top u_\ell$ (layers with $|\text{denom}|{<}10^{-8}$ or non-finite values are skipped).
+Notice the structural contrast between editors: for \textsc{ROME}, bare-prompt delivery is normalized to $d_\ell^\top k_0 = 1$ at every valid layer; for \aedit, strong null-space contraction shrinks $\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2 \to 0$, driving both $\|d_\ell^{\mathrm{AE}}\|_2$ and $d_\ell^\top k_0$ toward zero before any value optimization runs.
 
-\subsection{Transfer, Spillover, and Rank Aggregation}
+\subsection{Transfer, Spillover, and Two Operating Modes}
 \label{subsec:method_oprank}
-By Eq.~\eqref{eq:rank1_identity}, an effective edit layer should trigger strongly under shifted context of the target subject ($g_\ell(q)$ high for $q \in \mathcal{Q}^+$) while minimally perturbing unrelated prompts ($|g_\ell(q)|$ low for $q \in \mathcal{Q}^-$).
-We form two fixed forward-only probe sets without labels:
-(i)~2 generic context prefixes $\mathcal{Q}^+$ (\emph{``In an encyclopedia entry, ''} and \emph{``According to published records, ''}) prepended to $x$; and
-(ii)~20 raw, unlabeled in-domain prompts $\mathcal{Q}^-$ with disjoint subjects whose bare keys are extracted once.
-At each valid layer $\ell$, we compute mean \textbf{Transfer} $T_\ell$ and \textbf{Background Spillover} $B_\ell$:
+By Eq.~\eqref{eq:rank1_identity}, a well-placed edit should trigger strongly when the edited subject appears in a new context ($g_\ell(q)$ high for $q \in \mathcal{Q}^+$) while barely perturbing unrelated prompts ($|g_\ell(q)|$ low for $q \in \mathcal{Q}^-$).
+We construct two fixed, label-free probe sets:
+(i)~$\mathcal{Q}^+$ prepends two generic prefixes (\emph{``In an encyclopedia entry, ''} and \emph{``According to published records, ''}) to $x$; and
+(ii)~$\mathcal{Q}^-$ holds 20 raw, unlabeled in-domain prompts with disjoint subjects whose bare keys are cached once.
+At each valid layer $\ell$, we score \textbf{Transfer} $T_\ell$ and \textbf{Background Spillover} $B_\ell$:
 \begin{align}
     T_\ell &= \frac{1}{|\mathcal{Q}^+|} \sum_{q \in \mathcal{Q}^+} d_\ell^\top k_\ell(q), \nonumber \\
     B_\ell &= \frac{1}{|\mathcal{Q}^-|} \sum_{q \in \mathcal{Q}^-} \bigl|d_\ell^\top k_\ell(q)\bigr|.
@@ -42,17 +42,17 @@ At each valid layer $\ell$, we compute mean \textbf{Transfer} $T_\ell$ and \text
 \end{align}
 
 \paragraph{Cross-layer rank aggregation (\oprankall).}
-Because the scales of $T_\ell$ and $B_\ell$ vary across depths and editors, linear combination requires per-editor weighting.
-\oprank instead maps each criterion across valid layers to linearly spaced stable ascending ordinal ranks $\widetilde{R}_\ell(\cdot) \in [0, 1]$ (singleton $= 0.5$, highest value $= 1$; App.~\ref{app:math}) and selects the first floating-point maximizer of their equal-weight sum:
+Because the magnitudes of $T_\ell$ and $B_\ell$ vary widely across depths and editors, combining them linearly would require per-editor weighting.
+\oprank instead maps $T$ and $-B$ across valid layers to linearly spaced ascending ordinal ranks $\widetilde{R}_\ell(\cdot) \in [0, 1]$ (singleton $= 0.5$, highest $= 1$; App.~\ref{app:math}) and selects the maximizer of their equal-weight sum:
 \begin{equation}
     S_\ell = \widetilde{R}_\ell(T) + \widetilde{R}_\ell(-B),
     \qquad
     \ell^*(r) = \arg\max_{\ell} S_\ell.
 \label{eq:oprank}
 \end{equation}
-When criterion values have no ties, $\tfrac{1}{2} S_\ell$ equals the exact average pairwise win-rate (Borda score) across $T$ and $-B$, and $S_\ell$ is invariant to any common strictly increasing transformation applied uniformly across all layers to $T$ or $-B$ (App.~\ref{app:math}).
-With no tuned combination weights and no additional context-covariance estimation beyond the editor's own precomputed factors, \oprank empirically tracks Llama-3.1's cross-editor depth reversal: on \textsc{WikiCF} (Figure~\ref{fig:oprank_overview}b), \textsc{ROME} peaks at \texttt{L1} ($1.83$), whereas \aedit averages $\approx 1.00$ across contracted early layers (\texttt{L0}--\texttt{L4}) and peaks at \texttt{L24} ($1.38$).
+Without ties, $\tfrac{1}{2} S_\ell$ equals the exact average pairwise win-rate (Borda score) across Transfer and non-Spillover and is invariant to any strictly increasing layer-wise rescaling of $T$ or $-B$ (App.~\ref{app:math}).
+With zero tuned weights, \oprank tracks Llama-3.1's cross-editor depth shift automatically (Figure~\ref{fig:oprank_overview}b): \textsc{ROME} peaks at \texttt{L1} ($1.83$), whereas \aedit flattens near $1.00$ across contracted early layers (\texttt{L0}--\texttt{L4}) and peaks at \texttt{L24} ($1.38$).
 
-\paragraph{Zero-label static variant (\opstatic) and scope.}
-Running leave-one-out \oprankall once over the 20 unlabeled bank prompts and taking the modal layer (ties broken by highest bank-mean $S_\ell$, then lowest layer) yields \textbf{\opstatic}, which separates depth-region discovery from per-request matching at zero online localization latency.
-While Eq.~\eqref{eq:rank1_identity} is exact, Eqs.~\eqref{eq:transfer_spillover}--\eqref{eq:oprank} are fixed design choices (2 prefixes, 20 bank prompts, equal weights) evaluated empirically next; under causal attention, subject-last keys $k_\ell(q)$ cannot observe post-subject relation tokens (Sec.~\ref{sec:analysis}).
+\paragraph{Zero-label static mode (\opstatic).}
+Running leave-one-out \oprankall once over the 20 bank prompts (holding out each prompt against the other 19) and taking the modal layer (ties broken by bank-mean $S_\ell$, then lowest layer) yields \textbf{\opstatic}, cleanly separating editor-conditioned depth discovery (0.00\,s online) from per-request selection (\oprankall).
+While Eq.~\eqref{eq:rank1_identity} is exact, Eqs.~\eqref{eq:transfer_spillover}--\eqref{eq:oprank} are fixed design choices evaluated next; under causal attention, subject-last keys $k_\ell(q)$ cannot observe post-subject relation tokens, defining a boundary analyzed in Section~\ref{sec:evaluation}.

@@ -1,11 +1,11 @@
-We audit four published localizers on \textbf{GPT-J-6B} ($L{=}28$; \citealp{wang2021gptj}), \textbf{Llama-3.1-8B-Instruct} ($L{=}32$; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} ($L{=}36$; \citealp{yang2025qwen3}), crossed with \textsc{ROME} and single-layer \aedit sharing \textsc{MMLU-Cal-512} key caches (App.~\ref{app:impl}).
-From 1,505 jointly valid \textsc{CounterFact} records, we form disjoint \textbf{Calibration} ($n{=}20$) and \textbf{Empirical} ($n{=}50$, 10 relations $\times$ 5 subjects) splits and run exhaustive all-layer scans totaling \textbf{13,440 edits} (9,600 empirical + 3,840 calibration; verified $W_0$ restoration).
-We evaluate \textbf{\textsc{CT}} (10-sample, 10-block argmax; \citealp{meng2022locating}), \textbf{\textsc{WilKE}} (20-step \textsc{ROME} trial norms, exclusive ceilings 7/16/18; \citealp{hu2024wilke}), \textbf{\textsc{FiDAL}} (60-step Eq.~(4), $\eta{=}10^{-4}$, $K{=}1$, \texttt{down@1}; \citealp{xu2026fidal}), and \textbf{\textsc{LGA}} (one-IQR calibration; \citealp{datta2026golden}) against \textbf{\textsc{Random}}, \textbf{\sfixed} (best single Calibration layer), and per-request \textbf{\textsc{Oracle}} (10k draws; 6-test Holm/cell).
+We first evaluate four published localizers on \textbf{GPT-J-6B} ($L{=}28$; \citealp{wang2021gptj}), \textbf{Llama-3.1-8B-Instruct} ($L{=}32$; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} ($L{=}36$; \citealp{yang2025qwen3}), crossed with \textsc{ROME} and single-layer \aedit sharing frozen \textsc{MMLU-Cal-512} moments (App.~\ref{app:impl}).
+From 1,505 jointly valid \textsc{CounterFact} records, we form disjoint \textbf{Calibration} ($n{=}20$) and \textbf{Empirical} ($n{=}50$, 10 relations $\times$ 5 subjects) splits and run all-layer scans totaling \textbf{13,440 edits} (9,600 empirical + 3,840 calibration; exact $W_0$ restoration verified).
+We evaluate \textbf{\textsc{CT}} (10-sample, 10-block; \citealp{meng2022locating}), \textbf{\textsc{WilKE}} (20-step \textsc{ROME} trials, ceilings 7/16/18; \citealp{hu2024wilke}), \textbf{\textsc{FiDAL}} (60-step Eq.~(4), $\eta{=}10^{-4}$, $K{=}1$, \texttt{down@1}; \citealp{xu2026fidal}), and \textbf{\textsc{LGA}} (one-IQR calibration; \citealp{datta2026golden}) against analytic uniform \textbf{\textsc{Random}} (exact expectation over all $L$ layers; Sec.~\ref{sec:evaluation} uses hashed per-request draws), \textbf{\sfixed}, and per-request \textbf{\textsc{Oracle}} (10k draws; 6-test Holm/cell).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{Empirical all-layer mean \hemp ($n{=}50$/model; $\pm 1$\,SE) under \textsc{ROME} (solid blue) and single-layer \aedit (dashed orange), with calibrated \sfixed (triangles) and \textsc{LGA} (gray dashed). Layer quality aligns across editors on GPT-J ($\rho{=}+.883$) and Qwen ($\rho{=}+.793$), but inverts on Llama-3.1 ($\rho{=}-.294$).}
+\caption{Empirical all-layer mean \hemp ($n{=}50$/model; $\pm 1$\,SE) under \textsc{ROME} (solid blue) and single-layer \aedit (dashed orange), with calibrated \sfixed (triangles) and \textsc{LGA} (gray dashed). Profiles align across editors on GPT-J ($\rho{=}+.883$) and Qwen3 ($\rho{=}+.793$), but turn negative on Llama-3.1 ($\rho{=}-.294$).}
 \label{fig:empirical_curves}
 \end{figure*}
 
@@ -29,20 +29,20 @@ Qwen/A (\texttt{L7}) & .334 & \textbf{.596} & .537 & .588 & .492 & .000$^{\downa
 \label{tab:emp_main}
 \end{table}
 
-\paragraph{Finding 1: No published localizer significantly beats \sfixed, while several fail severely.}
-In Table~\ref{tab:emp_main}, 17/24 pairings exceed \textsc{Random}, yet only 3/24 exceed \sfixed in point estimate (\textbf{0/24 significantly}, positive $p_{\text{H}}{\ge}.342$) and \textbf{6/24 trail significantly}.
-Qwen \textsc{LGA} selects \texttt{L34} (\hemp $.032$/$.000$, $p_{\text{H}}{<}.001$); 60-step \textsc{FiDAL} \texttt{down@1} places 47/50 Llama picks on $\{0,1,31\}$ ($.342$/$.132$, $p_{\text{H}}{\le}.008$); and \textsc{WilKE}'s within-window ranking regret exceeds search-ceiling regret in all six cells (App.~\ref{app:impl}).
+\paragraph{Finding 1: Published localizers never significantly beat \sfixed, and several fail sharply.}
+In Table~\ref{tab:emp_main}, 17/24 pairings exceed \textsc{Random}, yet only 3/24 exceed \sfixed numerically (\textbf{0/24 significantly}, $p_{\text{H}}{\ge}.342$) while \textbf{6/24 trail it significantly}.
+Qwen3 \textsc{LGA} collapses onto \texttt{L34} (\hemp $.032$/$.000$, $p_{\text{H}}{<}.001$); 60-step \textsc{FiDAL} \texttt{down@1} places 47/50 Llama picks on $\{0,1,31\}$ ($.342$/$.132$, $p_{\text{H}}{\le}.008$); and \textsc{WilKE}'s within-window ranking regret exceeds its ceiling regret in all six cells (App.~\ref{app:impl}).
 
 \paragraph{Finding 2: Oracle headroom is large, yet conditional swaps detect almost no matching.}
-Per-request Oracle exceeds Model Oracle by $+.090$--$+.199$ \hemp and Relation Oracle by $+.034$--$+.101$.
-To separate depth preference from request matching, we compute leave-self-out donor contrasts against histogram-preserving within-stratum permutations (globally and within 5-subject relations; 10,000 draws; 18-test Holm/metric).
-Positive matching survives in only \textbf{1/18 global tests}---Llama \aedit \textsc{FiDAL} ($+.075$ $[.023,.129]$, $p_{\text{H}}{=}.002$ within a $.132$ policy; within-relation $p_{\text{H}}{=}.570$)---\textbf{0/18 within-relation \hemp}, and \textbf{0/36 \texttt{Loc} tests}.
+Per-request Oracle exceeds the best fixed layer by $+.090$--$+.199$ \hemp and the best per-relation layer by $+.034$--$+.101$.
+To separate depth preference from request-specific matching, we run leave-self-out conditional layer swaps against histogram-preserving permutations (globally and within 5-subject relations; 10,000 draws; 18-test Holm per metric).
+Positive matching survives in only \textbf{1/18 global tests}---Llama \aedit \textsc{FiDAL} ($+.075$, $p_{\text{H}}{=}.002$ inside a $.132$ policy; within-relation $p_{\text{H}}{=}.570$)---\textbf{0/18 within-relation \hemp}, and \textbf{0/36 \texttt{Loc} tests}.
 
-\paragraph{Finding 3: Layer viability is editor-conditioned and reverses on Llama-3.1.}
-Transferring Llama's \textsc{ROME} \texttt{L0} to single-layer \aedit loses \textbf{$.484$ $[.358,.612]$ \hemp} vs.\ \aedit's calibrated \texttt{L21} (reverse loses $.194$ $[.091,.297]$).
-In Figure~\ref{fig:empirical_curves}, GPT-J ($\rho{=}+.883$) and Qwen ($\rho{=}+.793$) align across editors, whereas Llama inverts ($\rho{=}-.294$): \textsc{ROME} peaks at \texttt{L0} ($.701$), while \aedit yields $.000$ at \texttt{L0} (co-occurring with mean update norm $.067$), peaks empirically at \texttt{L15} ($.603$), and selects calibrated \texttt{L21} ($.484$).
+\paragraph{Finding 3: Layer viability is editor-dependent and reverses across early Llama-3.1 layers.}
+Applying Llama's \textsc{ROME} optimum (\texttt{L0}) to single-layer \aedit drops \hemp by \textbf{$.484$} relative to \aedit's calibrated \texttt{L21} (the reverse swap loses $.194$).
+In Figure~\ref{fig:empirical_curves}, layer profiles correlate positively across editors on GPT-J ($\rho{=}+.883$) and Qwen3 ($\rho{=}+.793$), but diverge sharply and turn negative on Llama-3.1 ($\rho{=}-.294$): \textsc{ROME} peaks at \texttt{L0} ($.701$), whereas \aedit collapses to $.000$ at \texttt{L0} (mean update norm $.067$), peaks empirically at \texttt{L15} ($.603$), and selects calibrated \texttt{L21} ($.484$).
 
 \paragraph{Finding 4: Depth-centered proxies vanish, and low-KL edits still inflict severe local damage.}
-Subtracting mean layer profiles drives within-request Spearman $\rho$ with \hemp near zero for \textsc{CT} ($-.064$ to $+.079$) and \textsc{FiDAL} ($-.022$ to $+.062$; all 12 CIs span zero).
-Aggregated \textsc{MMLU} \texttt{KR} stays high ($.948$--$1.000$), yet \textbf{2,078/8,650 (24.0\%)} successful ($\text{Eff}{=}1$) edits lose $\ge 50\%$ of base-correct neighbors ($\text{Loc}{\le}.50$); restricting to low-KL successes ($\text{KL}{\le}0.02$ on a 24-prompt general bank) leaves \textbf{2,077/8,643 (24.0\%)} severely damaged (AUROC $.247$--$.522$).
-Under \sfixed, generalization averages $.580$ despite efficacy $.990$, motivating operator-aware placement.
+Subtracting per-layer mean curves reduces within-request Spearman correlation with \hemp near zero for \textsc{CT} ($-.064$ to $+.079$) and \textsc{FiDAL} ($-.022$ to $+.062$; all 12 CIs span zero).
+Meanwhile, \textsc{MMLU} \texttt{KR} stays high ($.948$--$1.000$), yet \textbf{2,078/8,650 (24.0\%)} successful ($\text{Eff}{=}1$) edits lose at least half of base-correct neighbors ($\text{Loc}{\le}.50$); restricting to low-KL successes ($\text{KL}{\le}0.02$ on a 24-prompt general bank) leaves \textbf{2,077/8,643 (24.0\%)} severely damaged (mean within-request AUROC $.247$--$.522$ over requests with both damaged and preserved layers).
+Under \sfixed, generalization averages $.580$ despite $.990$ efficacy, motivating placement signals grounded directly in the editing operator.
