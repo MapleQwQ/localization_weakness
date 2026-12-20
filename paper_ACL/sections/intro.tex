@@ -1,33 +1,34 @@
-Editing layer \texttt{L0} of \textbf{Llama-3.1-8B-Instruct} with \textsc{ROME} achieves a harmonic editing score of \hemp $= .701$.
-Applying single-layer \aedit to the exact same layer of the exact same model yields \hemp $= .000$, co-occurring with a collapsed mean parameter-update norm of $.067$ under null-space projection.
-This contrast exposes a blind spot in how knowledge-editing localization is framed: existing methods ask \emph{where a fact is stored} rather than \emph{where a given editor can act cleanly}.
+Editing layer \texttt{L0} of Llama-3.1-8B-Instruct with \textsc{ROME} reaches a mean harmonic editing score of \hemp $= .701$.
+Applying single-layer \aedit to the exact same layer of the exact same model drops \hemp to $.000$ ($\texttt{Eff}{=}.060$, $\texttt{Gen}{=}.000$).
+This contrast points to a simple but overlooked principle: \textbf{where to edit depends on how we edit}.
 
-Most published localizers---including causal tracing \citep{meng2022locating} and Fisher or gradient probing \citep{xu2026fidal,datta2026golden}---score base-model activations or gradients without conditioning on the receiving update rule.
-Meanwhile, trial-edit methods such as \textsc{WilKE} \citep{hu2024wilke} measure \textsc{ROME}-specific update norms that need not transfer when the editor changes.
-To quantify the consequences, we first conduct a controlled single-layer empirical study spanning 13,440 edits across three 6--8B models (\textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, \textbf{Qwen3-8B}) and two rank-one editors (\textsc{ROME} and single-layer \aedit).
-Four findings emerge:
-(1)~none of four published localizers significantly outperforms a 20-subject calibrated static layer (\sfixed), while 6 of 24 pairings trail it significantly;
-(2)~despite substantial per-request oracle headroom, conditional layer swaps detect almost no request-level matching;
-(3)~layer viability depends strongly on the editor, turning negative across depth on Llama-3.1 ($\rho{=}-.294$); and
-(4)~24.0\% of low-KL successful edits still severely damage factual neighbors, while generalization lags near $.58$.
+Most knowledge-editing localizers treat layer selection as a property of the pretrained model alone.
+Causal tracing \citep{meng2022locating} measures where hidden states restore a prediction; gradient and Fisher probing \citep{xu2026fidal,datta2026golden} score where weights appear most sensitive to a fact; even trial-based \textsc{WilKE} \citep{hu2024wilke} relies on \textsc{ROME}-specific update norms that need not transfer across editors.
+Most approaches thus assume that finding where a fact is stored or salient reveals where an editor can modify it effectively without harming unrelated knowledge.
 
-These findings reframe the central question of this paper:
+To test this assumption directly, we conduct a controlled empirical study across three 6--8B models (\textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, \textbf{Qwen3-8B}) and two single-layer rank-one editors (\textsc{ROME} and single-layer \aedit), holding request, weights, and hyperparameters fixed across all candidate layers.
+Three findings emerge.
+First, four published localizers offer limited gains over a calibrated static layer (\sfixed) and collapse on specific model--editor pairings.
+Second, despite substantial per-request oracle headroom, conditional layer swaps and depth-centered correlations show that existing dynamic localizers capture far less request-specific signal than expected.
+Third, effective editing layers depend strongly on the editor: depth quality aligns across editors on GPT-J and Qwen3, yet reverses on Llama-3.1, where early layers optimal for \textsc{ROME} fail under \aedit.
+
+These findings motivate our central question:
 \begin{quote}
-\vspace{-0.25em}
+\vspace{-0.3em}
 \emph{Where should we edit a fact, and how does the answer depend on the editor?}
-\vspace{-0.25em}
+\vspace{-0.3em}
 \end{quote}
-For rank-one editors, the update itself offers a direct pre-edit signal.
-Modifying an MLP output projection by $\Delta W_\ell = v_\ell d_\ell^\top$ shifts the layer output on any query $q$ by $\Delta h_\ell(q) = v_\ell [d_\ell^\top k_\ell(q)]$.
-Before optimizing $v_\ell$ or reading the target answer $y^*$, the editor's analytic input-side dual $d_\ell$ already determines the scalar coupling $d_\ell^\top k_\ell(q)$ on both shifted contexts of the edited subject and unrelated background prompts.
+Rather than probing base weights for static storage, we inspect the rank-one update rule itself.
+Every single-layer rank-one edit writes a weight change whose perturbation on any query factorizes into a target value direction and a scalar response set solely by the editor's analytic input-side dual and the query's key.
+Crucially, this scalar response is known \emph{before} value optimization or observing the target answer: it predicts how strongly an edit will fire in shifted contexts and spill onto unrelated prompts, while automatically reflecting editor constraints such as \aedit's null-space projection.
 
-From this identity, we derive \textbf{Operator-Aware Rank Selection (\oprank)}, a forward-only, zero-label selector with no tuned combination weights.
-For each layer across full model depth, \oprank computes generic-prefix transfer and unlabeled 20-prompt background spillover and sums their ordinal ranks across layers.
-The same scoring principle yields two deployment modes: per-request dynamic selection (\textbf{\oprankall}) and a one-time zero-label static selector (\textbf{\opstatic}) obtained by leave-one-out modal voting over the 20 unlabeled bank prompts.
+We therefore introduce \textbf{Operator-Aware Rank Selection (\oprank)}, a forward-only, zero-label selector with no tuned combination weights.
+Across all candidate layers, \oprank scores cross-context transfer on two generic prefixes and background spillover on 20 unlabeled in-domain prompts, then sums their cross-layer ordinal ranks.
+The same score yields both per-request selection (\textbf{\oprankall}) and one-time zero-label static selection (\textbf{\opstatic}) via leave-one-out modal voting over the 20 unlabeled prompts.
 
-Our contributions are threefold:
+Our contributions are three-fold:
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Controlled empirical diagnosis (Sec.~\ref{sec:empirical}):} Across 13,440 edits, we show four published localizers fail to beat calibrated static layers, lack conditional-swap matching, and can fail when the editor changes.
-    \item \textbf{Operator-aware rank selection (Sec.~\ref{sec:method}):} We derive \oprankall and zero-label \opstatic from the rank-one coupling identity without targets, gradients, trial edits, or extra covariance estimation.
-    \item \textbf{Evaluation and mechanism analysis (Sec.~\ref{sec:evaluation}):} Across four benchmarks, a 400-subject confirmation suite, and 10 disjoint unlabeled banks, \oprank beats all published localizers and tracks editor-specific depth shifts. We decompose gains across editors, models, and static vs.\ dynamic modes, trace operator awareness to bare-prompt delivery $d_\ell^\top k_0$, and chart the remaining same-subject locality boundary.
+    \item \textbf{Editor-conditioned diagnosis (Sec.~\ref{sec:empirical}):} Exhaustive single-layer scans across three models and two rank-one editors show that published localizers rarely beat calibrated static layers, capture weak request matching, and break when editor dynamics shift across depth.
+    \item \textbf{Zero-label operator-aware placement (Sec.~\ref{sec:method}):} We derive \oprankall and \opstatic directly from rank-one input-side geometry, capturing editor-specific editability across all layers without target labels, gradients, or extra covariance estimation.
+    \item \textbf{Effectiveness, stability, and boundaries (Sec.~\ref{sec:evaluation}):} Across four benchmarks, a 400-subject confirmation suite, and 10 disjoint unlabeled banks, \oprank exceeds evaluated published localizers on all four aggregate benchmarks at sub-second resident latency, shows that zero-label depth discovery accounts for most gains, and identifies same-subject locality as a key boundary.
 \end{itemize}

@@ -12,7 +12,7 @@
 \usepackage{inconsolata}
 \usepackage{graphicx}
 
-% Additional math and table packages
+% Math, tables, and clean callout box
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{booktabs}
@@ -22,10 +22,12 @@
 \usepackage{enumitem}
 \usepackage{xspace}
 
-% Subtle table tints harmonized with Figures 1-4
+% Subtle tints harmonized with Figures 1-4
 \definecolor{tblhdr}{HTML}{F2F5F9}
 \definecolor{oursrow}{HTML}{EDF4FA}
 \definecolor{staticrow}{HTML}{EEF8F4}
+\definecolor{calloutbg}{HTML}{F4F7FA}
+\definecolor{calloutbd}{HTML}{B9CDE0}
 
 % Consistent method macros
 \newcommand{\oprank}{\textsc{OpRank}\xspace}
@@ -58,11 +60,11 @@
 \label{sec:intro}
 \input{sections/intro}
 
-\section{Problem Formulation and Scope}
+\section{Problem Formulation}
 \label{sec:formulation}
 \input{sections/formulation}
 
-\section{Empirical Study: Localization Depends on the Editor}
+\section{Empirical Study: Where to Edit Depends on How We Edit}
 \label{sec:empirical}
 \input{sections/empirical}
 

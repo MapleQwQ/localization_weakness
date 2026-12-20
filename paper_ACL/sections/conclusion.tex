@@ -1,4 +1,5 @@
 Where should we edit a fact, and how does the answer depend on the editor?
-Across 13,440 empirical edits, four benchmarks, a 400-subject confirmation suite, and 10 disjoint unlabeled banks, layer viability depends jointly on the model and update operator---not base-weight storage proxies alone.
-Using only the rank-one update's analytic dual, \oprankall and zero-label \opstatic outperform \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA}---primarily by preventing cross-editor collapse---at a fraction of published dynamic selectors' latency.
-Zero-label \opstatic averages within $.004$ \hemp of \sfixed on \textsc{CounterFact} across 10 banks, dynamic selection improves \textsc{ZsRE-Conf} over 10-bank static averages, and same-subject locality remains an open frontier.
+Our empirical study and evaluation give a clear answer: \textbf{where to edit depends on how we edit}.
+Base-weight storage and sensitivity proxies rarely beat calibrated layers, yield weak conditional-swap gains, and fail when the update rule shifts viable depths.
+For single-layer rank-one editing, scoring transfer and spillover through the editor's analytic dual lets \oprank adapt across editors without labels, gradients, or trial edits.
+Zero-label static discovery (\opstatic) captures most benefits and matches calibration on \textsc{CounterFact}, dynamic selection helps on \textsc{ZsRE} by moving edits off early layers, and same-subject locality remains a challenge for relation-aware operators.

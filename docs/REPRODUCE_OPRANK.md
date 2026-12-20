@@ -20,6 +20,8 @@ This guide documents the frozen implementation, data splits, verification checks
 | `src/locweak/phase21_oprank/analyze_oprank.py` | `46051835b4fdd6c1fadeb762cc9e4ab0ca908d90805c661691b72658248dd7e8` |
 | `src/locweak/phase21_oprank/run_multibank_stability.py` | `2b9d6567e103357c782f76b081c6371b8b20ffcc269e82a7acac8a1f7f5c7f9e` |
 | `src/locweak/phase21_oprank/run_fixed_efficiency.py` | `63e42f03d64e1749071a0abb5d240270d53767d150371f4ac59c1bd1426acf9f` |
+| `src/locweak/phase21_oprank/run_targeted_controls.py` | `9581a21f8cc124fdeae40e60b2e2261579e55730c773680b1dd2eee4c8bb47b2` |
+| `scripts/make_acl_oprank_figures.py` | `6084b3886b7d297f6ac0a362d40fc49d906550c7812b51e2ad0ed709b826babc` |
 | `data/phase21_oprank/prepared/cf_confirm.json` | `fe9eb458a4ef680a4a7b1930de28fdc9d2edd2a84a8622781fd64d8cc7992cae` |
 | `data/phase21_oprank/prepared/zsre_confirm.json` | `4208d455859e12dae0e2211fd3ff9093b5bd16f9eb093c771b1563f9b5a9a6a5` |
 | `data/phase21_oprank/multibank_manifest.json` | `f306e2a31ad45f5fe82fd5911f0aa918469f2304b2770b4776054e5d3a36d19a` |
@@ -64,6 +66,16 @@ for m in gpt-j-6b llama3.1 qwen3-8B; do
   PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
     -m locweak.phase21_oprank.run_fixed_efficiency --model $m --device cuda:0
 done
+# 5. Targeted supplementary controls (Control A: Exact-parity Same-Bank 10-Bank Dynamic vs. Static; Control B: Bare-Delivery-Only)
+for m in gpt-j-6b llama3.1 qwen3-8B; do
+  PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
+    -m locweak.phase21_oprank.run_targeted_controls --stage locate --model $m --device cuda:0
+done
+PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
+  -m locweak.phase21_oprank.run_targeted_controls --stage count_missing
+# Run `--stage endpoints --model <M> --editor <E> --dataset <D> --device cuda:0` for any missing endpoints, then:
+PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
+  -m locweak.phase21_oprank.run_targeted_controls --stage analyze
 ```
 
 Canonical outputs:
@@ -71,8 +83,11 @@ Canonical outputs:
 - `results/phase21_oprank/deep_analysis_report.json`
 - `results/phase21_oprank/SCREENING_OVERLAP_AUDIT.json`
 - `results/phase21_oprank/efficiency/fixed_efficiency_{gpt-j-6b,llama3.1,qwen3-8B}.json`
+- `results/phase21_oprank/controls/targeted_controls_report.json`
 
 ## 5. Regenerating Figures & Compiling the ACL 2027 PDF
+
+> **Anonymity note**: Exclude `paper_ACL/main.log` and `paper_ACL/main.aux` when bundling anonymous LaTeX source archives, as TeX build logs record local environment paths.
 
 ```bash
 # Regenerate all 4 ACL vector figures dynamically from JSON/JSONL artifacts (relative repo paths only)

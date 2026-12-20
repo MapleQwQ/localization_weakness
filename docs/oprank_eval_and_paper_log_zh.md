@@ -177,3 +177,42 @@
   9. 修正 `references.bib` 中 `gupta2024rebuilding` 二作 `Sidharth Baskaran` 与 `hartvigsen2023aging` `Tom Hartvigsen`；
   10. 放大 Fig. 2 框内字号并消除箭头交叉、修正 Fig. 3a 标题边距与 Fig. 1 GPT-J 三角重叠，删除过时未编译的 `sections/analysis.tex`，去除 `\texttt` 内嵌小大写字体警告。
 - **最终编译验收**：[paper_ACL/main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/main.pdf) 共 **15 页**，摘要 **198 词**，正文恰好 **8.00 页**（Section 7 `Conclusion` 完整收尾于第 8 页 Line 581，`Limitations` 始于第 9 页 Line 582），**0 警告、0 错误、0 Overfull、0 断引**。
+
+
+---
+
+## 6. ACL 2027 论文叙事重构、图表重绘、定向对照实验与最终独立审稿（2026-12-19）
+
+本轮在不改动冻结方法（`oprank_frozen.py` SHA-256 保持 `6a9e9e040e17423d1d1fba7c453016cfb68cbb06e0afae81a5397c779c42f1d5` 逐字节不变）的前提下，完成全稿叙事重构、四张矢量图重绘、两项定向补充对照实验及一次全新独立 Codex（`gpt-6.3-astra · high`，`read_only`）终审与全部修订。
+
+### 6.1 统一科研故事线与 Empirical Study 重构
+- **全文主线**：`Where to edit depends on how we edit.`
+- **核心科学问题**：`Where should we edit a fact, and how does the answer depend on the editor?`
+- **Empirical Study（3 个核心 Findings + Shaded Takeaway 过渡框）**：
+  - **Finding 1**：现有定位器相对校准静态层 `Strong-Fixed` 收益有限（`0/24` 显著超过，`6/24` 显著落后；对 `Random` 为 `17/24` 数值胜出、`14/24` Holm 显著）。
+  - **Finding 2**：请求级匹配贡献远弱于预期（仅 `1/18` 全局置换、`0/18` 关系内置换、`0/36` Loc 置换显著；去层均值后 `CT`/`FiDAL` 全 12 格 CI 跨零，`WilKE` 仅在其早层窗口内保留两格正相关 `GPT-J/ROME .222`、`Qwen3/AE .082` 但 `0/12` 显著置换）。
+  - **Finding 3**：有效编辑层强依赖编辑器（`GPT-J` $\rho=+.883$、`Qwen3` $\rho=+.793$ 对齐，而 `Llama-3.1` 呈负相关 $\rho=-.294$，`L0` 上 `ROME .701` vs. `AlphaEdit .000`，互迁校准层 `L0`/`L21` 损失 `.484`/`.194`）。
+  - 另设独立小段清晰界定 **Transfer & Local Preservation Bottlenecks**（参考库 24 条合成序列前向 $\mathrm{KL} \le .02$ 覆盖 `8,643/8,650` 成功端点，其中 `2,077/8,643 = 24.0%` 仍遭遇 `Loc <= .5`），通过阴影 `Takeaway` 框自然过渡到 Section 4 `OpRank`。
+
+### 6.2 两项定向补充对照实验（`run_targeted_controls.py`，精确 `Gen3` 银行键对齐）
+- **审计验证**：复用与冻结 `Bank 0` / `OpRank-Static` 完全一致的 `build_dataset_bank_factors`（24-prompt `Gen3` 批提取），强制断言通过 **`0 / 3,900` Bank-0 选层偏差**（`100%` 逐比特对齐），补齐全部新增缺失端点（0 缺失）。
+- **Control A — 同 Bank 10-Bank 动态 vs. 静态配对对照**（`Banks 1–10`，3 模型 $\times$ 2 主编辑器，结果见 `results/phase21_oprank/controls/targeted_controls_report.json` 及论文 Table 3 / Appendix Table 12）：
+  - `CF-150`：`AllL .658 ± .004` vs. `Static .662 ± .011`，$\Delta = -.004\;[-.019, +.010]$（$p=.580$，4/10 银行占优）
+  - `CF-Conf`：`AllL .654 ± .002` vs. `Static .671 ± .009`，$\Delta = -.017\;[-.028, -.006]$（$p=.004$，1/10 占优，4/10 10-test Holm 负显著）
+  - `ZsRE`：`AllL .277 ± .007` vs. `Static .260 ± .012`，$\Delta = +.017\;[-.004, +.039]$（$p=.116$，9/10 占优）
+  - `ZsRE-Conf`：`AllL .319 ± .005` vs. `Static .285 ± .005`，$\Delta = +.034\;[+.017, +.052]$（$p=.0005$，**10/10 银行未校正正显著，8/10 通过 10-test Holm 校正**；三模型均为正点估计：Llama `+.046` $p=.004$、Qwen3 `+.031` $p=.022$、GPT-J `+.026` $p=.077$）
+  - **结论**：揭开 Bank 0 中 Llama ROME ZsRE-Conf 选到 `L23`（`.487`）的单 bank 离群点（独立 10-bank 中 9/10 选 `L1`、1/10 选 `L2`，均值 `.234 ± .005`）；同 bank 比较显示 CounterFact 上静态放置更锐利，而 ZsRE-Conf 上动态选层在 10/10 银行稳定受益且显著降低 CounterFact/ZsRE 的跨 bank 方差。
+- **Control B — Bare-Delivery-Only（$\arg\max_\ell d_\ell^\top k_0$）消融与 ROME 同键/跨批双口径核验**：
+  - **ROME 恒等核验（81,600 合法项）**：同归一化键 `rk[l][0]` 最大绝对误差 $\le 4.77 \times 10^{-7}$（GPT-J `3.58e-7`、Llama `2.98e-7`、Qwen3 `4.77e-7`），严格证实代数恒等性；另行披露跨批次 BF16 `Gen3` 探针键偏差（`.060`–`.076`）。
+  - **AlphaEdit 单独最大化 $d_\ell^\top k_0$**：直接冲向深层（Llama 均值 `L30.1–L30.4`、Qwen3 CF `L28.1–L29.4`、GPT-J `L17.1–L20.0`），导致 `H` 断崖式暴跌：`CF-150` `.236` vs. `.651`（$\Delta = +.415$）、`KnowEdit` `.170` vs. `.232`（$\Delta = +.062$）、`CF-Conf` `.229` vs. `.642`（$\Delta = +.413$）、`ZsRE-Conf` `.238` vs. `.340`（$\Delta = +.101$，四项均 $p=.0001$）。证实在 AlphaEdit 下，交付感知的 Transfer 与 Spillover 联合排序远优于仅最大化原始交付标量。
+
+### 6.3 四张矢量图重绘（`scripts/make_acl_oprank_figures.py`）
+- **Figure 1**（`fig1_empirical_curves.pdf`）：高亮 Llama-3.1 早层反转阴影带（`L0–L3`）、标注 `L0: ROME .701 vs. AE .000` 与 `Editors align / Early reversal` 标签，调整 `LGA L3` 位置彻底消除箭头遮挡。
+- **Figure 2**（`fig2_oprank_overview.pdf`）：完全重绘为具体自然语言示例概念图（Eiffel Tower 语境迁移 + Japan 首都背景库，对比 ROME `L1 ✓` 与 AlphaEdit `P_l` 压缩 `L1 ✗` → `L24 ✓`）配右栏 Llama-3.1 实测得分曲线，放大 Panel (a) 全部字号并确保边界留白充足。
+- **Figure 3**（`fig3_editor_and_stability.pdf`）：完全重绘为 `ROME -> AlphaEdit` 双斜率图（`CF-Conf`、`ZsRE-Conf`，带细引线连接微调标签并显式说明 `SF*` 与 `ZsRE-Conf` 差距）配右栏 10-Bank 稳定性及同-Bank 动态分布。
+- **Figure 4**（`fig4_mechanism_efficiency.pdf`）：左栏纳入 `Bare-Delivery-Only` 的分编辑器 6 组消融，右栏精简为严格实测的 4 组定位与端到端耗时柱状图。
+
+### 6.4 独立 Codex（`gpt-6.3-astra · high`）终审与闭环修订
+- 派发全新独立会话 `p23-acl-writing-review`（`read_only`）：程序化复核全稿 **1,406 个表格数字 0 误差**，`acl.sty` 与官方仓库逐字节一致，`oprank_frozen.py` SHA-256 逐字节一致；给出 `2.5/5 Weak Reject` 并定位 12 项 Must-Fix 与 6 项 Nice-to-Fix。
+- 已 100% 闭环落实全部 12 项 Must-Fix 与 6 项 Nice-to-Fix：修正 `run_targeted_controls.py` 实现 `0/3,900` Bank-0 精确对齐与 ROME 同键 $\le 4.77 \times 10^{-7}$ / 跨批 `.060`–`.076` 双口径审计；修正跨 bank 方差表述、统计覆盖边界（$p_{\text{H}} \le .0052$、5-cell 限定至四大汇总集）、Bank-0 与 10-bank 拆解口径分离（Table 9 vs. Table 12）、Finding 2 补充 `WilKE` 早层窗口正相关、独立界定 24 句低-KL 诊断、校准机制因果表述、修正效率最高级表述（`8/9` 快于 `ROS`、`9/9` 快于三篇已发表动态基线，校准耗时约 `6–25 min`）、补全敏感性说明与图表视觉/标注细节。
+- **最终编译验收**：[paper_ACL/main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/main.pdf) 共 **16 页**（含完整附录 Tables 4–13），摘要 **194 词**（$\le 200$），主文严格 **8.00 页**（Section 7 `Conclusion` 完整结束于第 8 页底部，`Limitations` 始于第 9 页首行），官方未修改 `acl.sty`（`[review]` 匿名模式），**0 编译错误、0 Warning、0 Overfull、0 断引**。

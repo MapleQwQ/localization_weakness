@@ -14,7 +14,7 @@ In ablation controls matching bare-prompt delivery, both controls require strict
 \paragraph{Executed ordinal rank aggregation.}
 Given finite layer scores $u = (u_{\ell_1},\dots,u_{\ell_m})$ ($m \le L$), the frozen implementation sorts $u$ in ascending order via stable mergesort and assigns linearly spaced ranks $\widetilde{R}_{\ell}(u) \in [0, 1]$ ($\widetilde{R}_{\ell}(u) = 0.5$ if $m{=}1$).
 When all $m$ values are distinct, $\widetilde{R}_\ell(u) = \frac{1}{m - 1}\sum_{j \neq \ell} \mathbf{1}[u_\ell > u_j]$, so $\tfrac{1}{2} S_\ell$ equals the exact average pairwise win-rate (Borda score) across $T$ and $-B$ and is invariant to any common strictly increasing layer-wise rescaling of $T$ or $-B$.
-Under exact raw criterion ties, stable ascending mergesort assigns consecutive ranks favoring higher layer indices; final layer selection uses strict floating-point argmax (breaking exact integer rank-sum ties in 83 of 7,650 saved selections via floating-point addition order).
+Under exact raw criterion ties, stable ascending mergesort assigns consecutive ranks favoring higher layer indices; final layer selection uses strict floating-point argmax (breaking exact integer rank-sum ties in 83 of 7,650 saved selections via floating-point representation of mathematically equal rank sums).
 
 \section{Implementation Details and 10-Bank Layers}
 \label{app:impl}
@@ -68,7 +68,7 @@ Upstream-aligned \rrome follows \citet{gupta2024rebuilding}.
 \setlength{\tabcolsep}{2.2pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l c l cc cc cc@{}}
 \toprule
-\textbf{Fam.} & \textbf{Model/Ed.} & \textbf{B0} & \textbf{10 Disjoint Bank Layers (Banks 1--10)} & \textbf{Margin} & \textbf{Ties} & \textbf{Prim.\ 10-Bk \hemp} & \textbf{Conf.\ 10-Bk \hemp} & \textbf{Conf.\ AllL / SF} \\
+\textbf{Fam.} & \textbf{Model/Ed.} & \textbf{B0} & \textbf{10 Disjoint Bank Layers (Banks 1--10)} & \textbf{Margin} & \textbf{Ties} & \textbf{Prim.\ 10-Bk \hemp} & \textbf{Conf.\ 10-Bk \hemp} & \textbf{Conf.\ B0 AllL / SF} \\
 \midrule
 \multirow{6}{*}{\textsc{CF}}
  & GPT-J/R & \texttt{L0} & \texttt{0, 0, 0, 1, 0, 1, 1, 0, 0, 0} & 2.6 & 2/10 & $.720 \pm .015$ & $.748 \pm .010$ & $.728$ / $.742$ \\
@@ -105,7 +105,7 @@ Base-only validity screening requires clean subject tokenization across template
 
 \section{Complete Sub-Metrics, Per-Cell, LOMEO, Ablation, and \rrome Results}
 \label{app:cells}
-Table~\ref{tab:app_submetrics} reports complete \texttt{Eff}/\texttt{Gen}/\texttt{Loc}/\texttt{KR}/\hemp/zero-\hemp breakdowns (including \textsc{FiDAL} \texttt{all@1}); Table~\ref{tab:app_cells} lists all 36 primary-editor cells; Table~\ref{tab:app_editor_lomeo} reports Leave-One-Model--Editor-Cell-Out (LOMEO) sensitivity dropping Llama-\aedit; Table~\ref{tab:app_gain_decomp} details gain and permutation diagnostics; Table~\ref{tab:app_rrome} reports the \rrome replacement check; and Table~\ref{tab:app_ablations} reports editor-stratified ablations.
+Table~\ref{tab:app_submetrics} reports complete \texttt{Eff}/\texttt{Gen}/\texttt{Loc}/\texttt{KR}/\hemp/zero-\hemp breakdowns (including \textsc{FiDAL} \texttt{all@1}); Table~\ref{tab:app_cells} lists all 36 primary-editor cells; Table~\ref{tab:app_editor_lomeo} reports Leave-One-Model--Editor-Cell-Out (LOMEO) sensitivity dropping Llama-\aedit; Table~\ref{tab:app_gain_decomp} details gain and permutation diagnostics; Table~\ref{tab:app_rrome} reports the \rrome replacement check; Table~\ref{tab:app_ablations} reports editor-stratified ablations; and Table~\ref{tab:app_controls} details both targeted supplementary controls (Same-Bank 10-bank dynamic vs.\ static and \aedit Bare-Delivery-Only).
 
 \begin{table*}[t]
 \centering
@@ -227,16 +227,16 @@ Table~\ref{tab:app_submetrics} reports complete \texttt{Eff}/\texttt{Gen}/\textt
 \toprule
 \textbf{Comparison ($\Delta H$)} & \textbf{CF150} & \textbf{Know.} & \textbf{CF-C} & \textbf{ZsRE-C} \\
 \midrule
-\textsc{OpStatic} (B0) $-$ \textsc{Rnd} & $+.164^{*}$ & $+.015\phantom{^{*}}$ & $+.172^{*}$ & $+.002\phantom{^{*}}$ \\
-\textsc{OpStatic} (B0) $-$ \textsc{SF} & $.000\phantom{^{*}}$ & $-.058^{*}$ & $+.001\phantom{^{*}}$ & $-.135^{*}$ \\
-\textsc{OpAll} $-$ \textsc{OpStatic} (B0) & $-.004\phantom{^{*}}$ & $+.012\phantom{^{*}}$ & $-.016^{*}$ & $-.006\phantom{^{*}}$ \\
-\textsc{OpAll} $-$ \textsc{OpStatic} (10-bk) & $.000\phantom{^{*}}$ & --- & $-.011\phantom{^{*}}$ & $+.036\phantom{^{*}}$ \\
-\textsc{OpAll} $-$ \textsc{OpModal} & $.000\phantom{^{*}}$ & $+.014\phantom{^{*}}$ & $-.016^{*}$ & $+.036^{*}$ \\
-Ord.\ Permutation & $+.010\phantom{^{*}}$ & $+.013^{*}$ & $+.004\phantom{^{*}}$ & $+.018^{*}$ \\
-Strict Derangement & $+.013^{*}$ & $+.014^{*}$ & $+.004\phantom{^{*}}$ & $+.018^{*}$ \\
+\textsc{Static} (B0) $-$ \textsc{Rnd} & $+.164^{*}$ & $+.015\phantom{^{*}}$ & $+.172^{*}$ & $+.002\phantom{^{*}}$ \\
+\textsc{Static} (B0) $-$ \textsc{SF} & $.000\phantom{^{*}}$ & $-.058^{*}$ & $+.001\phantom{^{*}}$ & $-.135^{*}$ \\
+\textsc{AllL} (B0) $-$ \textsc{Static} (B0) & $-.004\phantom{^{*}}$ & $+.012\phantom{^{*}}$ & $-.016^{*}$ & $-.006\phantom{^{*}}$ \\
+\textsc{AllL} (B0) $-$ \textsc{Static} (B1--10) & $.000\phantom{^{*}}$ & --- & $-.011\phantom{^{*}}$ & $+.036\phantom{^{*}}$ \\
+\textsc{AllL} (B0) $-$ \textsc{OpModal} & $.000\phantom{^{*}}$ & $+.014\phantom{^{*}}$ & $-.016^{*}$ & $+.036^{*}$ \\
+Ord.\ Permutation (B0) & $+.010\phantom{^{*}}$ & $+.013^{*}$ & $+.004\phantom{^{*}}$ & $+.018^{*}$ \\
+Strict Derangement (B0) & $+.013^{*}$ & $+.014^{*}$ & $+.004\phantom{^{*}}$ & $+.018^{*}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Source-of-gain and swap diagnostics ($^{*}$: unadjusted $p{<}.05$; 0/4 swaps survive Holm; \textsc{OpModal} is a post-hoc test-set modal diagnostic; 10-bk row reports mean difference without paired $p$-test; derangements exclude self-donors while permitting equal layer values; $n{=}147$/$198$ non-singleton CF swaps).}
+\caption{Bank-0 source-of-gain and swap diagnostics (\textsc{AllL}=\oprankall, \textsc{Static}=\opstatic; $^{*}$: unadjusted $p{<}.05$; 0/4 swaps survive Holm; \textsc{OpModal} is a post-hoc test-set modal diagnostic; B1--10 row compares Bank-0 \oprankall against 10-bank \opstatic mean without paired $p$-test---see Table~\ref{tab:app_controls} for matched same-bank inference; derangements exclude self-donors while permitting equal layer values; $n{=}147$/$198$ non-singleton CF swaps).}
 \label{tab:app_gain_decomp}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\textwidth}
@@ -289,6 +289,41 @@ Strict Derangement & $+.013^{*}$ & $+.014^{*}$ & $+.004\phantom{^{*}}$ & $+.018^
 \label{tab:app_ablations}
 \end{table*}
 
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{minipage}[t]{0.50\textwidth}
+\centering
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l cc rc@{}}
+\toprule
+\textbf{Same-Bank (10 Bk)} & \textbf{AllL} & \textbf{Static} & \textbf{$\Delta H$ (95\% CI)} & \textbf{Wins} \\
+\midrule
+\textsc{CF-150} & $.658{\pm}.004$ & $.662{\pm}.011$ & $-.004$ $[-.019,+.010]$ & 4/10 \\
+\textsc{CF-Conf} & $.654{\pm}.002$ & $.671{\pm}.009$ & $-.017$ $[-.028,-.006]$ & 1/10 \\
+\textsc{ZsRE} & $.277{\pm}.007$ & $.260{\pm}.012$ & $+.017$ $[-.004,+.039]$ & 9/10 \\
+\textsc{ZsRE-Conf} & $.319{\pm}.005$ & $.285{\pm}.005$ & $+.034$ $[+.017,+.052]$ & 10/10 \\
+\bottomrule
+\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\centering
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l ccc r@{}}
+\toprule
+\textbf{Bare-Del.\ (\aedit)} & \textbf{AllL} & \textbf{BareDel} & \textbf{Mean $\ell$} & \textbf{$\Delta H$ ($p$)} \\
+\midrule
+\textsc{CF-150} & .651 & .236 & 25.1 & $+.415$ (.0001) \\
+\textsc{KnowEdit} & .232 & .170 & 23.4 & $+.062$ (.0001) \\
+\textsc{CF-Conf} & .642 & .229 & 26.1 & $+.413$ (.0001) \\
+\textsc{ZsRE-Conf} & .340 & .238 & 24.1 & $+.101$ (.0001) \\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\caption{Targeted controls. \textbf{Left:} Matched same-bank 10-bank \oprankall vs.\ \opstatic using identical Gen3 bank capture ($0/3{,}900$ Bank-0 mismatches; subject-paired 95\% CIs conditional on the 10 banks; \textsc{ZsRE-Conf}: 10/10 unadjusted, 8/10 Holm-significant). \textbf{Right:} Bare-delivery-only ($\arg\max_\ell d_\ell^\top k_0$) under \aedit picks late layers (Llama \texttt{L30.1}--\texttt{L30.4}) and collapses \hemp; under \textsc{ROME}, same-key $|d_\ell^\top k_0 - 1| \le 4.77{\times}10^{-7}$ across $81{,}600$ valid entries (separate BF16 Gen3-batch probe max $.060$--$.076$).}
+\label{tab:app_controls}
+\end{table*}
+
 \section{Unified Efficiency and Peak Tensor Allocation}
 \label{app:efficiency}
 Table~\ref{tab:app_efficiency} reports median localization time, measured end-to-end time (localization + chosen-layer edit), full \opstatic offline setup time (warm-resident and streaming), and separate localization vs.\ end-to-end peak allocated GPU tensor memory (accumulated across nested PyTorch resets via \texttt{measure\_cost}) on identical 20 \textsc{WikiCF} requests (NVIDIA A100-SXM4-80GB, uniform 1-request warmup, cached \textsc{WilKE} $W_0$).
@@ -320,6 +355,6 @@ Table~\ref{tab:app_efficiency} reports median localization time, measured end-to
 Edit (\textsc{Native}, \textsc{R}/\aedit) & --- & 1.93/0.69 & 18.4/18.3 & --- & 0.88/1.92 & 20.7/20.9 & --- & 1.52/2.15 & 20.1/20.6 \\
 \bottomrule
 \end{tabular*}
-\caption{Unified efficiency on identical 20 \textsc{WikiCF} requests (A100-80GB; medians in seconds, peak allocated tensor memory in GiB as Loc/max E2E; baseline E2E listed as \textsc{ROME}/\aedit; Res.\ = warm-resident, Str.\ = streaming). One-time factor preload costs $13.4$/$17.9$/$8.2$\,s (\aedit) and $20.0$/$18.8$/$14.2$\,s (\textsc{ROME}); \opstatic incurs $0.000$\,s/req online.}
+\caption{Unified efficiency on 20 \textsc{WikiCF} requests (A100-80GB; medians in s; L/E GiB = Loc/max-E2E peak tensor memory for single-editor rows, \aedit/\textsc{ROME} for dual-editor \opstatic/streaming, \textsc{ROME}/\aedit for \textsc{Native}; baseline E2E = \textsc{ROME}/\aedit; Res.\ = warm-resident, Str.\ = streaming). Factor preload: $13.4$/$17.9$/$8.2$\,s (\aedit), $20.0$/$18.8$/$14.2$\,s (\textsc{ROME}); \opstatic online $=0.000$\,s/req.}
 \label{tab:app_efficiency}
 \end{table*}
