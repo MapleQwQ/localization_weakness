@@ -1,66 +1,71 @@
-Section~\ref{sec:empirical} shows that effective placement cannot be decided from base weights alone.
-We now show that rank-one editors already provide an analytic pre-edit signal that offers an algebraic explanation for cross-editor shifts and guides layer selection directly.
+Section~\ref{sec:empirical} shows that viable layers can depend strongly on the configured update rule.
+We now show that single-layer rank-one editors expose an analytic pre-edit signal measuring how strongly queries activate an edit, without target answers or trial updates.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.91\textwidth]{figures/fig2_oprank_overview.pdf}
-\caption{(a)~Conceptual overview of \oprank: before optimizing target values or observing $y^*$, $\Delta W_\ell = v_\ell d_\ell^\top$ determines how strongly an edit triggers on shifted subject contexts (\emph{Transfer}) and unrelated prompts (\emph{Spillover}). Because \textsc{ROME} normalizes bare delivery ($d_\ell^\top k_0 = 1$) while \aedit's null-space projector $P_\ell$ can shrink $d_\ell$ in early layers, the same rank sum selects early layers for \textsc{ROME} and deeper layers for \aedit. (b)~Measured mean \oprank scores on Llama-3.1 (\textsc{WikiCF}, $n{=}100$, $\pm 1$\,SE), reproducing the early-layer flattening (\texttt{L0}--\texttt{L4}) and deeper peak (\texttt{L24}) under \aedit.}
+\includegraphics[width=\textwidth]{figures/fig2_oprank_overview.pdf}
+\caption{Overview of \oprank and \opstatic. \textbf{(a)}~Using only $(x,s)$, two exact prefixes ($\mathcal{Q}^+$), and 20 unrelated prompts ($\mathcal{Q}^-$), \oprank extracts subject-last keys $k_\ell(q)$ without $y^*$. \textbf{(b)}~Illustrative 2D sketch: \textsc{ROME} enforces $d_\ell^\top k_0{=}1$, whereas \aedit's dual $d_\ell$ can be contracted in early layers, favoring deeper placement. \textbf{(c)}~Measured mean \oprank scores on Llama-3.1 (\textsc{WikiCF}, $n{=}100$, $\pm 1$\,SE), contrasting peaks (\texttt{L1}/\texttt{L24}) with \opstatic's mode (\texttt{L22}).}
 \label{fig:oprank_overview}
 \end{figure*}
 
-\subsection{Why Rank-One Geometry Informs Placement}
+\subsection{A Pre-Edit Signal from Rank-One Updates}
 \label{subsec:method_identity}
 In single-layer rank-one editing, modifying an MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ adds $\Delta W_\ell = v_\ell d_\ell^\top$.
-Here, $v_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ encodes \emph{what} new output to promote (optimized against $y^*$), whereas $d_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ is an analytic input-side dual encoding \emph{which inputs activate the edit}.
-For any query $q$ with subject-last key $k_\ell(q)$, the layer-output perturbation factorizes (in exact real arithmetic prior to BF16 rounding):
+Here, $v_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ encodes \emph{what} output to write (optimized using $y^*$), whereas the input-side \emph{dual} vector $d_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ is fixed by the editor \emph{before} value optimization, encoding \emph{which inputs activate the edit}.
+For any query $q$, let $k_\ell(q)$ denote the MLP input activation at the final token of the subject (the \emph{subject-last key}).
+The direct projection perturbation factorizes as:
 \begin{equation}
     \Delta h_\ell(q) = \Delta W_\ell k_\ell(q) = v_\ell \underbrace{\bigl(d_\ell^\top k_\ell(q)\bigr)}_{g_\ell(q)}.
 \label{eq:rank1_identity}
 \end{equation}
+Hence, for any two queries $q_1, q_2$ at the same layer $\ell$ (whenever $v_\ell \neq 0$ and $g_\ell(q_2) \neq 0$, in exact arithmetic before rounding), the unknown value vector $v_\ell$ cancels completely:
+\begin{equation}
+    \frac{\|\Delta h_\ell(q_1)\|_2}{\|\Delta h_\ell(q_2)\|_2} = \frac{|d_\ell^\top k_\ell(q_1)|}{|d_\ell^\top k_\ell(q_2)|}.
+\label{eq:perturbation_ratio}
+\end{equation}
+Before seeing $y^*$ or optimizing $v_\ell$, the scalar coupling $g_\ell(q) = d_\ell^\top k_\ell(q)$ fixes exact relative perturbations across queries within layer $\ell$.
+This identity describes direct within-layer responses rather than cross-layer magnitude (where $\|v_\ell\|_2$ varies) or downstream accuracy, which we test empirically.
 
-Before running value optimization or reading $y^*$, the scalar coupling $g_\ell(q) = d_\ell^\top k_\ell(q)$ already sets the relative trigger strength across inputs $q$ and depends directly on the receiving editor.
-Let $k_0 = k_\ell(x)$ be the bare-prompt subject key, $\bar{k}_\ell^{\mathrm{R}}$ the 3-template \textsc{ROME} key, $u_\ell$ the unit-normalized vector $(C_\ell + \rho I)^{-1}\bar{k}_\ell^{\mathrm{R}}$, and $\bar{k}_\ell^{\mathrm{A}}$ \aedit's context-aggregated key (App.~\ref{app:impl}).
-The executed analytic duals are:
+Crucially, the two editors construct $d_\ell$ differently.
+With original-prompt key $k_0 = k_\ell(x)$, unit-normalized ridge-solved \textsc{ROME} key $u_\ell$, and \aedit's context-aggregated key $\bar{k}_\ell^{\mathrm{A}}$ (App.~\ref{app:math}--\ref{app:impl}):
 \begin{equation}
     d_\ell^{\mathrm{ROME}} = \frac{u_\ell}{k_0^\top u_\ell},
     \quad
-    d_\ell^{\mathrm{AE}} = \frac{P_\ell \bar{k}_\ell^{\mathrm{A}}}{\lambda + (\bar{k}_\ell^{\mathrm{A}})^\top P_\ell \bar{k}_\ell^{\mathrm{A}}},
+    d_\ell^{\mathrm{AE}} = \frac{P_\ell \bar{k}_\ell^{\mathrm{A}}}{\lambda + (\bar{k}_\ell^{\mathrm{A}})^\top P_\ell \bar{k}_\ell^{\mathrm{A}}}.
 \label{eq:duals}
 \end{equation}
-with \rrome replacing the denominator by $(\bar{k}_\ell^{\mathrm{R}})^\top u_\ell$ (skipping layers with $|\text{denom}|{<}10^{-8}$ or non-finite values).
+\textsc{ROME} enforces $d_\ell^\top k_0 = 1$ at every valid layer.
+Under an orthogonal projector idealization ($P_\ell^2{=}P_\ell{=}P_\ell^\top$, $\lambda{>}0$), single-layer \aedit instead yields $d_\ell^\top \bar{k}_\ell^{\mathrm{A}} = \frac{\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2^2}{\lambda + \|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2^2} \in [0, 1)$, which vanishes as $\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2 \to 0$.
+Null-space projection and ridge attenuation can thus reduce \aedit's coupling in specific layers, offering one plausible algebraic contributor to Finding~3 alongside optimizer differences (Figure~\ref{fig:oprank_overview}b).
+While Eq.~\eqref{eq:perturbation_ratio} cancels $\|d_\ell\|_2$ within a layer, \oprank retains raw $d_\ell^\top k_\ell(q)$ across layers so contraction in $d_\ell^{\mathrm{AE}}$ remains visible across depths.
 
-Equation~\eqref{eq:duals} offers a plausible algebraic explanation for Finding~3 (Figure~\ref{fig:oprank_overview}a).
-For \textsc{ROME}, bare-prompt delivery on the normalization key $k_0$ satisfies $d_\ell^\top k_0 = 1$ at every valid layer (exact algebraically prior to BF16 batch noise).
-For \aedit, projecting through $P_\ell$ can sharply contract $\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2$ in layers whose key subspace is heavily occupied by preserved knowledge: for bounded bare keys, as $\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2 \to 0$, both $\|d_\ell^{\mathrm{AE}}\|_2$ and $d_\ell^\top k_0$ vanish before any weight update.
-
-\subsection{Transfer, Spillover, and Rank Aggregation}
+\subsection{Estimating Transfer and Interference}
 \label{subsec:method_oprank}
-Guided by Eq.~\eqref{eq:rank1_identity} and Section~\ref{sec:empirical}, a good layer should fire strongly when the target subject appears in a shifted context yet remain quiet on unrelated prompts.
-We probe both with two fixed, label-free sets:
-(i)~$\mathcal{Q}^+$ prepends two generic prefixes (\emph{``In an encyclopedia entry, ''} and \emph{``According to published records, ''}) to $x$; and
-(ii)~$\mathcal{Q}^-$ holds 20 raw unlabeled in-domain prompts with disjoint subjects (keys cached once).
-At each valid layer $\ell$, we compute \textbf{Transfer} ($T_\ell$) and \textbf{Background Spillover} ($B_\ell$):
+Motivated by Section~\ref{sec:empirical} and Eq.~\eqref{eq:perturbation_ratio}, a desirable layer should maintain strong coupling in shifted subject contexts while keeping coupling weak on unrelated prompts.
+We construct two label-free probe sets (Figure~\ref{fig:oprank_overview}a):
+(i)~$\mathcal{Q}^+$ prepends \emph{``In an encyclopedia entry, ''} and \emph{``According to published records, ''} to $x$, using causal masking so preceding tokens alter $k_\ell(x)$ without target labels or benchmark paraphrases;
+and (ii)~$\mathcal{Q}^-$ holds 20 unrelated in-domain prompts with disjoint subjects.
+At each valid layer $\ell$, we define \textbf{Transfer} ($T_\ell$) and \textbf{Background Spillover} ($B_\ell$):
 \begin{align}
     T_\ell &= \frac{1}{|\mathcal{Q}^+|} \sum_{q \in \mathcal{Q}^+} d_\ell^\top k_\ell(q), \nonumber \\
     B_\ell &= \frac{1}{|\mathcal{Q}^-|} \sum_{q \in \mathcal{Q}^-} \bigl|d_\ell^\top k_\ell(q)\bigr|.
 \label{eq:transfer_spillover}
 \end{align}
+The sign asymmetry reflects local update geometry: a negative shifted-context coupling reverses the local value vector $v_\ell$, whereas perturbations in either direction can disrupt unrelated facts (adapting the fixed-layer coupling view of \citealp{yan2025keys} across all layers with the executed editor's dual).
 
-\paragraph{Scale-free rank aggregation.}
-Because the numerical scales of $T_\ell$ and $B_\ell$ vary across architectures, depths, and editors, \oprank avoids tuning combination weights by mapping $T$ and $-B$ across valid layers to linearly spaced ascending ordinal ranks $\widetilde{R}_\ell(\cdot) \in [0, 1]$ (singleton $= 0.5$, highest $= 1$; App.~\ref{app:math}) and summing them:
+\subsection{Selecting Editing Layers}
+\label{subsec:method_selection}
+Because $T_\ell$ and $B_\ell$ vary widely in scale across models, depths, and editors, \oprank avoids tuned combination weights by mapping $T$ and $-B$ across valid layers to linearly spaced ascending ordinal ranks $\widetilde{R}_\ell(\cdot) \in [0, 1]$ (highest $= 1$; App.~\ref{app:math}) and selecting the maximum rank sum:
 \begin{equation}
     S_\ell{=}\widetilde{R}_\ell(T){+}\widetilde{R}_\ell(-B),
     \;\;
     \ell^*(r){=}\arg\max_{\ell} S_\ell.
 \label{eq:oprank}
 \end{equation}
-Without ties, $\tfrac{1}{2} S_\ell$ is the Borda win-rate across Transfer and non-Spillover and is invariant to any common strictly increasing transformation applied across layers to each criterion.
-Figure~\ref{fig:oprank_overview}b illustrates this profile on Llama-3.1: \textsc{ROME} scores peak at \texttt{L1} ($1.83$), while \aedit flattens near $1.00$ across early layers (\texttt{L0}--\texttt{L4}) and peaks at \texttt{L24} ($1.38$).
+This rule is invariant to any common strictly increasing transform applied across layers to $T$ or $-B$ separately.
+On Llama-3.1 (Figure~\ref{fig:oprank_overview}c), \textsc{ROME} peaks at early \texttt{L1}, whereas \aedit stays flat near $1.0$ across \texttt{L0}--\texttt{L4} and peaks deeper at \texttt{L24}.
 
-\paragraph{Dynamic and static modes.}
-Scoring each incoming request across all layers gives per-request selection (\textbf{\oprankall}).
-Running leave-one-out \oprankall once offline over the 20 bank prompts and taking the modal layer (breaking ties by bank-mean $S_\ell$, then lowest layer) yields \textbf{\opstatic}---a zero-label static selector with zero online latency.
-
-\paragraph{Exact identity vs.\ empirical proxy.}
-The trigger factorization (Eq.~\ref{eq:rank1_identity}) and \aedit dual contraction (Eq.~\ref{eq:duals}) are exact algebraic properties prior to BF16 rounding; using two generic prefixes, 20 unlabeled prompts, and rank summation to predict $H$ is an empirical proxy.
-In particular, autoregressive causal masking prevents subject-last keys $k_\ell(x)$ from attending to post-subject tokens, so subject-last coupling cannot distinguish prompts sharing the same subject prefix---a boundary we test directly in Section~\ref{sec:evaluation}.
+\paragraph{Static discovery and dynamic selection.}
+Running leave-one-out \oprank once offline over the 20 unlabeled prompts (19 for spillover) and taking the mode yields \textbf{\opstatic}, discovering one editor-specific layer with no labeled edits and zero online cost (App.~\ref{app:math}).
+Applying Eq.~\eqref{eq:oprank} per request gives dynamic \textbf{\oprank}.
+While Eq.~\eqref{eq:perturbation_ratio} is exact at the edited projection, Eqs.~\eqref{eq:transfer_spillover}--\eqref{eq:oprank} are empirical design choices for predicting downstream \hemp, and causal masking prevents subject-last keys from attending to post-subject tokens.

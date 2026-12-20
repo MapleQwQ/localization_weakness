@@ -1,34 +1,25 @@
-Editing layer \texttt{L0} of Llama-3.1-8B-Instruct with \textsc{ROME} reaches a mean harmonic editing score of \hemp $= .701$.
-Applying single-layer \aedit to the exact same layer of the exact same model drops \hemp to $.000$ ($\texttt{Eff}{=}.060$, $\texttt{Gen}{=}.000$).
-This contrast points to a simple but overlooked principle: \textbf{where to edit depends on how we edit}.
+Knowledge editing aims to update individual facts in a pretrained language model without full retraining while preserving unrelated knowledge \citep{meng2022locating,yao2023editing}.
+A central decision in locate-and-edit methods is choosing which transformer layer to modify.
+Applying two single-layer rank-one editors to the exact same 50 factual updates in Llama-3.1-8B-Instruct illustrates the stakes: at layer \texttt{L0}, \textsc{ROME} reaches a mean harmonic score of $H{=}.701$ ($62\%$ paraphrase accuracy), whereas single-layer \aedit drops to $.000$ ($0\%$ paraphrase accuracy); at \texttt{L21}, \textsc{ROME} falls to $.507$ while \aedit rises to $.484$.
+A layer that works well for one configured editor can fail for another, pointing to an overlooked principle: \textbf{where to edit depends on how we edit}.
 
-Most knowledge-editing localizers treat layer selection as a property of the pretrained model alone.
-Causal tracing \citep{meng2022locating} measures where hidden states restore a prediction; gradient and Fisher probing \citep{xu2026fidal,datta2026golden} score where weights appear most sensitive to a fact; even trial-based \textsc{WilKE} \citep{hu2024wilke} relies on \textsc{ROME}-specific update norms that need not transfer across editors.
-Most approaches thus assume that finding where a fact is stored or salient reveals where an editor can modify it effectively without harming unrelated knowledge.
+Prior work has already questioned whether factual storage predicts editability.
+\citet{hase2023does} showed that causal tracing adds little predictive power beyond layer identity and observed depth differences across editing algorithms, while \citet{datta2026golden} found that fixed layers selected via gradient analysis (\textsc{LGA}) can approach sample-wise optima across multiple editors and metrics.
+Adaptive selectors estimate target-supervised weight sensitivity (\textsc{FiDAL}; \citealp{xu2026fidal}) or compare \textsc{ROME} trial updates (\textsc{WilKE}; \citealp{hu2024wilke}), and \citet{yan2025keys} linked robustness to cross-query key coupling at a fixed layer.
+These studies leave open a focused question: \emph{holding the model and edit requests fixed, how strongly does effective layer depth depend on the receiving rank-one editor, and can the editor's pre-edit structure guide depth discovery without labeled edits?}
 
-To test this assumption directly, we conduct a controlled empirical study across three 6--8B models (\textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, \textbf{Qwen3-8B}) and two single-layer rank-one editors (\textsc{ROME} and single-layer \aedit), holding request, weights, and hyperparameters fixed across all candidate layers.
-Three findings emerge.
-First, four published localizers offer limited gains over a calibrated static layer (\sfixed) and collapse on specific model--editor pairings.
-Second, despite substantial per-request oracle headroom, conditional layer swaps and depth-centered correlations show that existing dynamic localizers capture far less request-specific signal than expected.
-Third, effective editing layers depend strongly on the editor: depth quality aligns across editors on GPT-J and Qwen3, yet reverses on Llama-3.1, where early layers optimal for \textsc{ROME} fail under \aedit.
+We first run an exhaustive single-layer diagnostic across \textbf{GPT-J-6B}, \textbf{Llama-3.1-8B-Instruct}, and \textbf{Qwen3-8B} under \textsc{ROME} and a controlled single-layer adaptation of \aedit.
+Three findings emerge:
+(1)~none of four evaluated localizer configurations significantly improves upon a fixed layer calibrated per model and editor (\sfixed);
+(2)~shuffling dynamic picks across requests yields weak evidence of reliable request-specific matching; and
+(3)~effective layers diverge sharply by editor on Llama-3.1 (while staying aligned on GPT-J and Qwen3), making editability a joint property of the model and configured editor.
 
-These findings motivate our central question:
-\begin{quote}
-\vspace{-0.3em}
-\emph{Where should we edit a fact, and how does the answer depend on the editor?}
-\vspace{-0.3em}
-\end{quote}
-Rather than probing base weights for static storage, we inspect the rank-one update rule itself.
-Every single-layer rank-one edit writes a weight change whose perturbation on any query factorizes into a target value direction and a scalar response set solely by the editor's analytic input-side dual and the query's key.
-Crucially, this scalar response is known \emph{before} value optimization or observing the target answer: it predicts how strongly an edit will fire in shifted contexts and spill onto unrelated prompts, while automatically reflecting editor constraints such as \aedit's null-space projection.
-
-We therefore introduce \textbf{Operator-Aware Rank Selection (\oprank)}, a forward-only, zero-label selector with no tuned combination weights.
-Across all candidate layers, \oprank scores cross-context transfer on two generic prefixes and background spillover on 20 unlabeled in-domain prompts, then sums their cross-layer ordinal ranks.
-The same score yields both per-request selection (\textbf{\oprankall}) and one-time zero-label static selection (\textbf{\opstatic}) via leave-one-out modal voting over the 20 unlabeled prompts.
+We then observe that single-layer rank-one updates $\Delta W_\ell = v_\ell d_\ell^\top$ expose an analytic pre-edit signal: the editor fixes the input-side vector $d_\ell$ \emph{before} optimizing $v_\ell$ or seeing the target answer, determining exact relative perturbations across queries within layer $\ell$.
+Ranking layers by strong response on two shifted contexts (\emph{Transfer}) and weak response on 20 unrelated prompts (\emph{Spillover}) gives \textbf{\oprank}; running this rule once offline over those 20 unlabeled prompts yields \textbf{\opstatic}, a zero-label, zero-online-cost fixed layer per model and editor.
 
 Our contributions are three-fold:
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Editor-conditioned diagnosis (Sec.~\ref{sec:empirical}):} Exhaustive single-layer scans across three models and two rank-one editors show that published localizers rarely beat calibrated static layers, capture weak request matching, and break when editor dynamics shift across depth.
-    \item \textbf{Zero-label operator-aware placement (Sec.~\ref{sec:method}):} We derive \oprankall and \opstatic directly from rank-one input-side geometry, capturing editor-specific editability across all layers without target labels, gradients, or extra covariance estimation.
-    \item \textbf{Effectiveness, stability, and boundaries (Sec.~\ref{sec:evaluation}):} Across four benchmarks, a 400-subject confirmation suite, and 10 disjoint unlabeled banks, \oprank exceeds evaluated published localizers on all four aggregate benchmarks at sub-second resident latency, shows that zero-label depth discovery accounts for most gains, and identifies same-subject locality as a key boundary.
+    \item \textbf{Editor-conditioned diagnosis (Sec.~\ref{sec:empirical}):} Across three models and two editors, we separate depth discovery from request matching via swaps and quantify Llama-3.1's early-layer divergence.
+    \item \textbf{Pre-edit operator-aware selection (Sec.~\ref{sec:method}):} Using rank-one cross-query geometry, we introduce zero-label \opstatic and dynamic \oprank without labels, gradients, or trial edits.
+    \item \textbf{Bounded evaluation (Sec.~\ref{sec:evaluation}):} Across four benchmarks, 400 confirmation subjects, and ten prompt sets, \opstatic approaches calibrated \sfixed on \textsc{CounterFact}, \oprank beats published localizers on average (mainly via Llama-3.1/\aedit), and we clarify boundaries under same-subject locality, shared-geometry controls, and architectural concentration.
 \end{itemize}

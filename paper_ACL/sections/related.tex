@@ -1,14 +1,12 @@
-\paragraph{Locate-and-edit knowledge editing.}
-Knowledge editing updates parametric facts without retraining \citep{yao2023editing,zhang2024comprehensive,wang2024easyedit}.
-Alongside memory modules \citep{mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise}, hypernetworks \citep{de2021editing,mitchell2022fast}, and neuron patching \citep{huang2023transformer}, locate-and-edit methods treat MLP projections as key-value memories \citep{geva2021transformer,geva2022transformer}: \textsc{ROME} \citep{meng2022locating} and \rrome \citep{gupta2024rebuilding} apply single-layer rank-one updates, whereas \textsc{MEMIT} \citep{meng2023mass}, \textsc{PMET} \citep{li2024pmet}, \textsc{EMMET} \citep{gupta2024unified}, and \aedit \citep{fang2025alphaedit} edit multiple layers or project into a null space.
-Editing can still induce multi-hop errors \citep{zhong2023mquake}, ripple effects \citep{cohen2024evaluating}, and general-ability loss \citep{gu2024model,gupta2024model}; our audit adds that $24.0\%$ of low-reference-KL edits still lose at least half of local neighbors.
+\paragraph{Localization vs.\ editability.}
+\citet{hase2023does} showed that causal tracing adds little beyond layer identity and observed depth variation across editors.
+We hold models and requests fixed across two single-layer rank-one operators, separate depth discovery from request matching via swaps, and use pre-edit geometry for zero-label selection.
+Geometrically closest, \citet{yan2025keys} link robustness to signed paraphrase alignment and low unrelated-key coupling via adapters at a \emph{fixed} layer; \oprank adapts a related criterion into training-free all-layer selection using the executed dual.
 
-\paragraph{Layer selection for knowledge editing.}
-Prior localizers rarely model the receiving update rule: attribution proxies (\textsc{CT}, \citealp{meng2022locating}; knowledge neurons, \citealp{dai2022knowledge}; \textsc{SaLEM}, \citealp{mishra2024salem}) score base representations alone; gradient/Fisher methods (\textsc{FiDAL}, \citealp{xu2026fidal}; \textsc{LGA}, \citealp{datta2026golden}) require target or calibration labels; and \textsc{WilKE} \citep{hu2024wilke} compares \textsc{ROME} trial updates whose norms need not transfer to null-space editors.
-Recent multi-layer works adapt causal weighting (\textsc{CAKE}, \citealp{liu2026cake}) or edit broader circuits (\textsc{CaKE}, \citealp{yao2025cake}).
-We show that for rank-one editing, conditioning on the editor's analytic dual enables fast, zero-label placement across all layers.
+\paragraph{Layer selection.}
+Prior localizers rely on distinct signals: activation restoration (\textsc{CT}, \citealp{meng2022locating}), gradient attributions \citep{dai2022knowledge,mishra2024salem}, target-supervised Fisher sensitivity (\textsc{FiDAL}, \citealp{xu2026fidal}), calibration gradients (\textsc{LGA}, \citealp{datta2026golden}), and \textsc{ROME} trial updates (\textsc{WilKE}, \citealp{hu2024wilke}, transferred unchanged to \aedit).
+Multi-layer works weight layers via causal attribution or circuit data \citep{liu2026cake,yao2025cake}; we focus on constrained single-layer placement and when zero-label static discovery suffices.
 
-\paragraph{Knowledge localization and editability.}
-\citet{hase2023does} showed that causal tracing need not identify the best edit layer.
-We broaden this across four localizers, three 6--8B models, two rank-one editors, and conditional swaps, showing that editability depends jointly on model and editor.
-Closest geometrically, \citet{yan2025keys} train contrastive key adapters at a \emph{fixed} layer; \oprank instead uses the editor's analytic dual for training-free, zero-label selection across depth.
+\paragraph{Locate-and-edit and side effects.}
+Beyond memory, in-context, hypernetwork, and neuron-patching editors \citep{de2021editing,mitchell2022fast,mitchell2022memory,zheng2023can,huang2023transformer,hartvigsen2023aging,wang2024wise}, locate-and-edit methods treat MLPs as key-value memories \citep{geva2021transformer,geva2022transformer}: \textsc{ROME} \citep{meng2022locating} and \rrome \citep{gupta2024rebuilding} apply single-layer updates, while \textsc{MEMIT}, \textsc{PMET}, \textsc{EMMET}, and \aedit \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit} distribute updates or project into a null space (adapted here as a single-layer control).
+Prior work documented multi-hop failures, ripple effects, and ability collapse \citep{zhong2023mquake,cohen2024evaluating,gu2024model,gupta2024model}; our appendix adds that low reference KL can miss localized regressions.

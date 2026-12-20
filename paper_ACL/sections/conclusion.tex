@@ -1,5 +1,4 @@
-Where should we edit a fact, and how does the answer depend on the editor?
-Our empirical study and evaluation give a clear answer: \textbf{where to edit depends on how we edit}.
-Base-weight storage and sensitivity proxies rarely beat calibrated layers, yield weak conditional-swap gains, and fail when the update rule shifts viable depths.
-For single-layer rank-one editing, scoring transfer and spillover through the editor's analytic dual lets \oprank adapt across editors without labels, gradients, or trial edits.
-Zero-label static discovery (\opstatic) captures most benefits and matches calibration on \textsc{CounterFact}, dynamic selection helps on \textsc{ZsRE} by moving edits off early layers, and same-subject locality remains a challenge for relation-aware operators.
+In single-layer rank-one editing, effective depth depends jointly on the model and configured editor.
+Across three 6--8B models and two editors, evaluated localizer adaptations rarely beat calibrated fixed layers and show weak request matching, while switching from \textsc{ROME} to single-layer \aedit disrupts early layers on Llama-3.1.
+Pre-edit rank-one geometry enables zero-label depth discovery: \opstatic approaches calibrated \sfixed on \textsc{CounterFact} from 20 unlabeled prompts with zero online cost, while dynamic \oprank beats published localizers on average (mainly via Llama-3.1/\aedit) and serves as a depth-escape safeguard on \textsc{ZsRE-Conf}.
+Preserving same-subject facts remains a boundary where calibration still leads.

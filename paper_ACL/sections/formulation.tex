@@ -1,17 +1,25 @@
-Let $f_{W_0}$ be an $L$-layer autoregressive transformer with pretrained weights $W_0$ and candidate layers $\ell \in \{0,\dots,L{-}1\}$.
-An edit request $r = (x, s, y^*, \mathcal{G}_r, \mathcal{N}_r)$ comprises a prompt $x$ mentioning subject $s$, target answer $y^*$, paraphrase prompts $\mathcal{G}_r$, and locality prompts $\mathcal{N}_r$.
-To isolate layer selection, we study independent single-request, single-layer rank-one edits to each layer's MLP output projection (\texttt{fc\_out} in GPT-J; \texttt{down\_proj} in Llama-3.1/Qwen3; BF16), restoring $W_0$ after every trial.
-This covers rank-one editors with an analytic input-side dual: \textsc{ROME} \citep{meng2022locating}, upstream-aligned \rrome \citep{gupta2024rebuilding}, and independent single-layer \aedit \citep{fang2025alphaedit}.
+Let $f_{W_0}$ be an $L$-layer autoregressive transformer with pretrained weights $W_0$ and layers $\ell \in \{0,\dots,L{-}1\}$.
+A factual edit request $r = (x, s, y^*, \mathcal{G}_r, \mathcal{N}_r)$ consists of an edit prompt $x$ with subject $s$ (e.g., \emph{``The Eiffel Tower is located in''}), target $y^*$, paraphrases $\mathcal{G}_r$, and preservation prompts $\mathcal{N}_r$.
+To isolate layer selection cleanly, we study independent, single-request, single-layer rank-one edits to each layer's MLP output projection, restoring $W_0$ after every edit.
+Our primary editors are covariance-adjusted \textsc{ROME} \citep{meng2022locating} and independent single-layer \aedit \citep{fang2025alphaedit}, with \rrome \citep{gupta2024rebuilding} as a replacement check (App.~\ref{app:impl}).
 
-\paragraph{Inputs and metrics.}
-Selectors observe only $W_0$, precomputed editor key-moment or null-space factors, and their permitted fields: \oprank reads only $(x, s)$ (never $y^*$, $\mathcal{G}_r$, $\mathcal{N}_r$, or relation labels), while labeled 20-subject calibration splits are reserved for \sfixed and \textsc{LGA}.
-We score each edit via deterministic greedy decoding (12 tokens) with normalized word-boundary prefix matching (locality capped at 10 prompts):
-\textbf{Efficacy} (\texttt{Eff}) checks $y^*$ on $x$;
-\textbf{Generalization} (\texttt{Gen}) averages accuracy over $\mathcal{G}_r$;
-\textbf{Locality} (\texttt{Loc}) measures retention of base-correct answers on \textsc{CounterFact}/\textsc{WikiCF}/\textsc{WikiRec} and base $k$-word prefix preservation on \textsc{ZsRE} \citep{levy2017zsre,wang2024easyedit,xu2026fidal} (App.~\ref{app:splits});
-and \textbf{Knowledge Retention} (\texttt{KR}) scores multiple-choice accuracy on each model's base-correct \textsc{MMLU-500} panel \citep{hendrycks2021measuring} (disjoint from \textsc{MMLU-Cal-512}).
-We aggregate all four dimensions per request via their harmonic mean ($\hemp{=}0$ if any metric is $0$):
+\paragraph{Selector visibility and metrics.}
+At selection time, \oprank sees only $(x, s)$, 20 unlabeled in-domain prompts, $W_0$, and precomputed editor factors---never $y^*$, $\mathcal{G}_r$, $\mathcal{N}_r$, gradients, or trial updates.
+Each edit is evaluated on four metrics (App.~\ref{app:impl}--\ref{app:splits}):
+\textbf{Efficacy} (\texttt{Eff}, whether $x$ elicits $y^*$);
+\textbf{Generalization} (\texttt{Gen}, paraphrase accuracy on $\mathcal{G}_r$);
+\textbf{Locality} (\texttt{Loc}, base-correct retention on \textsc{CounterFact}/\textsc{WikiCF}/\textsc{WikiRec}, and an operational $k$-word base-output prefix proxy on \textsc{ZsRE}, \citealp{levy2017zsre,wang2024easyedit,xu2026fidal}, where base models rarely emit verbatim locality aliases);
+and \textbf{Knowledge Retention} (\texttt{KR}, accuracy on each model's base-correct subset of \textsc{MMLU-500}, \citealp{hendrycks2021measuring}).
+We combine all four dimensions \emph{per request} before averaging:
 \begin{equation}
-    \hemp = \frac{4}{\text{Eff}^{-1} + \text{Gen}^{-1} + \text{Loc}^{-1} + \text{KR}^{-1}}.
+    \hemp = 4\big/\bigl(\text{Eff}^{-1} + \text{Gen}^{-1} + \text{Loc}^{-1} + \text{KR}^{-1}\bigr),
 \label{eq:hemp}
 \end{equation}
+setting $\hemp{=}0$ if any component is $0$.
+
+\paragraph{Reference policies.}
+To separate depth discovery from request matching, we compare against three references (App.~\ref{app:impl}):
+\textbf{\sfixed} evaluates every layer on a disjoint 20-subject labeled calibration set $\mathcal{D}_{\mathrm{cal}}$ per model $M$ and editor $\mathcal{E}$, picking
+$\ell_{\mathrm{SF}}^{M,\mathcal{E}} = \arg\max_{\ell} \frac{1}{|\mathcal{D}_{\mathrm{cal}}|} \sum_{r \in \mathcal{D}_{\mathrm{cal}}} \hemp(r, \ell; M, \mathcal{E})$
+at a cost of $20L$ labeled edits (560--720 per pair);
+\textbf{\textsc{Random}} uses uniform random layer choice (analytic expectation in Sec.~\ref{sec:empirical}; deterministic draw in Sec.~\ref{sec:evaluation}); and \textbf{\textsc{Oracle}} retrospectively selects each request's best layer.
