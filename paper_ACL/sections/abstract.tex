@@ -1,8 +1,10 @@
-Changing the update rule can turn an effective knowledge-editing layer into one where edits fail completely.
-Across three 6--8B models and two single-layer rank-one editors (\textsc{ROME} and single-layer \aedit), none of four published localizers significantly outperforms a fixed layer calibrated on 20 labeled examples, and layer swaps reveal little reliable request-level matching.
-Yet editor choice matters sharply: on Llama-3.1, layer \texttt{L0} reaches a combined harmonic editing score of $H{=}.701$ under \textsc{ROME} but $.000$ under single-layer \aedit, whereas \texttt{L21} scores $.507$ and $.484$.
+Which layer should we edit to change a fact?
+On the same 50 \textsc{CounterFact} requests in Llama-3.1, layer \texttt{L0} achieves a mean harmonic editing score of $.701$ with \textsc{ROME} but $.000$ with single-layer \aedit: \emph{where to edit depends on how we edit}.
+Across three 6--8B models, swapping selected layers across requests yields little evidence that existing localizers reliably match individual facts to layers.
 
-We show that rank-one editors expose a pre-edit signal: before observing the target answer, the update rule fixes the exact relative activation of different queries within a layer.
-Using this geometry, \textbf{\opstatic} discovers one reusable editor-specific layer from 20 unlabeled prompts alone, while \textbf{\oprank} scores layers per request.
-Across four benchmarks and 400 unseen confirmation subjects, \oprank beats all four published localizers on average---with gains concentrated on Llama-3.1 under \aedit---at sub-second warm-resident selection latency.
-Zero-label \opstatic stays within $.004$ of calibrated \sfixed on \textsc{CounterFact}, whereas labeled calibration remains stronger on \textsc{ZsRE} under same-subject preservation.
+We instead start from the rank-one update rule.
+Before optimizing the target answer, the editor fixes an input-side vector that determines how strongly different prompts activate an edit.
+\textbf{\oprank} favors layers where an edit transfers across shifted contexts of the same subject while limiting spillover onto 20 unrelated prompts---using no target answers, gradients, or trial edits.
+Running this rule once offline over those 20 unlabeled prompts yields \textbf{\opstatic}, a reusable layer with zero online selection cost.
+Averaged over ten disjoint prompt sets, \opstatic stays within $.004$ on \textsc{CounterFact} of \sfixed (which requires 560--720 calibration edits per pair).
+Across four benchmarks and 400 previously unedited confirmation subjects (\textsc{CounterFact} and \textsc{ZsRE}), \oprank beats four published localizers on average, chiefly on Llama-3.1/\aedit, while calibration remains stronger on \textsc{ZsRE} under same-subject prefix preservation.

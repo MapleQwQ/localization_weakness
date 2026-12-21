@@ -1,4 +1,4 @@
 In single-layer rank-one editing, effective depth depends jointly on the model and configured editor.
-Across three 6--8B models and two editors, evaluated localizer adaptations rarely beat calibrated fixed layers and show weak request matching, while switching from \textsc{ROME} to single-layer \aedit disrupts early layers on Llama-3.1.
-Pre-edit rank-one geometry enables zero-label depth discovery: \opstatic approaches calibrated \sfixed on \textsc{CounterFact} from 20 unlabeled prompts with zero online cost, while dynamic \oprank beats published localizers on average (mainly via Llama-3.1/\aedit) and serves as a depth-escape safeguard on \textsc{ZsRE-Conf}.
-Preserving same-subject facts remains a boundary where calibration still leads.
+Across three 6--8B models and two editors, calibrated fixed layers are hard to beat, existing localizers show limited request matching, and switching from \textsc{ROME} to single-layer \aedit disrupts early layers on Llama-3.1.
+Pre-edit rank-one geometry enables label-free layer discovery: \opstatic approaches \sfixed on \textsc{CounterFact} from 20 unlabeled prompts at zero online cost, while dynamic \oprank beats four published localizers on average (chiefly on Llama-3.1/\aedit) and helps avoid poor early layers on \textsc{ZsRE-Conf}.
+Same-subject preservation (output-prefix retention on \textsc{ZsRE}) remains an open boundary where calibration leads.

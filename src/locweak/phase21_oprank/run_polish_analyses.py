@@ -293,42 +293,50 @@ def compute_empirical_llama_crossover() -> dict[str, Any]:
             },
         }
 
-        # LGA calibration resampling from saved calibration gradient profiles
-        lga_p = ROOT / f"results/phase16_formal/cal/lga_and_bank_{m_key}.json"
+        # LGA calibration resampling from saved per-request calibration gradient scores (exact executed across-layer 1-IQR rule)
+        lga_p = EMP_DIR / f"locators/{m_key}_golden_calibration.jsonl"
         if lga_p.exists():
-            ds_obj = read_json(lga_p).get("datasets", {}).get("cf_sealed", {})
-            lga_obj = ds_obj.get("lga", ds_obj)
-            per_req = lga_obj.get("per_request_scores") or lga_obj.get("request_scores") or lga_obj.get("per_sample_scores")
-            if isinstance(per_req, list) and len(per_req) > 0:
-                if isinstance(per_req[0], dict):
-                    first_s = per_req[0].get("scores", per_req[0])
-                    if isinstance(first_s, dict):
-                        mat = np.array([[float(x.get("scores", x)[str(l)]) for l in range(n_layers)] for x in per_req], dtype=np.float64)
-                    else:
-                        mat = np.array([x["scores"] for x in per_req], dtype=np.float64)
-                else:
-                    mat = np.array(per_req, dtype=np.float64)
+            lga_rows = [json.loads(ln) for ln in lga_p.read_text().splitlines() if ln.strip()]
+            if lga_rows:
+                mat = np.array(
+                    [[float(r["scores"][l]) for l in range(n_layers)] for r in lga_rows],
+                    dtype=np.float64,
+                )
                 rng_l = np.random.default_rng(SEED_EMP)
                 idx_l = rng_l.integers(0, mat.shape[0], size=(draws, mat.shape[0]))
                 picks_l = np.empty(draws, dtype=np.int64)
                 for d_i in range(draws):
-                    sub = mat[idx_l[d_i]]
-                    q1 = np.percentile(sub, 25, axis=0)
-                    q3 = np.percentile(sub, 75, axis=0)
+                    # Exact lga_loc.py rule: average across subjects first, then apply 1-IQR across layer means
+                    lmeans = mat[idx_l[d_i]].mean(axis=0)
+                    q1, q3 = float(np.percentile(lmeans, 25)), float(np.percentile(lmeans, 75))
                     iqr = q3 - q1
                     lo_b, hi_b = q1 - 1.0 * iqr, q3 + 1.0 * iqr
-                    means = np.empty(sub.shape[1], dtype=np.float64)
-                    for l_i in range(sub.shape[1]):
-                        col = sub[:, l_i]
-                        filt = col[(col >= lo_b[l_i]) & (col <= hi_b[l_i])]
-                        means[l_i] = float(filt.mean()) if len(filt) > 0 else float(col.mean())
-                    picks_l[d_i] = int(np.argmax(means))
-                orig_lga = int(lga_obj.get("selected_layer", -1))
+                    keep = np.where((lmeans >= lo_b) & (lmeans <= hi_b))[0]
+                    picks_l[d_i] = int(keep[np.argmax(lmeans[keep])]) if len(keep) > 0 else int(np.argmax(lmeans))
+                # Original executed pick & within-layer / unfiltered alternatives
+                orig_lmeans = mat.mean(axis=0)
+                oq1, oq3 = float(np.percentile(orig_lmeans, 25)), float(np.percentile(orig_lmeans, 75))
+                okeep = np.where((orig_lmeans >= oq1 - (oq3 - oq1)) & (orig_lmeans <= oq3 + (oq3 - oq1)))[0]
+                orig_lga = int(okeep[np.argmax(orig_lmeans[okeep])])
+                wl_means = np.empty(n_layers, dtype=np.float64)
+                for l_i in range(n_layers):
+                    col = mat[:, l_i]
+                    lq1, lq3 = float(np.percentile(col, 25)), float(np.percentile(col, 75))
+                    lkeep = col[(col >= lq1 - (lq3 - lq1)) & (col <= lq3 + (lq3 - lq1))]
+                    wl_means[l_i] = float(lkeep.mean()) if len(lkeep) > 0 else float(col.mean())
+                wl_lga = int(np.argmax(wl_means))
+                unf_lga = int(np.argmax(orig_lmeans))
                 entry["lga_cal_resampling_10k"] = {
                     "orig_layer": orig_lga,
                     "orig_layer_freq": float(np.mean(picks_l == orig_lga)),
                     "resampled_mean_H_rome": float(emp_r_mat.mean(0)[picks_l].mean()),
                     "resampled_mean_H_ae": float(emp_a_mat.mean(0)[picks_l].mean()),
+                    "within_layer_alt_layer": wl_lga,
+                    "within_layer_alt_H_rome": float(emp_r_mat.mean(0)[wl_lga]),
+                    "within_layer_alt_H_ae": float(emp_a_mat.mean(0)[wl_lga]),
+                    "unfiltered_layer": unf_lga,
+                    "unfiltered_H_rome": float(emp_r_mat.mean(0)[unf_lga]),
+                    "unfiltered_H_ae": float(emp_a_mat.mean(0)[unf_lga]),
                 }
         out[m_key] = entry
     return out
@@ -621,6 +629,55 @@ def compute_control_a_holm() -> dict[str, Any]:
     return out
 
 
+def compute_eh_decomposition(plans: dict, eps: dict) -> dict[str, Any]:
+    """Exact accounting identity E[H] = P(H > 0) * E[H | H > 0] on original and matched-10-bank sets."""
+    ctrl_eps = _load_ctrl_eps(eps)
+    out: dict[str, Any] = {"original_bank": {}, "matched_10bank_zsre_conf": {}}
+    for ds in ("cf_confirm", "zsre_confirm", "zsre", "wiki_cf", "wiki_recent"):
+        cids = [str(r["case_id"]) for r in load_dataset_payload(ds)["test"]]
+        out["original_bank"][ds] = {}
+        for meth in ("OpRank-AllL", "OpRank-Static", "Strong-Fixed", "WilKE", "Random"):
+            hs = [
+                float(eps[(ds, m, ed)][(cid, int(plans[(ds, m, ed)][cid][meth]))]["h_score"])
+                for cid in cids for m in MODELS for ed in PRIMARY_EDITORS
+            ]
+            arr = np.asarray(hs, dtype=np.float64)
+            pos = arr > 0.0
+            out["original_bank"][ds][meth] = {
+                "mean_H": float(arr.mean()),
+                "p_pos": float(pos.mean()),
+                "h_zero_pct": float(100.0 * (1.0 - pos.mean())),
+                "cond_mean_pos": float(arr[pos].mean()) if pos.any() else 0.0,
+                "n_endpoints": int(len(arr)),
+            }
+
+    # Matched 10-bank ZsRE-Conf decomposition across 12,000 paired outcomes
+    mb_by_m = {m: read_json(MB_DIR / f"static_banks_{m}.json")["zsre"] for m in MODELS}
+    ctrl_by_m = {m: read_json(CTRL_DIR / f"targeted_controls_{m}.json")["datasets"]["zsre_confirm"] for m in MODELS}
+    cids = [str(r["case_id"]) for r in load_dataset_payload("zsre_confirm")["test"]]
+    hs_d, hs_s = [], []
+    for m in MODELS:
+        for ed in PRIMARY_EDITORS:
+            for b in range(1, 11):
+                b_id = f"bank_{b:02d}"
+                ls = int(mb_by_m[m][b_id]["editors"][ed]["selected_layer"])
+                for cid in cids:
+                    ld = int(ctrl_by_m[m]["same_bank_alll"][ed][b_id][cid])
+                    hs_d.append(float(ctrl_eps[("zsre_confirm", m, ed)][(cid, ld)]["h_score"]))
+                    hs_s.append(float(ctrl_eps[("zsre_confirm", m, ed)][(cid, ls)]["h_score"]))
+    for name, arr_l in (("dynamic", hs_d), ("static", hs_s)):
+        arr = np.asarray(arr_l, dtype=np.float64)
+        pos = arr > 0.0
+        out["matched_10bank_zsre_conf"][name] = {
+            "mean_H": float(arr.mean()),
+            "p_pos": float(pos.mean()),
+            "h_zero_pct": float(100.0 * (1.0 - pos.mean())),
+            "cond_mean_pos": float(arr[pos].mean()) if pos.any() else 0.0,
+            "n_endpoints": int(len(arr)),
+        }
+    return out
+
+
 def main() -> None:
     plans, eps = _load_all_plans_and_eps()
     report = {
@@ -628,6 +685,7 @@ def main() -> None:
         "empirical_crossover": compute_empirical_llama_crossover(),
         "shared_geometry_comparison": compute_shared_geometry_comparison(plans, eps),
         "zsre_conf_deep_decomp": compute_zsre_conf_deep_decomp(eps),
+        "eh_decomposition": compute_eh_decomposition(plans, eps),
         "lomo_and_controls": compute_lomo_and_controls(plans, eps),
         "tie_audit_and_old_answers": compute_tie_audit_and_old_answers(plans, eps),
         "control_a_per_bank_holm": compute_control_a_holm(),
