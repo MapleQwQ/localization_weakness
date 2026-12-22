@@ -1,10 +1,8 @@
-Which layer should we edit to change a fact?
-On the same 50 \textsc{CounterFact} requests in Llama-3.1, layer \texttt{L0} achieves a mean harmonic editing score of $.701$ with \textsc{ROME} but $.000$ with single-layer \aedit: \emph{where to edit depends on how we edit}.
-Across three 6--8B models, swapping selected layers across requests yields little evidence that existing localizers reliably match individual facts to layers.
+Where should a rank-one knowledge editor modify a language model?
+We investigate this question across 9,600 single-layer edits spanning three 6--8B models and two rank-one editors (\textsc{ROME} and single-layer \aedit).
+Existing localization methods rarely improve significantly over a simple preset layer (\fixed), and conditional layer swaps reveal little evidence that their choices match individual facts to layers.
+Yet effective editing depths depend strongly on the configured editor: on Llama-3.1, switching from \textsc{ROME} to single-layer \aedit reverses early- versus middle-layer performance.
 
-We instead start from the rank-one update rule.
-Before optimizing the target answer, the editor fixes an input-side vector that determines how strongly different prompts activate an edit.
-\textbf{\oprank} favors layers where an edit transfers across shifted contexts of the same subject while limiting spillover onto 20 unrelated prompts---using no target answers, gradients, or trial edits.
-Running this rule once offline over those 20 unlabeled prompts yields \textbf{\opstatic}, a reusable layer with zero online selection cost.
-Averaged over ten disjoint prompt sets, \opstatic stays within $.004$ on \textsc{CounterFact} of \sfixed (which requires 560--720 calibration edits per pair).
-Across four benchmarks and 400 previously unedited confirmation subjects (\textsc{CounterFact} and \textsc{ZsRE}), \oprank beats four published localizers on average, chiefly on Llama-3.1/\aedit, while calibration remains stronger on \textsc{ZsRE} under same-subject prefix preservation.
+We introduce \textbf{\oprank}, which uses the input-side vector fixed by our rank-one editors \emph{before} value optimization to rank layers by strong activation across shifted subject contexts (\emph{Transfer}) and low disturbance on 20 unrelated prompts (\emph{Spillover})---without target answers, gradients, or trial edits.
+The same rule supports per-request selection and \textbf{\opstatic}, which discovers a reusable layer offline from 20 unlabeled prompts at zero additional online selection cost.
+Across 200-subject confirmation benchmarks, \opstatic improves harmonic editing quality over \fixed by $+.028$ on \textsc{CounterFact} and $+.089$ on \textsc{ZsRE} ($+.023$/$+.046$ across ten additional prompt sets, though trailing \textsc{Random} on the latter \textsc{ZsRE} split), beats gradient-based \textsc{LGA} at ${\sim}84\times$ faster warm-resident setup, and clarifies when dynamic selection avoids brittle early depths.

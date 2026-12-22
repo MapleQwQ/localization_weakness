@@ -1,735 +1,545 @@
-#!/usr/bin/env python3
-"""Generate all 4 ACL 2027 vector figures at exact 1:1 physical double-column width (6.30 in = 453.6 pt).
-
-Shared Visual System (ACL 2027 Main Track — Round 2 Redesign):
-  - Fixed 6.30 in canvas (NO bbox_inches='tight' shrinkage -> exact 8.1-9.0 pt printed typography)
-  - Palette:
-      ROME          : #0072B2 (solid)
-      AlphaEdit     : #D55E00 (dashed), text #A54500
-      OpRank-Static : #00735C (fill #EEF8F4)
-      Dynamic OpRank: #68429C (fill #F5F1FA)
-      Primary ink   : #202B38, Secondary ink: #526172, Rules: #CAD3DC
-  - Consistent dataset markers across Figures 3 & 4:
-      CF-Conf   -> filled circle ('o')
-      ZsRE-Conf -> hollow square ('s', white face)
-  - Outputs:
-      paper_ACL/figures/fig1_empirical_curves.pdf   (6.30 x 2.03 in)
-      paper_ACL/figures/fig2_oprank_overview.pdf    (6.30 x 2.58 in Option A, or 3.06 in Option B)
-      paper_ACL/figures/fig3_editor_and_stability.pdf (6.30 x 2.37 in)
-      paper_ACL/figures/fig4_mechanism_efficiency.pdf (6.30 x 2.68 in)
-"""
+"""Rebuild the double-column ACL figures from the Fixed revision and request scans."""
 
 from __future__ import annotations
 
 import argparse
-import glob
+import ast
 import json
+import math
+import shutil
 from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.font_manager import FontProperties
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from scipy.stats import spearmanr
 
-REPO = Path(__file__).resolve().parents[1]
-P21 = REPO / "results/phase21_oprank"
-P7 = REPO / "results/phase7_empirical"
-OUT_DIR = REPO / "paper_ACL/figures"
-PREVIEW_DIR = P21 / "fig_previews"
-
-# Exact ACL \textwidth = 6.30 in = 453.6 pt
-ACL_W = 6.30
-
-# Shared high-contrast colorblind-safe palette
-C_ROME = "#0072B2"
-C_AE = "#D55E00"
-C_AE_TXT = "#A54500"
-C_STATIC = "#00735C"
-C_STATIC_BG = "#EEF8F4"
-C_DYN = "#68429C"
-C_DYN_BG = "#F5F1FA"
-C_INK = "#202B38"
-C_MUTED = "#526172"
-C_RULE = "#CAD3DC"
-C_LIGHTBG = "#F7F9FB"
-C_LLAMA_SHADE = "#FFF0E5"
+ROOT = Path(__file__).resolve().parents[1]
+SCANS = ROOT / "results/phase7_empirical/scans"
+P21 = ROOT / "results/phase21_oprank"
+P28 = ROOT / "results/phase28_fixed"
+OUTPUT = ROOT / "paper_ACL/figures"
+WIDTH = 6.30
+PT = WIDTH * 72
+MODELS = {"gpt-j-6b": "GPT-J-6B", "llama3.1": "Llama-3.1-8B", "qwen3-8B": "Qwen3-8B"}
+EDITORS = ("rome", "alphaedit")
+CONFIRM = ("CF-Conf", "ZsRE-Conf")
+ROME, AE = "#2166AC", "#D95F02"
+STATIC, PALE_GREEN = "#1B7837", "#EEF8F4"
+DYNAMIC, PALE_PURPLE = "#762A83", "#F5F1FA"
+INK, SLATE, RULE = "#202B38", "#526172", "#E5E9F0"
+CORAL, PAPER = "#DA604F", "#F5F7FA"
 
 mpl.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Liberation Sans", "DejaVu Sans", "Arial"],
-    "mathtext.fontset": "stix",
-    "font.size": 8.3,
-    "axes.titlesize": 9.0,
-    "axes.titleweight": "bold",
-    "axes.labelsize": 8.3,
-    "xtick.labelsize": 8.1,
-    "ytick.labelsize": 8.1,
-    "legend.fontsize": 8.1,
-    "axes.edgecolor": C_INK,
-    "axes.linewidth": 0.65,
-    "xtick.major.width": 0.65,
-    "ytick.major.width": 0.65,
-    "xtick.major.size": 2.8,
-    "ytick.major.size": 2.8,
-    "xtick.color": C_INK,
-    "ytick.color": C_INK,
-    "text.color": C_INK,
-    "axes.labelcolor": C_INK,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-    "savefig.dpi": 300,
+    "font.family": "DejaVu Sans", "font.size": 8, "mathtext.fontset": "dejavusans",
+    "axes.linewidth": .7, "axes.spines.top": False, "axes.spines.right": False,
+    "axes.edgecolor": SLATE, "axes.labelcolor": INK, "axes.axisbelow": True,
+    "text.color": INK, "xtick.color": INK, "ytick.color": INK,
+    "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.width": .7,
+    "ytick.major.width": .7, "xtick.major.pad": 2, "ytick.major.pad": 3,
+    "legend.frameon": False, "pdf.fonttype": 42, "ps.fonttype": 42,
+    "savefig.dpi": 300, "savefig.bbox": None,
 })
 
 
-def load_json(p: Path) -> dict:
-    return json.loads(p.read_text(encoding="utf-8"))
-
-
-def save_fig(fig: plt.Figure, stem: str, preview_only: bool = False) -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
-    # Fixed canvas: NO bbox_inches="tight" so printed width is EXACTLY 453.6 pt (6.30 in)!
-    if not preview_only:
-        fig.savefig(OUT_DIR / f"{stem}.pdf", format="pdf")
-    fig.savefig(PREVIEW_DIR / f"{stem}.png", dpi=240)
+def save(fig, stem):
+    """Preserve the physical page, including margins, in both formats."""
+    preview = P28 / "fig_previews" / (stem.split("_")[0] + ".png")
+    legacy = P21 / "fig_previews" / (stem + ".png")
+    for folder in (OUTPUT, preview.parent, legacy.parent):
+        folder.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUTPUT / (stem + ".pdf"), metadata={"CreationDate": None})
+    fig.savefig(preview, dpi=300)
+    shutil.copyfile(preview, legacy)
     plt.close(fig)
-    print(f"[ok] Saved {stem}" + (" (preview only)" if preview_only else ".pdf + .png"))
+    print(f"Saved {stem} and {preview.name}")
 
 
-def _rbox(ax, x, y, w, h, fc, ec, lw=0.75, r=0.045, ls="-", zorder=2):
-    """Draw rounded box in figure-inch coords (origin bottom-left)."""
-    ax.add_patch(FancyBboxPatch(
-        (x, y), w, h,
-        boxstyle=f"round,pad=0.0,rounding_size={r}",
-        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=zorder,
-    ))
+# Matplotlib bundles the regular family but may omit the system condensed faces.
+for path in mpl.font_manager.findSystemFonts():
+    if Path(path).name in {"DejaVuSansCondensed.ttf", "DejaVuSansCondensed-Bold.ttf"}:
+        mpl.font_manager.fontManager.addfont(path)
 
 
-def _arrow(ax, x0, y0, x1, y1, col=C_MUTED, lw=0.95, zorder=5):
-    ax.annotate(
-        "", xy=(x1, y1), xytext=(x0, y0),
-        arrowprops=dict(arrowstyle="-|>,head_width=0.18,head_length=0.28",
-                        color=col, lw=lw, shrinkA=0, shrinkB=0),
-        zorder=zorder,
-    )
+def font(size, bold=False, narrow=False):
+    return FontProperties(size=size, weight="bold" if bold else "normal",
+                          stretch="condensed" if narrow else "normal")
 
 
-# ==============================================================================
-# FIGURE 1: Clean 3-Panel Empirical Curves (6.30 x 2.03 in)
-# ==============================================================================
-def make_fig1_empirical() -> None:
-    s1 = load_json(P7 / "study1_effectiveness.json")
-    H_IN = 2.03
-    fig = plt.figure(figsize=(ACL_W, H_IN))
+def label(fig, x, y, text, size=8, color=INK, *, bold=False, ha="center", narrow=False, **kw):
+    """Typeset in physical points from the top left, independent of data limits."""
+    return fig.text(x/PT, 1-y/(72*fig.get_figheight()), text, ha=ha, va="center",
+                    fontproperties=font(size, bold, narrow), color=color, **kw)
 
-    specs = [
-        ("gpt-j-6b", "GPT-J-6B", 28, [0, 7, 14, 21, 27], 0.50),
-        ("llama3.1", "Llama-3.1-8B", 32, [0, 8, 16, 24, 31], 2.45),
-        ("qwen3-8B", "Qwen3-8B", 36, [0, 9, 18, 27, 35], 4.40),
-    ]
-    ax_w = 1.80 / ACL_W
-    ax_b = 0.40 / H_IN
-    ax_h = 1.13 / H_IN
 
-    for idx, (m_key, m_name, L, xticks, x_left_in) in enumerate(specs):
-        ax = fig.add_axes([x_left_in / ACL_W, ax_b, ax_w, ax_h])
+def axes(fig, x, y, w, h, **kwargs):
+    height = fig.get_figheight()*72
+    return fig.add_axes([x/PT, 1-(y+h)/height, w/PT, h/height], **kwargs)
+
+
+def legend(fig, x, y, handles, spacing=1, size=7.8):
+    fig.legend(handles=handles, loc="center", ncol=len(handles), borderaxespad=0,
+               bbox_to_anchor=(x/PT, 1-y/(72*fig.get_figheight())), borderpad=0,
+               columnspacing=spacing, handletextpad=.35, handlelength=1.25, fontsize=size)
+
+
+def marker(name, shape, color, hollow=False, line=False):
+    return Line2D([], [], label=name, marker=shape, markersize=4.2, color=color,
+                  markerfacecolor="white" if hollow else color, lw=1 if line else 0)
+
+
+def confirm_legend(fig, x, y):
+    legend(fig, x, y, [marker(CONFIRM[0], "o", INK, line=True),
+                       marker(CONFIRM[1], "s", SLATE, hollow=True, line=True)])
+
+
+def scan(model, editor, depth, empirical):
+    """Require complete paired requests before computing the per-layer SE."""
+    by_case = {}
+    for path in sorted(SCANS.glob(f"{model}_{editor}_empirical_shard*.jsonl")):
+        with path.open() as stream:
+            for line in stream:
+                row = json.loads(line)
+                scores = by_case.setdefault(row["case_id"], np.full(depth, np.nan))
+                layer = row["layer"]
+                if not np.isnan(scores[layer]):
+                    raise ValueError(f"Duplicate request/layer in {path}")
+                scores[layer] = row["h_score"]
+    matrix = np.stack(list(by_case.values()))
+    if len(matrix) != empirical["audit"]["n"] or not np.isfinite(matrix).all():
+        raise ValueError(f"Incomplete scan for {model}/{editor}")
+    panel = empirical["finding1"]["panels"][f"{model}/{editor}"]
+    fixed = panel["fixed_layer"]
+    mean = matrix.mean(axis=0)
+    np.testing.assert_allclose(mean[fixed], panel["means"]["Fixed"]["H"])
+    return mean, matrix.std(axis=0, ddof=1)/np.sqrt(len(matrix)), fixed
+
+
+def empirical_curves(report):
+    empirical = report["empirical"]
+    fig = plt.figure(figsize=(WIDTH, 2.08))
+    presets = {key: [] for key in EDITORS}
+    styles = {"rome": (ROME, "-", "o"), "alphaedit": (AE, (0, (3, 1.5)), "s")}
+    shared = None
+    for i, (model, title) in enumerate(MODELS.items()):
+        ax = axes(fig, 37+i*140, 32, 131, 90, sharey=shared)
+        if i == 0:
+            shared = ax
+        bands = empirical["finding3"]["quarters"][model]["layers"]
+        depth = max(bands["Late"])+1
+        xs = np.arange(depth)
+        ax.set(xlim=(-.5, depth-.5), ylim=(0, 1))
+        ax.grid(axis="y", color=RULE, linewidth=.55)
+        for name, indices in bands.items():
+            if indices[0]:
+                ax.axvline(indices[0]-.5, color="#95A1AF", lw=.7, ls=(0, (1.3, 2)))
+            ax.text(np.mean(indices), .935, name, ha="center", va="center",
+                    fontsize=7.5, color=SLATE, bbox={"fc": PAPER, "ec": "none", "pad": .65})
         curves = {}
-        for ed in ("rome", "alphaedit"):
-            by_l: dict[int, list[float]] = {l: [] for l in range(L)}
-            for fp in sorted(glob.glob(str(P7 / f"scans/{m_key}_{ed}_empirical_shard*.jsonl"))):
-                for ln in Path(fp).read_text().splitlines():
-                    if ln.strip():
-                        r = json.loads(ln)
-                        by_l[int(r["layer"])].append(float(r["h_score"]))
-            means = np.array([np.mean(by_l[l]) for l in range(L)])
-            ses = np.array([np.std(by_l[l], ddof=1) / np.sqrt(len(by_l[l])) for l in range(L)])
-            curves[ed] = (means, ses)
-
-        xs = np.arange(L)
-        r_m, r_se = curves["rome"]
-        a_m, a_se = curves["alphaedit"]
-        rho = float(spearmanr(r_m, a_m).statistic)
-
-        if m_key == "llama3.1":
-            ax.axvspan(-0.7, 3.5, color=C_LLAMA_SHADE, alpha=0.95, zorder=1)
-            ax.text(2.15, 0.96, "L0–L3", ha="center", va="top", fontsize=7.6,
-                    fontweight="bold", color=C_AE_TXT, zorder=6)
-
-        ax.plot(xs, r_m, color=C_ROME, lw=1.45, ls="-", zorder=4)
-        ax.fill_between(xs, r_m - r_se, r_m + r_se, color=C_ROME, alpha=0.14, zorder=2)
-        ax.plot(xs, a_m, color=C_AE, lw=1.45, ls="--", zorder=4)
-        ax.fill_between(xs, a_m - a_se, a_m + a_se, color=C_AE, alpha=0.14, zorder=2)
-
-        # Dedicated top lane for calibrated Strong-Fixed layer triangles (zero displacement!)
-        sf_r = int(s1["panels"][f"{m_key}/rome"]["policies"]["strong_fixed"]["selection"]["mode"])
-        sf_a = int(s1["panels"][f"{m_key}/alphaedit"]["policies"]["strong_fixed"]["selection"]["mode"])
-        y_tri = 1.035
-        if sf_r == sf_a:
-            ax.scatter([sf_r], [y_tri], marker="v", s=34, color=C_INK, edgecolor="white",
-                       lw=0.4, clip_on=False, zorder=7)
+        for editor, (color, ls, symbol) in styles.items():
+            mean, se, layer = scan(model, editor, depth, empirical)
+            curves[editor] = mean
+            presets[editor].append(layer)
+            ax.fill_between(xs, mean-se, mean+se, color=color, lw=0, alpha=.16)
+            ax.plot(xs, mean, color=color, lw=1.35, ls=ls, zorder=4)
+            ax.scatter(layer, mean[layer], marker=symbol, s=19, color=color,
+                       edgecolor="white", linewidth=1, zorder=6)
+        rho = empirical["finding3"]["spearman"][model]["all"]
+        np.testing.assert_allclose(spearmanr(*curves.values()).statistic, rho)
+        rho_text = f"{rho:+.2f}".replace("-", "−")
+        label(fig, 102.5+i*140, 23, f"{title} (ρ = {rho_text})", 8.35, bold=True)
+        ax.set_xticks([*range(0, depth, depth//4), depth-1])
+        ax.set_yticks(np.linspace(0, 1, 5))
+        if i == 0:
+            ax.set_ylabel("Mean H (↑)", labelpad=2.5)
         else:
-            ax.scatter([sf_r], [y_tri], marker="v", s=34, color=C_ROME, edgecolor="white",
-                       lw=0.4, clip_on=False, zorder=7)
-            ax.scatter([sf_a], [y_tri], marker="v", s=34, color=C_AE, edgecolor="white",
-                       lw=0.4, clip_on=False, zorder=7)
+            ax.tick_params(axis="y", labelleft=False)
+    label(fig, PT/2, 144, "Transformer Layer Index ℓ", 8.4)
+    # Separate handles keep the layer symbols in their own editor colors.
+    def layers(editor):
+        return "/".join(f"L{n}" for n in sorted(set(presets[editor])))
 
-        rho_s = f"{rho:+.2f}".replace("-", "−")
-        ax.set_title(f"{m_name}  ($\\rho$={rho_s})", pad=9, fontsize=8.8,
-                     color=C_AE_TXT if rho < 0 else C_INK)
-        ax.set_xticks(xticks)
-        ax.set_xlim(-0.8, L - 0.2)
-        ax.set_ylim(-0.03, 1.03)
-        ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.00])
-        ax.grid(axis="y", color=C_RULE, linestyle=":", linewidth=0.45, alpha=0.8, zorder=0)
-        if idx == 0:
-            ax.set_ylabel("Mean H (↑)", labelpad=3)
-        else:
-            ax.set_yticklabels([])
-        if idx == 1:
-            ax.set_xlabel("Transformer Layer Index $\\ell$", labelpad=2)
-
-    handles = [
-        Line2D([0], [0], color=C_ROME, lw=1.55, ls="-", label="ROME"),
-        Line2D([0], [0], color=C_AE, lw=1.55, ls="--", label="Single-layer AlphaEdit"),
-        Line2D([0], [0], color=C_INK, lw=0, marker="v", markersize=5.5, label="Calibrated Strong-Fixed (shared: black)"),
-    ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.51, 1.00),
-               ncol=3, frameon=False, fontsize=8.1, columnspacing=1.2, handlelength=1.8, handletextpad=0.4)
-    save_fig(fig, "fig1_empirical_curves")
+    legend(fig, PT/2, 7, [
+        Line2D([], [], color=ROME, lw=1.5, label="ROME"),
+        Line2D([], [], color=AE, lw=1.5, ls=styles["alphaedit"][1], label="Single-layer AlphaEdit"),
+        Line2D([], [], lw=0, label="Fixed preset ("),
+        marker(f"ROME {layers('rome')},", "o", ROME),
+        marker(f"AE {layers('alphaedit')})", "s", AE),
+    ], spacing=.45, size=8.2)
+    save(fig, "fig1_empirical_curves")
 
 
-# ==============================================================================
-# FIGURE 2 OPTION A (Recommended): 4-Stage Pipeline + Embedded Geometry + Fork
-#   Canvas: 6.30 x 2.58 in (1:1 physical print scale!)
-# ==============================================================================
-def make_fig2_option_a(preview_only: bool = False, stem: str = "fig2_oprank_overview") -> None:
-    H = 2.58
-    fig = plt.figure(figsize=(ACL_W, H))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, ACL_W)
-    ax.set_ylim(0, H)
-    ax.axis("off")
-
-    # Helper converting top-down y_top -> matplotlib bottom-up y
-    def ty(y_top: float) -> float:
-        return H - y_top
-
-    # Four equal-height white modules spanning y_top = 0.04 .. 1.69 (height = 1.65 in)
-    mod_h = 1.65
-    mod_yb = ty(1.69)
-    mods = [
-        (0.04, 1.24, "1. Inputs (no $y^*$)"),
-        (1.41, 1.56, "2. Keys & Editor Dual"),
-        (3.14, 1.68, "3. Transfer & Spillover"),
-        (4.99, 1.27, "4. Layer Ranking"),
-    ]
-    for x0, w, title in mods:
-        _rbox(ax, x0, mod_yb, w, mod_h, "#FFFFFF", C_RULE, lw=0.80, r=0.048, zorder=2)
-        # Subtle tinted header strip
-        _rbox(ax, x0, ty(0.32), w, 0.28, C_LIGHTBG, C_RULE, lw=0.65, r=0.048, zorder=2)
-        ax.plot([x0 + 0.01, x0 + w - 0.01], [ty(0.32), ty(0.32)], color=C_RULE, lw=0.65, zorder=3)
-        ax.text(x0 + w / 2, ty(0.18), title, ha="center", va="center",
-                fontsize=8.3, fontweight="bold", color=C_INK, zorder=4)
-
-    # Straight connecting arrows between stages at y_top = 0.98
-    y_arr = ty(0.98)
-    _arrow(ax, 1.28, y_arr, 1.40, y_arr)
-    _arrow(ax, 2.97, y_arr, 3.13, y_arr)
-    _arrow(ax, 4.82, y_arr, 4.98, y_arr)
-
-    # ---- Module 1: Inputs ----
-    ax.text(0.12, ty(0.47), "Edit request $(x, s)$", fontsize=8.1, fontweight="bold", color=C_INK, va="center", zorder=4)
-    ax.text(0.12, ty(0.67), "\"Eiffel ", fontsize=7.9, color=C_MUTED, va="center", zorder=4)
-    ax.text(0.47, ty(0.67), "Tower", fontsize=7.9, fontweight="bold", color=C_ROME, va="center", zorder=4)
-    ax.plot([0.47, 0.79], [ty(0.75), ty(0.75)], color=C_ROME, lw=0.95, zorder=4)
-    ax.text(0.81, ty(0.67), " is in…\"", fontsize=7.9, color=C_MUTED, va="center", zorder=4)
-
-    ax.plot([0.12, 1.20], [ty(0.88), ty(0.88)], color="#E2E8F0", lw=0.6, zorder=3)
-    ax.text(0.12, ty(1.03), "Unlabeled probes", fontsize=8.1, fontweight="bold", color=C_INK, va="center", zorder=4)
-    ax.text(0.12, ty(1.24), "$\\mathcal{Q}^+$: 2 prefixed $x$", fontsize=7.9, color=C_ROME, va="center", zorder=4)
-    ax.text(0.12, ty(1.47), "$\\mathcal{Q}^-$: 20 unrelated", fontsize=7.9, color=C_STATIC, va="center", zorder=4)
-
-    # ---- Module 2: Keys & Editor Dual ----
-    ax.text(2.19, ty(0.47), "Subject-last keys $k_\\ell(q)$", ha="center", va="center",
-            fontsize=8.1, fontweight="bold", color=C_INK, zorder=4)
-    ax.text(2.19, ty(0.67), "Original key $k_0 = k_\\ell(x)$", ha="center", va="center",
-            fontsize=7.9, color=C_MUTED, zorder=4)
-    ax.plot([1.50, 2.88], [ty(0.81), ty(0.81)], color="#E2E8F0", lw=0.6, zorder=3)
-    ax.text(1.49, ty(0.92), "ROME", ha="left", va="center", fontsize=8.0, fontweight="bold", color=C_ROME, zorder=4)
-    ax.text(2.19, ty(1.10), r"$d_\ell = u_\ell \,/\, (k_0^\top u_\ell)$", ha="center", va="center",
-            fontsize=8.3, color=C_ROME, zorder=4)
-    ax.text(1.49, ty(1.33), "AlphaEdit  (Eq. 4)", ha="left", va="center", fontsize=8.0, fontweight="bold", color=C_AE_TXT, zorder=4)
-    ax.text(2.19, ty(1.52), r"$d_\ell \propto P_\ell \bar{k}_\ell^{\mathrm{A}}$  (ridge $\lambda$)",
-            ha="center", va="center", fontsize=8.2, color=C_AE_TXT, zorder=4)
-
-    # ---- Module 3: Transfer & Spillover + Unified Geometry ----
-    ax.text(3.98, ty(0.46), r"Coupling $g_\ell(q) = d_\ell^\top k_\ell(q)$", ha="center", va="center",
-            fontsize=8.2, color=C_INK, zorder=4)
-
-    # Unified neutral geometry diagram (single layer, ANY configured editor!)
-    ox, oy = 3.92, ty(1.00)
-    # Horizontal axis along dual direction
-    ax.plot([3.30, 4.56], [oy, oy], color=C_RULE, lw=0.85, zorder=3)
-    _arrow(ax, ox, oy, 4.62, oy, col=C_INK, lw=1.25, zorder=5)
-    ax.text(4.65, oy, r"$d_\ell$", ha="left", va="center", fontsize=8.2, fontweight="bold", color=C_INK, zorder=5)
-    # Positive probe vector k(q+)
-    px, py = 4.38, ty(0.68)
-    _arrow(ax, ox, oy, px, py, col=C_ROME, lw=1.15, zorder=5)
-    ax.plot([px, px], [oy, py], color=C_ROME, ls=":", lw=0.85, zorder=4)
-    ax.text(4.42, py + 0.02, r"$k_\ell(q^+)$", ha="left", va="center", fontsize=7.9, fontweight="bold", color=C_ROME, zorder=5)
-    # Negative probe vector k(q-)
-    nx, ny = 3.60, ty(0.71)
-    _arrow(ax, ox, oy, nx, ny, col=C_STATIC, lw=1.15, zorder=5)
-    ax.plot([nx, nx], [oy, ny], color=C_STATIC, ls=":", lw=0.85, zorder=4)
-    ax.text(3.55, ny + 0.02, r"$k_\ell(q^-)$", ha="right", va="center", fontsize=7.9, fontweight="bold", color=C_STATIC, zorder=5)
-    # Axis sign markers (-, 0, +)
-    ax.text(3.38, ty(1.10), "−", ha="center", va="center", fontsize=8.2, fontweight="bold", color=C_MUTED, zorder=4)
-    ax.text(ox,   ty(1.10), "0", ha="center", va="center", fontsize=7.7, color=C_MUTED, zorder=4)
-    ax.text(4.46, ty(1.10), "+", ha="center", va="center", fontsize=8.2, fontweight="bold", color=C_MUTED, zorder=4)
-
-    # Embedded Transfer & Spillover equations directly beneath geometry
-    ax.text(3.98, ty(1.32), r"$T_\ell = \mathrm{mean}_{\mathcal{Q}^+}\, g_\ell(q)$  (signed)",
-            ha="center", va="center", fontsize=8.0, color=C_ROME, zorder=4)
-    ax.text(3.98, ty(1.54), r"$B_\ell = \mathrm{mean}_{\mathcal{Q}^-}\, |g_\ell(q)|$  (absolute)",
-            ha="center", va="center", fontsize=8.0, color=C_STATIC, zorder=4)
-
-    # ---- Module 4: Layer Ranking ----
-    ax.text(5.625, ty(0.49), "Across valid layers", ha="center", va="center",
-            fontsize=8.0, color=C_MUTED, zorder=4)
-    ax.text(5.625, ty(0.69), r"Ordinal rank $\widetilde{R}_\ell \in [0, 1]$", ha="center", va="center",
-            fontsize=8.0, color=C_INK, zorder=4)
-    _rbox(ax, 5.07, ty(1.11), 1.11, 0.30, C_LIGHTBG, C_RULE, lw=0.65, r=0.04, zorder=3)
-    ax.text(5.625, ty(0.96), r"$S_\ell = \widetilde{R}_\ell(T) + \widetilde{R}_\ell(-B)$",
-            ha="center", va="center", fontsize=8.3, fontweight="bold", color=C_INK, zorder=4)
-    ax.text(5.625, ty(1.31), "↑ Higher transfer", ha="center", va="center",
-            fontsize=7.9, fontweight="bold", color=C_ROME, zorder=4)
-    ax.text(5.625, ty(1.52), "↓ Lower spillover", ha="center", va="center",
-            fontsize=7.9, fontweight="bold", color=C_STATIC, zorder=4)
-
-    # ---- Explicit Fork to Two Deployment Modes (Static vs Dynamic) ----
-    y_bus = ty(1.81)
-    ax.plot([5.625, 5.625], [mod_yb, y_bus], color=C_MUTED, lw=0.95, zorder=4)
-    ax.plot([1.55, 5.625], [y_bus, y_bus], color=C_MUTED, lw=0.95, zorder=4)
-    _arrow(ax, 1.55, y_bus, 1.55, ty(1.94), col=C_STATIC, lw=1.05)
-    _arrow(ax, 4.75, y_bus, 4.75, ty(1.94), col=C_DYN, lw=1.05)
-
-    # Left Card: OpRank-Static
-    _rbox(ax, 0.04, ty(2.54), 3.02, 0.60, C_STATIC_BG, C_STATIC, lw=0.95, r=0.05, zorder=2)
-    ax.text(0.14, ty(2.11), "OpRank-Static", ha="left", va="center",
-            fontsize=8.6, fontweight="bold", color=C_STATIC, zorder=4)
-    ax.text(2.96, ty(2.11), r"$\mathrm{mode}_{i=1\dots 20}\;\arg\max_\ell\; S_\ell^{(-i)}(q_i)$",
-            ha="right", va="center", fontsize=8.1, color=C_INK, zorder=4)
-    ax.text(1.55, ty(2.38), "20 offline runs · 19 background prompts · 0 s online search",
-            ha="center", va="center", fontsize=7.9, color=C_MUTED, zorder=4)
-
-    # Right Card: Dynamic OpRank
-    _rbox(ax, 3.24, ty(2.54), 3.02, 0.60, C_DYN_BG, C_DYN, lw=0.95, r=0.05, zorder=2)
-    ax.text(3.34, ty(2.11), "Dynamic OpRank", ha="left", va="center",
-            fontsize=8.6, fontweight="bold", color=C_DYN, zorder=4)
-    ax.text(6.16, ty(2.11), r"$\ell^*(r) = \arg\max_\ell\; S_\ell(r)$",
-            ha="right", va="center", fontsize=8.3, color=C_INK, zorder=4)
-    ax.text(4.75, ty(2.38), "Per request · 20 unrelated · 0.11–0.34 s res.",
-            ha="center", va="center", fontsize=7.9, color=C_MUTED, zorder=4)
-
-    save_fig(fig, stem, preview_only=preview_only)
+def method_values(eff, method, field):
+    """One value per model for baselines, one per model/editor for OpRank."""
+    return np.array([row[field] for entry in eff.values()
+                     for key, row in entry["methods"].items()
+                     if key == method or key.startswith(method+"/")])
 
 
-# ==============================================================================
-# FIGURE 2 OPTION B (Alternative Comparison): Top Flow + Bottom Geometry & CF-Conf Curves
-#   Canvas: 6.30 x 3.04 in
-# ==============================================================================
-def make_fig2_option_b(preview_only: bool = True, stem: str = "fig2_option_b_preview") -> None:
-    H = 3.04
-    fig = plt.figure(figsize=(ACL_W, H))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, ACL_W)
-    ax.set_ylim(0, H)
-    ax.axis("off")
-
-    def ty(y_top: float) -> float:
-        return H - y_top
-
-    # Top row: 4 compact stages spanning y_top = 0.04 .. 1.38
-    mod_h = 1.34
-    mod_yb = ty(1.38)
-    mods = [
-        (0.04, 1.24, "1. Inputs"),
-        (1.40, 1.54, "2. Keys & Dual"),
-        (3.06, 1.58, "3. Score & Rank"),
-        (4.76, 1.50, "4. Two Policies"),
-    ]
-    for x0, w, title in mods:
-        _rbox(ax, x0, mod_yb, w, mod_h, "#FFFFFF", C_RULE, lw=0.80, r=0.045, zorder=2)
-        _rbox(ax, x0, ty(0.30), w, 0.26, C_LIGHTBG, C_RULE, lw=0.60, r=0.045, zorder=2)
-        ax.text(x0 + w / 2, ty(0.17), title, ha="center", va="center",
-                fontsize=8.2, fontweight="bold", color=C_INK, zorder=4)
-
-    y_a = ty(0.84)
-    _arrow(ax, 1.28, y_a, 1.39, y_a)
-    _arrow(ax, 2.94, y_a, 3.05, y_a)
-    _arrow(ax, 4.64, y_a, 4.75, y_a)
-
-    ax.text(0.12, ty(0.50), "Request $(x,s)$", fontsize=8.0, fontweight="bold", va="center", zorder=4)
-    ax.text(0.12, ty(0.71), "no target $y^*$", fontsize=7.7, color=C_MUTED, va="center", zorder=4)
-    ax.text(0.12, ty(0.95), r"$\mathcal{Q}^+$: 2 prefixes", fontsize=7.9, color=C_ROME, va="center", zorder=4)
-    ax.text(0.12, ty(1.18), r"$\mathcal{Q}^-$: 20 unrelated", fontsize=7.9, color=C_STATIC, va="center", zorder=4)
-
-    ax.text(2.17, ty(0.48), r"Subject-last $k_\ell(q)$", ha="center", va="center", fontsize=8.0, fontweight="bold", zorder=4)
-    ax.text(2.17, ty(0.82), r"ROME: $d_\ell = u_\ell / (k_0^\top u_\ell)$", ha="center", va="center", fontsize=8.1, color=C_ROME, zorder=4)
-    ax.text(2.17, ty(1.15), r"AE: $d_\ell = \frac{P_\ell \bar{k}_\ell^{\mathrm{A}}}{\lambda+(\bar{k}_\ell^{\mathrm{A}})^\top P_\ell \bar{k}_\ell^{\mathrm{A}}}$",
-            ha="center", va="center", fontsize=7.9, color=C_AE_TXT, zorder=4)
-
-    ax.text(3.85, ty(0.49), r"$T_\ell = \mathrm{mean}_{\mathcal{Q}^+}\, d_\ell^\top k_\ell(q)$", ha="center", va="center", fontsize=7.9, color=C_ROME, zorder=4)
-    ax.text(3.85, ty(0.74), r"$B_\ell = \mathrm{mean}_{\mathcal{Q}^-}\, |d_\ell^\top k_\ell(q)|$", ha="center", va="center", fontsize=7.9, color=C_STATIC, zorder=4)
-    _rbox(ax, 3.16, ty(1.26), 1.38, 0.34, C_LIGHTBG, C_RULE, lw=0.6, r=0.04, zorder=3)
-    ax.text(3.85, ty(1.09), r"$S_\ell = \widetilde{R}_\ell(T) + \widetilde{R}_\ell(-B)$", ha="center", va="center", fontsize=8.2, fontweight="bold", zorder=4)
-
-    _rbox(ax, 4.84, ty(0.82), 1.34, 0.44, C_STATIC_BG, C_STATIC, lw=0.85, r=0.04, zorder=3)
-    ax.text(5.51, ty(0.51), "OpRank-Static", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C_STATIC, zorder=4)
-    ax.text(5.51, ty(0.70), "20-prompt mode · 0s", ha="center", va="center", fontsize=7.5, color=C_MUTED, zorder=4)
-    _rbox(ax, 4.84, ty(1.31), 1.34, 0.43, C_DYN_BG, C_DYN, lw=0.85, r=0.04, zorder=3)
-    ax.text(5.51, ty(1.00), "Dynamic OpRank", ha="center", va="center", fontsize=8.0, fontweight="bold", color=C_DYN, zorder=4)
-    ax.text(5.51, ty(1.19), r"Per req. $\arg\max_\ell S_\ell$", ha="center", va="center", fontsize=7.5, color=C_MUTED, zorder=4)
-
-    # Bottom-left: Unified geometry box
-    _rbox(ax, 0.04, ty(2.98), 2.86, 1.46, "#FFFFFF", C_RULE, lw=0.75, r=0.045, zorder=2)
-    ax.text(0.14, ty(1.66), "(a) Single-Layer Coupling Geometry (illustrative)", fontsize=8.1, fontweight="bold", color=C_INK, va="center", zorder=4)
-    ox, oy = 1.40, ty(2.50)
-    ax.plot([0.32, 2.52], [oy, oy], color=C_RULE, lw=0.9, zorder=3)
-    _arrow(ax, ox, oy, 2.58, oy, col=C_INK, lw=1.35, zorder=5)
-    ax.text(2.63, oy, r"$d_\ell$", ha="left", va="center", fontsize=8.4, fontweight="bold", zorder=5)
-    _arrow(ax, ox, oy, 2.26, ty(1.94), col=C_ROME, lw=1.25, zorder=5)
-    ax.plot([2.26, 2.26], [oy, ty(1.94)], color=C_ROME, ls=":", lw=0.9, zorder=4)
-    ax.text(2.30, ty(1.92), r"$k_\ell(q^+)$", fontsize=8.1, fontweight="bold", color=C_ROME, va="center", zorder=5)
-    _arrow(ax, ox, oy, 0.85, ty(2.00), col=C_STATIC, lw=1.25, zorder=5)
-    ax.plot([0.85, 0.85], [oy, ty(2.00)], color=C_STATIC, ls=":", lw=0.9, zorder=4)
-    ax.text(0.79, ty(1.98), r"$k_\ell(q^-)$", ha="right", fontsize=8.1, fontweight="bold", color=C_STATIC, va="center", zorder=5)
-    ax.text(1.83, ty(2.68), r"$d_\ell^\top k^+$ large (+)", ha="center", fontsize=7.9, color=C_ROME, zorder=4)
-    ax.text(0.84, ty(2.68), r"$|d_\ell^\top k^-|$ small", ha="center", fontsize=7.9, color=C_STATIC, zorder=4)
-    ax.text(1.46, ty(2.86), "Same signed-transfer / absolute-spillover rule for any editor",
-            ha="center", fontsize=7.5, color=C_MUTED, zorder=4)
-
-    # Bottom-right: CounterFact Llama-3.1 OpRank score curves (echoing Fig 1!)
-    axc = fig.add_axes([3.46 / ACL_W, 0.34 / H, 2.76 / ACL_W, 1.00 / H])
-    rows = [json.loads(ln) for ln in open(P21 / "locators/oprank_cf_confirm_llama3.1.jsonl")]
-    r_sc = np.array([r["editors"]["rome"]["oprank_scores"] for r in rows])
-    a_sc = np.array([r["editors"]["alphaedit"]["oprank_scores"] for r in rows])
-    xs = np.arange(r_sc.shape[1])
-    rm, rse = r_sc.mean(0), r_sc.std(0, ddof=1) / np.sqrt(len(rows))
-    am, ase = a_sc.mean(0), a_sc.std(0, ddof=1) / np.sqrt(len(rows))
-    axc.axvspan(-0.5, 3.5, color=C_LLAMA_SHADE, alpha=0.9, zorder=1)
-    axc.plot(xs, rm, color=C_ROME, lw=1.45, ls="-", label="ROME", zorder=4)
-    axc.fill_between(xs, rm - rse, rm + rse, color=C_ROME, alpha=0.14, zorder=2)
-    axc.plot(xs, am, color=C_AE, lw=1.45, ls="--", label="AlphaEdit", zorder=4)
-    axc.fill_between(xs, am - ase, am + ase, color=C_AE, alpha=0.14, zorder=2)
-    axc.annotate("ROME L1", xy=(1, rm[1]), xytext=(6.5, 1.78), fontsize=7.7, fontweight="bold", color=C_ROME,
-                 arrowprops=dict(arrowstyle="->", color=C_ROME, lw=0.85))
-    axc.annotate("AE L24", xy=(24, am[24]), xytext=(14.5, 1.58), fontsize=7.7, fontweight="bold", color=C_AE_TXT,
-                 arrowprops=dict(arrowstyle="->", color=C_AE_TXT, lw=0.85))
-    axc.set_title("(b) Llama-3.1 OpRank Scores (CF-Conf, n=200)", loc="left", pad=4, fontsize=8.1)
-    axc.set_xlabel("Layer Index $\\ell$", labelpad=1.5, fontsize=7.9)
-    axc.set_ylabel("Mean $S_\\ell$", labelpad=2, fontsize=7.9)
-    axc.set_xlim(-0.5, 31.5)
-    axc.set_ylim(0.0, 2.02)
-    axc.set_yticks([0, 1, 2])
-    axc.set_xticks([0, 8, 16, 24, 31])
-    axc.grid(axis="y", color=C_RULE, ls=":", lw=0.45)
-
-    save_fig(fig, stem, preview_only=preview_only)
+def box(ax, x, y, w, h, bg="white", edge=RULE, radius=3, **kw):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={radius}",
+                                facecolor=bg, edgecolor=edge, lw=.75, **kw))
 
 
-# ==============================================================================
-# FIGURE 3: (a) Paired Editor Interaction Forest Plot + (b) Dynamic - Static (10 Sets)
-#   Canvas: 6.30 x 2.37 in (exact 1:1 print scale!)
-# ==============================================================================
-def make_fig3_forest_and_bankdiff(polish: dict, ctrl: dict) -> None:
-    H = 2.37
-    fig = plt.figure(figsize=(ACL_W, H))
-
-    # Shared vertical alignment (both panels have 4 rows)
-    ax_b = 0.48 / H
-    ax_h = 1.40 / H
-
-    # ---- Panel (a): Paired Editor Interaction Forest Plot ----
-    ax1 = fig.add_axes([0.56 / ACL_W, ax_b, 1.94 / ACL_W, ax_h])
-    ax1.axvline(0.0, color=C_INK, ls="--", lw=0.90, zorder=2)
-
-    agg_i = polish["editor_interactions"]["aggregate"]
-    bases = [("CT", "CT"), ("WilKE", "WilKE"), ("FiDAL-down@1", "FiDAL"), ("LGA", "LGA")]
-    ys = np.arange(len(bases))
-    off = 0.165
-
-    for idx, (b_key, _lbl) in enumerate(bases):
-        # CF-Conf (above, filled circle — neutral charcoal so orange/blue stay reserved for editors!)
-        vc = agg_i["cf_confirm"][b_key]
-        mc, (loc, hic) = float(vc["I"]), vc["ci95"]
-        ax1.errorbar([mc], [idx - off], xerr=[[mc - loc], [hic - mc]],
-                     fmt="o", color=C_INK, ecolor=C_INK, markersize=4.3,
-                     elinewidth=1.15, capsize=2.3, zorder=5)
-        ax1.text(0.193, idx - off, f"+.{int(round(mc*1000)):03d}",
-                 va="center", ha="right", fontsize=7.9, fontweight="bold", color=C_INK, clip_on=False)
-
-        # ZsRE-Conf (below, hollow square — slate)
-        vz = agg_i["zsre_confirm"][b_key]
-        mz, (loz, hiz) = float(vz["I"]), vz["ci95"]
-        ax1.errorbar([mz], [idx + off], xerr=[[mz - loz], [hiz - mz]],
-                     fmt="s", color=C_MUTED, ecolor=C_MUTED, markerfacecolor="white",
-                     markeredgewidth=1.15, markersize=4.3, elinewidth=1.15, capsize=2.3, zorder=5)
-        ax1.text(0.193, idx + off, f"+.{int(round(mz*1000)):03d}",
-                 va="center", ha="right", fontsize=7.9, color=C_MUTED, clip_on=False)
-
-    ax1.set_yticks(ys)
-    ax1.set_yticklabels([b[1] for b in bases], fontsize=8.3, fontweight="bold")
-    ax1.invert_yaxis()
-    ax1.set_xlim(-0.012, 0.178)
-    ax1.set_xticks([0.00, 0.04, 0.08, 0.12, 0.16])
-    ax1.set_xticklabels(["0", ".04", ".08", ".12", ".16"])
-    ax1.set_ylim(3.55, -0.55)
-    ax1.grid(axis="x", color=C_RULE, ls=":", lw=0.45, zorder=0)
-    ax1.set_xlabel("Interaction $I$ (95% CI, $\\rightarrow$ AlphaEdit)", labelpad=3)
-    ax1.set_title("(a) Editor Interaction (orig. set)", loc="left", pad=22, fontsize=8.9)
-
-    leg1 = [
-        Line2D([0], [0], marker="o", color=C_INK, lw=1.1, markersize=4.4, label="CF-Conf"),
-        Line2D([0], [0], marker="s", color=C_MUTED, markerfacecolor="white", markeredgewidth=1.1, lw=1.1, markersize=4.4, label="ZsRE-Conf"),
-    ]
-    ax1.legend(handles=leg1, loc="lower left", bbox_to_anchor=(-0.03, 1.01),
-               ncol=2, frameon=False, fontsize=8.0, columnspacing=0.9, handletextpad=0.35)
-
-    # ---- Panel (b): Horizontal Dynamic - Static Distributions across 10 Additional Sets ----
-    ax2 = fig.add_axes([3.84 / ACL_W, ax_b, 1.88 / ACL_W, ax_h])
-    ax2.axvline(0.0, color=C_INK, ls="--", lw=0.90, zorder=2)
-    ax2.axhline(1.5, color=C_RULE, ls="-", lw=0.70, zorder=1)
-
-    ds_rows = [
-        ("cf_sealed", "CF-150"),
-        ("cf_confirm", "CF-Conf"),
-        ("zsre", "ZsRE"),
-        ("zsre_confirm", "ZsRE-Conf"),
-    ]
-    ax2.text(0.068, -0.45, "Wins", ha="right", va="bottom", fontsize=7.7,
-             fontweight="bold", color=C_MUTED, clip_on=False)
-
-    for idx, (dk, _lbl) in enumerate(ds_rows):
-        ca = ctrl["control_a_same_bank_dynamic_vs_static"][dk]
-        deltas = np.sort(np.array([float(pb["delta"]) for pb in ca["per_bank"]]))
-        # Deterministic vertical-only beeswarm + redundant shape (circle >0, square <=0)
-        y_dots = np.full(len(deltas), idx - 0.17, dtype=float)
-        lanes = [idx - 0.28, idx - 0.17, idx - 0.06]
-        for j in range(1, len(deltas)):
-            if abs(deltas[j] - deltas[j - 1]) < 0.0045:
-                y_dots[j] = lanes[(j % 3)]
-        pos_m = deltas > 0
-        if pos_m.any():
-            ax2.scatter(deltas[pos_m], y_dots[pos_m], marker="o", c=C_DYN, s=16, alpha=0.88, edgecolor="white", lw=0.3, zorder=4)
-        if (~pos_m).any():
-            ax2.scatter(deltas[~pos_m], y_dots[~pos_m], marker="s", c=C_STATIC, s=15, alpha=0.88, edgecolor="white", lw=0.3, zorder=4)
-
-        mean_d = float(ca["paired_10bk_avg"]["delta"])
-        lo, hi = ca["paired_10bk_avg"]["ci95"]
-        ax2.errorbar([mean_d], [idx + 0.18], xerr=[[mean_d - lo], [hi - mean_d]],
-                     fmt="D", color=C_INK, ecolor=C_INK, markersize=4.1,
-                     elinewidth=1.15, capsize=2.3, zorder=6)
-
-        wins = int(ca["n_banks_alll_gt_static"])
-        ax2.text(0.068, idx, f"{wins}/10", va="center", ha="right", fontsize=8.0,
-                 fontweight="bold", color=C_DYN if wins >= 9 else C_STATIC, clip_on=False)
-
-    ax2.set_yticks(np.arange(len(ds_rows)))
-    ax2.set_yticklabels([r[1] for r in ds_rows], fontsize=8.2, fontweight="bold")
-    ax2.invert_yaxis()
-    ax2.set_xlim(-0.040, 0.056)
-    ax2.set_xticks([-0.04, -0.02, 0.00, 0.02, 0.04])
-    ax2.set_xticklabels(["−.04", "−.02", "0", ".02", ".04"])
-    ax2.set_ylim(3.55, -0.55)
-    ax2.grid(axis="x", color=C_RULE, ls=":", lw=0.45, zorder=0)
-    ax2.set_xlabel(r"$\Delta H = \mathrm{Dynamic} - \mathrm{Static}$ (95% CI)", labelpad=3)
-    ax2.set_title("(b) Dynamic − Static (10 new sets)", loc="left", pad=22, fontsize=8.9)
-
-    leg2 = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_DYN, markersize=4.8, label="Dyn > Stat"),
-        Line2D([0], [0], marker="s", color="w", markerfacecolor=C_STATIC, markersize=4.5, label="Stat ≥ Dyn"),
-        Line2D([0], [0], marker="D", color=C_INK, lw=1.0, markersize=4.0, label="Mean ± CI"),
-    ]
-    ax2.legend(handles=leg2, loc="lower left", bbox_to_anchor=(-0.18, 1.02),
-               ncol=3, frameon=False, fontsize=7.6, columnspacing=0.65, handletextpad=0.25)
-
-    save_fig(fig, "fig3_editor_and_stability")
+def arrow(ax, start, end, **kw):
+    ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=7.5,
+                                 lw=.95, color=SLATE, shrinkA=0, shrinkB=0, **kw))
 
 
-# ==============================================================================
-# FIGURE 4: (a) Editor-Faceted Ablations + (b) Log Paired-Dot Latency & Static Card
-#   Canvas: 6.30 x 2.68 in (exact 1:1 print scale!)
-# ==============================================================================
-def make_fig4_ablation_latency(deep: dict, eff: dict) -> None:
-    H = 2.68
-    fig = plt.figure(figsize=(ACL_W, H))
+def overview(report):
+    protocol = json.loads((P21 / "FREEZE_MANIFEST.json").read_text())["primary_method"]
+    prefixes = protocol["positive_contexts"]
+    bank = int(protocol["negative_bank"].split()[0])
+    eff = report["evaluation"]["efficiency"]
+    seconds = method_values(eff, "OpRank/resident", "online_median_s")
+    static, = np.unique(method_values(eff, "OpRank-Static", "online_median_s"))
+    fig = plt.figure(figsize=(WIDTH, 2.75))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, PT), ylim=(198, 0))
+    ax.set_axis_off()
 
-    # ---- Left: Stacked AlphaEdit & ROME Ablation Facets ----
-    ab_ed = deep["ablations_by_editor"]
-    abl_rows = [
-        ("OpRank-SpilloverOnly", "No transfer"),
-        ("OpRank-Swapped-Raw",   "Raw swap"),
-        ("OpRank-TransferOnly",  "No spillover"),
-        ("OpRank-PlainKey-Unit", "Matched key"),
-        ("OpRank-Swapped-Unit",  "Matched swap"),
-    ]
+    def text(x, y, s, size=7.8, color=INK, **kw):
+        label(fig, x, y, s, size, color, narrow=True, **kw)
 
-    x_left_a = 0.90 / ACL_W
-    w_a = 2.40 / ACL_W
-    ax_ae = fig.add_axes([x_left_a, 1.38 / H, w_a, 0.87 / H])
-    ax_rm = fig.add_axes([x_left_a, 0.42 / H, w_a, 0.87 / H], sharex=ax_ae)
+    def formula(x, y, s, color=INK):
+        # The first script level of 10.8 pt math is 7.56 pt.
+        label(fig, x, y, f"${s}$", 10.8, color)
 
-    for ax_p, ed_key, ed_lbl, col in [
-        (ax_ae, "alphaedit", "AlphaEdit", C_AE),
-        (ax_rm, "rome", "ROME", C_ROME),
+    stages = [(1, 135, "1  Inputs (no target y*)"), (145, 97, "2  Keys & Editor Dual"),
+              (251, 107, "3  Transfer & Spillover"), (367, 85.6, "4  Rank & Edit")]
+    for i, (x, w, title) in enumerate(stages):
+        box(ax, x, 1, w, 130, edge="#C7D0DA")
+        box(ax, x+.5, 1.5, w-1, 15, PAPER, "none")
+        text(x+w/2, 9, title, 8.25, bold=True)
+        if i:
+            arrow(ax, (x-8.4, 68), (x-.6, 68))
+
+    # Input request and the two probe families. Only the subject is underlined.
+    box(ax, 4, 20, 129, 21, PAPER, "none")
+    text(68.5, 27, "“The Eiffel Tower is located in ___”", 7.8)
+    ax.plot([26.5, 64.5], [31.5, 31.5], lw=.95, color=INK)
+    text(45.5, 37, "subject s", 7.5, SLATE)
+    box(ax, 4, 45, 129, 39, PALE_GREEN, "none")
+    formula(17, 53, r"\mathcal{Q}^+", STATIC)
+    text(31, 53, f"{len(prefixes)} shifted contexts", 8, STATIC, ha="left", bold=True)
+    for i, prefix in enumerate(prefixes):
+        text(68.5, 65+i*11, f"“{prefix}…”", 7.5)
+    box(ax, 4, 88, 129, 39, "#FFF5EC", "none")
+    formula(17, 96, r"\mathcal{Q}^-", AE)
+    text(31, 96, f"{bank} unrelated prompts", 8, INK, ha="left", bold=True)
+    text(10, 108, "“The capital of Iraq is”", ha="left")
+    text(10, 119, "“Marie Curie worked in”", ha="left")
+    text(128, 119, f"… (×{bank})", 7.5, SLATE, ha="right")
+
+    # Stacked transformer layers and the editor-specific duals.
+    for i in range(3):
+        box(ax, 149+i*2, 27-i*3, 11, 5, PAPER, SLATE, radius=1)
+    text(189, 26, "Subject-last", 7.7, bold=True)
+    formula(226, 26, r"k_\ell(q)")
+    formula(193.5, 40, r"\ell\in\{0,\ldots,L{-}1\}")
+    box(ax, 148, 50, 91, 26, "#EFF5FB", "none")
+    text(193.5, 56, "ROME", 8, ROME, bold=True)
+    formula(193.5, 68, r"d_\ell=u_\ell/(k_0^\top u_\ell)", ROME)
+    box(ax, 148, 79, 91, 27, "#FFF5EC", "none")
+    text(193.5, 85, "AlphaEdit · λ (Eq. 4)", 7.4, AE, bold=True)
+    formula(193.5, 98, r"d_\ell\propto P_\ell\bar{k}_\ell^{\mathrm{A}}", AE)
+    box(ax, 148, 109, 91, 18, PAPER, "none")
+    formula(193.5, 118, r"g_\ell(q)=d_\ell^\top k_\ell(q)")
+
+    # Diagram lengths are schematic, not observations. Keep signs out of nested scripts.
+    for y, name, symbol, sign, response, color in [
+        (25, "Transfer ↑ higher", "T", "+", r"g_\ell(q)", STATIC),
+        (52, "Spillover ↓ lower", "B", "−", r"|g_\ell(q)|", AE),
     ]:
-        ax_p.axvline(0.0, color=C_INK, ls="--", lw=0.85, zorder=2)
-        for i, (k, _lbl) in enumerate(abl_rows):
-            # CF-Conf (filled circle)
-            vc = ab_ed["cf_confirm"][ed_key][k]
-            mc, (loc, hic) = float(vc["delta"]), vc["ci95"]
-            ax_p.errorbar([mc], [i - 0.16], xerr=[[mc - loc], [hic - mc]],
-                          fmt="o", color=col, ecolor=col, markersize=4.0,
-                          elinewidth=1.05, capsize=2.0, zorder=5)
-            # ZsRE-Conf (hollow square)
-            vz = ab_ed["zsre_confirm"][ed_key][k]
-            mz, (loz, hiz) = float(vz["delta"]), vz["ci95"]
-            ax_p.errorbar([mz], [i + 0.16], xerr=[[mz - loz], [hiz - mz]],
-                          fmt="s", color=col, ecolor=col, markerfacecolor="white",
-                          markeredgewidth=1.05, markersize=4.0, elinewidth=1.05, capsize=2.0, zorder=5)
+        text(304.5, y, name, 8, color, bold=True)
+        formula(304.5, y+12, rf"{symbol}_\ell=\mathrm{{mean}}_{{\mathcal{{Q}}\;\;}}\,{response}")
+        text(321 if symbol == "T" else 318, y+11, sign, 7.5)
+    text(304.5, 78, "illustrative", 7.5, SLATE, style="italic")
+    box(ax, 254, 98, 101, 15, PALE_GREEN, "none")
+    for y, name, transfer, spill in [(90, "Early", 19, 41), (105.5, "Mid-deep ★", 49, 6),
+                                     (121, "Late", 10, 17)]:
+        text(257, y, name, 7.5, STATIC if "★" in name else INK, bold="★" in name, ha="left")
+        for dy, length, col in [(-4, transfer, STATIC), (1, spill, AE)]:
+            ax.add_patch(Rectangle((303, y+dy), length, 3.3, lw=0, fc=col))
 
-        ax_p.set_yticks(np.arange(len(abl_rows)))
-        ax_p.set_yticklabels([r[1] for r in abl_rows], fontsize=8.0)
-        ax_p.invert_yaxis()
-        ax_p.set_xlim(-0.072, 0.275)
-        ax_p.set_ylim(4.55, -0.55)
-        ax_p.grid(axis="x", color=C_RULE, ls=":", lw=0.45, zorder=0)
-        ax_p.text(0.97, 0.11 if ed_key == "alphaedit" else 0.87, ed_lbl,
-                  transform=ax_p.transAxes, ha="right", va="center",
-                  fontsize=8.1, fontweight="bold", color=C_AE_TXT if ed_key == "alphaedit" else C_ROME,
-                  bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=col, lw=0.65, alpha=0.92))
+    text(409.8, 26, "Equal-weight", 8, bold=True)
+    text(409.8, 36, "ordinal ranks", 8)
+    formula(409.8, 50, r"S_\ell=\widetilde{R}_\ell(T)")
+    formula(417, 65, r"+\,\widetilde{R}_\ell(-B)")
+    box(ax, 370, 76, 79.6, 23, PALE_GREEN, STATIC)
+    formula(384, 88, r"\ell^*\!{=}", STATIC)
+    text(413.5, 87, "arg max", 8.8, STATIC)
+    text(431.8, 91, "ℓ", 7.6, STATIC)
+    formula(441, 88, r"S_\ell", STATIC)
+    arrow(ax, (409.8, 99.5), (409.8, 109))
+    box(ax, 370, 110, 79.6, 17, INK, "none")
+    text(409.8, 118.5, "Rank-One Editor", 8.3, "white", bold=True)
 
-    plt.setp(ax_ae.get_xticklabels(), visible=False)
-    ax_rm.set_xticks([0.0, 0.1, 0.2])
-    ax_rm.set_xticklabels(["0", "0.1", "0.2"])
-    ax_rm.set_xlabel(r"$\Delta H = H_{\mathrm{OpRank}} - H_{\mathrm{Abl}}$ (95% CI)", labelpad=2.5)
-    ax_ae.set_title("(a) Editor-Faceted Ablations", loc="left", pad=17, fontsize=8.9)
+    # The only path from the counterfactual target terminates at the editor.
+    box(ax, 1, 136, 135, 16, PAPER, SLATE, radius=8, linestyle=(0, (3, 2)))
+    text(68.5, 144, "Target y* = “Rome”", 8.5, SLATE, bold=True)
+    ax.plot([136, 409.8], [144, 144], lw=.95, ls=(0, (3, 2)), color=SLATE)
+    arrow(ax, (409.8, 144), (409.8, 127.4))
+    text(273, 144, "Bypasses OpRank", 8, SLATE, bbox={"fc": "white", "ec": "none", "pad": 3})
 
-    leg_a = [
-        Line2D([0], [0], marker="o", color=C_INK, lw=1.0, markersize=4.2, label="CF-Conf"),
-        Line2D([0], [0], marker="s", color=C_INK, markerfacecolor="white", markeredgewidth=1.05, lw=1.0, markersize=4.2, label="ZsRE-Conf"),
+    for x, bg, color, title, cost, line1, line2 in [
+        (1, PALE_GREEN, STATIC, "OpRank-Static (Offline)", f"{static:g} s online",
+         f"{bank} unlabeled prompts (LOO vs. {bank-1})", "Modal layer → reusable depth"),
+        (230, PALE_PURPLE, DYNAMIC, "Dynamic OpRank (Online)",
+         f"{seconds.min():.2f}–{seconds.max():.2f} s res.",
+         f"Incoming (x, s) vs. {bank} prompts", "Per-request layer → ℓ*(r)"),
+    ]:
+        box(ax, x, 157, 222.6, 40, bg, color)
+        text(x+7, 166, title, 8.4, color, bold=True, ha="left")
+        text(x+216, 166, cost, 8.1, color, bold=True, ha="right")
+        text(x+7, 179, line1, 8.2, ha="left")
+        text(x+7, 190, line2, 8.2, ha="left")
+    save(fig, "fig2_oprank_overview")
+
+
+def forest(ax, rows, limits, ticks):
+    ax.set(xlim=limits, ylim=(len(rows)-.5, -.5))
+    ax.set_yticks(range(len(rows)), rows)
+    ax.set_xticks(ticks, ["0" if not t else f"{t:.2f}".replace("0.", ".").replace("-", "−")
+                          for t in ticks])
+    ax.tick_params(axis="y", length=0)
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="x", color=RULE, lw=.6)
+    ax.axvline(0, color=SLATE, ls=(0, (3, 2)), lw=.8)
+
+
+def interval(ax, result, y, symbol, color, size=3.8):
+    lo, hi = result["ci95"]
+    x = result["delta"]
+    ax.errorbar(x, y, xerr=[[x-lo], [hi-x]], fmt=symbol, color=color,
+                mfc="white" if symbol == "s" else color, markersize=size, mew=.9,
+                elinewidth=1, capsize=1.6, zorder=4)
+
+
+def swarm(values, points_per_unit, pitch=2.34):
+    """Pack nearby banks vertically in print points without moving their estimates."""
+    offsets = np.zeros(len(values))
+    placed = []
+    for i in np.argsort(values):
+        occupied = {offsets[j] for j in placed if (values[i]-values[j])*points_per_unit < pitch}
+        offsets[i] = next(y for level in range(len(values)) for y in (level, -level)
+                          if y not in occupied)
+        placed.append(i)
+    return (offsets - (offsets.max()+offsets.min())/2)*pitch
+
+
+def contrast(group, key):
+    if key == "S>Fixed":
+        return group["paired"]["OpRank-Static"]["Fixed"]
+    return group["dynamic_minus_static"]
+
+
+def evaluation(report):
+    data = report["evaluation"]
+    matched = data["matched_10"]
+    datasets = ["CF-150", "CF-Conf", "ZsRE", "ZsRE-Conf"]
+    methods = ["CT", "WilKE", "FiDAL-down@1", "LGA", "Fixed"]
+    fig = plt.figure(figsize=(WIDTH, 2.58))
+    grid = fig.add_gridspec(1, 3, width_ratios=[1.12, 1, 1], left=0, right=1, wspace=0)
+    panels = [cell.get_position(fig) for cell in grid]
+    top, height = 32, 128
+    row_height = height/len(datasets)
+    x1, x2 = [p.x0*PT for p in panels[1:]]
+    a = axes(fig, 29, top, x1-39, height)
+    label(fig, x1/2, 6, "(a) Conf. Interaction (AE − ROME)", 8.5, bold=True, narrow=True)
+    confirm_legend(fig, x1/2, 20)
+    forest(a, [m.split("-")[0] for m in methods], (-.055, .185), [-.04, 0, .06, .12, .18])
+    a.axhspan(3.5, 4.5, color=PAPER, zorder=-1)
+    a.axhline(3.5, color="#A7B1BE", lw=.7, ls=(0, (3, 2)))
+    for i, method in enumerate(methods):
+        for j, split in enumerate(CONFIRM):
+            result = data["editor_interactions"]["OpRank"][split][method]
+            interval(a, result, i+(-.16, .16)[j], "os"[j], (INK, SLATE)[j])
+    label(fig, x1/2, 180, "Interaction in H (95% CI)")
+
+    legend(fig, (x1+PT)/2, 18.8, [marker("Mean ± 95% CI", "D", "black", line=True),
+                               marker("Original set", "^", INK, hollow=True)], size=7.8)
+    for column, (key, title, limits, ticks, pos, neg) in enumerate([
+        ("S>Fixed", "(b) Static − Fixed", (-.031, .097), [-.03, 0, .03, .06, .09], STATIC, CORAL),
+        ("D>S", "(c) Dynamic − Static", (-.04, .057), [-.04, -.02, 0, .02, .04], DYNAMIC, STATIC),
+    ]):
+        left, right = (x1+42, x2-21) if column == 0 else (x2+13, PT-28)
+        center = (x1+x2)/2+3 if not column else (x2+PT)/2+3
+        ax = axes(fig, left, top, right-left, height)
+        forest(ax, datasets, limits, ticks)
+        ax.tick_params(labelleft=column == 0, labelsize=7.5)
+        count_x = right+26
+        label(fig, count_x, 28.5, "Wins", 7.5, SLATE, ha="right", bold=True)
+        for i, dataset in enumerate(datasets):
+            tests = matched[dataset]["bank_tests"][key]
+            values = np.array([test["delta"] for test in tests["tests"].values()])
+            wins, n = np.count_nonzero(values > 0), len(values)
+            if wins != tests["positive"]:
+                raise ValueError(f"Win count mismatch: {key} {dataset}")
+
+            estimate = contrast(matched[dataset], key)
+            np.testing.assert_allclose(values.mean(), estimate["delta"])
+            original = contrast(data["original"][dataset], key)
+            if i:
+                ax.axhline(i-.5, color=RULE, lw=.65, zorder=0)
+            offsets = swarm(values, (right-left)/(limits[1]-limits[0]))
+            for mask, color, symbol in [(values > 0, pos, "o"), (values <= 0, neg, "s")]:
+                ax.scatter(values[mask], i+(offsets[mask]-6)/row_height, s=4.35, marker=symbol,
+                           color=color, linewidths=0, zorder=5)
+            interval(ax, estimate, i+.21, "D", "black", 3.2)
+            ax.plot(original["delta"], i+.39, "^", color=INK, ms=4, mew=.9, mfc="white")
+            label(fig, count_x, top+row_height*(i+.5), f"{wins}/{n}", 7.8, pos if wins*2 > n else neg,
+                  ha="right", bold=True, narrow=True)
+        label(fig, center, 6,
+              f"{title} ({n} sets)", 8.5, bold=True, narrow=True)
+        keys = ("Static > Fixed", "Fixed ≥ Static") if not column else ("Dyn > Stat", "Stat ≥ Dyn")
+        legend(fig, center, 180,
+               [marker(keys[0], "o", pos), marker(keys[1], "s", neg)], spacing=.6, size=7.5)
+    save(fig, "fig3_editor_and_stability")
+
+
+def locator_setting(locator, parameter):
+    """Read the benchmark's configuration labels, which aren't in the timing JSON."""
+    source = ROOT / "src/locweak/phase21_oprank/run_fixed_efficiency.py"
+    tree = ast.parse(source.read_text())
+    for call in ast.walk(tree):
+        if isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == locator:
+            return next(ast.literal_eval(arg.value) for arg in call.keywords if arg.arg == parameter)
+    raise ValueError(f"Missing configuration for {locator}")
+
+
+def seconds(x):
+    return f"{x:.2f}" if x < 10 else f"{x:.1f}" if x < 100 else f"{x:.0f}"
+
+
+def log_axis(ax, limits, ticks, names):
+    ax.set_xscale("log")
+    ax.set(xlim=limits, ylim=(len(names)-.5, -.5))
+    ax.set_xticks(ticks, [f"{tick:g}" for tick in ticks])
+    ax.xaxis.set_minor_locator(mpl.ticker.NullLocator())
+    ax.tick_params(axis="x", labelsize=7.5)
+    ax.set_yticks(range(len(names)), names, fontproperties=font(7.6, narrow=True))
+    ax.tick_params(axis="y", length=0, pad=4)
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="x", color=RULE, lw=.7)
+
+
+def timing(fig, eff):
+    gpu, = {entry["gpu"] for entry in eff.values()}
+    gpu = gpu.removeprefix("NVIDIA ").replace("-SXM4", "")
+    label(fig, 342, 6, f"(b) Setup & Online Cost ({gpu})", 9, bold=True)
+    height = fig.get_figheight()*72
+    # Both log scales start at the same point. The longer setup ranges
+    # need more space than the online numeric columns.
+    grid = fig.add_gridspec(3, 2, left=313/PT, right=398/PT, top=1-32/height,
+                            bottom=1-166/height, height_ratios=[42, 31, 61],
+                            width_ratios=[65, 20], hspace=0, wspace=0)
+    setup = fig.add_subplot(grid[0, 0])
+    online = fig.add_subplot(grid[2, :])
+    label(fig, 235, 20, "Offline Setup (s, log scale)", 8.2, bold=True, ha="left")
+    fixed, = np.unique(method_values(eff, "Fixed", "offline_setup_s"))
+    label(fig, 278, 81, f"Fixed: {fixed:g} s", 7.8, SLATE, bold=True,
+          bbox={"boxstyle": "round,pad=.22", "fc": PAPER, "ec": RULE, "lw": .65})
+    labeled, = np.unique(method_values(eff, "LGA", "n_requests"))
+    setup_rows = [
+        ("OpRank-Static (res.)", "OpRank-Static/resident", STATIC, "o"),
+        ("OpRank-Static (str.)", "OpRank-Static/streaming", "#50A890", "s"),
+        (f"LGA ({labeled} labeled)", "LGA", SLATE, "D"),
     ]
-    ax_ae.legend(handles=leg_a, loc="lower left", bbox_to_anchor=(-0.03, 1.01),
-                 ncol=2, frameon=False, fontsize=7.9, columnspacing=1.0, handletextpad=0.3)
+    log_axis(setup, (1.5, 600), [2, 10, 50, 300], [r[0] for r in setup_rows])
+    for i, (_, method, color, symbol) in enumerate(setup_rows):
+        times = method_values(eff, method, "offline_setup_s")
+        mean, lo, hi = times.mean(), times.min(), times.max()
+        setup.errorbar(mean, i, xerr=[[mean-lo], [hi-mean]], color=color,
+                       fmt=symbol, ms=4, lw=1.25, capsize=2, mew=.95)
+        label(fig, 402, 39+i*14, seconds(mean), 7.6, ha="right", bold=True, narrow=True)
+        label(fig, 451, 39+i*14, f"{seconds(lo)}–{seconds(hi)}", 7.6, SLATE, ha="right", narrow=True)
+    for col, heading in [(402, "Mean"), (451, "Min–max")]:
+        label(fig, col, 20, heading, 7.5, SLATE, ha="right", narrow=True, bold=True)
 
-    # ---- Right Top: Logarithmic Paired-Dot Latency Plot ----
-    models = ("gpt-j-6b", "llama3.1", "qwen3-8B")
-    op_res_loc = float(np.mean([eff[m]["oprank_resident"][ed]["median_s"] for m in models for ed in ("rome", "alphaedit")]))
-    op_res_e2e = float(np.mean([eff[m]["oprank_resident"][ed]["e2e_median_s"] for m in models for ed in ("rome", "alphaedit")]))
-    op_str_loc = float(np.mean([eff[m]["oprank_streaming"][ed]["median_s"] for m in models for ed in ("rome", "alphaedit")]))
-    ct_loc = float(np.mean([eff[m]["baselines"]["CT"]["median_s"] for m in models]))
-    ct_e2e = float(np.mean([eff[m]["baselines"]["CT"][f"e2e_{ed}_median_s"] for m in models for ed in ("rome", "alphaedit")]))
-    fi_loc = float(np.mean([eff[m]["baselines"]["FiDAL"]["median_s"] for m in models]))
-    fi_e2e = float(np.mean([eff[m]["baselines"]["FiDAL"][f"e2e_{ed}_median_s"] for m in models for ed in ("rome", "alphaedit")]))
-    wk_loc = float(np.mean([eff[m]["baselines"]["WilKE"]["median_s"] for m in models]))
-    wk_e2e = float(np.mean([eff[m]["baselines"]["WilKE"][f"e2e_{ed}_median_s"] for m in models for ed in ("rome", "alphaedit")]))
-
-    lat_rows = [
-        ("OpRank (res.)", op_res_loc, op_res_e2e, C_DYN),
-        ("CT (10 samp.)", ct_loc, ct_e2e, C_MUTED),
-        ("FiDAL (60 st.)", fi_loc, fi_e2e, C_MUTED),
-        ("OpRank (str.)", op_str_loc, None, C_DYN),
-        ("WilKE (cached)", wk_loc, wk_e2e, C_MUTED),
+    label(fig, 235, 97, "Online Localization (s/req, log scale)", 8, bold=True,
+          narrow=True, ha="left")
+    samples = locator_setting("ROMECTLocator", "samples")
+    steps = locator_setting("FiDALLocator", "steps")
+    rows = [
+        ("OpRank (res.)", "OpRank/resident"), (f"CT ({samples} samp.)", "CT"),
+        (f"FiDAL ({steps} st.)", "FiDAL"), ("OpRank (str.)", "OpRank/streaming"),
+        ("WilKE (cached)", "WilKE"),
     ]
+    log_axis(online, (.14, 34), [.2, 1, 5, 25], [r[0] for r in rows])
+    for col, name, hollow in [(425, "Loc", False), (451, "E2E", True)]:
+        label(fig, col, 97, name, 7.5, SLATE, ha="right", bold=True, narrow=True)
+        fig.add_artist(Line2D([(col-18)/PT], [1-97/height], marker="o", color=SLATE,
+                              mfc="white" if hollow else SLATE, ms=3.5, transform=fig.transFigure))
+    for i, (_, method) in enumerate(rows):
+        loc = method_values(eff, method, "online_median_s").mean()
+        color = DYNAMIC if method.startswith("OpRank") else SLATE
+        e2e = None
+        if method == "OpRank/resident":
+            e2e = method_values(eff, method, "e2e_median_s").mean()
+        elif method != "OpRank/streaming":
+            e2e = np.mean([method_values(eff, method, f"e2e_{ed}_median_s") for ed in EDITORS])
+        dy = .225 if e2e and math.log10(e2e/loc) < .14 else 0
+        if e2e is not None:
+            online.plot([loc, e2e], [i-dy, i+dy], color=color, lw=.9)
+            online.plot(e2e, i+dy, "o", color=color, mfc="white", mew=1, ms=4)
+        online.plot(loc, i-dy, "o", color=color, ms=4)
+        y = 105 + (i+.5)*61/len(rows)
+        label(fig, 425, y, seconds(loc), 7.7, color, ha="right", bold=True, narrow=True)
+        label(fig, 451, y, "—" if e2e is None else seconds(e2e), 7.7, color, ha="right", narrow=True)
 
-    ax2 = fig.add_axes([4.34 / ACL_W, 1.07 / H, 1.24 / ACL_W, 1.18 / H])
-    ax2.set_xscale("log")
-    for i, (_lbl, lt, et, col) in enumerate(lat_rows):
-        # Slightly offset WilKE/FiDAL vertically when Loc and E2E are nearly adjacent on log scale
-        dy = 0.11 if (et is not None and abs(np.log10(et) - np.log10(lt)) < 0.12) else 0.0
-        if et is not None:
-            ax2.plot([lt, et], [i - dy, i + dy], color=col, lw=1.15, alpha=0.65, zorder=3)
-            ax2.scatter([et], [i + dy], s=26, facecolor="white", edgecolor=col, lw=1.15, zorder=5)
-        ax2.scatter([lt], [i - dy], s=28, facecolor=col, edgecolor=col, lw=0.6, zorder=6)
-
-        # Two right-aligned numeric columns outside axis
-        lt_s = f"{lt:.2f}" if lt < 10 else f"{lt:.1f}"
-        et_s = (f"{et:.2f}" if et < 10 else f"{et:.1f}") if et is not None else "—"
-        ax2.text(1.06, i, lt_s, transform=ax2.get_yaxis_transform(), ha="left", va="center",
-                 fontsize=7.6, fontweight="bold" if col == C_DYN else "normal", color=col, clip_on=False)
-        ax2.text(1.36, i, et_s, transform=ax2.get_yaxis_transform(), ha="left", va="center",
-                 fontsize=7.6, color=C_MUTED, clip_on=False)
-
-    ax2.text(1.06, -0.68, "Loc", transform=ax2.get_yaxis_transform(), ha="left", va="bottom",
-             fontsize=7.4, fontweight="bold", color=C_MUTED, clip_on=False)
-    ax2.text(1.36, -0.68, "E2E", transform=ax2.get_yaxis_transform(), ha="left", va="bottom",
-             fontsize=7.4, fontweight="bold", color=C_MUTED, clip_on=False)
-
-    ax2.set_yticks(np.arange(len(lat_rows)))
-    ax2.set_yticklabels([r[0] for r in lat_rows], fontsize=7.9)
-    ax2.invert_yaxis()
-    ax2.set_xlim(0.14, 34.0)
-    ax2.set_xticks([0.2, 1.0, 5.0, 25.0])
-    ax2.set_xticklabels(["0.2", "1", "5", "25"])
-    ax2.xaxis.set_minor_formatter(mpl.ticker.NullFormatter())
-    ax2.set_ylim(4.55, -0.55)
-    ax2.grid(axis="x", color=C_RULE, ls=":", lw=0.45, zorder=0)
-    ax2.set_xlabel("Mean of medians (s/req, log)", labelpad=2, fontsize=7.9)
-    ax2.set_title("(b) Latency (A100-80GB)", loc="left", pad=17, fontsize=8.9)
-
-    leg_b = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor=C_INK, markersize=4.6, label="Loc."),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor=C_INK, markeredgewidth=1.05, markersize=4.6, label="End-to-end"),
+    zero, = np.unique(np.concatenate([method_values(eff, method, "online_median_s")
+                                       for method in ("Fixed", "OpRank-Static", "LGA")]))
+    resident, streaming = [
+        np.concatenate([method_values(eff, f"{policy}/{mode}", "peak_allocated_gib")
+                        for policy in ("OpRank", "OpRank-Static")])
+        for mode in ("resident", "streaming")
     ]
-    ax2.legend(handles=leg_b, loc="lower left", bbox_to_anchor=(-0.06, 1.01),
-               ncol=2, frameon=False, fontsize=7.6, columnspacing=0.6, handletextpad=0.2)
-
-    # ---- Right Bottom: Dedicated Pale-Green OpRank-Static Card ----
-    ax_card = fig.add_axes([0, 0, 1, 1], zorder=-1)
-    ax_card.set_xlim(0, ACL_W)
-    ax_card.set_ylim(0, H)
-    ax_card.axis("off")
-    _rbox(ax_card, 3.56, 0.06, 2.70, 0.64, C_STATIC_BG, C_STATIC, lw=0.85, r=0.045, zorder=2)
-    ax_card.text(3.66, 0.56, "OpRank-Static · 0 s online localization",
-                 ha="left", va="center", fontsize=8.0, fontweight="bold", color=C_STATIC, zorder=4)
-    ax_card.text(3.66, 0.36, "One-time setup (res., 30–49 GiB):", ha="left", va="center", fontsize=7.5, color=C_MUTED, zorder=4)
-    ax_card.text(6.18, 0.36, "2.1–6.4 s", ha="right", va="center", fontsize=7.6, fontweight="bold", color=C_INK, zorder=4)
-    ax_card.text(3.66, 0.18, "One-time setup (str., <19 GiB):", ha="left", va="center", fontsize=7.5, color=C_MUTED, zorder=4)
-    ax_card.text(6.18, 0.18, "10.1–25.8 s", ha="right", va="center", fontsize=7.6, fontweight="bold", color=C_INK, zorder=4)
-
-    save_fig(fig, "fig4_mechanism_efficiency")
+    fig.add_artist(Rectangle((232/PT, 1/height), 220/PT, 21/height,
+                             transform=fig.transFigure, facecolor=PALE_GREEN, ec="none"))
+    label(fig, 342, 186.5, f"Fixed / OpRank-Static / LGA: {zero:g} s online", 7.9, STATIC, bold=True)
+    label(fig, 342, 196.5, f"Res. {resident.min():.0f}–{resident.max():.0f} GiB  ·  "
+          f"Str. <{math.ceil(streaming.max())} GiB", 7.7, SLATE)
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--figs", nargs="*", type=int, default=[1, 2, 3, 4])
-    ap.add_argument("--fig2-opt", choices=["A", "B", "both"], default="A")
-    args = ap.parse_args()
+def mechanism(report):
+    data = report["evaluation"]
+    rows = {"SpilloverOnly": "Spillover only", "SwappedRaw": "Swapped raw",
+            "TransferOnly": "Transfer only", "PlainKeyUnit": "Matched key",
+            "SwappedUnit": "Matched swap"}
+    fig = plt.figure(figsize=(WIDTH, 2.82))
+    label(fig, 113, 6, "(a) Mechanism Ablations (Dynamic)", 9, bold=True)
+    confirm_legend(fig, 113, 20)
+    for j, (editor, name, color) in enumerate([("alphaedit", "AlphaEdit", AE),
+                                                ("rome", "ROME", ROME)]):
+        ax = axes(fig, 68, 29+j*78, 151, 70)
+        forest(ax, list(rows.values()), (-.07, .275), [-.05, 0, .05, .10, .15, .20, .25])
+        for i, key in enumerate(rows):
+            for k, split in enumerate(CONFIRM):
+                result = data["mechanism"][split]["OpRank"][editor][key]
+                interval(ax, result, i+(-.195, .195)[k], "os"[k], color, size=3.45)
+        ax.text(.96, .16 if not j else .84, name, ha="right", va="center", color=color,
+                weight="bold", fontsize=8.2, transform=ax.transAxes,
+                bbox={"boxstyle": "round,pad=.28", "edgecolor": color, "fc": "white", "lw": .75})
+        if not j:
+            ax.tick_params(bottom=False, labelbottom=False)
+            ax.spines["bottom"].set_color(RULE)
+    label(fig, 113, 197, "ΔH = H(OpRank) − H(Abl)  (95% CI)", 8.2)
+    fig.add_artist(Line2D([227/PT]*2, [.015, .985], color=RULE, lw=.8, transform=fig.transFigure))
+    timing(fig, data["efficiency"])
+    save(fig, "fig4_mechanism_efficiency")
 
-    polish = load_json(P21 / "polish_analyses_report.json")
-    deep = load_json(P21 / "deep_analysis_report.json")
-    ctrl = load_json(P21 / "controls/targeted_controls_report.json")
-    eff = {m: load_json(P21 / f"efficiency/fixed_efficiency_{m}.json") for m in ("gpt-j-6b", "llama3.1", "qwen3-8B")}
 
-    if 1 in args.figs:
-        make_fig1_empirical()
-    if 2 in args.figs:
-        if args.fig2_opt == "A":
-            make_fig2_option_a(preview_only=False, stem="fig2_oprank_overview")
-        elif args.fig2_opt == "B":
-            make_fig2_option_b(preview_only=False, stem="fig2_oprank_overview")
-        else:
-            make_fig2_option_a(preview_only=False, stem="fig2_oprank_overview")
-            make_fig2_option_b(preview_only=True, stem="fig2_option_b_preview")
-    if 3 in args.figs:
-        make_fig3_forest_and_bankdiff(polish, ctrl)
-    if 4 in args.figs:
-        make_fig4_ablation_latency(deep, eff)
+def main():
+    figures = {1: empirical_curves, 2: overview, 3: evaluation, 4: mechanism}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--figs", nargs="+", type=int, choices=figures, default=list(figures))
+    args = parser.parse_args()
+    report = json.loads((P28 / "fixed_revision_report.json").read_text())
+    for number in args.figs:
+        figures[number](report)
 
 
 if __name__ == "__main__":

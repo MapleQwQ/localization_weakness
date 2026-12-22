@@ -1,23 +1,12 @@
-Let $f_{W_0}$ be an $L$-layer autoregressive transformer with pretrained weights $W_0$ and layers $\ell \in \{0,\dots,L{-}1\}$.
-A factual edit request $r = (x, s, y^*, \mathcal{G}_r, \mathcal{N}_r)$ consists of an edit prompt $x$ containing subject $s$ (e.g., \emph{``The Eiffel Tower is located in''}), target answer $y^*$, paraphrase prompts $\mathcal{G}_r$, and preservation prompts $\mathcal{N}_r$.
-To isolate layer placement cleanly, we study independent, single-request, single-layer rank-one edits to each layer's MLP output projection, restoring $W_0$ after every edit.
-Our primary editors are covariance-adjusted \textsc{ROME} \citep{meng2022locating} and a controlled single-layer adaptation of \aedit \citep{fang2025alphaedit}, with \rrome \citep{gupta2024rebuilding} as a supplementary replacement check (App.~\ref{app:impl}).
+\subsection{Knowledge Editing}
+\label{subsec:form_ke}
+Let $f_{W_0}$ be an $L$-layer autoregressive transformer with pretrained weights $W_0$ and zero-indexed layers $\ell \in \{0,\dots,L{-}1\}$.
+A factual edit request $r = (x, s, y^*, \mathcal{G}_r, \mathcal{N}_r)$ pairs an edit prompt $x$ containing subject $s$ (e.g., \emph{``The Eiffel Tower is located in''}) with target answer $y^*$, paraphrase prompts $\mathcal{G}_r$, and preservation prompts $\mathcal{N}_r$.
+To isolate layer placement cleanly, we study independent, single-request, single-layer rank-one edits to each layer's MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$, restoring $W_0$ after every edit.
+Our primary editors are covariance-adjusted \textsc{ROME} \citep{meng2022locating} and a single-layer adaptation of null-space-projected \aedit \citep{fang2025alphaedit}, with \rrome \citep{gupta2024rebuilding} as a replacement check (App.~Table~\ref{tab:app_rrome}).
 
-\paragraph{Visibility and evaluation metrics.}
-At selection time, \oprank observes only $(x, s)$, 20 unlabeled in-domain prompts, $W_0$, and precomputed editor factors---never $y^*$, $\mathcal{G}_r$, $\mathcal{N}_r$, gradients, or trial updates.
-Each edit is evaluated on four behavioral dimensions (App.~\ref{app:impl}--\ref{app:splits}):
-\textbf{Efficacy} (\texttt{Eff}), whether $x$ elicits $y^*$;
-\textbf{Generalization} (\texttt{Gen}), paraphrase accuracy on $\mathcal{G}_r$;
-\textbf{Locality} (\texttt{Loc}), retention of base-correct answers on \textsc{CounterFact}, \textsc{WikiCF}, and \textsc{WikiRec}, and an operational up-to-$k$-word base-output prefix preservation proxy on \textsc{ZsRE} \citep{levy2017zsre,wang2024easyedit,xu2026fidal} where base models rarely emit verbatim locality aliases;
-and \textbf{Knowledge Retention} (\texttt{KR}), accuracy on each model's base-correct subset of \textsc{MMLU-500} \citep{hendrycks2021measuring}.
-We aggregate all four dimensions \emph{per request} using the harmonic mean:
-\begin{equation}
-    \hemp = 4\big/\bigl(\text{Eff}^{-1} + \text{Gen}^{-1} + \text{Loc}^{-1} + \text{KR}^{-1}\bigr),
-\label{eq:hemp}
-\end{equation}
-setting $\hemp{=}0$ whenever any dimension equals $0$.
-
-\paragraph{Reference policies.}
-To separate discovering a strong depth from matching individual requests, we include three references (App.~\ref{app:impl}).
-\textbf{\sfixed} evaluates every candidate layer on a disjoint 20-subject labeled calibration split for each model and editor, choosing the fixed layer with the highest mean \hemp at a cost of $20L = 560\text{--}720$ calibration edits per pair.
-\textbf{\textsc{Random}} reflects uniform random layer selection (analytic expectation in Sec.~\ref{sec:empirical}; deterministic draw in Sec.~\ref{sec:evaluation}), and \textbf{\textsc{Oracle}} retrospectively picks each request's highest-\hemp layer.
+\subsection{Layer Selection}
+\label{subsec:form_loc}
+Given $(f_{W_0}, \mathcal{E}, r)$, a selector $\pi$ chooses a physical layer $\ell \in \{0,\dots,L{-}1\}$ before $\mathcal{E}$ executes the edit.
+We distinguish three regimes: \textbf{preset (\fixed)} policies use a fixed layer per model--editor pair at zero selection cost; \textbf{static} policies run a one-time offline procedure to discover a reusable layer (\textsc{LGA} via labeled gradients; \opstatic via unlabeled prompts) at zero additional online selection cost; and \textbf{dynamic} policies choose $\ell(r)$ per request.
+At selection time, \oprank observes only $(x, s)$, 20 unlabeled in-domain prompts, $W_0$, and editor factors---never $y^*$, $(\mathcal{G}_r, \mathcal{N}_r)$, gradients, or trial updates.

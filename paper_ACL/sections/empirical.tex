@@ -1,72 +1,94 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{All-layer empirical mean \hemp ($n{=}50$/model, $\pm 1$\,SE) for \textsc{ROME} and single-layer \aedit across three 6--8B models, with calibrated \sfixed layer positions (top triangles; shared \texttt{L0} on GPT-J). Depth profiles align closely on GPT-J and Qwen3, but diverge sharply in early Llama-3.1 layers (\texttt{L0}: $.701$ vs.\ $.000$).}
+\caption{All-layer empirical mean \hemp ($n{=}50$/model, $\pm 1$\,SE; 9,600 edits) for \textsc{ROME} and single-layer \aedit across three 6--8B models. Dotted verticals mark quarter-depth boundaries (\texttt{Early}/\texttt{Middle}/\texttt{Late}; Table~\ref{tab:depth_bands}); outlined markers show preset \fixed layers (\texttt{L5} for \textsc{ROME}; \texttt{L5}/\texttt{L6}/\texttt{L6} for \aedit). Profiles align closely on GPT-J and early/middle Qwen3, but diverge in late Qwen3 and early Llama-3.1.}
 \label{fig:empirical_curves}
 \end{figure*}
 
-To understand what existing localizers actually accomplish, we run exhaustive single-layer scans on \textbf{GPT-J-6B} ($L{=}28$; \citealp{wang2021gptj}), \textbf{Llama-3.1-8B-Instruct} ($L{=}32$; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} ($L{=}36$; \citealp{yang2025qwen3}), crossed with \textsc{ROME} and single-layer \aedit, across disjoint \textsc{CounterFact} \citep{meng2022locating} Calibration ($n{=}20$) and Empirical ($n{=}50$, 10 relations $\times$ 5 subjects) splits (13,440 edits; App.~\ref{app:impl}).
-We evaluate four published localizer adaptations:
-\textbf{Causal Tracing (\textsc{CT})} \citep{meng2022locating} scores activation restoration of the base prediction;
-\textbf{\textsc{WilKE}} \citep{hu2024wilke} ranks \textsc{ROME} trial-update norms within an early window (transferred unchanged under \aedit; using up to 20 optimization steps here vs.\ 25 in Sec.~\ref{sec:evaluation}, verified in App.~\ref{app:impl} to preserve all headline findings);
-\textbf{\textsc{FiDAL}} \citep{xu2026fidal} probes target-supervised Fisher sensitivity on the edited output projection (\texttt{down@1});
-and \textbf{\textsc{LGA}} \citep{datta2026golden} selects one static layer from 20 calibration gradients.
-Only the first three vary across requests.
+\subsection{Experimental Setup}
+\label{subsec:emp_setup}
+We run exhaustive single-layer scans on \textbf{GPT-J-6B} ($L{=}28$; \citealp{wang2021gptj}), \textbf{Llama-3.1-8B-Instruct} ($L{=}32$; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} ($L{=}36$; \citealp{yang2025qwen3}), crossed with \textsc{ROME} and single-layer \aedit, over 50 \textsc{CounterFact} requests (10 relations $\times$ 5 subjects; $50 \times (28{+}32{+}36) \times 2 = 9{,}600$ edits; App.~\ref{app:impl}).
+Each edit is evaluated on \textbf{Efficacy} (\texttt{Eff}, $x{\to}y^*$), \textbf{Generalization} (\texttt{Gen}, accuracy on $\mathcal{G}_r$), \textbf{Locality} (\texttt{Loc}, retention on each model's base-correct neighborhood subset of $\mathcal{N}_r$), and \textbf{Knowledge Retention} (\texttt{KR}, accuracy on each model's base-correct subset of \textsc{MMLU-500}; \citealp{hendrycks2021measuring}), aggregated \emph{per request} via the harmonic mean:
+\begin{equation}
+    \hemp = 4\big/\bigl(\text{Eff}^{-1} + \text{Gen}^{-1} + \text{Loc}^{-1} + \text{KR}^{-1}\bigr),
+\label{eq:hemp}
+\end{equation}
+with $\hemp{=}0$ if any component equals $0$.
+
+We compare seven policies.
+\textbf{\fixed} uses the standard \textsc{ROME} layer (\texttt{L5} on GPT-J, \citealp{meng2022locating}; transferred to 8B Llama-3/Qwen via \textsc{EasyEdit}, \citealp{wang2024easyedit}) and the lower midpoint $\lfloor(\ell_{\min}{+}\ell_{\max})/2\rfloor$ of official multi-layer \aedit windows (\texttt{[3..8]}$\to$\texttt{L5} GPT-J, \texttt{[4..8]}$\to$\texttt{L6} Llama-3, transferred to \texttt{L6} Qwen3; \citealp{fang2025alphaedit}; not official single-layer recommendations).
+This preset originated in our evaluation pipeline and is applied retrospectively alongside \texttt{Uniform L5}/\texttt{L6} checks (App.~\ref{app:emp_diag}).
+We also evaluate \textbf{\textsc{Random}} (exact expectation), retrospective \textbf{\textsc{Oracle}}, and four adapted localizers:
+\textbf{\textsc{CT}} \citep{meng2022locating} (causal restoration),
+\textbf{\textsc{WilKE}} \citep{hu2024wilke} (lifelong \textsc{ROME} trial norms adapted to independent edits within an early ceiling, reused under \aedit; step check in App.~\ref{app:impl}),
+\textbf{\textsc{FiDAL}} \citep{xu2026fidal} (FFN-matrix Fisher selector adapted to our output projection, \texttt{down@1}),
+and \textbf{\textsc{LGA}} \citep{datta2026golden} (static layer from 20 disjoint labeled gradients under an across-layer 1-IQR fence).
 
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{1.5pt}
+\setlength{\tabcolsep}{1.4pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l c c c c c c c@{}}
 \toprule
-\textbf{Model/Ed.\ (SF)} & \textbf{Rnd} & \textbf{SF} & \textbf{CT} & \textbf{Wil.} & \textbf{FiD.} & \textbf{LGA} & \textbf{Oracle} \\
+\textbf{Model/Ed.\ (Fix)} & \textbf{Rnd} & \textbf{Fix} & \textbf{CT} & \textbf{Wil.} & \textbf{FiD.} & \textbf{LGA} & \textbf{Oracle} \\
 \midrule
-GPT-J/R (\texttt{L0}) & .537 & .642 & .616 & \textbf{.705} & .683 & .673 & .914 \\
-GPT-J/A (\texttt{L0}) & .494 & \textbf{.677} & .645 & .660 & .636 & .616 & .837 \\
-Llama/R (\texttt{L0}) & .526 & \textbf{.701} & .671 & .554$^{\downarrow}$ & .342$^{\downarrow}$ & .658 & .867 \\
-Llama/A (\texttt{L21}) & .408 & \textbf{.484} & .324 & .268$^{\downarrow}$ & .132$^{\downarrow}$ & .348 & .767 \\
+GPT-J/R (\texttt{L5}) & .537 & \textbf{.714} & .616 & .705 & .683 & .673 & .914 \\
+GPT-J/A (\texttt{L5}) & .494 & \textbf{.664} & .645 & .660 & .636 & .616 & .837 \\
+Llama/R (\texttt{L5}) & .526 & .588 & \textbf{.671} & .554 & .342$^{\downarrow}$ & .658 & .867 \\
+Llama/A (\texttt{L6}) & .408 & \textbf{.501} & .324$^{\downarrow}$ & .268$^{\downarrow}$ & .132$^{\downarrow}$ & .348$^{\downarrow}$ & .767 \\
 Qwen/R (\texttt{L5}) & .408 & \textbf{.584} & .560 & .528 & .498 & .032$^{\downarrow}$ & .727 \\
-Qwen/A (\texttt{L7}) & .334 & \textbf{.596} & .537 & .588 & .492 & .000$^{\downarrow}$ & .689 \\
+Qwen/A (\texttt{L6}) & .334 & \textbf{.599} & .537$^{\downarrow}$ & .588 & .492 & .000$^{\downarrow}$ & .689 \\
 \bottomrule
 \end{tabular*}
-\caption{Empirical mean \hemp$\uparrow$ ($n{=}50$/row; R=\textsc{ROME}, A=\aedit, SF=\sfixed, FiD.=\textsc{FiDAL} \texttt{down@1}). \textbf{Bold}: best non-oracle selector; $^{\downarrow}$: Holm-significant deficit below SF ($p_{\text{H}}{<}.05$, per-pair 6-comparator family). Across 24 tests, 0/24 beat SF significantly and 6/24 trail significantly.}
+\caption{Empirical mean \hemp$\uparrow$ ($n{=}50$/row; R=\textsc{ROME}, A=\aedit, Fix=\fixed, FiD.=\textsc{FiDAL} \texttt{down@1}). \textbf{Bold}: highest deployable selector; $^{\downarrow}$: Holm-significant deficit below \fixed ($p_{\text{H}}{<}.05$, 6-comparator family). Across 24 tests, \textbf{0/24 significantly beat \fixed} and \textbf{8/24 trail significantly}.}
 \label{tab:emp_main}
 \end{table}
 
-\paragraph{Finding 1: Calibrated fixed layers are strong competitors.}
-While most localizers beat \textsc{Random} (17/24 numerically; Table~\ref{tab:emp_main}), calibrated \sfixed is hard to outperform: only 3/24 comparisons are numerically higher (all GPT-J/\textsc{ROME}), \textbf{0/24 significantly beat \sfixed}, and \textbf{6/24 trail significantly}.
-Failures can be severe---\textsc{LGA} selects near-final \texttt{L34} on Qwen3 under its across-layer 1-IQR rule ($.032$/$.000$; sensitivity in App.~\ref{app:impl}) and \textsc{FiDAL} concentrates on boundary layers on Llama-3.1 ($.342$/$.132$; App.~\ref{app:emp_diag}).
-Identifying a viable depth band already explains much of what existing selectors achieve.
+\subsection{Three Empirical Findings}
+\label{subsec:emp_findings}
+\paragraph{Finding 1: A fixed editing layer is competitive with existing localizers.}
+Across the six pairs (Table~\ref{tab:emp_main}), published localizers usually beat \textsc{Random} (17/24 numerically; 14/24 Holm-significant), yet \fixed achieves the highest non-oracle score in \textbf{5/6 pairs}.
+Across 24 localizer--pair comparisons, only 2/24 are numerically higher (Llama/\textsc{ROME} \textsc{CT} $+.082$ and \textsc{LGA} $+.069$, both $p_{\text{H}}{=}.102$), \textbf{0/24 significantly beat \fixed}, and \textbf{8/24 trail significantly}.
+Misplaced depth bands cause severe drops---\textsc{LGA} picks near-final \texttt{L34} on Qwen3 under its across-layer 1-IQR fence ($.032$/$.000$; unfiltered \texttt{L6} recovers $.584$/$.599$, App.~\ref{app:impl}), and \textsc{FiDAL} concentrates on Llama boundary layers ($.342$/$.132$).
+The pattern holds under \texttt{Uniform L5} (0/24 significant wins, 7/24 deficits) and \texttt{Uniform L6} (0/24 significant wins, 8/24 deficits; App.~\ref{app:emp_diag}).
 
-\paragraph{Finding 2: Existing localizers show limited request-level matching.}
-Per-request \textsc{Oracle} beats the best retrospective fixed layer by $+.090$ to $+.199$ \hemp, asking whether dynamic selectors match individual facts to layers or merely concentrate on productive depths.
-We separate the two via \textbf{Conditional Layer Swaps}: keeping a selector's exact multiset of chosen layers fixed, we reassign them across other requests and look up both outcomes in our exhaustive scans.
-Because the marginal layer distribution is unchanged, any advantage of the original assignment over donors isolates request matching.
-Only \textbf{1/18 global swaps} is Holm-significant (Llama/\aedit \textsc{FiDAL}, within a collapsed $.132$ policy) and \textbf{0/18 within-relation swaps} reach significance (App.~\ref{app:emp_diag}); for instance, GPT-J/\textsc{ROME} \textsc{WilKE} scores $.705$ yet has a $-.002$ ($[-.041,+.038]$) matching gain.
-These tests do not rule out request matching, but show little reliable evidence of it in current localizers.
+\paragraph{Finding 2: Existing localizers show limited evidence of request-level matching.}
+Per-request \textsc{Oracle} exceeds \fixed by $+.090$--$+.278$ \hemp.
+This gap raises a key question: do dynamic localizers match individual facts to layers, or merely favor strong depths overall?
+We separate the two via \textbf{Conditional Layer Swaps}: holding a selector's exact multiset of chosen layers fixed, we reassign each request's layer to other requests in our exhaustive scans.
+As a post-hoc illustration on GPT-J/\textsc{ROME}, \textsc{WilKE} picks \texttt{L2} for \emph{``The capital of Iraq is''} ($\to$\emph{Milan}, $H{=}.795$) and \texttt{L3} for \emph{``Portugal's capital city,''} ($\to$\emph{Rome}, $H{=}.796$), whereas swapping gives $H{=}0$ on both; on the same pair, \textsc{CT} picks \texttt{L0} and \texttt{L5} ($H{=}0$ on both), while swapping raises the first to $.663$.
 
-\paragraph{Finding 3: Effective editing layers depend on the configured editor.}
-Holding model weights and requests identical, changing the editor can sharply alter which layers work (Figure~\ref{fig:empirical_curves}).
-While \textsc{ROME} and single-layer \aedit align closely across depth on GPT-J ($\rho{=}+.883$) and Qwen3 ($\rho{=}+.793$), they diverge markedly in early layers on Llama-3.1 ($\rho{=}-.294$; Table~\ref{tab:llama_crossover}).
+Aggregated across all eligible donors, matching gains are weak: only \textbf{1/18 global swaps} is Holm-significant (Llama/\aedit \textsc{FiDAL}, $+.075$ within a collapsed $.132$ policy) and \textbf{0/18 within-relation swaps} reach significance (e.g., GPT-J/\textsc{ROME} \textsc{WilKE} scores $.705$ with $-.002$ global and $-.001$ within-relation gain; App.~\ref{app:emp_diag}).
+In an exact ordinary-permutation decomposition over \textsc{Random}, $+.069$ of the $+.073$ macro gain reflects depth preference and only $+.004$ reflects request matching.
+These tests do not rule out request matching, but show little evidence of it in current localizers.
 
 \begin{table}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l l ccc c@{}}
 \toprule
-\textbf{Llama-3.1 Editor} & \textbf{Cal.\ \texttt{L0}} & \textbf{Cal.\ \texttt{L21}} & \textbf{Switch Loss} \\
+\textbf{Model} & \textbf{Ed.} & \textbf{Early} & \textbf{Middle} & \textbf{Late} & \textbf{Cross-Ed.\ $\rho$} \\
 \midrule
-\textsc{ROME} & \textbf{.701} & .507 & $-.194$ \\
-Single-layer \aedit & .000 & \textbf{.484} & $-.484$ \\
+\multirow{2}{*}{GPT-J} & R & .690 & .572 & .315 & \multirow{2}{*}{$+.883$} \\
+ & A & .658 & .536 & .249 & \\
+\midrule
+\multirow{2}{*}{Llama-3.1} & R & .626 & .526 & .424 & \multirow{2}{*}{$-.294$} \\
+ & A & .316 & .460 & .395 & \\
+\midrule
+\multirow{2}{*}{Qwen3} & R & .523 & .431 & .245 & \multirow{2}{*}{$+.793$} \\
+ & A & .445 & .426 & .039 & \\
 \bottomrule
 \end{tabular*}
-\caption{Cross-editor transfer on Llama-3.1 ($n{=}50$): calibrated depths reverse cleanly, yielding a paired interaction of $+.678$ ($[.538, .819]$, $p{=}.0001$).}
-\label{tab:llama_crossover}
+\caption{Predetermined quarter-depth bands (\texttt{Early} $[0,25\%)$, \texttt{Middle} $[25\%,75\%)$, \texttt{Late} $[75\%,100\%)$; $n{=}50$/model). Paired \textsc{ROME}$-$\aedit band contrast: Llama-3.1 \texttt{Early}--\texttt{Middle} $+.244$ ($[.162,.324]$, 9-test $p_{\text{H}}{=}.0009$); Qwen3 \texttt{Middle}--\texttt{Late} $-.200$ ($p_{\text{H}}{=}.0009$).}
+\label{tab:depth_bands}
 \end{table}
 
-This dependence reflects the full configured editors---differing in update projection, intervention site, and norm clamping (App.~\ref{app:impl} and \ref{app:emp_diag}, which also report shared-layer, resampling, and update-norm diagnostics)---and varies across architectures rather than reversing universally.
+\paragraph{Finding 3: Effective editing layers depend on the configured editor.}
+Using predetermined quarter-depth bands (Table~\ref{tab:depth_bands}, Figure~\ref{fig:empirical_curves}), \textsc{ROME} and single-layer \aedit align closely on GPT-J ($\rho{=}+.883$; \textsc{ROME}$-$\aedit \texttt{Early}--\texttt{Middle} contrast $-.004$, $p_{\text{H}}{=}.878$), but diverge sharply on Llama-3.1 ($\rho{=}-.294$): \textsc{ROME} peaks in \texttt{Early} layers ($.626$ vs.\ $.526$), whereas \aedit collapses early and peaks in \texttt{Middle} layers ($.316$ vs.\ $.460$; contrast $+.244$, $p_{\text{H}}{=}.0009$; exact 10-relation $p{=}.012$).
+On Qwen3 ($\rho{=}+.793$), profiles diverge in late layers (\texttt{Middle}--\texttt{Late} $-.200$, $p_{\text{H}}{=}.0009$).
+Equal-thirds partitions and leave-one-relation-out transfer agree (App.~\ref{app:emp_diag}).
+This shift reflects the full configured editors (projection, intervention site, norm clamping; App.~\ref{app:impl}) and varies across architectures rather than reversing universally.
 
 \paragraph{From diagnosis to design.}
-Across our scans, edits succeed on the original prompt almost everywhere ($.990$ \texttt{Eff} under \sfixed) yet struggle on paraphrases ($.580$ \texttt{Gen}) and localized factual preservation (App.~\ref{app:emp_diag}).
-Together with Finding~3, this motivates a direct question: \emph{can we use the receiving editor's own structure to identify layers that respond strongly across contexts of the edited subject while disturbing unrelated prompts as little as possible?}
+Across all 300 \fixed outcomes, edits succeed on the original prompt almost everywhere ($.987$ \texttt{Eff}), yet 96/300 receive $H{=}0$ (87 with $\texttt{Gen}{=}0$; overall mean \texttt{Gen} $.583$, \texttt{Loc} $.893$), motivating layer selection directly from the receiving editor's pre-edit rule.

@@ -22,7 +22,14 @@ This guide documents the frozen implementation, data splits, verification checks
 | `src/locweak/phase21_oprank/run_fixed_efficiency.py` | `63e42f03d64e1749071a0abb5d240270d53767d150371f4ac59c1bd1426acf9f` |
 | `src/locweak/phase21_oprank/run_targeted_controls.py` | `9581a21f8cc124fdeae40e60b2e2261579e55730c773680b1dd2eee4c8bb47b2` |
 | `src/locweak/phase21_oprank/run_polish_analyses.py` | `b70d74fba505951e2206060ca329c0d8cbc862c5da39296c4cd19f75e605de82` |
-| `scripts/make_acl_oprank_figures.py` | `6392bc17798edc58acac3f591c2199458a848186942b5f30839ac92e62828cfc` |
+| `scripts/make_acl_oprank_figures.py` | `8b46098f5fa31bbc42a6be85e722421a947bc2b652747bfa65563ae980235224` |
+| `src/locweak/phase28_fixed/common.py` | `e0ab1e32457690f2eb0818c4826a3f90734aa6c64574176706d18905d836ef64` |
+| `src/locweak/phase28_fixed/run_static_ablations_locate.py` | `0b5b24c75435bcc62c93178bcd058f6d4bea92adafc62848d268d6e64e352951` |
+| `src/locweak/phase28_fixed/run_missing_endpoints.py` | `fdc72d35d20f6ce3f168e31aae82ba2a09e5b7dbb49839444200c0f702780f48` |
+| `src/locweak/phase28_fixed/run_lga_wikicf_efficiency.py` | `2dffd518bdf05bfe71cbd871b7ab701cbf10d8b990c545fff2814db64b157437` |
+| `src/locweak/phase28_fixed/analyze_fixed_revision.py` | `bf51b1ade5a32d3cd54179d79408aed8d74be94dd9eb958b7a2bf54ff35ac6b6` |
+| `tests/test_phase28_fixed.py` | `7ec56675c1027bc5e0062aad058f6d4bea92adafc62848d268d6e64e352951` |
+| `paper_ACL/acl.sty` | `19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de` |
 | `data/phase21_oprank/prepared/cf_confirm.json` | `fe9eb458a4ef680a4a7b1930de28fdc9d2edd2a84a8622781fd64d8cc7992cae` |
 | `data/phase21_oprank/prepared/zsre_confirm.json` | `4208d455859e12dae0e2211fd3ff9093b5bd16f9eb093c771b1563f9b5a9a6a5` |
 | `data/phase21_oprank/multibank_manifest.json` | `f306e2a31ad45f5fe82fd5911f0aa918469f2304b2770b4776054e5d3a36d19a` |
@@ -83,17 +90,44 @@ PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
 ```
 
 Canonical outputs:
-- `results/phase21_oprank/oprank_complete_report.json`
-- `results/phase21_oprank/deep_analysis_report.json`
-- `results/phase21_oprank/polish_analyses_report.json`
+- `results/phase28_fixed/fixed_revision_report.json` & `.md` (canonical unified `Fixed`-baseline manuscript report, 0 missing endpoints across all 6 supplementary bundles)
+- `results/phase28_fixed/efficiency/lga_wikicf_{gpt-j-6b,llama3.1,qwen3-8B}.json` (synchronized 20-subject `WikiCF` `LGA` offline setup timings)
+- `results/phase21_oprank/oprank_complete_report.json` (historical archive)
+- `results/phase21_oprank/deep_analysis_report.json` (historical archive)
+- `results/phase21_oprank/polish_analyses_report.json` (historical archive)
 - `results/phase21_oprank/SCREENING_OVERLAP_AUDIT.json`
-- `results/phase21_oprank/efficiency/fixed_efficiency_{gpt-j-6b,llama3.1,qwen3-8B}.json` (authoritative corrected timing measurements)
+- `results/phase21_oprank/efficiency/fixed_efficiency_{gpt-j-6b,llama3.1,qwen3-8B}.json`
 - `results/phase21_oprank/controls/targeted_controls_report.json`
-- `results/phase21_oprank/multibank/static_banks_{gpt-j-6b,llama3.1,qwen3-8B}.json` (aggregated in `deep_analysis_report.json`)
+- `results/phase21_oprank/multibank/static_banks_{gpt-j-6b,llama3.1,qwen3-8B}.json`
+
+## 4b. Phase 28 Unified `Fixed` Revision Pipeline (Supplementary Controls & Full Re-Analysis)
+
+```bash
+# Unit tests for Phase 28 suite (27/27 pass)
+PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/pytest -q tests/test_phase28_fixed.py
+
+# 1. OpRank-Static 20-prompt LOO ablation replay + 20-subject WikiCF LGA setup timing
+for m in gpt-j-6b llama3.1 qwen3-8B; do
+  PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
+    -m locweak.phase28_fixed.run_static_ablations_locate --model $m --device cuda:0
+  PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
+    -m locweak.phase28_fixed.run_lga_wikicf_efficiency --model $m --device cuda:0
+done
+
+# 2. Execute 1,742 missing supplementary endpoints (Uniform L5/L6, unfiltered LGA, Static shared/ablations)
+for m in gpt-j-6b llama3.1 qwen3-8B; do
+  PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
+    -m locweak.phase28_fixed.run_missing_endpoints --model $m --device cuda:0
+done
+
+# 3. Generate canonical unified Fixed-baseline statistical report
+PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
+  -m locweak.phase28_fixed.analyze_fixed_revision
+```
 
 ## 5. Regenerating Figures & Compiling the ACL 2027 PDF
 
-> **Anonymity note**: Exclude `paper_ACL/main.log` and `paper_ACL/main.aux` when bundling anonymous LaTeX source archives, as TeX build logs record local environment paths.
+> **Anonymity & submission bundle note**: Exclude `paper_ACL/main.log`, `paper_ACL/main.aux`, and obsolete legacy figure files when packaging an anonymous LaTeX source archive; include only the four active vector PDFs (`fig1_empirical_curves.pdf`, `fig2_oprank_overview.pdf`, `fig3_editor_and_stability.pdf`, `fig4_mechanism_efficiency.pdf`).
 
 ```bash
 # Regenerate all 4 ACL vector figures dynamically from JSON/JSONL artifacts (relative repo paths only)
