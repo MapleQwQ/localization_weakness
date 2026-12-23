@@ -22,7 +22,7 @@ This guide documents the frozen implementation, data splits, verification checks
 | `src/locweak/phase21_oprank/run_fixed_efficiency.py` | `63e42f03d64e1749071a0abb5d240270d53767d150371f4ac59c1bd1426acf9f` |
 | `src/locweak/phase21_oprank/run_targeted_controls.py` | `9581a21f8cc124fdeae40e60b2e2261579e55730c773680b1dd2eee4c8bb47b2` |
 | `src/locweak/phase21_oprank/run_polish_analyses.py` | `b70d74fba505951e2206060ca329c0d8cbc862c5da39296c4cd19f75e605de82` |
-| `scripts/make_acl_oprank_figures.py` | `0a55ff7d86bffe30a03b91ce6a61294fa6cdc96466ef9b5d4cee2fd3b12fe93e` |
+| `scripts/make_acl_oprank_figures.py` | `a7500ed045636ac36cf6f5ad970fc805a69e809233c0362b2b3abfdec21cacc6` |
 | `src/locweak/phase28_fixed/common.py` | `e0ab1e32457690f2eb0818c4826a3f90734aa6c64574176706d18905d836ef64` |
 | `src/locweak/phase28_fixed/run_static_ablations_locate.py` | `0b5b24c75435bcc62c93178bcd058f6d4bea92adafc62848d268d6e64e352951` |
 | `src/locweak/phase28_fixed/run_missing_endpoints.py` | `fdc72d35d20f6ce3f168e31aae82ba2a09e5b7dbb49839444200c0f702780f48` |

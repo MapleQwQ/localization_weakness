@@ -1,11 +1,11 @@
 \paragraph{Knowledge Editing.}
-Knowledge editing methods update facts via external memory, hypernetworks, direct weight updates, or circuit-guided adapters \citep{de2021editing,mitchell2022fast,mitchell2022memory,huang2023transformer,wang2024wise,yao2023editing,yao2025cake}.
-Locate-and-edit editors treat MLP output projections as key--value memories \citep{geva2021transformer,geva2022transformer}: \textsc{ROME} and \rrome apply single-layer rank-one updates \citep{meng2022locating,gupta2024rebuilding}, while later editors extend to multiple layers, batches, or null-space constraints \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
-Downstream studies expose multi-hop, ripple, and collapse failures \citep{zhong2023mquake,cohen2024evaluating,gu2024model,gupta2024model}, showing why layer choice matters.
+Knowledge editing updates facts without retraining via external memory, hypernetworks, direct weight updates, or adapters \citep{de2021editing,mitchell2022fast,mitchell2022memory,huang2023transformer,wang2024wise,yao2023editing,yao2025cake}.
+Locate-and-edit editors treat MLP output projections as key--value memories \citep{geva2021transformer,geva2022transformer}.
+\textsc{ROME} and \rrome apply single-layer rank-one updates \citep{meng2022locating,gupta2024rebuilding}, while later editors extend to multiple layers, batches, or null-space constraints \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
 
 \paragraph{Localization for Knowledge Editing.}
-Early studies located factual storage via causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}.
+Early work located factual storage via causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}.
 \citet{hase2023does} showed storage localization does not reliably predict editability; we quantify how much dynamic selectors' gain comes from overall layer preference across three selectors and two editors.
 Recent adaptive selectors use trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher probing (\textsc{FiDAL}; \citealp{xu2026fidal}), or causal residual weighting (\textsc{CAKE}; \citealp{liu2026cake}), while \textsc{LGA} chooses a shared layer offline from labeled-edit gradients \citep{datta2026golden}.
-The closest related work is \citet{yan2025keys}, who analyze whitened-key similarity and train a gated key adapter.
+\citet{yan2025keys} analyze whitened-key similarity and train a gated key adapter.
 In contrast, \oprank scores layers from the editor's update rule and votes offline from unlabeled prompts without target answers, gradients, or trial edits.

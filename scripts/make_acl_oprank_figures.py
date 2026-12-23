@@ -31,7 +31,7 @@ SCANS = ROOT / "results/phase7_empirical/scans"
 P21 = ROOT / "results/phase21_oprank"
 P28 = ROOT / "results/phase28_fixed"
 OUTPUT = ROOT / "paper_ACL/figures"
-PREVIEWS = Path(tempfile.gettempdir()) / "p32_figs"
+PREVIEWS = Path(tempfile.gettempdir()) / "p33_figs"
 WIDTH_PT = 453.54
 WIDTH_IN = WIDTH_PT / 72.0
 MID = WIDTH_PT / 2
@@ -42,7 +42,7 @@ MODELS = {
 }
 INK, SLATE, RULE, PALE = "#233142", "#536476", "#D8E0E7", "#F3F6F8"
 ROME, AE, REF = "#2368A2", "#C75B27", "#697786"
-STATIC, GREEN, DYNAMIC, VIOLET = "#087F73", "#EDF7F4", "#765393", "#F5F1F8"
+STATIC, GREEN, DYNAMIC, VIOLET = "#087F73", "#EDF7F4", "#765393", "#FAF8FB"
 DASH = (0, (3, 2))
 CONFIRM = ("CF-Conf", "ZsRE-Conf")
 
@@ -215,7 +215,7 @@ class Page:
                 (x2, y2),
                 arrowstyle="-|>",
                 mutation_scale=7,
-                lw=0.9,
+                lw=0.75,
                 color=color,
                 shrinkA=0,
                 shrinkB=0,
@@ -277,7 +277,7 @@ def empirical_curves(report):
         ax.set_yticks(np.linspace(0, 1, 5), ["0.0", "0.25", "0.50", "0.75", "1.00"])
         ax.tick_params(axis="y", labelleft=i == 0, labelsize=7.5)
         if i == 0:
-            ax.set_ylabel("Harmonic Score H", labelpad=2, fontsize=8.25)
+            ax.set_ylabel("Harmonic Score H", labelpad=2, fontsize=8.5)
         cuts = [indices[0] - 0.5 for indices in bands.values() if indices[0]]
         for cut in cuts:
             ax.axvline(cut, color=REF, lw=0.8, alpha=0.55, ls=(0, (1.3, 2.3)))
@@ -323,22 +323,21 @@ def empirical_curves(report):
             assert results["alphaedit"]["early_minus_middle"] < 0
             # The middle-layer dip leaves more room on the right above the baseline.
             # Mask the guide lines, keeping the top backing inside the SE bands' gap.
-            for dx, y, label, color, size, pad in [
-                (87.5, 83, "AlphaEdit favors", AE, 7.5, -0.55),
-                (87.5, 92.1, "middle layers", AE, 7.5, 1.5),
-                (66, 101.5, "ROME favors early layers", ROME, 7.9, 0.3),
+            for dx, y, label, color, pad in [
+                (87.5, 83.2, "AlphaEdit favors", AE, -0.85),
+                (87.5, 92.65, "middle layers", AE, 1.5),
+                (66, 102.1, "ROME favors early layers", ROME, 0.3),
             ]:
                 p.text(
                     left + dx,
                     y,
                     label,
-                    size,
+                    8,
                     color,
-                    bold=True,
                     narrow=True,
                     bbox={"fc": "white", "ec": "none", "pad": pad},
                 )
-    p.text(MID, 126.5, "Transformer Layer Index ℓ", 8.25)
+    p.text(MID, 126.5, "Transformer Layer Index ℓ", 8.5)
     return p, values
 
 
@@ -424,7 +423,7 @@ def swap_decomposition(report):
     p.line(MID, 3, MID, 111)
     p.title(113, 7, "(a) Conditional Layer Swap")
     for x, heading in [(29, "Request"), (80, "Original"), (181, "Permuted")]:
-        p.text(x, 23, heading, 7.8, SLATE, bold=True)
+        p.text(x, 23, heading, 8.5, SLATE)
     p.line(5, 31, 221, 31)
     layers = (2, 5, 2)
     permutation = (1, 0, 2)
@@ -436,10 +435,14 @@ def swap_decomposition(report):
         for x, layer in [(80, layers[i]), (166, layers[src])]:
             col = ROME if layer == 2 else DYNAMIC
             p.box(x - 12, y - 6, 24, 12, col, col, radius=6)
-            p.text(x, y, f"L{layer}", 8, "white", bold=True)
-        p.arrow(95, 42 + 19 * src, 151, y, ROME if layers[src] == 2 else DYNAMIC)
+            p.text(x, y, f"L{layer}", 8, "white")
+        start_y = 42 + 19 * src
+        if src < i:
+            # Separate the two paths at the crossing without outlining the arrowhead.
+            p.line(95, start_y, 151, y, "white", 2.2, zorder=3)
+        p.arrow(95, start_y, 151, y, ROME if layers[src] == 2 else DYNAMIC)
     p.line(5, 92, 221, 92)
-    p.inline(113, 103, ["Layer frequencies p", "_ℓ", " preserved"], 8.5, bold=True)
+    p.inline(113, 103, ["Layer frequencies p", "_ℓ", " preserved"], 8)
 
     start, finish = 236, 447
     split = start + (finish - start) * pref / total
@@ -452,34 +455,30 @@ def swap_decomposition(report):
     p.text(start, 23, f"Random = {decimal(base, 4)}", 8, ha="left")
     p.text(finish, 23, f"Observed = {decimal(end, 4)}", 8, ha="right")
     for x in (start, finish):
-        p.line(x, 29, x, 36, REF, 0.8)
+        p.line(x, 29, x, 36, REF, 0.65)
     p.rect(start, 36, split - start, 24, ROME)
     p.rect(split, 36, finish - split, 24, DYNAMIC)
-    p.text(
+    p.inline(
         (start + split) / 2,
         48,
-        f"{pref / total:.1%}  Layer preference  ({decimal(pref, 4, True)})",
-        9,
+        [f"*{pref / total:.1%}", f"  Layer preference  ({decimal(pref, 4, True)})"],
+        8.5,
         "white",
-        bold=True,
     )
     x = (split + finish) / 2
     p.text(
         x - 10,
         76,
         f"{match / total:.1%}  Request matching  ({decimal(match, 4, True)})",
-        9,
+        8,
         DYNAMIC,
         ha="right",
-        bold=True,
     )
-    p.line(x - 7, 76, x, 76, DYNAMIC, 0.9)
+    p.line(x - 7, 76, x, 76, DYNAMIC, 0.75)
     p.arrow(x, 76, x, 61, DYNAMIC)
     p.line(start, 92, finish, 92)
     p.text(start, 103, f"Permuted = {decimal(permuted, 4)}", 8, ha="left")
-    p.text(
-        finish, 103, f"Total ΔH = {decimal(total, 4, True)}", 8.5, ha="right", bold=True
-    )
+    p.text(finish, 103, f"Total ΔH = {decimal(total, 4, True)}", 8, ha="right")
     return p, dict(
         panels=n,
         random_H=base,
@@ -535,12 +534,12 @@ def framework(report):
     d = framework_data()
     n, winner, pick = d["bank_size"], d["static"], d["dynamic"]
     p = Page(222)
-    blue, mint, purple, amber = "#2765A0", "#007958", "#724199", "#A44916"
+    blue, mint, purple, amber = "#2765A0", "#007958", DYNAMIC, "#A44916"
 
-    def step(x, y, number, label, color, size=9):
-        p.dot(x, y, "o", color, size=12, stroke=0)
-        p.text(x, y, str(number), 8, "white", bold=True)
-        p.text(x + 9, y, label, size, color, bold=True, ha="left", narrow=True)
+    def step(x, y, number, label, color):
+        p.dot(x, y, "o", color, size=11, stroke=0)
+        p.text(x, y, str(number), 8.5, "white")
+        p.text(x + 9, y, label, 8.5, color, ha="left")
 
     def equation(x, y, tex, width, height, color=INK):
         # MathText stacks scripts at a common x. Check the actual glyph sizes
@@ -564,20 +563,20 @@ def framework(report):
         )
 
     for x, w, bg, edge, heading, ink in [
-        (1, 145, "#F4F8FD", "#7DA8D8", "(a) Pre-Target Scoring", blue),
+        (1, 145, "#F7F9FC", "#A3BED9", "(a) Pre-Target Scoring", blue),
         (155, 153, "white", "#CBD5E1", "(b) Layer Selection", INK),
-        (317, 135.54, "#FEF8F1", "#D9934E", "(c) Knowledge Editing", amber),
+        (317, 135.54, "#FEFAF6", "#E2B17D", "(c) Knowledge Editing", amber),
     ]:
         p.box(x, 2, w, 198, bg, edge, 4)
-        p.text(x + w / 2, 10.5, heading, 9.5, ink, bold=True)
+        p.title(x + w / 2, 10.5, heading, ink)
         p.line(x, 18.5, x + w, 18.5, edge, 0.6)
 
     # (a) Both selectors use the same response and ranking rule.
     step(14, 31, 1, "Editor-specific response", blue)
     p.box(9, 42, 83, 16, edge="#A3BED9", radius=3)
-    p.text(50.5, 50, "Frozen LLM", 8.5, bold=True)
+    p.text(50.5, 50, "Frozen LLM")
     p.box(9, 62, 83, 25, edge="#A3BED9", radius=3)
-    p.text(50.5, 69, "Editor", 8.5, bold=True)
+    p.text(50.5, 69, "Editor")
     p.text(50.5, 80, "(ROME / AlphaEdit)", 8, narrow=True)
     for y, symbol in [(50, r"$\mathbf{k}_\ell(q)$"), (74.5, r"$\mathbf{d}_\ell$")]:
         p.arrow(94, y, 105, y, blue)
@@ -593,20 +592,20 @@ def framework(report):
     ]:
         p.box(x - 32, 129, 64, 26, edge="#C8D8E8", radius=3)
         equation(x, 137, symbol, 30, 12, color)
-        p.text(x, 148.5, label, 7.5, narrow=True)
+        p.text(x, 148.5, label, 8, narrow=True)
     step(14, 166, 3, "Layer ranking", blue)
-    p.box(9, 176, 129, 18, "#E1EDFC", "#94B8E2", 3)
+    p.box(9, 176, 129, 18, "#EAF2FA", "#A3BED9", 3)
     equation(73.5, 185, r"$S_\ell=\tilde R_\ell(T)+\tilde R_\ell(-B)$", 119, 16, blue)
 
     # (b) Offline plurality vote. Bar heights use the recorded counts.
-    p.box(159, 23, 145, 87, "#EFF9F6", "#009E73", 3)
-    step(170, 34, 4, "OpRank-Static", mint, 10.5)
-    p.text(297, 34, "Offline", 8.5, mint, bold=True, ha="right")
-    p.text(231.5, 47, f"{n} unlabeled prompts", 8.25)
+    p.box(159, 23, 145, 87, GREEN, STATIC, 3)
+    step(170, 34, 4, "OpRank-Static", mint)
+    p.text(297, 34, "Offline", 8, mint, ha="right")
+    p.text(231.5, 47, f"{n} unlabeled prompts")
     p.text(231.5, 58, f"Each vs. other {n - 1}", 8, SLATE)
     votes = d["votes"]
     assert sum(votes.values()) == n
-    p.text(179, 76, "Votes", 8, mint, bold=True)
+    p.text(179, 76, "Votes", 8, mint)
     p.line(196, 81, 298, 81, REF)
     for j, (layer, count) in enumerate(votes.items()):
         x = 207 + 20 * j
@@ -615,16 +614,16 @@ def framework(report):
         col = mint if best else SLATE
         p.rect(x - 7.5, 81 - h, 15, h, mint if best else "#8DA4B3")
         if best:
-            p.text(x, 81 - h / 2, str(count), 8, "white", bold=True)
+            p.text(x, 81 - h / 2, str(count), 8.5, "white", bold=True)
         else:
-            p.text(x, 76 - h, str(count), 7.5, col)
-        p.text(x, 87, f"L{layer}", 7.5, col, bold=best)
-    p.box(160, 93, 143, 16, "#D5F2E7", "#D5F2E7", 2)
-    p.text(231.5, 101, f"Reuse only layer index L{winner}", 8.75, mint, bold=True)
+            p.text(x, 76 - h, str(count), 8, col)
+        p.text(x, 87, f"L{layer}", 7.5, col)
+    p.box(160, 93, 143, 16, "#DCEFE9", "#DCEFE9", 2)
+    p.text(231.5, 101, f"Reuse only layer index L{winner}", 8, mint)
 
     # Alternative per-request selection on the full [0, 2] score scale.
-    p.box(159, 117, 145, 79, VIOLET, "#AA91C3", 3)
-    p.text(166, 126, "Dynamic OpRank", 9, purple, bold=True, ha="left", narrow=True)
+    p.box(159, 117, 145, 79, VIOLET, "#C5B8D2", 3)
+    p.text(166, 126, "Dynamic OpRank", 8.5, purple, ha="left")
     p.text(297, 126, "Per request", 8, purple, ha="right")
     p.text(231.5, 137, f"Request vs. all {n}", 8, SLATE)
     origin, span = 184, 88
@@ -633,31 +632,31 @@ def framework(report):
         x = origin + span * tick / 2
         p.line(x, 144, x, 174, "#C5B8D2", zorder=1)
         p.text(x, 180, str(tick), 7.5, SLATE)
-    p.text(origin + span / 2, 180, "Score S", 7.5, SLATE)
+    p.text(origin + span / 2, 180, "Score S", 8.5, SLATE)
     for j, (layer, score) in enumerate(d["top_scores"].items()):
         assert 0 <= score <= 2
         y = 148 + j * 10
         best = layer == pick
         col = purple if best else SLATE
-        p.text(173, y, f"L{layer}", 8, col, bold=best)
+        p.text(173, y, f"L{layer}", 7.5, col)
         p.rect(origin, y - 2.8, span * score / 2, 5.6, purple if best else "#AA9ABA")
-        p.text(297, y, f"{score:.2f}", 8, col, ha="right", bold=best)
-    p.text(231.5, 190, f"Select layer L{pick}", 8.5, purple, bold=True)
+        p.text(297, y, f"{score:.2f}", 8.5 if best else 8, col, ha="right", bold=best)
+    p.text(231.5, 190, f"Select layer L{pick}", 8, purple)
 
     # (c) Only the edit sees the target. Either selector supplies a layer index.
     step(330, 34, 5, "Rank-one update", amber)
     p.box(324, 45, 121.5, 32, edge="#E2B17D", radius=3)
     p.text(384.75, 54, f"“{d['prompt']}”", 8, narrow=True)
-    p.text(384.75, 68, f"Target y* = “{d['target']}”", 8.5, amber, bold=True)
+    p.text(384.75, 68, f"Target y* = “{d['target']}”", 8, amber)
     p.arrow(384.75, 78, 384.75, 87, amber)
     for y, col in [(68, mint), (157, purple)]:
         p.arrow(146, y, 155, y, col)
-        p.line(304, y, 312.5, y, col, 1)
-        p.line(312.5, y, 312.5, 101, col, 1)
+        p.line(304, y, 312.5, y, col, 0.75)
+        p.line(312.5, y, 312.5, 101, col, 0.75)
     p.arrow(312.5, 101, 331, 101, amber)
-    p.box(332, 88, 105.5, 26, "#FFE6CD", "#D9934E", 3)
-    p.inline(384.75, 95, ["Selected layer ", "@ℓ"], 8.5, amber, bold=True)
-    p.inline(384.75, 106.5, ["Optimize ", "*v", "_ℓ"], 8.5)
+    p.box(332, 88, 105.5, 26, "#FFF1E4", "#E2B17D", 3)
+    p.inline(384.75, 95, ["Selected layer ", "@ℓ"], 8, amber)
+    p.inline(384.75, 106.5, ["Optimize ", "*v", "_ℓ"], 8)
     p.arrow(384.75, 115, 384.75, 123, amber)
 
     # Matrix plus the outer product of the optimized value and editor vector.
@@ -665,10 +664,10 @@ def framework(report):
     for i in range(5):
         for j in range(4):
             p.rect(334 + i * 5.5, 130 + j * 5.5, 4.9, 4.9, "#AABCCE")
-    p.text(370, 141, "+", 12, bold=True)
+    p.text(370, 141, "+", 10.8)
     for j, color in enumerate(["#F37B56", "#FFBA8C", "#EF6543", "#FF9F75"]):
         p.rect(380, 130 + j * 5.5, 4.9, 4.9, color)
-    p.text(395, 141, "×", 11, bold=True)
+    p.text(395, 141, "×", 10.8)
     for i, color in enumerate(["#427BB9", "#A2C8F7", "#668FDB", "#C0DEF9", "#5987C9"]):
         p.rect(405 + i * 6, 138, 5.4, 5.4, color)
     equation(
@@ -679,8 +678,8 @@ def framework(report):
         16,
     )
     p.arrow(384.75, 174, 384.75, 181, amber)
-    p.box(342, 182, 85.5, 13, "#FFDEBE", "#D9934E", 6.5)
-    p.title(384.75, 188.5, "Edited LLM", amber)
+    p.box(342, 182, 85.5, 13, "#FCEBD9", "#E2B17D", 6.5)
+    p.text(384.75, 188.5, "Edited LLM", 8, amber)
 
     p.box(1, 204, WIDTH_PT - 2, 16, "#FAFBFC", "#CBD5E1", 3)
     for x, label_x, symbol, label, color in [
@@ -803,7 +802,7 @@ def stability(report):
         left = x + 49
         ax = comparison_axis(p, left, top, width, h, rows, ticks)
         ax.set_ylim(h, 0)
-        ax.set_yticks(centers, rows)
+        ax.set_yticks(centers, rows, fontsize=7.5)
         n = len(matched[rows[0]]["bank_tests"][key]["tests"])
         p.title(x + 112, 20, title, pos)
         p.text(
@@ -813,7 +812,7 @@ def stability(report):
             7.5,
             SLATE,
         )
-        p.text(x + 207.5, 30, "ΔH > 0", 7.5, SLATE, bold=True, narrow=True)
+        p.text(x + 207.5, 30, "ΔH > 0", 7.5, SLATE)
         values[key] = {}
         for i, name in enumerate(rows):
             tests = matched[name]["bank_tests"][key]
@@ -871,18 +870,11 @@ def stability(report):
                 mfc="white",
                 zorder=5,
             )
-            p.text(
-                x + 207.5,
-                top + y,
-                f"{wins}/{n}",
-                8,
-                bold=True,
-                narrow=True,
-            )
+            p.text(x + 207.5, top + y, f"{wins}/{n}")
             values[key][name] = dict(
                 sets=xs.tolist(), wins=wins, original=orig, **shown
             )
-    p.text(MID, 145, "ΔH", 8, SLATE)
+    p.text(MID, 145, "ΔH", 8.5, SLATE)
     return p, values
 
 
@@ -998,8 +990,7 @@ def efficiency(report):
         for t in (-44, -28):
             p.line(center + t, 18, center + t, 22, REF, 1)
         p.dot(center - 36, 20, "o", REF, 3.7)
-        p.text(center - 23, 20, "Mean (min–max)", 7.5, SLATE, ha="left")
-        p.text(x + 219, 20, "Mean", 7.5, SLATE, bold=True, ha="right")
+        p.text(center - 23, 20, "Mean (min–max)", 8, SLATE, ha="left")
         top, height = 26, 68
         left = x + (126 if not j else 93)
         # Two-line online labels need more vertical room than the baselines.
@@ -1049,9 +1040,8 @@ def efficiency(report):
                 centers[i],
                 f"{mean:.{digits}f}",
                 8,
-                color,
+                color if i == 0 else SLATE,
                 ha="right",
-                bold=True,
             )
             values[field][label] = {
                 "configs": times.tolist(),
@@ -1063,14 +1053,13 @@ def efficiency(report):
             center,
             116,
             pill,
-            7.8,
+            8,
             SLATE,
-            bold=True,
             bbox={
                 "boxstyle": "round,pad=.32,rounding_size=.85",
                 "fc": PALE,
                 "ec": RULE,
-                "lw": 0.65,
+                "lw": 0.5,
             },
         )
     return p, values

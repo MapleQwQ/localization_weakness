@@ -1,6 +1,6 @@
-Across 9,600 rank-one edits, dynamic selectors gained most of their aggregate advantage over random selection by favoring strong layers across requests, while the best reusable layer can differ sharply between editors on the same model.
-\opstatic uses the editor's update rule and 20 unlabeled prompts to select a reusable layer before editing, requiring no target answers, gradients, or trial edits and adding no online selection cost.
-Its largest gains over presets occur on Llama-3.1, where presets leave the most room to improve.
+Across 9,600 rank-one edits, dynamic selectors derived most of their aggregate gain over random selection by favoring strong layers across requests, while the best reusable layer can differ sharply between editors on the same model.
+\opstatic uses the editor's update rule and 20 unlabeled prompts to select a reusable layer before editing with no online selection cost, achieving its largest gains over presets on Llama-3.1.
 
 Selecting a layer per request offered limited extra benefit, with its \textsc{ZsRE} advantage depending on the prompt set and output-prefix locality.
-These results suggest a practical starting point for rank-one editing: select a reusable layer for the model and editor, then test whether individual requests warrant a costlier procedure.
+For rank-one knowledge editing, a practical approach is to first identify a reusable layer for the model and editor; request-specific selection can then be considered when it provides additional benefits.
+The gap between the best fixed layer and the per-request oracle also highlights the potential for better request-specific localization.

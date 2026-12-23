@@ -1,4 +1,3 @@
-An effective edit should affect the target subject across contexts while barely affecting unrelated subjects.
 \textbf{\oprank} exploits a property of rank-one updates: we can estimate the relative local effect on different inputs before optimizing the update for the target answer (Figure~\ref{fig:oprank_framework}).
 
 \begin{figure*}[t]
@@ -10,8 +9,7 @@ An effective edit should affect the target subject across contexts while barely 
 
 \subsection{Rank-One Update Geometry}
 \label{subsec:method_identity}
-From Eq.~\eqref{eq:rank1_update}, a rank-one update changes $W_\ell$ by $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell^\top$.
-For query $q$ with input $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ to the MLP output projection at the subject's final token, the direct MLP output shift is
+For query $q$ with input $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ to the MLP output projection at the subject's final token, a rank-one update $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell^\top$ shifts the MLP output by
 \begin{equation}
     \Delta \mathbf{h}_\ell(q)
     = \Delta W_\ell \mathbf{k}_\ell(q)
@@ -37,7 +35,9 @@ Comparisons across layers are approximate because both $\mathbf{v}_\ell$ and sub
 
 \subsection{Transfer, Spillover, and Layer Ranking}
 \label{subsec:method_oprank}
-For \textsc{ROME}, the original-prompt response is always one at every valid layer, so extra inputs are needed to rank layers.
+For \textsc{ROME}, the update rule ensures that $\mathbf{d}_\ell^\top \mathbf{k}_\ell(x){=}1$ at every valid layer, so the response to the original prompt cannot distinguish candidate layers.
+However, two layers with the same response on the original prompt can respond very differently when the subject appears in a new context or when the input concerns another subject.
+\oprank uses these differences to rank candidate layers.
 In an autoregressive model, tokens after the subject cannot affect its representation.
 We therefore prepend two generic phrases (\emph{``In an encyclopedia entry, ''} and \emph{``According to published records, ''}) as shifted contexts $\mathcal{Q}^+$.
 To measure interference, we use a prompt set $\mathcal{U}$ of 20 in-domain prompts with marked subjects and no target answers as unrelated queries $\mathcal{Q}^-$.
@@ -58,15 +58,14 @@ Since their scales vary across models and editors, we rank valid layers separate
     S_\ell = \widetilde{R}_\ell(T) + \widetilde{R}_\ell(-B).
 \label{eq:oprank}
 \end{equation}
-For example, among three layers, ranking first in Transfer ($1.0$) and having the second-lowest Spillover ($0.5$) yields $S_\ell = 1.5$, weighting both signals equally without tuning a trade-off coefficient (App.~\ref{app:math}).
+This combines both signals with equal weight without tuning a trade-off coefficient (App.~\ref{app:math}).
 
 \subsection{Offline Layer Selection with \opstatic}
 \label{subsec:method_selection}
 \paragraph{\opstatic.}
-Using 20 unlabeled prompts $\mathcal{U}$ with marked subjects, \opstatic selects one reusable layer offline (Figure~\ref{fig:oprank_framework}b).
-Each prompt $q_i \in \mathcal{U}$ takes a turn as the query: Transfer uses its two prefixed versions and Spillover uses the remaining 19 prompts $\mathcal{U}\setminus\{q_i\}$.
+To choose one reusable layer offline from $\mathcal{U}$ (Figure~\ref{fig:oprank_framework}b), each prompt $q_i \in \mathcal{U}$ takes a turn as the query: Transfer uses its two prefixed versions and Spillover uses the other 19 prompts $\mathcal{U}\setminus\{q_i\}$.
 Each prompt votes for its highest-scoring layer $\hat{\ell}_i = \arg\max_\ell S_\ell^{(-i)}(q_i)$, and the layer with the most votes (plurality voting; tie rules in App.~\ref{app:math}) becomes $\hat{\ell}_{\mathrm{static}}$.
-Voting is a simple heuristic for Eq.~\eqref{eq:opt_static} that avoids comparing score margins across prompts using pretrained weights, existing editor factors, and 20 prompts.
+Voting combines layer preferences without comparing raw score magnitudes across prompts.
 Future edits each compute a fresh update at $\hat{\ell}_{\mathrm{static}}$ with no online selection (Figure~\ref{fig:oprank_framework}c).
 
 \paragraph{Dynamic \oprank (Per-Request Comparison).}

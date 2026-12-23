@@ -20,9 +20,10 @@ Even within one model, a layer that works well for one editor may work poorly fo
 Can we identify an effective reusable layer for a given model and editor without labeled edits or trial updates?
 
 To answer this question, we examine how rank-one editors update weights.
-A rank-one edit shifts an MLP output along one direction, with a magnitude and sign set by the input.
-For the editors we study, the factor that determines the response to each input is known before optimizing for the target answer.
-We can thus estimate how strongly a layer responds locally to the same subject in shifted contexts (\emph{Transfer}) and to unrelated subjects (\emph{Spillover}).
+A rank-one update can affect different inputs to different degrees.
+Ideally, it should strongly affect prompts about the edited subject while barely affecting prompts about unrelated subjects.
+For the editors we study, we can estimate this input-dependent local response before optimizing the update for the target answer.
+We can thus score how strongly a layer responds to the same subject in shifted contexts (\emph{Transfer}) and to unrelated subjects (\emph{Spillover}).
 \textbf{Operator-Aware Rank Selection (\oprank)} ranks layers by both signals without target answers, gradients, or trial edits.
 From 20 prompts with marked subjects, \textbf{\opstatic} chooses one reusable layer offline with no online selection cost.
 \textbf{Dynamic \oprank} applies the same rule per request to test whether selecting a layer for each request improves performance.
@@ -34,4 +35,4 @@ From 20 prompts with marked subjects, \textbf{\opstatic} chooses one reusable la
 \label{fig:empirical_curves}
 \end{figure*}
 
-Across ten prompt sets on held-out data, \opstatic improves editing quality over presets by $0.023$ on \textsc{CounterFact} and $0.046$ on \textsc{ZsRE} (mainly on Llama-3.1), while per-request selection helps only on \textsc{ZsRE} under output-prefix locality.
+Our experiments show that \opstatic finds effective layers without labeled edits, chiefly on Llama-3.1, while per-request selection adds limited benefit.

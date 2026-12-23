@@ -19,7 +19,6 @@ Static selection uses one layer across a request distribution $\mathcal{D}$, whe
     \ell^*_{\mathrm{static}} &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
     \ell^*_{\mathrm{dynamic}}(r) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
 \end{align}
-Evaluating every layer directly is expensive and requires evaluation data.
-Practical methods therefore select layers before editing: \textbf{\fixed} uses a predetermined layer, an \textbf{offline static selector} estimates $\hat{\ell}_{\mathrm{static}}$ from auxiliary prompts, and a \textbf{dynamic selector} predicts $\hat{\ell}_{\mathrm{dynamic}}(r)$ per request.
-For comparison, we also compute two retrospective references from observed edit outcomes.
-\textbf{Best Fixed} uses the single layer with the highest average score across the evaluated requests, showing how well a reusable layer can perform in hindsight; \textbf{Oracle} chooses the highest-scoring layer separately for each request.
+Direct evaluation of every layer is costly and requires evaluation data.
+Practical methods therefore select layers before applying the final edit: \textbf{\fixed} uses a preset layer, an \textbf{offline static selector} estimates $\hat{\ell}_{\mathrm{static}}$ from auxiliary prompts, and a \textbf{dynamic selector} predicts $\hat{\ell}_{\mathrm{dynamic}}(r)$ per request.
+We also report two retrospective references computed from observed outcomes: \textbf{Best Fixed} chooses the single layer with the highest sample average, and \textbf{Oracle} chooses the best layer per request.

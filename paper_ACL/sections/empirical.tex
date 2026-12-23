@@ -3,7 +3,7 @@ To understand what makes layer selection effective, we measure editing quality a
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_swap_decomposition.pdf}
-\caption{Shuffling layer assignments preserves how often each layer is selected. Across 18 model--editor--localizer settings (allowing self-assignment), shuffled assignments retain $94.7\%$ ($+.0694$ of $+.0733$) of the aggregate improvement over random selection, though request-matching effects vary in sign across settings (App.~Figure~\ref{fig:app_swap_panels}).}
+\caption{Shuffling layer assignments preserves how often each layer is selected. Across 18 model--editor--localizer settings (allowing self-assignment), shuffled assignments retain $94.7\%$ of the aggregate gain over random selection, though request-matching effects vary in sign (App.~Figure~\ref{fig:app_swap_panels}).}
 \label{fig:swap_decomp}
 \end{figure*}
 
@@ -27,33 +27,35 @@ The fourth, \textbf{\textsc{LGA}} \citep{datta2026golden}, chooses one layer off
 
 \subsection{Three Empirical Findings}
 \label{subsec:emp_findings}
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{1.0pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccccc | cc@{}}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l cccccc | cc@{}}
 \toprule
-& \multicolumn{6}{c|}{\textbf{Before Editing}} & \multicolumn{2}{c}{\textbf{Hindsight}} \\
-\cmidrule(lr){2-7}\cmidrule(lr){8-9}
-\textbf{Model/Ed.} & \textbf{Rnd} & \textbf{Fix} & \textbf{CT} & \textbf{Wil.} & \textbf{FiD.} & \textbf{LGA} & \textbf{Best} & \textbf{Orac.} \\
+& & \multicolumn{6}{c|}{\textbf{Selection Methods}} & \multicolumn{2}{c}{\textbf{Hindsight References}} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-10}
+\textbf{Model} & \textbf{Editor} & \textbf{Random} & \textbf{\fixed} & \textbf{CT} & \textbf{WilKE} & \textbf{FiDAL} & \textbf{LGA} & \textbf{Best Fixed} & \textbf{Oracle} \\
 \midrule
-GPT-J/R & .537 & \textbf{.714} & .616 & .705 & .683 & .673 & .715 & .914 \\
-GPT-J/AE & .494 & \textbf{.664} & .645 & .660 & .636 & .616 & .680 & .837 \\
-Llama/R & .526 & .588 & \textbf{.671} & .554 & .342 & .658 & .701 & .867 \\
-Llama/AE & .408 & \textbf{.501} & .324 & .268 & .132 & .348 & .603 & .767 \\
-Qwen/R & .408 & \textbf{.584} & .560 & .528 & .498 & .032 & .601 & .727 \\
-Qwen/AE & .334 & \textbf{.599} & .537 & .588 & .492 & .000 & .599 & .689 \\
+\multirow{2}{*}{GPT-J} & \textsc{ROME} & .537 & \textbf{.714} & .616 & .705 & .683 & .673 & .715 & .914 \\
+ & \aedit & .494 & \textbf{.664} & .645 & .660 & .636 & .616 & .680 & .837 \\
+\multirow{2}{*}{Llama-3.1} & \textsc{ROME} & .526 & .588 & \textbf{.671} & .554 & .342 & .658 & .701 & .867 \\
+ & \aedit & .408 & \textbf{.501} & .324 & .268 & .132 & .348 & .603 & .767 \\
+\multirow{2}{*}{Qwen3} & \textsc{ROME} & .408 & \textbf{.584} & .560 & .528 & .498 & .032 & .601 & .727 \\
+ & \aedit & .334 & \textbf{.599} & .537 & .588 & .492 & .000 & .599 & .689 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Average}} & .451 & \textbf{.608} & .559 & .550 & .464 & .388 & .650 & .800 \\
 \bottomrule
 \end{tabular*}
-\caption{Mean editing score \hemp$\uparrow$ across 50 requests evaluated at every layer (9,600 edits; R=\textsc{ROME}, AE=\aedit, Fix=\fixed, Wil.=\textsc{WilKE}, FiD.=\textsc{FiDAL} \texttt{down@1}). \textbf{Bold} marks the best method selecting layers before editing; \textbf{Best} (Best Fixed) and \textbf{Oracle} use observed outcomes as retrospective references (layers and Qwen \textsc{LGA} check in App.~\ref{app:impl}--\ref{app:cells}).}
+\caption{Mean editing score \hemp$\uparrow$ across 50 \textsc{CounterFact} requests evaluated at every layer (9,600 edits; \aedit is single-layer; \textsc{FiDAL} is \texttt{down@1}). \textbf{Bold} marks the highest score among selection methods. \textbf{Best Fixed} and \textbf{Oracle} are retrospective sample-specific references computed from observed edit outcomes (layers and Qwen \textsc{LGA} check in App.~\ref{app:impl}--\ref{app:cells}).}
 \label{tab:emp_main}
-\end{table}
+\end{table*}
 
 \paragraph{Finding 1: Preset layers rival existing localizers.}
-Table~\ref{tab:emp_main} shows that \fixed achieves the highest score among methods that select layers before editing in five of six pairs.
-None of the four existing selectors significantly improves upon \fixed after Holm correction (App.~\ref{app:cells}).
-On Llama-3.1, however, choosing the best single layer in hindsight (\textbf{Best Fixed}) improves \hemp by more than $0.10$ over \fixed for both editors, whereas the corresponding gains on GPT-J and Qwen3 are at most $0.017$ (with \textbf{Oracle} higher still).
-How much of this opportunity do dynamic selectors capture by matching requests to layers?
+Table~\ref{tab:emp_main} shows that \fixed achieves the highest score among selection methods in five of six pairs, and none of the four localizers significantly improves upon \fixed after Holm correction (App.~\ref{app:cells}).
+On Llama-3.1, the best single layer chosen in hindsight (\textbf{Best Fixed}) improves upon \fixed by more than $0.10$ for both editors, compared with at most $0.017$ on GPT-J and Qwen3.
+Even the best fixed layer, however, falls well short of the per-request \textbf{Oracle} ($0.650$ vs.\ $0.800$ on average).
+We next examine whether existing dynamic selectors benefit from matching individual requests to suitable layers.
 
 \paragraph{Finding 2: Layer preference dominates request matching.}
 A dynamic selector may succeed by favoring generally strong layers or by matching each request to its best layer.
@@ -71,10 +73,11 @@ With fixed-layer mean $\bar{H}_\ell = \frac{1}{n}\sum_{i=1}^n H_{\mathcal{E}}(r_
 \end{equation}
 The expected shuffled score is a weighted average of fixed-layer scores, so at least one layer achieves an equal or higher score on the same requests (App.~\ref{app:math}).
 
-Across 18 settings (Figure~\ref{fig:swap_decomp}b), shuffling lowers mean \hemp only slightly, from $0.5244$ to $0.5205$, retaining $94.7\%$ of the aggregate gain over random selection.
-Request-matching effects still vary across settings: in 8 of 18 settings, original assignments score worse than shuffled ones, so opposing effects partly cancel (App.~\ref{app:cells}, Figure~\ref{fig:app_swap_panels}).
-Moreover, retrospective Best Fixed exceeds the dynamic selector in all 18 settings.
-This makes a reusable layer a natural target; the remaining challenge is identifying a good one before editing.
+Across 18 settings (Figure~\ref{fig:swap_decomp}b), shuffling retains $94.7\%$ of the aggregate gain over random selection.
+Request-matching effects vary across settings: in 8 of 18 settings, original assignments score worse than shuffled ones, so opposing effects partly cancel (App.~\ref{app:cells}, Figure~\ref{fig:app_swap_panels}).
+Moreover, retrospective Best Fixed outperforms the corresponding dynamic selector in all 18 settings.
+Request-specific selection still has considerable retrospective potential: across the six pairs, Oracle averages $0.800$ versus $0.650$ for Best Fixed (unrounded gap $0.151$, vs.\ $0.041$ from \fixed to Best Fixed).
+Existing selectors thus capture little average matching gain ($+0.0039$) and leave much request variation unexplored, motivating reusable layer selection before editing.
 
 \paragraph{Finding 3: Effective layers depend on the editor.}
 Preferred layers can shift sharply across editors (Figure~\ref{fig:empirical_curves}).
@@ -84,6 +87,7 @@ On Llama-3.1, applying the other editor's preferred layer reduced \hemp from $0.
 The two editors favor similar layers on GPT-J and diverge mainly in late layers on Qwen3 (App.~Table~\ref{tab:depth_bands}), so reusable selection should account for the editor.
 
 \paragraph{What should a layer selector measure?}
-Two common failures in our scans suggest what to probe.
-Of the 96 preset edits with $H{=}0$, 87 have zero paraphrase generalization; conversely, among successful edits with low global drift, $24.0\%$ preserve at most half of tested unrelated facts (App.~\ref{app:cells}).
-We therefore favor layers where the proposed update responds strongly to the same subject across contexts and weakly to unrelated subjects.
+We observe two common failure modes in our scans.
+Among the 96 preset edits with a zero editing score, 87 fail to generalize to paraphrases.
+Even among edits across the full scan that succeed on the original prompt and cause little global drift, $24.0\%$ preserve at most half of the tested unrelated facts (App.~\ref{app:cells}).
+These observations motivate probing how strongly a candidate update responds to the edited subject across contexts and to unrelated subjects.

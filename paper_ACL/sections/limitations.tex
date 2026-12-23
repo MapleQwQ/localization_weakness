@@ -15,7 +15,7 @@ Our \fixed preset mapping originated in the evaluation pipeline and was applied 
 We compare against zero-cost presets and non-editing selectors rather than exhaustive edit-outcome calibration.
 Primary benchmarks were used to choose \oprank over \ros before freezing both modes for confirmation.
 Confirmation splits reuse each family's original prompt set, and the ten additional prompt sets evaluate the same 200 subjects rather than independent test sets.
-Complete ten-set swap tests for Dynamic \oprank were unavailable from cached endpoints, leaving ten-set request matching unresolved.
+We could not evaluate request matching across all ten prompt sets (incomplete cached donor endpoints), leaving ten-set request matching unresolved.
 Finally, timing results exclude initial construction of shared editor factors.
-Fast online Dynamic \oprank requires GPU-resident all-layer factors ($30$--$48$\,GiB peak allocated tensor memory for primary editors; up to $49.2$\,GiB for \rrome), whereas streaming stays below $19$\,GiB at higher latency.
-Our \textsc{LGA} timing reflects a memory-bounded, blockwise-recomputed implementation.
+Fast online Dynamic \oprank requires keeping all-layer factors on the GPU ($30$--$48$\,GiB peak allocated tensor memory for primary editors; up to $49.2$\,GiB for \rrome), whereas loading factors on demand stays below $19$\,GiB at higher latency.
+Our \textsc{LGA} timing reflects a memory-bounded implementation that recomputes gradients blockwise.
