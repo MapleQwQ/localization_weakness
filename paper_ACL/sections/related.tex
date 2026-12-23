@@ -1,12 +1,9 @@
 \paragraph{Knowledge Editing.}
-Knowledge editing updates facts without retraining via external memory, hypernetworks, weight edits, or circuit-guided LoRA \citep{de2021editing,mitchell2022fast,mitchell2022memory,huang2023transformer,wang2024wise,yao2023editing,yao2025cake}.
-Locate-and-edit methods modify MLP output projections as key--value memories \citep{geva2021transformer,geva2022transformer}, spanning rank-one (\textsc{ROME}, \rrome; \citealp{meng2022locating,gupta2024rebuilding}) and batched, multi-layer, or null-space editors (\textsc{MEMIT}, \textsc{PMET}, \textsc{EMMET}, \aedit; \citealp{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}).
-While evaluations exposed multi-hop, ripple, and collapse failures \citep{zhong2023mquake,cohen2024evaluating,gu2024model,gupta2024model}, most pipelines decouple fact storage from editable layers.
+Knowledge editing updates facts without retraining via external memory, hypernetworks, direct weight updates, or circuit-guided LoRA \citep{de2021editing,mitchell2022fast,mitchell2022memory,huang2023transformer,wang2024wise,yao2023editing,yao2025cake}.
+Locate-and-edit methods treat MLP output projections as key--value memories \citep{geva2021transformer,geva2022transformer}, spanning rank-one (\textsc{ROME}, \rrome; \citealp{meng2022locating,gupta2024rebuilding}) and multi-layer or null-space editors (\textsc{MEMIT}, \textsc{PMET}, \textsc{EMMET}, \aedit; \citealp{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}), while downstream studies expose multi-hop, ripple, and collapse failures \citep{zhong2023mquake,cohen2024evaluating,gu2024model,gupta2024model}.
 
 \paragraph{Localization for Knowledge Editing.}
-Prior work spans four themes:
-(1)~\emph{attribution}: causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem};
-(2)~\emph{editability vs.\ storage}: \citet{hase2023does} showed layer identity explained far more editing variance than tracing scores (extended via count-preserving swaps and a finite-sample bound);
-(3)~\emph{adaptive/static layer selection}: \textsc{WilKE} \citep{hu2024wilke}, \textsc{FiDAL} \citep{xu2026fidal}, causal residual weighting (\textsc{CAKE}; \citealp{liu2026cake}), and labeled-gradient ``golden'' layers (\textsc{LGA}; \citealp{datta2026golden}); and
-(4)~\emph{editor key geometry}: \citet{yan2025keys} derive whitened-key conditions and train a gated adapter.
-\oprank instead scores the editor's pre-target response across layers to rank depths and aggregate unlabeled votes without training, labels, or trial edits.
+Early work located factual storage via causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}.
+\citet{hase2023does} showed storage localization need not predict editability, with edit-layer identity explaining far more variance than tracing scores; we quantify layer preference across three dynamic localizers and two editors via frequency-preserving swaps.
+Recent selectors use trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher probing (\textsc{FiDAL}; \citealp{xu2026fidal}), causal residual weighting (\textsc{CAKE}; \citealp{liu2026cake}), or labeled-edit gradients offline (\textsc{LGA}; \citealp{datta2026golden}), while \citet{yan2025keys} analyze whitened-key similarity and train a gated key adapter.
+By contrast, \oprank ranks layers from the editor's pre-target response and aggregates unlabeled votes offline without target answers, gradients, or trial edits.
