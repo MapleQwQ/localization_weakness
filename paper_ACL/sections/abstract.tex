@@ -1,9 +1,10 @@
-Locate-and-edit knowledge editing must choose a transformer layer where a factual update generalizes without disrupting unrelated facts.
-Yet it remains unclear how much existing localizers gain from matching requests to layers, or whether effective layers can be found directly from the editor.
-Across 9,600 single-layer edits on three 6--8B models and two rank-one editors (\textsc{ROME}, single-layer \aedit), presets rival four adapted localizers.
-Shuffling dynamic choices across requests preserves $94.7\%$ of their aggregate gain over random selection on a 0--1 harmonic editing score, yet changing editors can reverse early- versus middle-layer performance.
+Does knowledge editing require choosing a separate layer for each fact?
+Across 9,600 single-layer edits with \textsc{ROME} and single-layer \aedit on three 6--8B models, presets perform comparably to four existing selectors.
+Shuffling layer assignments across requests preserves $94.7\%$ of the three dynamic selectors' aggregate gain over random selection on a 0--1 harmonic editing score.
+Yet the two editors can favor different layers on the same model.
 
-We introduce \textbf{\oprank}, which uses each rank-one editor's pre-target input vector to compare responses on shifted subject contexts versus unrelated prompts.
-From 20 subject-marked prompts without target answers, \textbf{\opstatic} finds one reusable layer offline without gradients or trial edits, eliminating online selection cost.
-Across ten prompt banks, \opstatic improves the mean editing score over presets by $+.023$ on held-out \textsc{CounterFact} and $+.046$ on held-out \textsc{ZsRE}, chiefly on Llama-3.1.
-Per-request \textbf{Dynamic \oprank} beats \opstatic only on \textsc{ZsRE} ($+.034$), where this gain disappears without output-prefix retention and neither reliably beats random.
+We propose \textbf{\opstatic}, which selects one reusable layer offline per model--editor pair using 20 prompts with marked subjects.
+Each prompt votes for a layer where the editor's update rule predicts a strong local response to the same subject in new contexts and weak response on unrelated subjects.
+Voting requires no target answers, gradients, or trial edits, and future edits reuse the layer with no online selection cost.
+Across ten prompt sets, \opstatic improves the mean editing score over presets by $0.023$ on held-out \textsc{CounterFact} and $0.046$ on held-out \textsc{ZsRE}, mainly on Llama-3.1.
+Per-request selection improves over \opstatic only on \textsc{ZsRE} ($0.034$), depending on output-prefix retention where neither variant reliably outperforms random.

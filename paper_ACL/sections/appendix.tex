@@ -166,7 +166,7 @@ Second, ten-bank inference averages the 10 bank outcomes within each request bef
 \textbf{Analysis / Comparison} & \textbf{Resampling Unit \& Seed} & \textbf{Test} & \textbf{Correction Family} \\
 \midrule
 Empirical effectiveness (Sec.~\ref{sec:empirical}) & 10k req.\ boot.\ (seed 42) & 9,999 sign flips (+1) & 6-comp.\ Holm/pair (vs.\ \fixed; sep.\ \textsc{Rnd}) \\
-Empirical swaps (Finding~2) & 10k boot.\ \& ord.\ perm.\ (42) & Upper-tail perm.\ $p$ & 18-test Holm / metric \& mode \\
+Empirical swaps (Finding~2) & 10k boot./9,999 ord.\ (+1; 42) & Upper-tail perm.\ $p$ & 18-test Holm / metric \& mode \\
 Empirical depth interactions (Finding~3) & 10k req.\ boot.\ (seed 42) & Two-sided sign flip & 9-test Holm (3 contrasts $\times$ 3 models) \\
 Exploratory editor swaps (App.~\ref{app:cells}) & 10k within-mod./shared (42) & Two-sided sign flip & Exploratory (unadjusted) \\
 Main eval.\ vs.\ baselines (Tab.~\ref{tab:main_results}) & 10k req.\ boot.\ (2027)$^\dagger$ & 10k sign flips (+1) & 7-comparator Holm / column \\
@@ -187,6 +187,7 @@ Individual-bank tests (Fig.~\ref{fig:static_vs_dynamic}) & 10k req.\ boot.\ ($20
 
 \paragraph{Empirical diagnostics.}
 \label{app:emp_diag}
+In our empirical scan (Table~\ref{tab:emp_main}), the sample-specific retrospective Best Fixed layers are \texttt{L2} ($.715$) and \texttt{L6} ($.680$) on GPT-J, \texttt{L0} ($.701$) and \texttt{L15} ($.603$) on Llama-3.1, and \texttt{L7} ($.601$) and \texttt{L6} ($.599$) on Qwen3 (\textsc{ROME}/\aedit).
 Across the 9,600 empirical edits (zero missing, zero unrestored, zero nonfinite), 14/24 published-localizer comparisons significantly beat \textsc{Random} under per-pair 6-comparator Holm correction, while against \fixed only 2/24 are numerically higher (Llama/\textsc{ROME} \textsc{CT} $+.082$ $[.014,.157]$, raw $p{=}.026$, $p_{\text{H}}{=}.102$; \textsc{LGA} $+.069$ $[.015,.135]$, raw $p{=}.025$, $p_{\text{H}}{=}.102$), 0/24 significantly beat \fixed, and 8/24 trail significantly.
 Replacing \fixed with \texttt{Uniform L5} (macro $H{=}.610$ vs.\ $.608$ \fixed) or \texttt{Uniform L6} ($.605$) yields 0/24 significant wins and 7/24 or 8/24 significant deficits.
 In specific failure modes, \textsc{FiDAL} puts 47/50 Llama picks on boundary layers $\{\texttt{L0},\texttt{L1},\texttt{L31}\}$, and \textsc{WilKE}'s within-window ranking regret exceeds its search-ceiling regret in all six pairs (e.g., Llama/\aedit $.402$ vs.\ $.096$).
@@ -194,6 +195,7 @@ In Conditional Layer Swaps (18 tests per metric/mode), 10/18 global \hemp and 13
 Depth-centered within-request Spearman correlations span $[-.064, +.079]$ for \textsc{CT} and $[-.022, +.062]$ for \textsc{FiDAL} (all 12 95\% CIs include zero).
 For Finding~3, removing \texttt{L0}--\texttt{L3} shifts cross-editor Spearman $\rho$ from $+.883$/$-.294$/$+.793$ to $+.934$/$-.030$/$+.859$; equal-thirds partitions replicate the Llama \texttt{Early}--\texttt{Middle} interaction ($+.264$ $[.181,.349]$, $p_{\text{H}}{=}.0009$) and Qwen \texttt{Middle}--\texttt{Late} interaction ($-.152$, $p_{\text{H}}{=}.0009$); and leave-one-relation-out transfer (overlapping training folds) yields own vs.\ cross-editor transferred \hemp of $.701$/$.435$ (\textsc{ROME}) and $.603$/$.000$ (\aedit) on Llama-3.1, versus $.610$/$.652$ and $.575$/$.581$ on GPT-J and $.601$/$.581$ and $.572$/$.596$ on Qwen3.
 For the low-KL diagnostic, forward KL from $f_\theta$ to $f_{\theta'}$ averaged over 24 synthetic reference sequences stays $\le .02$ on $8{,}643/8{,}650$ efficacious empirical endpoints ($\texttt{Eff}{=}1$); among those $8{,}643$ endpoints, $2{,}077$ ($24.0\%$) suffer $\texttt{Loc}{\le}.5$ ($30.3\%$ under \textsc{ROME}, $17.0\%$ under \aedit; $27.5\%$ on GPT-J, $20.2\%$ on Llama-3.1, $24.6\%$ on Qwen3; $964$, or $11.2\%$, have $\texttt{Loc}{=}0$).
+Separately, across the 300 \fixed empirical outcomes (mean \texttt{Eff} $.987$), 96 score $H{=}0$, of which 87 have $\texttt{Gen}{=}0$ (81 solely $\texttt{Gen}{=}0$, 4 also $\texttt{Eff}{=}0$, and 2 also $\texttt{Loc}{=}0$).
 
 \paragraph{Exploratory editor-grouped request matching.}
 Grouping the 18 empirical ordinary-permutation matching estimates (Figure~\ref{fig:app_swap_panels}) by editor yields a mean matching change of $-.0129$ under \textsc{ROME} ($-.0152$, $-.0214$, $-.0021$ across GPT-J, Llama-3.1, Qwen3) versus $+.0206$ under single-layer \aedit ($-.0025$, $+.0398$, $+.0245$), an exploratory \aedit-minus-\textsc{ROME} difference of $+.0334$.
@@ -207,6 +209,7 @@ Three accompanying sensitivity summaries complete the main evaluation:
     \item \textbf{\ros} (earlier frozen parametric candidate) scores $.664, .103, .281, .268, .217, .673, .260$ across the seven Table~\ref{tab:main_results} columns.
     \item \textbf{\fixed sensitivity} (0 missing endpoints across all 6 splits; unadjusted two-sided $p$): \texttt{Uniform L5} scores $.635, .103, .309, .248, .220, .646, .236$; \texttt{Uniform L6} scores $.627, .116, .322, .237, .225, .635, .259$. Against \texttt{Uniform L5}, \opstatic leads by $+.031$ ($p{=}.0036$) on \textsc{CF-150}, $+.030$ ($p{=}.0008$) on \textsc{CF-Conf}, $+.092$ ($p{=}.0001$) on \textsc{ZsRE-Conf}, and $+.027$ ($p{=}.035$) on \textsc{WikiCF}, while Dynamic \oprank leads \textsc{KE Avg.}\ by $+.020$ ($p{=}.036$) and matches \textsc{WikiRec} at 3 decimals ($-.00002$). Against \texttt{Uniform L6}, \opstatic leads by $+.038$ ($p{=}.0002$), $+.041$ ($p{=}.0001$), and $+.069$ ($p{=}.0001$) on \textsc{CF-150}, \textsc{CF-Conf}, and \textsc{ZsRE-Conf}.
     \item \textbf{\textsc{LGA} filtering and Qwen3 sensitivity} (unadjusted two-sided $p$): Removing the across-layer 1-IQR fence across all three models (\texttt{L2/L1/L6}) raises \textsc{LGA} to $.589$ (\textsc{CF-150}) and $.600$ (\textsc{CF-Conf}), still trailing \opstatic by $+.0765$ $[.061,.092]$ and $+.0762$ $[.062,.090]$ (both $p{=}.0001$; Dynamic \oprank $+.0728$/$+.0599$, $p{=}.0001$). Separately, excluding Qwen3 while retaining filtered \textsc{LGA} gives \opstatic minus \textsc{LGA} $= +.0440$ ($p{=}.0004$) on \textsc{CF-150} and $+.0568$ ($p{=}.0001$) on \textsc{CF-Conf}; jointly excluding Qwen3 under unfiltered \textsc{LGA} gives $+.1185$ $[.095,.142]$ and $+.1157$ $[.096,.135]$ (both $p{=}.0001$).
+    \item \textbf{Ten-set confirmation summaries, exclusions, and locality overlap}: Across ten additional prompt sets, \opstatic beats \fixed on 10/10 \textsc{CF-Conf} sets ($+.023$, 7-comparator Holm $p_{\text{H}}{=}.0020$, SD $.009$) and 10/10 \textsc{ZsRE-Conf} sets ($+.046$, $p_{\text{H}}{=}.0010$, SD $.005$), exceeds original \textsc{LGA} in 40/40 set--split comparisons, and trails \textsc{Random} on \textsc{ZsRE-Conf} ($p_{\text{H}}{=}.0068$). Ten-set Dynamic \oprank minus \opstatic is $-.017$ (1/10 Dynamic wins, 4-split Holm $p_{\text{H}}{=}.013$) on \textsc{CF-Conf} and $+.034$ (10/10 wins, $p_{\text{H}}{=}.0020$) on \textsc{ZsRE-Conf}. By model (\textsc{CF-Conf}/\textsc{ZsRE-Conf}), ten-set \opstatic minus \fixed is $+.066$/$+.167$ on Llama-3.1, $+.016$/$-.026$ on GPT-J, and $-.013$/$-.002$ on Qwen3; dropping Llama-3.1/\aedit alone leaves $+.017$/$-.012$, and GPT-J+Qwen3 alone give $+.001$/$-.014$. Finally, $100\%$ of primary \textsc{KnowEdit} locality prompts probe the edited subject itself, versus $99.7\%$ omitting it on \textsc{CF-150}.
 \end{itemize}
 Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete evaluation breakdowns.
 
@@ -387,7 +390,7 @@ Dyn.\ \oprank vs.\ \fixed & $+.015\phantom{^{\dagger}}$ & $+.013\phantom{^{*}}$ 
 \begin{table*}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{1.6pt}
+\setlength{\tabcolsep}{1.3pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l rr rr rr rr@{}}
 \toprule
 & & \multicolumn{4}{c}{\textbf{\opstatic ($\Delta H = H_{\text{Static}} - H_{\text{Ctrl}}$)}} & \multicolumn{4}{c}{\textbf{Dynamic \oprank ($\Delta H = H_{\oprank} - H_{\text{Ctrl}}$)}} \\
@@ -398,17 +401,17 @@ Dyn.\ \oprank vs.\ \fixed & $+.015\phantom{^{\dagger}}$ & $+.013\phantom{^{*}}$ 
 \midrule
 \multirow{2}{*}{\textsc{Remove Transfer} (Spillover only)} & \textsc{ROME} & $.000$ & $1.000$ & $+.133$ & $.0005$ & $-.026$ & $.020$ & $+.044$ & $.009$ \\
  & \aedit & $+.201$ & $.0005$ & $+.233$ & $.0005$ & $+.228$ & $.0005$ & $+.168$ & $.0005$ \\
-\multirow{2}{*}{\textsc{Swapped raw} (Wrong input vector)} & \textsc{ROME} & $+.070$ & $.0005$ & $.000$ & $1.000$ & $+.040$ & $.002$ & $-.026$ & $.367$ \\
+\multirow{2}{*}{\textsc{Swap editor vectors} (\textsc{Swapped raw})} & \textsc{ROME} & $+.070$ & $.0005$ & $.000$ & $1.000$ & $+.040$ & $.002$ & $-.026$ & $.367$ \\
  & \aedit & $+.175$ & $.0005$ & $.000$ & $1.000$ & $+.148$ & $.0005$ & $+.115$ & $.0005$ \\
 \multirow{2}{*}{\textsc{Remove Spillover} (Transfer only)} & \textsc{ROME} & $+.071$ & $.0005$ & $-.006$ & $1.000$ & $+.063$ & $.0005$ & $-.010$ & $1.000$ \\
  & \aedit & $-.011$ & $.901$ & $+.160$ & $.0005$ & $+.040$ & $.001$ & $+.079$ & $.0005$ \\
-\multirow{2}{*}{\textsc{Response-matched key} ($\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$)} & \textsc{ROME} & $+.004$ & $1.000$ & $+.093$ & $.0005$ & $+.008$ & $.386$ & $+.017$ & $.721$ \\
+\multirow{2}{*}{\textsc{Rescale prompt key} (\textsc{PlainKey-Unit})} & \textsc{ROME} & $+.004$ & $1.000$ & $+.093$ & $.0005$ & $+.008$ & $.386$ & $+.017$ & $.721$ \\
  & \aedit & $+.011$ & $.901$ & $-.028$ & $.076$ & $+.012$ & $.412$ & $+.007$ & $.627$ \\
-\multirow{2}{*}{\textsc{Response-matched swap} ($\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$)} & \textsc{ROME} & $.000$ & $1.000$ & $+.085$ & $.0005$ & $-.010$ & $.212$ & $+.003$ & $1.000$ \\
+\multirow{2}{*}{\textsc{Rescale swapped vector} (\textsc{Swapped-Unit})} & \textsc{ROME} & $.000$ & $1.000$ & $+.085$ & $.0005$ & $-.010$ & $.212$ & $+.003$ & $1.000$ \\
  & \aedit & $-.009$ & $.901$ & $.000$ & $1.000$ & $+.005$ & $.497$ & $+.018$ & $.132$ \\
 \bottomrule
 \end{tabular*}
-\caption{Editor-stratified mechanism ablations for both \opstatic (leave-one-out bank replay) and Dynamic \oprank ($\Delta H$ and 5-control Holm $p_{\text{H}}$; the \textsc{Shared-ROME} and \textsc{Shared-AE} pooled effects in Table~\ref{tab:mech_summary} equal half the corresponding \aedit and \textsc{ROME} \textsc{Swapped raw} rows). On \textsc{ZsRE-Conf}, original-bank \opstatic chooses identical \texttt{0/23/7} layers for both editors, so \textsc{Swapped raw} is exact zero.}
+\caption{Editor-stratified mechanism ablations for both \opstatic (leave-one-out bank replay) and Dynamic \oprank ($\Delta H$ and 5-control Holm $p_{\text{H}}$; the ``Use \textsc{ROME} vector'' and ``Use \aedit vector'' pooled effects in Table~\ref{tab:mech_summary} equal half the corresponding \aedit and \textsc{ROME} ``Swap editor vectors'' rows and therefore sum to ``Swap editor vectors''). On \textsc{ZsRE-Conf}, original-set \opstatic chooses identical \texttt{0/23/7} layers for both editors, so swapping vectors gives exact zero.}
 \label{tab:app_ablations}
 \end{table*}
 
@@ -416,7 +419,7 @@ Dyn.\ \oprank vs.\ \fixed & $+.015\phantom{^{\dagger}}$ & $+.013\phantom{^{*}}$ 
 \label{app:controls_prose}
 Across the 12,000 matched \textsc{ZsRE-Conf} outcomes (Dynamic vs.\ Static), submetrics are \texttt{Eff} $.924$ vs.\ $.937$ ($-.012$), \texttt{Gen} $.652$ vs.\ $.648$ ($+.005$), \texttt{Loc} $.396$ vs.\ $.361$ ($+.035$), \texttt{KR} $.985$ vs.\ $.984$ ($+.001$), and unconditional 3-metric harmonic mean without \texttt{Loc} $.646$ vs.\ $.642$ ($+.004$ $[-.014,+.022]$).
 Stratifying by locality alias length gives $+.037$ on 1-word aliases ($n{=}97$) and $+.032$ on longer aliases ($n{=}103$); excluding all 77 subjects whose base output prefix is ``a'' or ``the'' under any model leaves $n{=}123$ subjects with $\Delta H = +.037$ ($[.016,+.058]$).
-In exact accounting over the 12,000 matched assignments, 2,744 moves from \texttt{L0}--\texttt{L1} to deeper layers account for $+.0261$ ($76.7\%$) of the $+.0341$ gain (cutoff sensitivity: $27.7\%$ for \texttt{L0}, $82.1\%$ for \texttt{L0}--\texttt{L2}), alongside $+.0072$ ($21.2\%$, 4,790 moves) within ${>}$\texttt{L1}, $+.0019$ (704 moves) within \texttt{L0}--\texttt{L1}, $-.0012$ (382 moves) back to \texttt{L0}--\texttt{L1}, and 3,380 unchanged picks.
+In exact accounting over the 12,000 matched assignments, 2,744 moves from \texttt{L0}--\texttt{L1} to deeper layers (spanning 186 of 200 requests) account for $+.0261$ ($76.7\%$) of the $+.0341$ gain (cutoff sensitivity: $27.7\%$ for \texttt{L0}, $82.1\%$ for \texttt{L0}--\texttt{L2}), alongside $+.0072$ ($21.2\%$, 4,790 moves) within ${>}$\texttt{L1}, $+.0019$ (704 moves) within \texttt{L0}--\texttt{L1}, $-.0012$ (382 moves) back to \texttt{L0}--\texttt{L1}, and 3,380 unchanged picks.
 Under \textsc{ROME}, same-key $|\mathbf{d}_\ell^\top \mathbf{k}_\ell^{\mathrm{bare}} - 1|{\le}4.77{\times}10^{-7}$ across $81{,}600$ valid entries (separate BF16 Gen3-batch probe max $.060$--$.076$).
 
 \begin{table*}[t]

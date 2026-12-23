@@ -1,3 +1,4 @@
-All experiments use publicly available open-weight models (GPT-J-6B, Llama-3.1-8B-Instruct, Qwen3-8B) and public factual and academic benchmarks (\textsc{CounterFact}, \textsc{KnowEdit}, \textsc{ZsRE}, \textsc{MMLU}) with no newly collected human-subject data.
-Every trial performs a reversible experimental edit and restores the pretrained weights afterward.
-Because knowledge-editing and layer-selection methods can also be misused to inject misinformation or weaken model safeguards, practical deployments should combine broad capability checks with targeted preservation checks on related facts: as our empirical diagnostic shows, $24.0\%$ of successful edits that keep general reference-prompt KL below $0.02$ still preserve at most half of tested unrelated answers.
+All experiments use publicly available open-weight models (GPT-J-6B, Llama-3.1-8B-Instruct, Qwen3-8B) and public factual benchmarks (\textsc{CounterFact}, \textsc{KnowEdit}, \textsc{ZsRE}, \textsc{MMLU}) with no human-subject data.
+Every trial applies a reversible experimental edit and restores the pretrained weights afterward.
+Because knowledge editing and layer selection can also be misused to inject misinformation or weaken safeguards, deployments should pair broad capability checks with targeted checks on related facts.
+As our empirical scan shows, $24.0\%$ of successful edits with low global drift ($\text{KL}{\le}.02$) still preserve at most half of tested unrelated answers.
