@@ -2,26 +2,27 @@
 \label{app:math}
 
 \paragraph{Rank-one trigger identity.}
-Let $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ be the MLP output projection at layer $\ell$ and $\Delta W_\ell = v_\ell d_\ell^\top$ a single-layer rank-one update.
-For any query $q$ with subject-last key $k_\ell(q)$, $\Delta h_\ell(q) = \Delta W_\ell k_\ell(q) = v_\ell (d_\ell^\top k_\ell(q))$, giving Eq.~\eqref{eq:perturbation_ratio} in exact real arithmetic prior to BF16 weight rounding.
-For valid denominators ($|\text{denom}|{\ge}10^{-8}$, after unit-normalizing the \textsc{ROME}/\rrome ridge numerator $u_\ell$), \textsc{ROME} satisfies $d_\ell^\top k_0 = 1$ on bare key $k_0$, \rrome satisfies $d_\ell^\top \bar{k}_\ell^{\mathrm{R}} = 1$ on its 3-template average key, and under an orthogonal-projector idealization ($P_\ell^2{=}P_\ell{=}P_\ell^\top$, $\lambda{>}0$), single-layer \aedit satisfies $d_\ell^\top \bar{k}_\ell^{\mathrm{A}} = \frac{\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2^2}{\lambda + \|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2^2} \in [0, 1)$, vanishing as $\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2 \to 0$.
-In delivery-matched controls (which require strictly $d_\ell^\top \tilde{k}_0 {>} 0$, evaluated on the separately captured Gen3 bare probe key $\tilde{k}_0$ vs.\ the editor-normalization key $k_0$), \textsc{Matched key} (\textsc{PlainKey-Unit}) sets $c' = \tilde{k}_0 (d_\ell^\top \tilde{k}_0)/\|\tilde{k}_0\|_2^2$ ($\|\tilde{k}_0\|_2^2{>}10^{-12}$) and \textsc{Matched swap} (\textsc{Swapped-Unit}) sets $c' = c (d_\ell^\top \tilde{k}_0)/(c^\top \tilde{k}_0)$ ($|c^\top \tilde{k}_0|{>}10^{-8}$, where $c$ is the swapped editor's dual).
+Let $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ be the MLP output projection at layer $\ell$ and $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell^\top$ a single-layer rank-one update.
+For any query $q$ with subject-last key $\mathbf{k}_\ell(q)$, $\Delta \mathbf{h}_\ell(q) = \Delta W_\ell \mathbf{k}_\ell(q) = \mathbf{v}_\ell (\mathbf{d}_\ell^\top \mathbf{k}_\ell(q))$.
+Because every query at layer $\ell$ shares $\mathbf{v}_\ell$, for $\mathbf{v}_\ell \neq \mathbf{0}$ and $\mathbf{d}_\ell^\top \mathbf{k}_\ell(q_2) \neq 0$, the exact relative perturbation magnitude in real arithmetic prior to BF16 weight rounding is $\|\Delta \mathbf{h}_\ell(q_1)\|_2 / \|\Delta \mathbf{h}_\ell(q_2)\|_2 = |\mathbf{d}_\ell^\top \mathbf{k}_\ell(q_1)| / |\mathbf{d}_\ell^\top \mathbf{k}_\ell(q_2)|$.
+For valid denominators ($|\text{denom}|{\ge}10^{-8}$, after unit-normalizing the \textsc{ROME}/\rrome ridge numerator $\mathbf{u}_\ell$), \textsc{ROME} satisfies $\mathbf{d}_\ell^\top \mathbf{k}_\ell^{\mathrm{bare}} = 1$ on bare key $\mathbf{k}_\ell^{\mathrm{bare}}$, \rrome satisfies $\mathbf{d}_\ell^\top \bar{\mathbf{k}}_\ell^{\mathrm{R}} = 1$ on its 3-template average key (requiring $|\bar{\mathbf{k}}_\ell^{\mathrm{R}\top}\mathbf{u}_\ell|{\ge}10^{-8}$), and under an orthogonal-projector idealization ($P_\ell^2{=}P_\ell{=}P_\ell^\top$, $\lambda{>}0$), single-layer \aedit satisfies $\mathbf{d}_\ell^\top \bar{\mathbf{k}}_\ell^{\mathrm{A}} = \frac{\|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2}{\lambda + \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2} \in [0, 1)$, vanishing as $\|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2 \to 0$.
+In delivery-matched controls (which require strictly $\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}} {>} 0$, evaluated on the separately captured Gen3 bare probe key $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ vs.\ the editor-normalization key $\mathbf{k}_\ell^{\mathrm{bare}}$; in Qwen3/\aedit \textsc{CounterFact} static replay, both matched controls exclude 4 item--layer entries retained by the full policy), \textsc{Matched key} (\textsc{PlainKey-Unit}) sets $\mathbf{c}' = \tilde{\mathbf{k}}_\ell^{\mathrm{bare}} (\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}})/\|\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}\|_2^2$ ($\|\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}\|_2^2{>}10^{-12}$) and \textsc{Matched swap} (\textsc{Swapped-Unit}) sets $\mathbf{c}' = \mathbf{c} (\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}})/(\mathbf{c}^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}})$ ($|\mathbf{c}^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}|{>}10^{-8}$, where $\mathbf{c}$ is the swapped editor's dual).
 
 \paragraph{Ordinal rank aggregation and tie sensitivity.}
-Given finite layer scores $u = (u_{\ell_1},\dots,u_{\ell_m})$ ($m \le L$), the selector sorts $u$ ascending via stable mergesort and assigns distinct linearly spaced ranks $\widetilde{R}_{\ell}(u) \in [0, 1]$ even for equal component values ($\widetilde{R}_{\ell}(u) = 0.5$ if $m{=}1$).
+Given finite layer scores $\mathbf{u} = (u_{\ell_1},\dots,u_{\ell_m})$ ($m \le L$), the selector sorts $\mathbf{u}$ ascending via stable mergesort (so exact component ties receive slightly higher rank at larger physical indices) and assigns distinct linearly spaced ranks $\widetilde{R}_{\ell}(\mathbf{u}) \in [0, 1]$ ($\widetilde{R}_{\ell}(\mathbf{u}) = 0.5$ if $m{=}1$).
 When all $m$ values are distinct ($m{\ge}2$), $\tfrac{1}{2} S_\ell$ equals the Borda pairwise win-rate across $T$ and $-B$.
 Holding the valid layer set fixed for a request, model, and editor, $S_\ell$ is invariant under $T_\ell \mapsto f(T_\ell)$ and $-B_\ell \mapsto g(-B_\ell)$ for arbitrary strictly increasing functions $f, g$ each applied identically across all candidate layers (not independent per-layer rescalings).
 Final dynamic selection uses strict floating-point argmax, breaking exact floating-point ties by lowest physical layer index (returning no selection if all layers are invalid; never triggered across all 7,650 saved dynamic score vectors).
 Across those 7,650 vectors, 1,221 have mathematically tied maximizing rank sums, and 83 selections change under exact lowest-index integer-rank tie-breaking (52 primary-editor, 31 \rrome).
-Evaluating all 52 cached primary-editor changes shifts \hemp by at most $.0016$ (\textsc{CF-150} $.661{\to}.663$, \textsc{KE Avg.}\ $.240{\to}.240$, \textsc{CF-Conf} $.660{\to}.659$, \textsc{ZsRE-Conf} $.322{\to}.320$) and leaves every aggregate published-localizer conclusion unchanged (primary \textsc{ZsRE} vs.\ \textsc{CT} lies near $.05$: $p_{\text{H}}{=}.040$ frozen vs.\ $.0505$ integer at 10k draws---crossing $.05$---and $.041$ vs.\ $.048$ at $10^6$ draws under seed-2027 ordering).
-\opstatic breaks modal vote ties by highest prompt-set mean $S_\ell$ (ignoring nonfinite entries), then lowest physical layer index (falling back to \texttt{L0} if all layers are invalid; never triggered).
+Evaluating all 52 cached primary-editor changes shifts \hemp by at most $.0016$ (\textsc{CF-150} $.661{\to}.663$, \textsc{KE Avg.}\ $.240{\to}.240$, \textsc{CF-Conf} $.660{\to}.659$, \textsc{ZsRE-Conf} $.322{\to}.320$); primary aggregate conclusions persist, with one borderline individual comparison (primary \textsc{ZsRE} vs.\ \textsc{CT} lies near $.05$: $p_{\text{H}}{=}.040$ frozen vs.\ $.0505$ integer at 10k draws---crossing $.05$---and $.041$ vs.\ $.048$ at $10^6$ draws under seed-2027 ordering).
+In \opstatic, pseudo-requests with no valid layers abstain, modal vote ties break by highest prompt-set mean finite $S_\ell$ and then lowest physical layer index, and an all-invalid bank falls back to \texttt{L0} (never triggered).
 
 \section{Implementation, \fixed Provenance, and Prompt-Set Stability}
 \label{app:impl}
 
 \paragraph{Models, editors, and decoding.}
 All models (\texttt{gpt-j-6b}, \texttt{llama3.1}, \texttt{qwen3-8B}) edit MLP output projections (\texttt{fc\_out} in GPT-J; \texttt{down\_proj} in Llama-3.1/Qwen3) in BF16 with deterministic greedy decoding (\texttt{max\_new\_tokens=12}) for \texttt{Eff}/\texttt{Gen}/\texttt{Loc} (normalized word-boundary prefix match; locality capped at 10 prompts) and multiple-choice logits for \texttt{KR} over each model's base-correct subset of \textsc{MMLU-500} ($121$, $349$, and $376$ questions for GPT-J, Llama-3.1, and Qwen3, respectively).
-\textsc{ROME} optimizes at the MLP output projection ($\rho{=}0.01$, value norm clamp $4.0$, $v_{\mathrm{wd}}{=}0.5$ GPT-J / $0.001$ Llama and Qwen3, up to 25 steps with early stopping; 3-template average key $\bar{k}_\ell^{\mathrm{R}}$), whereas single-layer \aedit optimizes at the transformer block output (value norm clamp $0.75$, $v_{\mathrm{lr}}{=}0.5$ GPT-J / $0.1$ Llama and Qwen3, $\lambda{=}10$, null-space threshold $2{\times}10^{-2}$, zero cumulative cache; $\bar{k}_\ell^{\mathrm{A}}$ averaging bare and 5-template mean equally); both share frozen uncentered key second moments on \textsc{MMLU-Cal-512}.
+\textsc{ROME} optimizes at the MLP output projection ($\rho{=}0.01$ ridge on covariance, value norm clamp $4.0$, $v_{\mathrm{wd}}{=}0.5$ GPT-J / $0.001$ Llama and Qwen3, up to 25 steps with early stopping; 3-template average key $\bar{\mathbf{k}}_\ell^{\mathrm{R}}$), whereas single-layer \aedit optimizes at the transformer block output (value norm clamp $0.75$, $v_{\mathrm{lr}}{=}0.5$ GPT-J / $0.1$ Llama and Qwen3, $\lambda{=}10$, singular-value null-space threshold $2{\times}10^{-2}$, zero cumulative cache; $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ averaging bare and 5-template mean equally); both share frozen uncentered key second moments on \textsc{MMLU-Cal-512}.
 Upstream-aligned \rrome follows \citet{gupta2024rebuilding}.
 
 \paragraph{\fixed provenance and literature basis.}
@@ -33,13 +34,13 @@ Single-layer \aedit presets and Qwen3 transfers are reproducible adaptations rat
 Because this preset mapping originated in our evaluation pipeline (prior to evaluation endpoint execution) and was applied retrospectively to the 9,600 empirical scans, we report complete \texttt{Uniform L5} and \texttt{Uniform L6} sensitivity checks across both empirical and evaluation splits (App.~\ref{app:cells}).
 
 \paragraph{Reference policies and baselines.}
-\textbf{\textsc{Random}} averages realized \hemp across all $L$ layers in Sec.~\ref{sec:empirical} (analytic expectation) and uses a deterministic SHA-256 draw per $(\text{dataset, model, editor, case\_id})$ in Sec.~\ref{sec:evaluation}.
+\textbf{\textsc{Random}} averages realized \hemp across all $L$ layers in Sec.~\ref{sec:empirical} (analytic expectation) and uses a deterministic SHA-256 draw (first 8 bytes mod $L$ with prefixes \texttt{Phase16-Random-v1} / \texttt{Phase21-Random-v1}) per $(\text{dataset, model, editor, case\_id})$ in Sec.~\ref{sec:evaluation}.
 \textbf{\textsc{Oracle}} takes each test request's lowest-index layer attaining maximal \hemp retrospectively.
 \textbf{\textsc{CT}} uses 10 corruption samples and a 10-block restoration window on the clean argmax token.
 \textbf{\textsc{FiDAL}} \citep{xu2026fidal} runs 60-step Eq.~(4) Fisher probing ($\eta{=}10^{-4}$, $K{=}1$; \texttt{down@1} restricts selection to the edited output projection matching our single-matrix protocol, while \texttt{all@1} chooses across all FFN matrices and maps the winning layer to our output-projection editor).
-\textbf{\textsc{LGA}} \citep{datta2026golden} computes per-layer MLP gradient inner products over 20 disjoint labeled calibration subjects, averages scores across subjects per layer first, retains layer means within the across-layer 1-IQR fence $[Q_1{-}\text{IQR}, Q_3{+}\text{IQR}]$ (following the upstream 1-IQR configuration), and picks the highest remaining layer mean (\texttt{L1}/\texttt{L3}/\texttt{L34} on \textsc{CounterFact} for GPT-J/Llama/Qwen3; \texttt{L0}/\texttt{L4}/\texttt{L3} on \textsc{WikiCF}, \texttt{L1}/\texttt{L5}/\texttt{L3} on \textsc{WikiRec}, and \texttt{L4}/\texttt{L4}/\texttt{L3} on \textsc{ZsRE}).
+\textbf{\textsc{LGA}} \citep{datta2026golden} computes per-layer MLP gradient inner products over 20 disjoint labeled calibration subjects (using greedy old completions, full-sequence cross-entropy loss, and insertion-length fallback when old answers are absent), averages scores across subjects per layer first, retains layer means within the across-layer 1-IQR fence $[Q_1{-}\text{IQR}, Q_3{+}\text{IQR}]$ (following the upstream 1-IQR configuration), and picks the highest remaining layer mean (\texttt{L1}/\texttt{L3}/\texttt{L34} on \textsc{CounterFact} for GPT-J/Llama/Qwen3; \texttt{L0}/\texttt{L4}/\texttt{L3} on \textsc{WikiCF}, \texttt{L1}/\texttt{L5}/\texttt{L3} on \textsc{WikiRec}, and \texttt{L4}/\texttt{L4}/\texttt{L3} on \textsc{ZsRE}).
 Sensitivity on \textsc{CounterFact}: applying the 1-IQR filter within each layer before averaging (or omitting the fence) instead picks \texttt{L2}/\texttt{L1}/\texttt{L6}, shifting empirical (\textsc{ROME}/\aedit) \hemp to $.715$/$.651$ on GPT-J, $.637$/$.096$ on Llama-3.1, and $.584$/$.599$ on Qwen3 (and 0/24 significant wins, 6/24 deficits vs.\ \fixed).
-\textbf{\ros} evaluates $R_\ell^{\mathrm{unit}} = \min(a_\ell - 0.5, 0.5 - b_\ell)/\sigma_\ell$ with $a_\ell = \min_{q \in \{x\}\cup\mathcal{Q}^+} d_\ell^\top k_\ell(q)$, $b_\ell = \max_{q \in \mathcal{Q}^-} |d_\ell^\top k_\ell(q)|$, and $\sigma_\ell = \sqrt{d_\ell^\top \Sigma_\ell d_\ell}$ ($0.1$ shrinkage toward trace-scaled identity $\frac{\mathrm{tr}(\Sigma)}{d}I$, excluding invalid variance or nonpositive bare delivery).
+\textbf{\ros} evaluates $R_\ell^{\mathrm{unit}} = \min(a_\ell - 0.5, 0.5 - b_\ell)/\sigma_\ell$ with $a_\ell = \min\{\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}},\, \min_{q \in \mathcal{Q}^+} \mathbf{d}_\ell^\top \mathbf{k}_\ell(q)\}$ (using the Gen3 bare-probe key $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$), $b_\ell = \max_{q \in \mathcal{Q}^-} |\mathbf{d}_\ell^\top \mathbf{k}_\ell(q)|$, and $\sigma_\ell = \sqrt{\mathbf{d}_\ell^\top \Sigma_\ell \mathbf{d}_\ell}$ ($0.1$ shrinkage toward trace-scaled identity $\frac{\mathrm{tr}(\Sigma)}{d}I$, excluding invalid variance or nonpositive bare delivery).
 
 \paragraph{\textsc{WilKE} protocol note and reconstruction.}
 \textsc{WilKE} minimizes relative Frobenius trial-update norms \citep{hu2024wilke} within exclusive ceilings $7/16/18$ (\texttt{L0}--\texttt{L6}, \texttt{L0}--\texttt{L15}, \texttt{L0}--\texttt{L17}; one choice reused across editors).
@@ -47,8 +48,30 @@ In Sec.~\ref{sec:empirical}, \textsc{WilKE} used up to 20 steps with $0.5$ value
 Comparisons are controlled within each study; a post-hoc reconstruction applying the 25-step/$0.5$ (GPT-J) or $0.001$ (Llama/Qwen) decay rule to the empirical \textsc{ROME} scans changes 50/150 picks (0 GPT-J, 16 Llama, 34 Qwen), shifting Llama/\textsc{ROME} $.554{\to}.599$, Llama/\aedit $.268{\to}.267$, Qwen/\textsc{ROME} $.528{\to}.423$, and Qwen/\aedit $.588{\to}.504$, while preserving 0/24 significant gains over \fixed (increasing deficits from 8/24 to 11/24) and larger within-window ranking than ceiling regret in all six pairs.
 
 \paragraph{Selection parity and execution paths.}
-\oprank's scoring rule reads only $(x, s)$, 20 unlabeled prompts, $W_0$, and editor factors; a targeted verification replacing targets with placeholders confirms 3,900/3,900 exact selection parity across the \textsc{CounterFact} and \textsc{ZsRE} families (excluding \textsc{WikiCF}/\textsc{WikiRec}).
+\oprank's scoring rule reads only $(x, s)$, 20 unlabeled prompts, pretrained parameters $\theta$, and editor factors; a targeted verification replacing targets with placeholders confirms 3,900/3,900 exact selection parity across the \textsc{CounterFact} and \textsc{ZsRE} families (excluding \textsc{WikiCF}/\textsc{WikiRec}).
 Accuracy runs batch three contexts per request (\emph{Gen3}, chunks of 24), whereas latency runs benchmark a standalone single-request path (20 bare bank prompts + 2 prefixed contexts/request; all 6 \textsc{WikiCF} \opstatic picks match accuracy runs, while per-request dynamic timing logs do not store individual layer picks).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l l ccc c@{}}
+\toprule
+\textbf{Model} & \textbf{Ed.} & \textbf{Early} & \textbf{Middle} & \textbf{Late} & \textbf{Cross-Ed.\ $\rho$} \\
+\midrule
+\multirow{2}{*}{GPT-J} & R & .690 & .572 & .315 & \multirow{2}{*}{$+.883$} \\
+ & A & .658 & .536 & .249 & \\
+\midrule
+\multirow{2}{*}{Llama-3.1} & R & .626 & .526 & .424 & \multirow{2}{*}{$-.294$} \\
+ & A & .316 & .460 & .395 & \\
+\midrule
+\multirow{2}{*}{Qwen3} & R & .523 & .431 & .245 & \multirow{2}{*}{$+.793$} \\
+ & A & .445 & .426 & .039 & \\
+\bottomrule
+\end{tabular*}
+\caption{Predetermined quarter-depth empirical bands (\texttt{Early} $[0,25\%)$, \texttt{Middle} $[25\%,75\%)$, \texttt{Late} $[75\%,100\%)$; $n{=}50$/model; R=\textsc{ROME}, A=\aedit). Paired \textsc{ROME}$-$\aedit contrasts: Llama-3.1 \texttt{Early}--\texttt{Middle} $+.244$ ($[.162,.324]$, 9-test $p_{\text{H}}{=}.0009$); Qwen3 \texttt{Middle}--\texttt{Late} $-.200$ ($p_{\text{H}}{=}.0009$); GPT-J \texttt{Early}--\texttt{Middle} $-.004$ ($p_{\text{H}}{=}.878$).}
+\label{tab:depth_bands}
+\end{table}
 
 \begin{table}[t]
 \centering
@@ -114,18 +137,18 @@ Accuracy runs batch three contexts per request (\emph{Gen3}, chunks of 24), wher
 
 \section{Data Partitions, Provenance, and Statistical Protocol}
 \label{app:splits}
-Base-only screening requires clean subject tokenization, $W_0$ not emitting $y^*$, a non-empty paraphrase prompt, and valid locality prompts (capped at 10):
+Base-only screening requires clean subject tokenization, $f_\theta$ not emitting $y^*$, a non-empty paraphrase prompt, and valid locality prompts (capped at 10):
 \begin{itemize}[leftmargin=*,nosep]
     \item \textbf{\textsc{WikiCF}} (\texttt{test\_cf}, $720$ deduplicated from $839$): $140$ jointly valid $\to$ 20 \textsc{LGA} cal, 100 test; 20 unlabeled prompts from \texttt{train\_cf}.
     \item \textbf{\textsc{WikiRec}} (\texttt{recent\_test}, $1{,}262$ from $1{,}266$): $127$ valid $\to$ 20 \textsc{LGA} cal, 100 test; 20 unlabeled prompts from \texttt{recent\_train}.
-    \item \textbf{\textsc{ZsRE}} ($1{,}068$ from $1{,}301$): $120$ hashed subjects reserved for the original prompt set (20 sampled); because base models emit a verbatim Wikidata locality alias on only $65/948$ ($6.9\%$), $105/948$ ($11.1\%$), and $59/948$ ($6.2\%$) of remaining subjects, our operational \texttt{Loc} checks retention of the first up to $k$ normalized words of $W_0$'s output ($k$ = word length of the first locality alias; \citealp{wang2024easyedit,xu2026fidal}), yielding $943$ valid $\to$ 20 \textsc{LGA} cal, 100 test.
+    \item \textbf{\textsc{ZsRE}} ($1{,}068$ from $1{,}301$): $120$ hashed subjects reserved for the original prompt set (20 sampled); because base models emit a verbatim Wikidata locality alias on only $65/948$ ($6.9\%$), $105/948$ ($11.1\%$), and $59/948$ ($6.2\%$) of remaining subjects, our operational \texttt{Loc} checks retention of the first up to $k$ normalized words of $f_\theta$'s output ($k$ = word length of the first locality alias; \citealp{wang2024easyedit,xu2026fidal}), yielding $943$ valid $\to$ 20 \textsc{LGA} cal, 100 test.
     \item \textbf{\textsc{CF-150}}: $150$ IDs hashed from the remaining \textsc{CounterFact} pool with a fresh 20-prompt set (reusing the disjoint 20-subject \textsc{LGA} calibration set). Unlike \textsc{CounterFact} (where all $350/350$ \textsc{CF-150}/\textsc{CF-Conf} subjects pass a base-correct old-answer screen), \textsc{KnowEdit} screens only for rejecting $y^*$ (\textsc{WikiCF} $4/25/7$ per 100 and \textsc{ZsRE-Conf} $0/18/0$ per 200 base-known old answers; \textsc{WikiRec} omits old aliases). Across primary splits, \textsc{WikiRec} and \textsc{ZsRE} share one subject (\emph{Bj\"ork}; 299 unique normalized subjects in 300 \textsc{KnowEdit} requests), and \textsc{CF-150} and \textsc{WikiCF} share two (\emph{Poland}, \emph{Stephen Curry}). Under 299-subject cluster-average bootstrap, \textsc{KE Avg.}\ differences vs.\ \fixed change by ${<}.0002$ ($-.0006$ Static, $+.0118$ Dynamic) and all four \textsc{KnowEdit} interactions remain significant ($p{\le}.008$).
     \item \textbf{Confirmation splits (\textsc{CF-Conf}, \textsc{ZsRE-Conf})}: After freezing \oprank and \opstatic, we excluded all IDs and normalized subjects from empirical, primary test, \textsc{LGA} calibration, and original prompt sets, drawing $n{=}200$ unique previously unedited subjects each from the mandatory base-model eligibility screens ($0/400$ had any prior edit outcomes; 10 \textsc{CF-Conf} subjects appeared in earlier exploratory base-model logs, and excluding them at $n{=}190$ yields \opstatic minus \fixed $= +.0256$ $[.0079,.0433]$, $p{=}.0037$, and \oprank minus \fixed $= +.0136$ $[-.0001,.0273]$, $p{=}.048$). Ten additional disjoint 20-prompt sets per family ($200{+}200$ subjects) have zero overlap with all other splits.
 \end{itemize}
 
 \paragraph{Statistical protocol.}
 Empirical effectiveness uses seed 42, 10k request-bootstrap CIs, 9,999 two-sided sign flips (+1), and 6-comparator Holm per pair (comparing \textsc{Random}, \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, \textsc{LGA}, and \textsc{Oracle} against \fixed); empirical swap tests use leave-self-out donor means with upper-tail ordinary-permutation $p$-values (18-test Holm per metric/mode), whereas the additive depth-vs-matching decomposition over \textsc{Random} uses ordinary permutations (which include self); quarter-band and equal-thirds editor interactions use a 9-test Holm family across the three band contrasts $\times$ three models.
-Evaluation uses seed 2027, 10k request-level percentile bootstrap CIs (stratified by dataset when pooling \textsc{KE Avg.}, unstratified over requests within each single benchmark), 10k two-sided sign flips (+1), and column-wise 7-comparator Holm separately for \oprank and \opstatic (against \textsc{Random}, \fixed, \textsc{LGA}, \textsc{CT}, \textsc{FiDAL} \texttt{down@1}, \textsc{WilKE}, and \ros); Dynamic minus Static uses a separate 7-column original-bank family and 4-column matched-bank family; editor-stratified mechanism ablations use 5-test Holm per editor/benchmark; Dynamic evaluation swaps report exact leave-self-out donor gains alongside two-sided 4-test Holm simulation diagnostics (ordinary permutations and strict derangements, where reported ranges are assignment-null reference intervals rather than request-bootstrap CIs); post-hoc editor interactions use separate 16-test (4 published localizers $\times$ 4 summaries) and 4-test (\fixed) Holm families per focal policy; matched-bank averages and the bare-probe control use seed 202705 conditional on the 10 sets and fixed test subjects (individual banks use $202705{+}b$, with per-bank 10-test Holm within each dataset and contrast).
+Evaluation uses seed 2027, 10k request-level percentile bootstrap CIs (stratified by dataset when pooling \textsc{KE Avg.}, unstratified over requests within each single benchmark), 10k two-sided sign flips (+1), and column-wise 7-comparator Holm separately for \oprank and \opstatic (against \textsc{Random}, \fixed, \textsc{LGA}, \textsc{CT}, \textsc{FiDAL} \texttt{down@1}, \textsc{WilKE}, and \ros); empirical \textsc{Random} comparisons use a separate 6-member per-pair Holm family; Dynamic minus Static uses a separate 7-column original-bank family and 4-column matched-bank family; editor-stratified mechanism ablations use 5-control Holm per policy, editor, and benchmark; Dynamic evaluation swaps report exact leave-self-out donor gains on original-bank dynamic choices alongside two-sided 4-test Holm simulation diagnostics (ordinary permutations and strict derangements, where derangement $p$-values are simulation diagnostics because the identity assignment lies outside derangements, and reported ranges are assignment-null reference intervals rather than request-bootstrap CIs); post-hoc editor interactions use separate 16-test (4 published localizers $\times$ 4 summaries) and 4-test (\fixed) Holm families per focal policy; bank-averaged 10-set inference first averages the 10 bank outcomes within each request and then resamples requests (seed 202705), conditioning on the 10 realized banks and model--editor pairs rather than estimating new-bank sampling variance (individual banks use $202705{+}b$, with per-bank 10-test Holm within each dataset and contrast).
 
 \section{Empirical Diagnostics and Complete Evaluation Results}
 \label{app:cells}
@@ -138,7 +161,7 @@ In specific failure modes, \textsc{FiDAL} puts 47/50 Llama picks on boundary lay
 In Conditional Layer Swaps (18 tests per metric/mode), 10/18 global \hemp and 13/18 within-relation \hemp estimates are numerically positive, yet only 1/18 global (Llama/\aedit \textsc{FiDAL}, $+.075$ $[.023,.129]$, $p_{\text{H}}{=}.0018$; within-relation $+.041$, $p_{\text{H}}{=}.570$) and 0/18 within-relation survive Holm correction; for \texttt{Loc}, 8/18 global and 7/18 within-relation are positive with 0/36 significant.
 Depth-centered within-request Spearman correlations span $[-.064, +.079]$ for \textsc{CT} and $[-.022, +.062]$ for \textsc{FiDAL} (all 12 95\% CIs include zero).
 For Finding~3, removing \texttt{L0}--\texttt{L3} shifts cross-editor Spearman $\rho$ from $+.883$/$-.294$/$+.793$ to $+.934$/$-.030$/$+.859$; equal-thirds partitions replicate the Llama \texttt{Early}--\texttt{Middle} interaction ($+.264$ $[.181,.349]$, $p_{\text{H}}{=}.0009$) and Qwen \texttt{Middle}--\texttt{Late} interaction ($-.152$, $p_{\text{H}}{=}.0009$); and leave-one-relation-out transfer (overlapping training folds) yields own vs.\ cross-editor transferred \hemp of $.701$/$.435$ (\textsc{ROME}) and $.603$/$.000$ (\aedit) on Llama-3.1, versus $.610$/$.652$ and $.575$/$.581$ on GPT-J and $.601$/$.581$ and $.572$/$.596$ on Qwen3.
-For the low-KL diagnostic, forward KL from $W_0$ to $W'$ averaged over 24 synthetic reference sequences stays $\le .02$ on $8{,}643/8{,}650$ efficacious empirical endpoints ($\texttt{Eff}{=}1$); among those $8{,}643$ endpoints, $2{,}077$ ($24.0\%$) suffer $\texttt{Loc}{\le}.5$.
+For the low-KL diagnostic, forward KL from $f_\theta$ to $f_{\theta'}$ averaged over 24 synthetic reference sequences stays $\le .02$ on $8{,}643/8{,}650$ efficacious empirical endpoints ($\texttt{Eff}{=}1$); among those $8{,}643$ endpoints, $2{,}077$ ($24.0\%$) suffer $\texttt{Loc}{\le}.5$.
 
 \paragraph{Complete 7-comparator Holm summary, \ros, and sensitivity checks.}
 Under column-wise 7-comparator Holm tests (against \textsc{Random}, \fixed, \textsc{LGA}, \textsc{CT}, \textsc{FiDAL} \texttt{down@1}, \textsc{WilKE}, \ros, in that order):
@@ -160,8 +183,8 @@ Under column-wise 7-comparator Holm tests (against \textsc{Random}, \fixed, \tex
     \textsc{CF-Conf} $.0007$, $.093$, $.0007$, $.0007$, $.0007$, $.0007$, $.056$;
     \textsc{ZsRE-Conf} $.775$, $.0007$, $.0007$, $.0007$, $.0007$, $.0007$, $.0007$.
     \item \textbf{\ros} (earlier frozen parametric candidate) scores $.664, .103, .281, .268, .217, .673, .260$ across the seven Table~\ref{tab:main_results} columns.
-    \item \textbf{\fixed sensitivity} (0 missing endpoints across all 6 splits): \texttt{Uniform L5} scores $.635, .103, .309, .248, .220, .646, .236$; \texttt{Uniform L6} scores $.627, .116, .322, .237, .225, .635, .259$. Against \texttt{Uniform L5}, \opstatic leads by $+.031$ ($p{=}.0036$) on \textsc{CF-150}, $+.030$ ($p{=}.0008$) on \textsc{CF-Conf}, $+.092$ ($p{=}.0001$) on \textsc{ZsRE-Conf}, and $+.027$ ($p{=}.035$) on \textsc{WikiCF}, while dynamic \oprank leads \textsc{KE Avg.}\ by $+.020$ ($p{=}.036$) and ties \textsc{WikiRec} ($-.00002$). Against \texttt{Uniform L6}, \opstatic leads by $+.038$ ($p{=}.0002$), $+.041$ ($p{=}.0001$), and $+.069$ ($p{=}.0001$) on \textsc{CF-150}, \textsc{CF-Conf}, and \textsc{ZsRE-Conf}.
-    \item \textbf{Unfiltered \textsc{LGA} sensitivity}: Removing the across-layer 1-IQR fence (\texttt{L2/L1/L6}) raises \textsc{LGA} to $.589$ (\textsc{CF-150}) and $.600$ (\textsc{CF-Conf}), still trailing \opstatic by $+.0765$ $[.061,.092]$ and $+.0762$ $[.062,.090]$ (both $p{=}.0001$; dynamic \oprank $+.0728$/$+.0599$, $p{=}.0001$). Excluding Qwen3 entirely gives \opstatic minus \textsc{LGA} $= +.0440$ ($p{=}.0004$) on \textsc{CF-150} and $+.0568$ ($p{=}.0001$) on \textsc{CF-Conf}.
+    \item \textbf{\fixed sensitivity} (0 missing endpoints across all 6 splits; unadjusted two-sided $p$): \texttt{Uniform L5} scores $.635, .103, .309, .248, .220, .646, .236$; \texttt{Uniform L6} scores $.627, .116, .322, .237, .225, .635, .259$. Against \texttt{Uniform L5}, \opstatic leads by $+.031$ ($p{=}.0036$) on \textsc{CF-150}, $+.030$ ($p{=}.0008$) on \textsc{CF-Conf}, $+.092$ ($p{=}.0001$) on \textsc{ZsRE-Conf}, and $+.027$ ($p{=}.035$) on \textsc{WikiCF}, while dynamic \oprank leads \textsc{KE Avg.}\ by $+.020$ ($p{=}.036$) and matches \textsc{WikiRec} at 3 decimals ($-.00002$). Against \texttt{Uniform L6}, \opstatic leads by $+.038$ ($p{=}.0002$), $+.041$ ($p{=}.0001$), and $+.069$ ($p{=}.0001$) on \textsc{CF-150}, \textsc{CF-Conf}, and \textsc{ZsRE-Conf}.
+    \item \textbf{\textsc{LGA} filtering and Qwen3 sensitivity} (unadjusted two-sided $p$): Removing the across-layer 1-IQR fence across all three models (\texttt{L2/L1/L6}) raises \textsc{LGA} to $.589$ (\textsc{CF-150}) and $.600$ (\textsc{CF-Conf}), still trailing \opstatic by $+.0765$ $[.061,.092]$ and $+.0762$ $[.062,.090]$ (both $p{=}.0001$; dynamic \oprank $+.0728$/$+.0599$, $p{=}.0001$). Separately, excluding Qwen3 while retaining filtered \textsc{LGA} gives \opstatic minus \textsc{LGA} $= +.0440$ ($p{=}.0004$) on \textsc{CF-150} and $+.0568$ ($p{=}.0001$) on \textsc{CF-Conf}; jointly excluding Qwen3 under unfiltered \textsc{LGA} gives $+.1185$ $[.095,.142]$ and $+.1157$ $[.096,.135]$ (both $p{=}.0001$).
 \end{itemize}
 Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete evaluation breakdowns.
 
@@ -248,9 +271,16 @@ Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete 
  & Qwen/A & .160 & .209 & .224 & \textbf{.248} & .120 & .109 & .211 & .215 & .227 \\
 \bottomrule
 \end{tabular*}
-\caption{Complete per-pair Harmonic Score \hemp$\uparrow$ across all nine policies (including \textsc{Random}), four primary splits, two confirmation splits, three models, and two primary editors (R=\textsc{ROME}, A=\aedit; bold indicates row maximum; Qwen/R \textsc{WikiRec} max is \textsc{Random} $.232$).}
+\caption{Complete per-pair Harmonic Score \hemp$\uparrow$ across all nine policies (including \textsc{Random}), four primary splits, two confirmation splits, three models, and two primary editors (R=\textsc{ROME}, A=\aedit; bold indicates unrounded row maximum---e.g., on \textsc{CF-Conf} GPT-J/R, \textsc{LGA} $.7613$ exceeds \ros $.7608$).}
 \label{tab:app_cells}
 \end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_app_editor_interaction.pdf}
+\caption{Supporting confirmation-set editor interactions $I = (H_{\text{Focal}}^{\text{AE}} - H_{\text{Base}}^{\text{AE}}) - (H_{\text{Focal}}^{\text{ROME}} - H_{\text{Base}}^{\text{ROME}})$ with 95\% CIs for \textbf{(a)}~\opstatic and \textbf{(b)}~Dynamic \oprank on the original banks (published localizers above dashed rule; \fixed below). Positive interactions can also arise from comparator degradation under \aedit; note \opstatic vs.\ \fixed on \textsc{CF-Conf} ($-.047$, Table~\ref{tab:app_editor_lomeo}).}
+\label{fig:app_editor_interaction}
+\end{figure*}
 
 \begin{table*}[t]
 \centering
@@ -276,13 +306,11 @@ Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete 
 \label{tab:app_editor_lomeo}
 \end{table*}
 
-\begin{table*}[!tp]
+\begin{table*}[t]
 \centering
-\scriptsize
-\begin{minipage}[t]{0.525\textwidth}
-\centering
-\setlength{\tabcolsep}{1.2pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l c r r r r@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c r r r r@{}}
 \toprule
 \textbf{Dynamic Swaps} & \textbf{$n_{\text{act}}$} & \textbf{Exact} & \textbf{Ord.\ ($p_{\text{H}}$)} & \textbf{Der.\ ($p_{\text{H}}$)} & \textbf{Ref.\ Range (Ord.)} \\
 \midrule
@@ -292,33 +320,11 @@ Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete 
 \textsc{ZsRE-Conf} (all) & 200 & $+.018$ & $+.018$ (.092) & $+.018$ (.080) & $[+.002, +.034]$ \\
 \bottomrule
 \end{tabular*}
-\caption{Stratified Conditional Layer Swaps on dynamic \oprank: exact leave-self-out donor gains alongside ordinary permutation (Ord.) and strict derangement (Der.) two-sided 4-test Holm $p_{\text{H}}$ (0/4 significant) and simulation assignment-null reference ranges.}
+\caption{Stratified Conditional Layer Swaps on original-bank dynamic \oprank ($n_{\text{act}}$: active subjects in strata with $\ge 2$ requests): exact leave-self-out donor gains alongside ordinary-permutation (Ord.) and strict-derangement (Der., simulation diagnostic) two-sided 4-test Holm $p_{\text{H}}$ (0/4 significant) and ordinary-permutation assignment-null reference ranges.}
 \label{tab:app_swaps}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.455\textwidth}
-\centering
-\setlength{\tabcolsep}{1.5pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l cccc@{}}
-\toprule
-\textbf{Method (\rrome+\aedit)} & \textbf{CF150} & \textbf{KE Avg.} & \textbf{CF-C} & \textbf{ZsRE-C} \\
-\midrule
-\textsc{Random} & .507 & .213 & .507 & \textbf{.332} \\
-\rowcolor{fixedrow} \fixed & .634 & .226 & .650 & .241 \\
-\textsc{LGA} & .432 & .182 & .448 & .197 \\
-\textsc{FiDAL} (\texttt{down@1}) & .460 & .157 & .469 & .186 \\
-\textsc{CT} & .587 & .199 & .595 & .258 \\
-\textsc{WilKE} & .593 & .210 & .599 & .262 \\
-\ros \textit{(param.)} & .661 & .215 & .673 & .263 \\
-\rowcolor{staticrow} \textbf{\opstatic} & \textbf{.664} & .217 & \textbf{.675} & .261 \\
-\rowcolor{oursrow} \textbf{\oprank} & .662 & \textbf{.236} & .666 & \underline{.311} \\
-\bottomrule
-\end{tabular*}
-\caption{Replacement check substituting \rrome for \textsc{ROME} (paired with \aedit across 3 models; \textbf{bold}: best overall; \underline{underline}: best localizer on \textsc{ZsRE-Conf} where \textsc{Random} leads).}
-\label{tab:app_rrome}
-\end{minipage}
 \end{table*}
 
-\begin{table*}[!tp]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{1.6pt}
@@ -336,9 +342,9 @@ Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete 
  & \aedit & $+.175$ & $.0005$ & $.000$ & $1.000$ & $+.148$ & $.0005$ & $+.115$ & $.0005$ \\
 \multirow{2}{*}{\textsc{Transfer only} (No Spillover)} & \textsc{ROME} & $+.071$ & $.0005$ & $-.006$ & $1.000$ & $+.063$ & $.0005$ & $-.010$ & $1.000$ \\
  & \aedit & $-.011$ & $.901$ & $+.160$ & $.0005$ & $+.040$ & $.001$ & $+.079$ & $.0005$ \\
-\multirow{2}{*}{\textsc{Matched key} ($d_\ell^\top \tilde{k}_0$)} & \textsc{ROME} & $+.004$ & $1.000$ & $+.093$ & $.0005$ & $+.008$ & $.386$ & $+.017$ & $.721$ \\
+\multirow{2}{*}{\textsc{Matched key} ($\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$)} & \textsc{ROME} & $+.004$ & $1.000$ & $+.093$ & $.0005$ & $+.008$ & $.386$ & $+.017$ & $.721$ \\
  & \aedit & $+.011$ & $.901$ & $-.028$ & $.076$ & $+.012$ & $.412$ & $+.007$ & $.627$ \\
-\multirow{2}{*}{\textsc{Matched swap} ($d_\ell^\top \tilde{k}_0$)} & \textsc{ROME} & $.000$ & $1.000$ & $+.085$ & $.0005$ & $-.010$ & $.212$ & $+.003$ & $1.000$ \\
+\multirow{2}{*}{\textsc{Matched swap} ($\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$)} & \textsc{ROME} & $.000$ & $1.000$ & $+.085$ & $.0005$ & $-.010$ & $.212$ & $+.003$ & $1.000$ \\
  & \aedit & $-.009$ & $.901$ & $.000$ & $1.000$ & $+.005$ & $.497$ & $+.018$ & $.132$ \\
 \bottomrule
 \end{tabular*}
@@ -351,55 +357,77 @@ Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete 
 Across the 12,000 matched \textsc{ZsRE-Conf} outcomes (Dynamic vs.\ Static), submetrics are \texttt{Eff} $.924$ vs.\ $.937$ ($-.012$), \texttt{Gen} $.652$ vs.\ $.648$ ($+.005$), \texttt{Loc} $.396$ vs.\ $.361$ ($+.035$), \texttt{KR} $.985$ vs.\ $.984$ ($+.001$), and unconditional 3-metric harmonic mean without \texttt{Loc} $.646$ vs.\ $.642$ ($+.004$ $[-.014,+.022]$).
 Stratifying by locality alias length gives $+.037$ on 1-word aliases ($n{=}97$) and $+.032$ on longer aliases ($n{=}103$); excluding all 77 subjects whose base output prefix is ``a'' or ``the'' under any model leaves $n{=}123$ subjects with $\Delta H = +.037$ ($[.016,+.058]$).
 In exact accounting over the 12,000 matched assignments, 2,744 moves from \texttt{L0}--\texttt{L1} to deeper layers account for $+.0261$ ($76.7\%$) of the $+.0341$ gain (cutoff sensitivity: $27.7\%$ for \texttt{L0}, $82.1\%$ for \texttt{L0}--\texttt{L2}), alongside $+.0072$ ($21.2\%$, 4,790 moves) within ${>}$\texttt{L1}, $+.0019$ (704 moves) within \texttt{L0}--\texttt{L1}, $-.0012$ (382 moves) back to \texttt{L0}--\texttt{L1}, and 3,380 unchanged picks.
-Under \textsc{ROME}, same-key $|d_\ell^\top k_0 - 1|{\le}4.77{\times}10^{-7}$ across $81{,}600$ valid entries (separate BF16 Gen3-batch probe max $.060$--$.076$).
+Under \textsc{ROME}, same-key $|\mathbf{d}_\ell^\top \mathbf{k}_\ell^{\mathrm{bare}} - 1|{\le}4.77{\times}10^{-7}$ across $81{,}600$ valid entries (separate BF16 Gen3-batch probe max $.060$--$.076$).
 
-\begin{table*}[!tp]
+\begin{table*}[t]
 \centering
-\scriptsize
-\begin{minipage}[t]{0.59\textwidth}
-\centering
-\setlength{\tabcolsep}{1.0pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l cc c r@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc c r@{}}
 \toprule
-\textbf{Matched 10 Sets} & \textbf{\oprank} & \textbf{Static [Min,Max]} & \textbf{$\Delta H$ (95\% CI)} & \textbf{Win} \\
+\textbf{Matched 10 Sets} & \textbf{Dynamic \oprank} & \textbf{\opstatic [Min, Max]} & \textbf{$\Delta H$ (95\% CI)} & \textbf{Win} \\
 \midrule
 \textsc{CF-150} & $.658{\pm}.004$ & $.662{\pm}.011$ $[.647,.679]$ & $-.004$ $[-.019,+.010]$ & 4/10 \\
 \textsc{CF-Conf} & $.654{\pm}.002$ & $.671{\pm}.009$ $[.655,.684]$ & $-.017$ $[-.028,-.006]$ & 1/10 \\
 \textsc{ZsRE} & $.277{\pm}.007$ & $.260{\pm}.012$ $[.245,.290]$ & $+.017$ $[-.004,+.039]$ & 9/10 \\
 \textsc{ZsRE-Conf} & $.319{\pm}.005$ & $.285{\pm}.005$ $[.280,.300]$ & $+.034$ $[+.017,+.052]$ & 10/10 \\
 \midrule
-\textbf{Bare (\aedit)} & \textbf{OpR.} & \textbf{Orig.\ ($\bar{\ell}$)} & \textbf{$\Delta H$ ($p$)} & \\
-\textsc{CF-150} / \textsc{KE} & .651/.232 & .236 (25.1) / .170 (23.4) & $+.415$/$+.062$ (.0001) & \\
-\textsc{CF-C} / \textsc{ZsRE-C} & .642/.340 & .229 (26.1) / .238 (24.1) & $+.413$/$+.101$ (.0001) & \\
+\textbf{Bare-Probe Control (\aedit)} & \textbf{Dynamic \oprank} & \textbf{Orig.\ Only ($\bar{\ell}$)} & \textbf{$\Delta H$ ($p$)} & \\
+\textsc{CF-150} / \textsc{KE Avg.} & .651 / .232 & .236 (25.1) / .170 (23.4) & $+.415$ / $+.062$ (.0001) & \\
+\textsc{CF-Conf} / \textsc{ZsRE-Conf} & .642 / .340 & .229 (26.1) / .238 (24.1) & $+.413$ / $+.101$ (.0001) & \\
 \bottomrule
 \end{tabular*}
-\caption{Targeted controls. \textbf{Top:} Dynamic \oprank vs.\ \opstatic across 10 matched disjoint prompt sets ($\pm$: SD across sets; conditional 95\% CIs; Dynamic wins). \textbf{Bottom:} Selecting solely by bare-probe coupling (\textbf{Orig.} $= \arg\max_\ell d_\ell^\top \tilde{k}_0$) under \aedit chooses late layers ($\bar{\ell}$) and degrades \hemp.}
+\caption{Targeted controls. \textbf{Top:} Dynamic \oprank vs.\ \opstatic across 10 matched disjoint prompt sets ($\pm$: SD across sets; conditional 95\% request-bootstrap CIs; Dynamic wins). \textbf{Bottom:} Selecting solely by unprefixed bare-probe response (\textbf{Orig.\ Only} $= \arg\max_\ell \mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$) under \aedit chooses late layers ($\bar{\ell}$) and degrades \hemp.}
 \label{tab:app_controls}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.39\textwidth}
+\end{table*}
+
+\begin{table}[t]
 \centering
-\setlength{\tabcolsep}{1.4pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l cccc@{}}
+\scriptsize
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccc@{}}
+\toprule
+\textbf{Method (\rrome+\aedit)} & \textbf{CF150} & \textbf{KE Avg.} & \textbf{CF-C} & \textbf{ZsRE-C} \\
+\midrule
+\textsc{Random} & .507 & .213 & .507 & \textbf{.332} \\
+\rowcolor{fixedrow} \fixed & .634 & .226 & .650 & .241 \\
+\textsc{LGA} & .432 & .182 & .448 & .197 \\
+\textsc{FiDAL} (\texttt{down@1}) & .460 & .157 & .469 & .186 \\
+\textsc{CT} & .587 & .199 & .595 & .258 \\
+\textsc{WilKE} & .593 & .210 & .599 & .262 \\
+\ros \textit{(param.)} & .661 & .215 & .673 & .263 \\
+\rowcolor{staticrow} \textbf{\opstatic} & \textbf{.664} & .217 & \textbf{.675} & .261 \\
+\rowcolor{oursrow} \textbf{Dyn.\ \oprank} & .662 & \textbf{.236} & .666 & \underline{.311} \\
+\bottomrule
+\end{tabular*}
+\caption{Replacement check substituting \rrome for \textsc{ROME} (paired with \aedit across 3 models; \textbf{bold}: best overall; \underline{underline}: best localizer on \textsc{ZsRE-Conf} where \textsc{Random} leads; Dynamic \oprank beats all four adapted localizers at $p_{\text{H}}{\le}.040$).}
+\label{tab:app_rrome}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccc@{}}
 \toprule
 \textbf{ZsRE-Conf} & $P(H{>}0)$ & $\mathbb{E}[H{\mid}H{>}0]$ & $\mathbb{E}[H]$ & $H_{\text{-Loc}}$ \\
 \midrule
 \multicolumn{5}{l}{\textit{Original prompt bank ($N{=}1{,}200$)}} \\
 \rowcolor{fixedrow} \fixed & .284 & .842 & .239 & .598 \\
 \rowcolor{staticrow} \opstatic & \textbf{.374} & \textbf{.876} & \textbf{.328} & \textbf{.665} \\
-\rowcolor{oursrow} \oprank & .372 & .865 & .322 & .649 \\
+\rowcolor{oursrow} Dynamic \oprank & .372 & .865 & .322 & .649 \\
 \midrule
 \multicolumn{5}{l}{\textit{Matched 10 prompt sets ($N{=}12{,}000$)}} \\
 \rowcolor{fixedrow} \fixed & .284 & .842 & .239 & .598 \\
 \rowcolor{staticrow} \opstatic & .330 & .866 & .285 & .642 \\
-\rowcolor{oursrow} \oprank & \textbf{.368} & \textbf{.867} & \textbf{.319} & \textbf{.646} \\
+\rowcolor{oursrow} Dynamic \oprank & \textbf{.368} & \textbf{.867} & \textbf{.319} & \textbf{.646} \\
 \bottomrule
 \end{tabular*}
-\caption{Exact factorization $\mathbb{E}[H] = P(H{>}0)\,\mathbb{E}[H{\mid}H{>}0]$ and unconditional 3-metric harmonic mean without \texttt{Loc} ($H_{\text{-Loc}}$) on \textsc{ZsRE-Conf}.}
+\caption{Exact factorization $\mathbb{E}[H] = P(H{>}0)\,\mathbb{E}[H{\mid}H{>}0]$ and unconditional 3-metric harmonic mean without \texttt{Loc} ($H_{\text{-Loc}}$) on \textsc{ZsRE-Conf} (200 requests $\times$ 6 pairs $\times$ 1 or 10 banks).}
 \label{tab:app_zsre_decomp}
-\end{minipage}
-\end{table*}
+\end{table}
 
-\begin{table*}[!tp]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{1.0pt}
@@ -409,32 +437,35 @@ Under \textsc{ROME}, same-key $|d_\ell^\top k_0 - 1|{\le}4.77{\times}10^{-7}$ ac
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
 \textbf{Method / Op.\ (Editor)} & \textbf{Loc (s)} & \textbf{E2E (s)} & \textbf{L/E GiB} & \textbf{Loc (s)} & \textbf{E2E (s)} & \textbf{L/E GiB} & \textbf{Loc (s)} & \textbf{E2E (s)} & \textbf{L/E GiB} \\
 \midrule
+\multicolumn{10}{l}{\textit{Zero-cost preset and offline setup (total seconds for 20-prompt/subject setup; $0.000$\,s/req online)}} \\
 \rowcolor{fixedrow} \fixed \textit{(edit only; R/AE)} & \textbf{0.000} & 1.93/0.69 & 18.4/18.3$^{\ddagger}$ & \textbf{0.000} & 0.88/1.92 & 20.7/20.9$^{\ddagger}$ & \textbf{0.000} & 1.52/2.15 & 20.1/20.6$^{\ddagger}$ \\
-\textsc{LGA} \textit{(20-cal offline)} & 291.5 & --- & 11.6/--- & 363.0 & --- & 15.3/--- & 402.2 & --- & 15.6/--- \\
+\textsc{LGA} \textit{(20-cal; editor-agn.)} & 291.5 & --- & 11.6/--- & 363.0 & --- & 15.3/--- & 402.2 & --- & 15.6/--- \\
 20-Prompt bare keys \textit{(once)} & 0.59 & --- & 11.8/--- & 0.47 & --- & 15.4/--- & 0.55 & --- & 15.8/--- \\
 \rowcolor{staticrow} \opstatic Res.\ (\aedit) & 2.15 & --- & 37.8/--- & 2.49 & --- & 44.0/--- & 2.16 & --- & 30.9/--- \\
 \rowcolor{staticrow} \opstatic Res.\ (\textsc{ROME}) & 6.24 & --- & 48.5/--- & 5.81 & --- & 46.9/--- & 6.36 & --- & 42.1/--- \\
 \rowcolor{staticrow} \opstatic Str.\ (R/AE) & 25.8/15.0 & --- & 15.8/12.7 & 24.4/20.6 & --- & 18.6/16.2 & 20.8/10.1 & --- & 18.0/16.3 \\
 \midrule
+\multicolumn{10}{l}{\textit{Online per-request localization (medians in seconds/request)}} \\
 \rowcolor{oursrow} \oprank Res.\ (\aedit) & \textbf{0.105} & \textbf{0.83} & 37.3/38.4 & \textbf{0.116} & \textbf{1.23} & 43.5/44.3 & \textbf{0.115} & \textbf{2.09} & 30.3/31.3 \\
 \rowcolor{oursrow} \oprank Res.\ (\textsc{ROME}) & 0.339 & 2.41 & 48.2/48.2 & \textbf{0.286} & \textbf{1.94} & 46.6/46.6 & \textbf{0.313} & \textbf{1.90} & 41.9/41.9 \\
-\rowcolor{oursrow} \oprank Res.\ (\rrome) & \textbf{0.306} & \textbf{2.26} & 49.2/49.3 & \textbf{0.285} & \textbf{1.63} & 46.6/46.6 & \textbf{0.314} & \textbf{1.87} & 41.9/41.9 \\
+\rowcolor{oursrow} \oprank Res.\ (\rrome) & 0.306 & 2.26 & 49.2/49.3 & 0.285 & 1.63 & 46.6/46.6 & 0.314 & 1.87 & 41.9/41.9 \\
 \ros Res.\ (\aedit) & 0.132 & 0.88 & 37.4/38.6 & 0.144 & 2.27 & 43.5/44.5 & 0.144 & 2.48 & 30.4/31.5 \\
 \ros Res.\ (\textsc{ROME}) & \textbf{0.338} & \textbf{2.35} & 49.2/49.3 & 0.313 & 2.04 & 46.6/46.6 & 0.344 & 2.07 & 41.9/41.9 \\
 \oprank Str.\ (R/AE) & 20.2/13.3 & --- & 15.5/13.4 & 19.4/18.3 & --- & 18.3/16.7 & 14.8/8.0 & --- & 17.8/16.6 \\
 \midrule
 \textsc{CT} (10 samp.; R/AE) & 2.23 & 4.22/3.17 & 18.3/20.4 & 2.30 & 3.54/4.47 & 19.8/21.0 & 3.58 & 4.80/5.48 & 19.4/20.6 \\
 \textsc{FiDAL} (60 st.; R/AE) & 5.27 & 7.24/6.29 & 18.5/20.5 & 6.55 & 7.85/8.11 & 20.7/22.2 & 7.76 & 9.24/10.00 & 19.6/20.6 \\
-\textsc{WilKE} ($W_0$ c.; R/AE) & 15.93 & 18.01/16.84 & 20.4/20.5 & 18.94 & 20.41/20.77 & 20.6/20.8 & 28.78 & 29.72/30.62 & 20.5/20.5 \\
+\textsc{WilKE} (cached $\theta$; R/AE) & 15.93 & 18.01/16.84 & 20.4/20.5 & 18.94 & 20.41/20.77 & 20.6/20.8 & 28.78 & 29.72/30.62 & 20.5/20.5 \\
 \bottomrule
 \end{tabular*}
-\caption{Unified efficiency on 20 \textsc{WikiCF} requests (A100-80GB; medians in seconds for online rows, total 20-request setup in seconds for offline \textsc{LGA} and \opstatic; \textbf{L/E GiB} = whole-process peak allocated tensor GiB during localization / end-to-end edit, except $^{\ddagger}$\fixed shows editing-only E2E GiB for \textsc{ROME}/\aedit, streaming rows show \textsc{ROME}/\aedit localization peaks, and baseline E2E GiB is max across \textsc{ROME}/\aedit; Res.\ = warm-resident, Str.\ = streaming; \textbf{bold}: fastest dynamic online Loc/E2E per editor within each model; dual-editor cells use \textsc{ROME}/\aedit order). Factor preload (excluded from per-request/setup times): $13.4$/$17.9$/$8.2$\,s (\aedit), $20.0$/$18.8$/$14.2$\,s (\textsc{ROME}); \fixed, \textsc{LGA}, and \opstatic all incur $0.000$\,s/req online selection cost.}
+\caption{Unified efficiency on 20 \textsc{WikiCF} requests (A100-80GB; Res.=warm-resident, Str.=streaming; dual-editor cells use \textsc{ROME}/\aedit order; \textbf{bold}: fastest comparable dynamic online Loc/E2E per primary editor within each model, plus $0.000$\,s for \fixed; \rrome has no competing dynamic baseline). Memory and preload conventions are detailed in Section~\ref{app:efficiency} ($^{\ddagger}$\fixed shows editing-only E2E GiB for \textsc{ROME}/\aedit).}
 \label{tab:app_efficiency}
 \end{table*}
 
 \section{Unified Efficiency and Peak Tensor Memory}
 \label{app:efficiency}
-Table~\ref{tab:app_efficiency} reports synchronized timing measurements on 20 \textsc{WikiCF} requests (NVIDIA A100-SXM4-80GB, 1-request warmup, cached \textsc{WilKE} $W_0$), including matched 20-subject \textsc{WikiCF} \textsc{LGA} gradient setup (\texttt{L0}/\texttt{L4}/\texttt{L3} verified) alongside offline \opstatic setup, online dynamic localization, end-to-end editing time, and whole-process peak allocated GPU tensor memory.
-Warm-resident \opstatic averages $4.20$\,s vs.\ $352.2$\,s for our \textsc{LGA} implementation (${\sim}84\times$ faster); adding the mean all-layer factor preload ($15.43$\,s) gives $19.63$\,s (${\sim}18\times$ faster).
+Table~\ref{tab:app_efficiency} reports synchronized timing measurements on 20 \textsc{WikiCF} requests (NVIDIA A100-SXM4-80GB, 1-request warmup, cached \textsc{WilKE} base weights $\theta$), including matched 20-subject \textsc{WikiCF} \textsc{LGA} gradient setup (\texttt{L0}/\texttt{L4}/\texttt{L3} verified) alongside offline \opstatic setup, online dynamic localization, end-to-end editing time, and whole-process peak allocated GPU tensor memory (\textbf{L/E GiB}: localization / end-to-end peak, with streaming rows reporting \textsc{ROME}/\aedit localization peaks and baseline E2E GiB reporting the max across \textsc{ROME}/\aedit).
+Note that \textsc{LGA} setup is reusable across editors, whereas \opstatic setup is editor-specific.
+Warm-resident \opstatic averages $4.20$\,s vs.\ $352.2$\,s for our \textsc{LGA} implementation (${\sim}84\times$ faster); adding the mean all-layer factor preload ($15.43$\,s; per-model $13.4$/$17.9$/$8.2$\,s for \aedit and $20.0$/$18.8$/$14.2$\,s for \textsc{ROME}) gives $19.63$\,s (${\sim}18\times$ faster).
 Both timings exclude initial one-time construction of the shared covariance/projection factors, and our memory-bounded \textsc{LGA} implementation recomputes per-block forward/backward passes, offloads gradients to CPU, and performs FP64 inner-product reductions.
 Total all-layer cached factor sizes alone are $29.0$/$25.3$/$21.4$\,GiB (\textsc{ROME}) and $19.0$/$23.6$/$11.4$\,GiB (\aedit) across GPT-J, Llama-3.1, and Qwen3.

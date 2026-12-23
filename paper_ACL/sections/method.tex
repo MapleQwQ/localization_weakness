@@ -1,64 +1,73 @@
-Section~\ref{sec:empirical} shows that viable depths shift with the configured editor, yet existing localizers either ignore the receiving editor or require costly gradients and trial edits.
-We now derive an analytic pre-edit signal from our configured rank-one editors that unifies offline static depth discovery and dynamic selection.
+We now turn the pre-target structure of rank-one editors into one ranking rule supporting offline reusable layer discovery (\opstatic) and per-request selection (Dynamic \oprank; Figure~\ref{fig:oprank_framework}).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_oprank_overview.pdf}
-\caption{Overview of \oprank on a factual edit (\emph{``The Eiffel Tower is located in''} $\to$ \emph{``Rome''}). Target $y^*$ bypasses \oprank and enters only the final editor. Using $(x,s)$ and unlabeled prompts, the receiving editor's pre-edit dual $d_\ell$ scores signed Transfer and absolute Spillover across valid layers, unifying offline \opstatic and per-request Dynamic \oprank.}
-\label{fig:oprank_overview}
+\includegraphics[width=\textwidth]{figures/fig3_oprank_framework.pdf}
+\caption{Unified \oprank framework on a \textsc{CounterFact} edit (\emph{``Ferrari 333 SP is produced by''} $\to$ counterfactual \emph{``Honda''}, Llama-3.1/\textsc{ROME}). \textbf{(a)}~The receiving editor's pre-target dual $\mathbf{d}_\ell$ ranks layers by Transfer and Spillover. \textbf{(b)}~\opstatic takes 20 leave-one-out unlabeled votes (\texttt{L1} wins 13/20). \textbf{(c)}~Dynamic \oprank scores the request (\texttt{L4}: $1.935$). \textbf{(d)}~$y^*$ enters only during $\mathbf{v}_\ell$ optimization.}
+\label{fig:oprank_framework}
 \end{figure*}
 
-\subsection{Pre-Edit Signal from Rank-One Updates}
+\subsection{Understanding Rank-One Updates}
 \label{subsec:method_identity}
-Our single-layer rank-one editors (\textsc{ROME}, \rrome, and single-layer \aedit) update an MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ via $\Delta W_\ell = v_\ell d_\ell^\top$.
-In these editors, the output \emph{value} $v_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ specifies \emph{what} new representation to write (optimized using $y^*$), whereas the input-side \emph{dual} $d_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ is determined by the editor \emph{before} seeing $y^*$ or optimizing $v_\ell$, governing \emph{which prompts activate the edit}.
-
-For any query $q$, let $k_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ be the input to the MLP output projection at the subject's final token (the \emph{subject-last key}).
-The direct perturbation at layer $\ell$ factorizes as:
+From Eq.~\eqref{eq:rank1_update}, a rank-one update sets $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell^\top$, where the \emph{input-side vector} (or \emph{dual}) $\mathbf{d}_\ell$ controls how strongly each prompt activates the edit.
+For any query $q$, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ be the input to $W_\ell$ at the subject's final token (the \emph{subject-last key}).
+The direct hidden-state change at layer $\ell$ is
 \begin{equation}
-    \Delta h_\ell(q) = \Delta W_\ell k_\ell(q) = v_\ell \underbrace{\bigl(d_\ell^\top k_\ell(q)\bigr)}_{g_\ell(q)}.
+    \Delta \mathbf{h}_\ell(q)
+    = \Delta W_\ell \mathbf{k}_\ell(q)
+    = \mathbf{v}_\ell \bigl(\mathbf{d}_\ell^\top \mathbf{k}_\ell(q)\bigr).
 \label{eq:rank1_identity}
 \end{equation}
-Because every query shares the same $v_\ell$ at layer $\ell$, comparing any two queries $q_1, q_2$ cancels $v_\ell$ completely (for $v_\ell \neq 0$ and $g_\ell(q_2) \neq 0$, in exact arithmetic prior to rounding):
-\begin{equation}
-    \frac{\|\Delta h_\ell(q_1)\|_2}{\|\Delta h_\ell(q_2)\|_2} = \frac{|d_\ell^\top k_\ell(q_1)|}{|d_\ell^\top k_\ell(q_2)|}.
-\label{eq:perturbation_ratio}
-\end{equation}
-Thus, before seeing $y^*$ or optimizing $v_\ell$, the scalar coupling $g_\ell(q) = d_\ell^\top k_\ell(q)$ fixes exact relative perturbations across prompts within layer $\ell$.
+Define the scalar response $g_\ell(q) = \mathbf{d}_\ell^\top \mathbf{k}_\ell(q)$.
+At layer $\ell$, $\mathbf{v}_\ell$ sets \emph{what} is written (requiring $y^*$), while every prompt receives a scaled copy of $\mathbf{v}_\ell$ weighted by $g_\ell(q)$.
+In our editors (\textsc{ROME}, \rrome, single-layer \aedit), $\mathbf{d}_\ell$ is fixed \emph{before} seeing $y^*$ or optimizing $\mathbf{v}_\ell$, so within layer $\ell$, $|g_\ell(q_1)|/|g_\ell(q_2)|$ fixes exact relative local perturbations prior to rounding (App.~\ref{app:math}).
 
-Crucially, $d_\ell$ reflects the receiving editor.
-With original subject key $k_0 = k_\ell(x)$, \textsc{ROME}'s unit-normalized regularized inverse-second-moment transform $u_\ell$ of its averaged key $\bar{k}_\ell^{\mathrm{R}}$, and \aedit's context-averaged key $\bar{k}_\ell^{\mathrm{A}}$ (App.~\ref{app:math}--\ref{app:impl}):
+Crucially, $\mathbf{d}_\ell$ encodes the receiving editor.
+With bare prompt key $\mathbf{k}_\ell^{\mathrm{bare}} = \mathbf{k}_\ell(x)$, \textsc{ROME}'s unit-normalized regularized inverse-second-moment key transform $\mathbf{u}_\ell$, \aedit's averaged key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$, and null-space projection $P_\ell$ (App.~\ref{app:math}--\ref{app:impl}):
 \begin{equation}
-    d_\ell^{\mathrm{ROME}} = \frac{u_\ell}{k_0^\top u_\ell},
-    \quad
-    d_\ell^{\mathrm{AE}} = \frac{P_\ell \bar{k}_\ell^{\mathrm{A}}}{\lambda + (\bar{k}_\ell^{\mathrm{A}})^\top P_\ell \bar{k}_\ell^{\mathrm{A}}}.
+    \mathbf{d}_\ell^{\mathrm{ROME}} \!=\! \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell},
+    \,\;
+    \mathbf{d}_\ell^{\mathrm{AE}} \!=\! \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda {+} \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
 \label{eq:duals}
 \end{equation}
-\textsc{ROME} normalizes bare coupling to $d_\ell^\top k_0 = 1$ at every valid layer.
-Single-layer \aedit instead projects keys through $P_\ell$ with ridge $\lambda{>}0$; in the small projected-energy limit ($\|P_\ell \bar{k}_\ell^{\mathrm{A}}\|_2 \to 0$) under this normalization, $d_\ell^{\mathrm{AE}}$ contracts, contributing algebraically to early-layer attenuation alongside optimizer differences (App.~\ref{app:math}).
-Whereas Eq.~\eqref{eq:perturbation_ratio} is exact \emph{within} a layer, comparing $g_\ell(q)$ \emph{across} layers is a heuristic because value norms and downstream propagation vary with depth; keeping raw $d_\ell^\top k_\ell(q)$ preserves editor-specific contraction across depths.
+\textsc{ROME} fixes $g_\ell(x) = 1$ at every valid layer, whereas single-layer \aedit projects through $P_\ell$ with ridge $\lambda{>}0$ so $\mathbf{d}_\ell^{\mathrm{AE}}$ contracts when $\|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2$ is small (one algebraic contributor to early-layer attenuation alongside optimizer differences; App.~\ref{app:math}).
+Whereas Eq.~\eqref{eq:rank1_identity} is exact \emph{within} a layer, comparing $g_\ell(q)$ \emph{across} layers is a heuristic since $\|\mathbf{v}_\ell\|_2$ and downstream propagation vary with depth; keeping raw $g_\ell(q)$ preserves editor-specific contraction.
 
-\subsection{Transfer and Spillover}
+\subsection{Estimating Transfer and Spillover}
 \label{subsec:method_oprank}
-Guided by Section~\ref{sec:empirical}, an effective layer should trigger strongly on shifted contexts of the edited subject while remaining quiet on unrelated prompts.
-We construct two label-free probe sets (Figure~\ref{fig:oprank_overview}, Stage~1):
-$\mathcal{Q}^+$ prepends two generic prefixes (\emph{``In an encyclopedia entry, ''} and \emph{``According to published records, ''}) to $x$, using causal masking so preceding context perturbs $k_\ell(x)$ without seeing $y^*$ or benchmark paraphrases;
-and $\mathcal{Q}^-$ holds 20 unrelated in-domain prompts with disjoint subjects.
-At each valid layer $\ell$, we score \textbf{Transfer} ($T_\ell$) and \textbf{Spillover} ($B_\ell$):
-\begin{align}
-    T_\ell &= \frac{1}{|\mathcal{Q}^+|} \sum_{q \in \mathcal{Q}^+} d_\ell^\top k_\ell(q), \nonumber \\
-    B_\ell &= \frac{1}{|\mathcal{Q}^-|} \sum_{q \in \mathcal{Q}^-} \bigl|d_\ell^\top k_\ell(q)\bigr|.
-\label{eq:transfer_spillover}
-\end{align}
-By Eq.~\eqref{eq:rank1_identity}, negative coupling reverses the local update $v_\ell$, so Transfer keeps sign, whereas perturbations of either sign can disturb unrelated facts, so Spillover averages absolute magnitude (extending fixed-layer coupling in \citealp{yan2025keys} to training-free all-layer selection).
+Scoring layers on $x$ alone cannot separate layers under \textsc{ROME}, where $\mathbf{d}_\ell^\top \mathbf{k}_\ell(x) = 1$ everywhere in exact arithmetic.
+We instead measure activation in shifted subject contexts versus unrelated prompts.
 
-\subsection{Unified Static and Dynamic Selection}
-\label{subsec:method_selection}
-Because $T_\ell$ and $B_\ell$ vary widely in scale across models and editors, \oprank maps $T$ and $-B$ across all valid layers into linearly spaced ascending ordinal ranks $\widetilde{R}_\ell(\cdot) \in [0, 1]$ (highest $= 1$; App.~\ref{app:math}) and sums them equally:
+Under causal attention, tokens \emph{after} the subject do not affect $\mathbf{k}_\ell(x)$.
+We therefore prepend two generic prefixes (\emph{``In an encyclopedia entry, ''} and \emph{``According to published records, ''}) to $x$ as \textbf{shifted contexts} $\mathcal{Q}^+$, paired with $\mathcal{Q}^-$ of up to 20 unlabeled, subject-disjoint in-domain prompts (Figure~\ref{fig:oprank_framework}a).
+At each valid layer $\ell$, \textbf{Transfer} ($T_\ell$) and \textbf{Spillover} ($B_\ell$) are
+\begin{equation}
+    T_\ell \!=\! \tfrac{1}{|\mathcal{Q}^+|} \!\sum_{q \in \mathcal{Q}^+}\!\! g_\ell(q),
+    \,\;
+    B_\ell \!=\! \tfrac{1}{|\mathcal{Q}^-|} \!\sum_{q \in \mathcal{Q}^-}\!\! |g_\ell(q)|.
+\label{eq:transfer_spillover}
+\end{equation}
+Transfer keeps sign because negative $g_\ell(q)$ reverses $\mathbf{v}_\ell$; Spillover averages magnitude because either sign can disrupt unrelated facts.
+Both are structural proxies rather than direct estimators of \texttt{Gen} or \texttt{Loc}.
+
+\subsection{Ranking Candidate Layers}
+\label{subsec:method_ranking}
+Because raw $T_\ell$ and $B_\ell$ vary in scale across models and editors, we map finite values of $T$ and $-B$ across valid layers to linearly spaced ascending ordinal ranks $\widetilde{R}_\ell(\cdot) \in [0, 1]$ (highest $= 1$; singleton $= 0.5$) and sum equally:
 \begin{equation}
     S_\ell = \widetilde{R}_\ell(T) + \widetilde{R}_\ell(-B).
 \label{eq:oprank}
 \end{equation}
-Because Eq.~\eqref{eq:oprank} never reads $y^*$, it directly supports both deployment modes (Figure~\ref{fig:oprank_overview}, bottom):
-\textbf{\opstatic} treats each of the 20 unlabeled prompts once as a pseudo-request against the remaining 19 prompts for Spillover and takes the mode across the 20 per-prompt winners $\arg\max_\ell S_\ell^{(-i)}(q_i)$ as a reusable depth with zero additional online selection cost (tie-breaking in App.~\ref{app:math});
-\textbf{Dynamic \oprank} scores each incoming $(x, s)$ against all 20 unrelated prompts and selects $\ell^*(r) = \arg\max_\ell S_\ell(r)$ (subject-last keys do not attend to post-subject tokens under causal masking).
+This rule is invariant to strictly increasing layer-shared rescalings of $T$ or $-B$ without tuned weights (tie rules and sensitivity in App.~\ref{app:math}).
+
+\subsection{Unified Static and Dynamic Layer Selection}
+\label{subsec:method_selection}
+Because Eq.~\eqref{eq:oprank} never reads $y^*$, one scoring rule supports both modes.
+
+\paragraph{\opstatic (Offline Reusable Layer).}
+Given a bank $\mathcal{U}$ of 20 unlabeled, subject-disjoint in-domain prompts with marked subject spans, \opstatic runs leave-one-out scoring (Figure~\ref{fig:oprank_framework}b): each $q_i \in \mathcal{U}$ acts once as a pseudo-request, computing its dual $\mathbf{d}_\ell$, Transfer on $\mathcal{Q}^+(q_i)$, and Spillover on the remaining 19 bare prompts $\mathcal{U} \setminus \{q_i\}$, casting one vote $\hat{\ell}_i = \arg\max_\ell S_\ell^{(-i)}(q_i)$.
+The modal layer across the 20 votes (breaking modal ties by highest mean finite score, then lowest physical index; invalid prompts abstain, App.~\ref{app:math}) is stored as $\hat{\ell}_{\mathrm{static}}$ and reused at zero online cost.
+Modal voting favors layers that consistently win across prompts, offering a target-free heuristic for Eq.~\eqref{eq:opt_static} using only unlabeled prompts, subject spans, weights, and existing editor factors.
+
+\paragraph{Dynamic \oprank (Per-Request Selection).}
+For an incoming request $(x, s)$, Dynamic \oprank evaluates Eq.~\eqref{eq:oprank} with $(x, s)$'s shifted contexts and all 20 bare prompts in $\mathcal{U}$, selecting $\hat{\ell}_{\mathrm{dynamic}}(r) = \arg\max_\ell S_\ell(r)$ (Figure~\ref{fig:oprank_framework}c).
+In both modes, $y^*$ enters only afterward during $\mathbf{v}_\ell$ optimization (Figure~\ref{fig:oprank_framework}d).

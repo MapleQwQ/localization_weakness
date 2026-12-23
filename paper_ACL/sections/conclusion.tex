@@ -1,5 +1,3 @@
-In single-layer rank-one knowledge editing, where to edit depends on how we edit.
-Across 9,600 edits on three 6--8B models and two editors, preset \fixed layers rival four localizers, conditional swaps show limited matching, and viable depths shift across editors.
-From the pre-target dual, \oprank scores Transfer and Spillover without labels, gradients, or trial edits.
-Offline \opstatic finds reusable layers from 20 unlabeled prompts that beat \fixed and \textsc{LGA} on \textsc{CounterFact} and \textsc{ZsRE} confirmation sets at zero online selection cost, while dynamic \oprank avoids brittle early depths on \textsc{ZsRE-Conf}.
-Same-subject preservation and request matching remain open.
+Across 9,600 single-layer rank-one edits on three models, the marginal layer preferences of dynamic selectors account for most of their average gain over random selection, yet viable depths shift strongly across editors.
+Using each editor's pre-target dual, \oprank unifies offline static discovery (\opstatic) and per-request selection without target labels, gradients, or trial edits.
+\opstatic outperforms presets and \textsc{LGA} on both confirmation splits at zero online selection cost, while per-request gains remain benchmark-dependent with limited evidence for request-specific matching.

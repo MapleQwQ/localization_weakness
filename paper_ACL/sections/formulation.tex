@@ -1,12 +1,20 @@
 \subsection{Knowledge Editing}
 \label{subsec:form_ke}
-Let $f_{W_0}$ be an $L$-layer autoregressive transformer with pretrained weights $W_0$ and zero-indexed layers $\ell \in \{0,\dots,L{-}1\}$.
-A factual edit request $r = (x, s, y^*, \mathcal{G}_r, \mathcal{N}_r)$ pairs an edit prompt $x$ containing subject $s$ (e.g., \emph{``The Eiffel Tower is located in''}) with target answer $y^*$, paraphrase prompts $\mathcal{G}_r$, and preservation prompts $\mathcal{N}_r$.
-To isolate layer placement cleanly, we study independent, single-request, single-layer rank-one edits to each layer's MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$, restoring $W_0$ after every edit.
-Our primary editors are covariance-adjusted \textsc{ROME} \citep{meng2022locating} and a single-layer adaptation of null-space-projected \aedit \citep{fang2025alphaedit}, with \rrome \citep{gupta2024rebuilding} as a replacement check (App.~Table~\ref{tab:app_rrome}).
+Let $f_\theta$ be an $L$-layer autoregressive language model with pretrained weights $\theta$ and zero-indexed layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
+An edit request $r = (x, s, y^*)$ pairs prompt $x$ (containing subject $s$) with target answer $y^*$, seeking updated weights $\theta'$ so $f_{\theta'}$ predicts $y^*$ on $x$ and its paraphrases while preserving unrelated facts and general abilities.
+We study independent, single-request, single-layer rank-one edits: at layer $\ell \in \mathcal{L}$, editor $\mathcal{E}$ updates the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ via
+\begin{equation}
+    W_\ell' = W_\ell + \mathbf{v}_\ell \mathbf{d}_\ell^\top,
+\label{eq:rank1_update}
+\end{equation}
+where $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the write direction and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ governs which inputs activate the edit; $\theta$ is restored after each edit.
 
 \subsection{Layer Selection}
 \label{subsec:form_loc}
-Given $(f_{W_0}, \mathcal{E}, r)$, a selector $\pi$ chooses a physical layer $\ell \in \{0,\dots,L{-}1\}$ before $\mathcal{E}$ executes the edit.
-We distinguish three regimes: \textbf{preset (\fixed)} policies use a fixed layer per model--editor pair at zero selection cost; \textbf{static} policies run a one-time offline procedure to discover a reusable layer (\textsc{LGA} via labeled gradients; \opstatic via unlabeled prompts) at zero additional online selection cost; and \textbf{dynamic} policies choose $\ell(r)$ per request.
-At selection time, \oprank observes only $(x, s)$, 20 unlabeled in-domain prompts, $W_0$, and editor factors---never $y^*$, $(\mathcal{G}_r, \mathcal{N}_r)$, gradients, or trial updates.
+Let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ be the editing quality when $\mathcal{E}$ applies $r$ at layer $\ell$---the harmonic mean of efficacy, paraphrase generalization, locality, and knowledge retention (Sec.~\ref{sec:empirical}, over sets $\mathcal{G}_r, \mathcal{N}_r$).
+Over request distribution $\mathcal{D}$, we define two ideal targets:
+\begin{align}
+    \ell^*_{\mathrm{static}} &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
+    \ell^*_{\mathrm{dynamic}}(r) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
+\end{align}
+Because scanning $H_{\mathcal{E}}(r, \ell)$ across layers is costly, deployable selectors output $\hat{\ell}$ beforehand: a \textbf{preset} (\fixed) picks a fixed layer at zero cost; an offline \textbf{static} selector finds one reusable layer $\hat{\ell}_{\mathrm{static}}$ from auxiliary prompts (which can depend on $\mathcal{D}$, model, and editor); and a \textbf{dynamic} selector picks $\hat{\ell}_{\mathrm{dynamic}}(r)$ per request.

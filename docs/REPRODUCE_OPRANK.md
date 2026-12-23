@@ -22,7 +22,7 @@ This guide documents the frozen implementation, data splits, verification checks
 | `src/locweak/phase21_oprank/run_fixed_efficiency.py` | `63e42f03d64e1749071a0abb5d240270d53767d150371f4ac59c1bd1426acf9f` |
 | `src/locweak/phase21_oprank/run_targeted_controls.py` | `9581a21f8cc124fdeae40e60b2e2261579e55730c773680b1dd2eee4c8bb47b2` |
 | `src/locweak/phase21_oprank/run_polish_analyses.py` | `b70d74fba505951e2206060ca329c0d8cbc862c5da39296c4cd19f75e605de82` |
-| `scripts/make_acl_oprank_figures.py` | `8b46098f5fa31bbc42a6be85e722421a947bc2b652747bfa65563ae980235224` |
+| `scripts/make_acl_oprank_figures.py` | `b20cf90f3ad145a7a528ed8dbee7cc953413110daa43719fc6a24d056ce0202d` |
 | `src/locweak/phase28_fixed/common.py` | `e0ab1e32457690f2eb0818c4826a3f90734aa6c64574176706d18905d836ef64` |
 | `src/locweak/phase28_fixed/run_static_ablations_locate.py` | `0b5b24c75435bcc62c93178bcd058f6d4bea92adafc62848d268d6e64e352951` |
 | `src/locweak/phase28_fixed/run_missing_endpoints.py` | `fdc72d35d20f6ce3f168e31aae82ba2a09e5b7dbb49839444200c0f702780f48` |
@@ -127,13 +127,13 @@ PYTHONPATH=src /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python \
 
 ## 5. Regenerating Figures & Compiling the ACL 2027 PDF
 
-> **Anonymity & submission bundle note**: Exclude `paper_ACL/main.log`, `paper_ACL/main.aux`, and obsolete legacy figure files when packaging an anonymous LaTeX source archive; include only the four active vector PDFs (`fig1_empirical_curves.pdf`, `fig2_oprank_overview.pdf`, `fig3_editor_and_stability.pdf`, `fig4_mechanism_efficiency.pdf`).
+> **Anonymity & submission bundle note**: Exclude `paper_ACL/main.log`, `paper_ACL/main.aux`, `FREEZE_MANIFEST.json`, and retired legacy figure files (`fig3_main_and_confirm.pdf`, `fig_empirical_phase7.pdf`, `fig_empirical_phase7.png`, `preview_fig1.png`, `fig2_oprank_overview.pdf`, `fig3_editor_and_stability.pdf`, `fig4_mechanism_efficiency.pdf`) when packaging an anonymous LaTeX source archive; include only the six active vector PDFs (`fig1_empirical_curves.pdf`, `fig2_swap_decomposition.pdf`, `fig3_oprank_framework.pdf`, `fig4_static_vs_dynamic.pdf`, `fig5_efficiency.pdf`, `fig_app_editor_interaction.pdf`).
 
 ```bash
-# Regenerate all 4 ACL vector figures dynamically from JSON/JSONL artifacts (relative repo paths only)
+# Regenerate all 6 ACL vector figures dynamically from JSON/JSONL artifacts (relative repo paths only)
 /home/shuhanliu/miniconda3/envs/EasyEdit/bin/python scripts/make_acl_oprank_figures.py
 
-# Compile anonymous ACL 2027 review PDF (Abstract <= 200 words, main text <= 8.0 pages, 0 warnings/overfulls)
+# Compile anonymous ACL 2027 review PDF (Abstract 175 words, main text exact 8.0 pages, 0 warnings/overfulls)
 cd paper_ACL
 pdflatex -interaction=nonstopmode main.tex
 bibtex main
