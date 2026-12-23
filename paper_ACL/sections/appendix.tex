@@ -17,6 +17,10 @@ Across those 7,650 vectors, 1,221 have mathematically tied maximizing rank sums,
 Evaluating all 52 cached primary-editor changes shifts \hemp by at most $.0016$ (\textsc{CF-150} $.661{\to}.663$, \textsc{KE Avg.}\ $.240{\to}.240$, \textsc{CF-Conf} $.660{\to}.659$, \textsc{ZsRE-Conf} $.322{\to}.320$); primary aggregate conclusions persist, with one borderline individual comparison (primary \textsc{ZsRE} vs.\ \textsc{CT} lies near $.05$: $p_{\text{H}}{=}.040$ frozen vs.\ $.0505$ integer at 10k draws---crossing $.05$---and $.041$ vs.\ $.048$ at $10^6$ draws under seed-2027 ordering).
 In \opstatic, pseudo-requests with no valid layers abstain, modal vote ties break by highest prompt-set mean finite $S_\ell$ and then lowest physical layer index, and an all-invalid bank falls back to \texttt{L0} (never triggered).
 
+\paragraph{Finite-sample permutation bound details.}
+In Eq.~\eqref{eq:swap_bound}, equality holds iff every layer with $p_\ell{>}0$ attains $\max_\ell \bar{H}_\ell$; on our 18 empirical panels, the inequality is strict in all 18/18 cases (and retrospectively, the in-sample best fixed layer $\max_\ell \bar{H}_\ell$, macro mean $.650$, exceeds the observed dynamic score in 18/18 panels).
+Because leave-self-out global donor matching rescales ordinary matching by $\frac{n}{n-1}$, its macro mean at $n{=}50$ is $.00394$ versus $.00386$ for ordinary permutations.
+
 \section{Implementation, \fixed Provenance, and Prompt-Set Stability}
 \label{app:impl}
 
@@ -28,7 +32,7 @@ Upstream-aligned \rrome follows \citet{gupta2024rebuilding}.
 \paragraph{\fixed provenance and literature basis.}
 \fixed applies one zero-indexed preset per model--editor pair across every benchmark without edit-based calibration:
 GPT-J uses \texttt{L5} for \textsc{ROME} (official default \texttt{hparams/ROME/\allowbreak EleutherAI\_gpt-j-6B.json}; \citealp{meng2022locating}) and \texttt{L5} for single-layer \aedit (lower midpoint $\lfloor(3{+}8)/2\rfloor$ of official multi-layer \aedit window \texttt{[3..8]} in \texttt{hparams/AlphaEdit/\allowbreak EleutherAI\_gpt-j-6B.json}; \citealp{fang2025alphaedit});
-Llama-3.1 uses \texttt{L5} for \textsc{ROME} (transferred from \textsc{EasyEdit}'s \texttt{hparams/ROME/llama3-8b.yaml}; \citealp{wang2024easyedit}) and \texttt{L6} for single-layer \aedit (midpoint of official Llama-3-8B window \texttt{[4..8]} in \texttt{hparams/AlphaEdit/Llama3-8B.json});
+Llama-3.1 uses \texttt{L5} for \textsc{ROME} (transferred from \textsc{EasyEdit}'s \texttt{hparams/ROME/llama3-8b.yaml} for Llama-3-8B to Llama-3.1-8B-Instruct; \citealp{wang2024easyedit}) and \texttt{L6} for single-layer \aedit (midpoint of official Llama-3-8B window \texttt{[4..8]} in \texttt{hparams/AlphaEdit/Llama3-8B.json}, transferred to Llama-3.1-8B-Instruct);
 and Qwen3-8B transfers the same 8B convention (\texttt{L5}/\texttt{L6}; \textsc{EasyEdit}'s \texttt{qwen2.5-7b.yaml} \textsc{ROME} config also targets \texttt{L5}).
 Single-layer \aedit presets and Qwen3 transfers are reproducible adaptations rather than official single-layer author recommendations.
 Because this preset mapping originated in our evaluation pipeline (prior to evaluation endpoint execution) and was applied retrospectively to the 9,600 empirical scans, we report complete \texttt{Uniform L5} and \texttt{Uniform L6} sensitivity checks across both empirical and evaluation splits (App.~\ref{app:cells}).
@@ -131,7 +135,7 @@ Accuracy runs batch three contexts per request (\emph{Gen3}, chunks of 24), wher
  & Qwen/A & \texttt{L7} & \texttt{7, 7, 7, 6, 7, 6, 7, 6, 7, 6} & 3.4 & 0/10 & $.222 \pm .010$ & $.213 \pm .003$ & $.215$ / $.209$ \\
 \bottomrule
 \end{tabular*}
-\caption{Complete 10-set \opstatic stability across 10 disjoint 20-prompt unlabeled sets per family (Orig.\ = original prompt bank; Margin = mean top-1 minus top-2 votes out of 20; Ties = sets needing mean-score tie-breaking; Fix = \fixed). All 120/120 runs stay above $.15$ mean \hemp (min $.159$); on Llama/\textsc{ROME} \textsc{ZsRE}, Orig.\ \texttt{L23} was an outlier relative to 9/10 \texttt{L1} and 1/10 \texttt{L2}.}
+\caption{Complete 10-set \opstatic stability across 10 disjoint 20-prompt unlabeled sets per family (Orig.\ = original prompt bank; Margin = mean top-1 minus top-2 votes out of 20; Ties = sets needing mean-score tie-breaking; $\pm$: SD across the 10 banks; Fix = \fixed). On Llama/\textsc{ROME} \textsc{ZsRE}, Orig.\ \texttt{L23} was an outlier relative to 9/10 \texttt{L1} and 1/10 \texttt{L2}.}
 \label{tab:app_multibank}
 \end{table*}
 
@@ -148,7 +152,8 @@ Base-only screening requires clean subject tokenization, $f_\theta$ not emitting
 
 \paragraph{Statistical protocol.}
 Empirical effectiveness uses seed 42, 10k request-bootstrap CIs, 9,999 two-sided sign flips (+1), and 6-comparator Holm per pair (comparing \textsc{Random}, \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, \textsc{LGA}, and \textsc{Oracle} against \fixed); empirical swap tests use leave-self-out donor means with upper-tail ordinary-permutation $p$-values (18-test Holm per metric/mode), whereas the additive depth-vs-matching decomposition over \textsc{Random} uses ordinary permutations (which include self); quarter-band and equal-thirds editor interactions use a 9-test Holm family across the three band contrasts $\times$ three models.
-Evaluation uses seed 2027, 10k request-level percentile bootstrap CIs (stratified by dataset when pooling \textsc{KE Avg.}, unstratified over requests within each single benchmark), 10k two-sided sign flips (+1), and column-wise 7-comparator Holm separately for \oprank and \opstatic (against \textsc{Random}, \fixed, \textsc{LGA}, \textsc{CT}, \textsc{FiDAL} \texttt{down@1}, \textsc{WilKE}, and \ros); empirical \textsc{Random} comparisons use a separate 6-member per-pair Holm family; Dynamic minus Static uses a separate 7-column original-bank family and 4-column matched-bank family; editor-stratified mechanism ablations use 5-control Holm per policy, editor, and benchmark; Dynamic evaluation swaps report exact leave-self-out donor gains on original-bank dynamic choices alongside two-sided 4-test Holm simulation diagnostics (ordinary permutations and strict derangements, where derangement $p$-values are simulation diagnostics because the identity assignment lies outside derangements, and reported ranges are assignment-null reference intervals rather than request-bootstrap CIs); post-hoc editor interactions use separate 16-test (4 published localizers $\times$ 4 summaries) and 4-test (\fixed) Holm families per focal policy; bank-averaged 10-set inference first averages the 10 bank outcomes within each request and then resamples requests (seed 202705), conditioning on the 10 realized banks and model--editor pairs rather than estimating new-bank sampling variance (individual banks use $202705{+}b$, with per-bank 10-test Holm within each dataset and contrast).
+
+Evaluation uses seed 2027, 10k request-level percentile bootstrap CIs (stratified by dataset when pooling \textsc{KE Avg.}, unstratified over requests within each single benchmark), 10k two-sided sign flips (+1), and column-wise 7-comparator Holm separately for \oprank and \opstatic (against \textsc{Random}, \fixed, \textsc{LGA}, \textsc{CT}, \textsc{FiDAL} \texttt{down@1}, \textsc{WilKE}, and \ros); empirical \textsc{Random} comparisons use a separate 6-member per-pair Holm family; Dynamic minus Static uses a separate 7-column original-bank family and 4-column matched-bank family (while ten-bank \opstatic minus \fixed uses the 7-comparator per-split Holm family, and \textsc{FiDAL} \texttt{all@1} is reported as an unadjusted sensitivity check outside the 7-comparator family); editor-stratified mechanism ablations use 5-control Holm per policy, editor, and benchmark; Dynamic evaluation swaps report exact leave-self-out donor gains on original-bank dynamic choices alongside two-sided 4-test Holm simulation diagnostics (ordinary permutations and strict derangements, where derangement $p$-values are simulation diagnostics because the identity assignment lies outside derangements, and reported ranges are assignment-null reference intervals rather than request-bootstrap CIs); post-hoc editor interactions use separate 16-test (4 published localizers $\times$ 4 summaries) and 4-test (\fixed) Holm families per focal policy; bank-averaged 10-set inference first averages the 10 bank outcomes within each request and then resamples requests (seed 202705), conditioning on the 10 realized banks and model--editor pairs rather than estimating new-bank sampling variance (individual banks use $202705{+}b$, with per-bank 10-test Holm within each dataset and contrast).
 
 \section{Empirical Diagnostics and Complete Evaluation Results}
 \label{app:cells}
@@ -210,7 +215,7 @@ Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete 
 \rowcolor{oursrow} \oprank & .992 & .595 & .911 & .986 & .660 & 25.1 & .913 & .479 & .476 & .985 & \textbf{.240} & \textbf{72.8} & .922 & .657 & .395 & .985 & .322 & 62.8 \\
 \bottomrule
 \end{tabular*}
-\caption{Complete sub-metric breakdown (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, \hemp$\uparrow$, and zero-\hemp rate \textbf{H=0} in \%$\downarrow$) including \textsc{FiDAL} \texttt{all@1} and earlier parametric candidate \ros (\oprank leads \texttt{all@1} by $.074$--$.142$ here, and $.028$--$.156$ across all six individual splits).}
+\caption{Complete sub-metric breakdown (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, \hemp$\uparrow$, and zero-\hemp rate \textbf{H=0} in \%$\downarrow$) including \textsc{FiDAL} \texttt{all@1} and earlier parametric candidate \ros (note: component means do not decompose per-request harmonic \hemp additively; \oprank leads \texttt{all@1} by $.074$--$.142$ here, and $.028$--$.156$ across all six individual splits).}
 \label{tab:app_submetrics}
 \end{table*}
 
@@ -277,6 +282,13 @@ Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete 
 
 \begin{figure*}[t]
 \centering
+\includegraphics[width=\textwidth]{figures/fig_app_swap_panels.pdf}
+\caption{Per-setting ordinary-permutation request-matching effects ($\text{Observed} - \mathbb{E}_\pi[\bar{H}_\pi]$) across all 18 empirical settings (3 dynamic localizers $\times$ 6 model--editor pairs). Signed macro mean is $+.0039$ (solid vertical line), while 8/18 settings are negative and mean absolute change is $.028$ (range $-.063$ to $+.074$).}
+\label{fig:app_swap_panels}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
 \includegraphics[width=\textwidth]{figures/fig_app_editor_interaction.pdf}
 \caption{Supporting confirmation-set editor interactions $I = (H_{\text{Focal}}^{\text{AE}} - H_{\text{Base}}^{\text{AE}}) - (H_{\text{Focal}}^{\text{ROME}} - H_{\text{Base}}^{\text{ROME}})$ with 95\% CIs for \textbf{(a)}~\opstatic and \textbf{(b)}~Dynamic \oprank on the original banks (published localizers above dashed rule; \fixed below). Positive interactions can also arise from comparator degradation under \aedit; note \opstatic vs.\ \fixed on \textsc{CF-Conf} ($-.047$, Table~\ref{tab:app_editor_lomeo}).}
 \label{fig:app_editor_interaction}
@@ -302,7 +314,7 @@ Tables~\ref{tab:app_submetrics}--\ref{tab:app_zsre_decomp} present all complete 
 \opstatic vs.\ \fixed & $-.045\phantom{^{\dagger}}$ & $+.023^{*}$ & $+.018\phantom{^{*}}$ & $+.034\phantom{^{\dagger}}$ & $-.031^{*}$ & $-.036^{*}$ & $-.047^{\dagger}$ & $+.022^{*}$ & $+.008\phantom{^{*}}$ & $+.001\phantom{^{\dagger}}$ & $+.041^{*}$ & $-.011\phantom{^{*}}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Post-hoc editor interaction $I = (H_{\text{Focal}}^{\text{AE}} - H_{\text{Base}}^{\text{AE}}) - (H_{\text{Focal}}^{\text{R}} - H_{\text{Base}}^{\text{R}})$ ($^{\dagger}$: Holm-significant within separate 16-test published or 4-test \fixed families; all 16/16 \oprank published interactions survive at $p_{\text{H}}{\le}.0079$) alongside leave-one-pair-out (LOPO, dropping Llama-\aedit) and leave-one-model-out (LOMO, dropping Llama-3.1) $\Delta H$ ($^{*}$: unadjusted $p{<}.05$).}
+\caption{Post-hoc editor interaction $I = (H_{\text{Focal}}^{\text{AE}} - H_{\text{Base}}^{\text{AE}}) - (H_{\text{Focal}}^{\text{R}} - H_{\text{Base}}^{\text{R}})$ ($^{\dagger}$: Holm-significant within separate 16-test published or 4-test \fixed families; all 16/16 Dynamic \oprank published interactions survive at $p_{\text{H}}{\le}.0079$) alongside leave-one-pair-out (LOPO, dropping Llama-\aedit) and leave-one-model-out (LOMO, dropping Llama-3.1) $\Delta H$ ($^{*}$: unadjusted $p{<}.05$).}
 \label{tab:app_editor_lomeo}
 \end{table*}
 
@@ -381,11 +393,35 @@ Under \textsc{ROME}, same-key $|\mathbf{d}_\ell^\top \mathbf{k}_\ell^{\mathrm{ba
 \label{tab:app_controls}
 \end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r l cccc rr rr@{}}
+\toprule
+\textbf{Pair} & \textbf{Orig.\ $\hat{\ell}$} & \textbf{Ten-Bank Static Layers} & \textbf{$S_0$} & \textbf{$S_{10}$} & \textbf{$D_0$} & \textbf{$D_{10}$} & \textbf{$\Delta S$} & \textbf{$D_{10}{-}S_{10}$} & \textbf{Drop \%} & \textbf{Gain \%} \\
+\midrule
+GPT-J/R & \texttt{0} & \texttt{0,1,0,0,0,0,0,0,0,0} & .233 & .239 & .261 & .252 & $+.006$ & $+.013$ & $-2.5\%$ & $+6.6\%$ \\
+GPT-J/A & \texttt{0} & \texttt{0,3,0,0,0,0,0,0,0,0} & .238 & .245 & .299 & .282 & $+.007$ & $+.038$ & $-2.6\%$ & $+18.5\%$ \\
+Llama/R & \texttt{23} & \texttt{1,1,1,1,1,1,2,1,1,1} & .487 & .234 & .337 & .357 & $-.253$ & $+.124$ & $+99.1\%$ & $+60.5\%$ \\
+Llama/A & \texttt{23} & \texttt{22,24,22,22,24,25,24,25,23,23} & .519 & .530 & .494 & .498 & $+.012$ & $-.032$ & $-4.6\%$ & $-15.8\%$ \\
+Qwen/R & \texttt{7} & \texttt{6,4,5,6,6,6,6,6,7,6} & .277 & .252 & .313 & .297 & $-.025$ & $+.044$ & $+9.6\%$ & $+21.8\%$ \\
+Qwen/A & \texttt{7} & \texttt{7,7,7,6,7,6,7,6,7,6} & .215 & .213 & .227 & .230 & $-.002$ & $+.017$ & $+0.9\%$ & $+8.5\%$ \\
+\midrule
+\textbf{Macro} & --- & --- & \textbf{.328} & \textbf{.285} & \textbf{.322} & \textbf{.319} & \textbf{$-.043$} & \textbf{$+.034$} & \textbf{100\%} & \textbf{100\%} \\
+\bottomrule
+\end{tabular*}
+\caption{Per-pair \textsc{ZsRE-Conf} prompt-bank shift and Dynamic-vs.-Static reversal ($S_0/D_0$: original bank; $S_{10}/D_{10}$: 10-bank means; $\Delta S = S_{10} - S_0$; signed descriptive shares sum to 100\%). On the original \textsc{ZsRE} bank, Llama/\textsc{ROME} selected \texttt{L23} via an outright 5/20 plurality (\texttt{L23}: 5; \texttt{L1}/\texttt{L2}/\texttt{L24}: 3 each; \texttt{L0}/\texttt{L22}: 2 each; \texttt{L3}/\texttt{L25}: 1 each; no tie-break), yielding $H{=}.487$ (\texttt{Loc} $.548$) vs.\ \texttt{L1} $.232$ (\texttt{Loc} $.268$) and \texttt{L2} $.249$ (\texttt{Loc} $.278$).}
+\label{tab:app_zsre_pairs}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{1.2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l cccc@{}}
 \toprule
 \textbf{Method (\rrome+\aedit)} & \textbf{CF150} & \textbf{KE Avg.} & \textbf{CF-C} & \textbf{ZsRE-C} \\
 \midrule
@@ -402,13 +438,12 @@ Under \textsc{ROME}, same-key $|\mathbf{d}_\ell^\top \mathbf{k}_\ell^{\mathrm{ba
 \end{tabular*}
 \caption{Replacement check substituting \rrome for \textsc{ROME} (paired with \aedit across 3 models; \textbf{bold}: best overall; \underline{underline}: best localizer on \textsc{ZsRE-Conf} where \textsc{Random} leads; Dynamic \oprank beats all four adapted localizers at $p_{\text{H}}{\le}.040$).}
 \label{tab:app_rrome}
-\end{table}
-
-\begin{table}[t]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{1.8pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccc@{}}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l cccc@{}}
 \toprule
 \textbf{ZsRE-Conf} & $P(H{>}0)$ & $\mathbb{E}[H{\mid}H{>}0]$ & $\mathbb{E}[H]$ & $H_{\text{-Loc}}$ \\
 \midrule
@@ -425,7 +460,8 @@ Under \textsc{ROME}, same-key $|\mathbf{d}_\ell^\top \mathbf{k}_\ell^{\mathrm{ba
 \end{tabular*}
 \caption{Exact factorization $\mathbb{E}[H] = P(H{>}0)\,\mathbb{E}[H{\mid}H{>}0]$ and unconditional 3-metric harmonic mean without \texttt{Loc} ($H_{\text{-Loc}}$) on \textsc{ZsRE-Conf} (200 requests $\times$ 6 pairs $\times$ 1 or 10 banks).}
 \label{tab:app_zsre_decomp}
-\end{table}
+\end{minipage}
+\end{table*}
 
 \begin{table*}[t]
 \centering
@@ -467,5 +503,6 @@ Under \textsc{ROME}, same-key $|\mathbf{d}_\ell^\top \mathbf{k}_\ell^{\mathrm{ba
 Table~\ref{tab:app_efficiency} reports synchronized timing measurements on 20 \textsc{WikiCF} requests (NVIDIA A100-SXM4-80GB, 1-request warmup, cached \textsc{WilKE} base weights $\theta$), including matched 20-subject \textsc{WikiCF} \textsc{LGA} gradient setup (\texttt{L0}/\texttt{L4}/\texttt{L3} verified) alongside offline \opstatic setup, online dynamic localization, end-to-end editing time, and whole-process peak allocated GPU tensor memory (\textbf{L/E GiB}: localization / end-to-end peak, with streaming rows reporting \textsc{ROME}/\aedit localization peaks and baseline E2E GiB reporting the max across \textsc{ROME}/\aedit).
 Note that \textsc{LGA} setup is reusable across editors, whereas \opstatic setup is editor-specific.
 Warm-resident \opstatic averages $4.20$\,s vs.\ $352.2$\,s for our \textsc{LGA} implementation (${\sim}84\times$ faster); adding the mean all-layer factor preload ($15.43$\,s; per-model $13.4$/$17.9$/$8.2$\,s for \aedit and $20.0$/$18.8$/$14.2$\,s for \textsc{ROME}) gives $19.63$\,s (${\sim}18\times$ faster).
+Both \opstatic offline timings (resident and streaming) already include full 20-prompt key extraction (bare and shifted contexts plus editor dual keys), whereas the separate \emph{20-Prompt bare keys (once)} row ($0.47$--$0.59$\,s) measures one-time bare-key caching for Dynamic \oprank.
 Both timings exclude initial one-time construction of the shared covariance/projection factors, and our memory-bounded \textsc{LGA} implementation recomputes per-block forward/backward passes, offloads gradients to CPU, and performs FP64 inner-product reductions.
 Total all-layer cached factor sizes alone are $29.0$/$25.3$/$21.4$\,GiB (\textsc{ROME}) and $19.0$/$23.6$/$11.4$\,GiB (\aedit) across GPT-J, Llama-3.1, and Qwen3.

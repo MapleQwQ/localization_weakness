@@ -1,20 +1,22 @@
 \subsection{Knowledge Editing}
 \label{subsec:form_ke}
 Let $f_\theta$ be an $L$-layer autoregressive language model with pretrained weights $\theta$ and zero-indexed layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
-An edit request $r = (x, s, y^*)$ pairs prompt $x$ (containing subject $s$) with target answer $y^*$, seeking updated weights $\theta'$ so $f_{\theta'}$ predicts $y^*$ on $x$ and its paraphrases while preserving unrelated facts and general abilities.
-We study independent, single-request, single-layer rank-one edits: at layer $\ell \in \mathcal{L}$, editor $\mathcal{E}$ updates the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ via
+An edit request $r = (x, s, y^*)$ pairs prompt $x$ (containing subject $s$) with target answer $y^*$, seeking $\theta'$ so $f_{\theta'}$ predicts $y^*$ on $x$ and its paraphrases while preserving unrelated facts and general abilities.
+We study independent, single-request, single-layer rank-one edits---covering \textsc{ROME}, \rrome, and our single-layer adaptation of \aedit (distinct from multi-layer batched \aedit).
+At layer $\ell \in \mathcal{L}$, editor $\mathcal{E}$ updates the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ via
 \begin{equation}
     W_\ell' = W_\ell + \mathbf{v}_\ell \mathbf{d}_\ell^\top,
 \label{eq:rank1_update}
 \end{equation}
-where $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the write direction and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ governs which inputs activate the edit; $\theta$ is restored after each edit.
+where $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the write direction and scale, and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ governs which inputs activate the edit; $\theta$ is restored after each edit.
 
 \subsection{Layer Selection}
 \label{subsec:form_loc}
-Let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ be the editing quality when $\mathcal{E}$ applies $r$ at layer $\ell$---the harmonic mean of efficacy, paraphrase generalization, locality, and knowledge retention (Sec.~\ref{sec:empirical}, over sets $\mathcal{G}_r, \mathcal{N}_r$).
-Over request distribution $\mathcal{D}$, we define two ideal targets:
+Given $f_\theta$, editor $\mathcal{E}$, and a request (or unlabeled prompts), layer selection chooses $\hat{\ell} \in \mathcal{L}$ \emph{before} editing---challenging because scanning all $L$ layers is costly and evaluation probes are unavailable at edit time.
+Let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ be editing quality when $\mathcal{E}$ applies $r$ at layer $\ell$ (harmonic mean of efficacy, generalization, locality, and retention; Sec.~\ref{sec:empirical}).
+Over request distribution $\mathcal{D}$, two ideal targets are
 \begin{align}
     \ell^*_{\mathrm{static}} &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
     \ell^*_{\mathrm{dynamic}}(r) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
 \end{align}
-Because scanning $H_{\mathcal{E}}(r, \ell)$ across layers is costly, deployable selectors output $\hat{\ell}$ beforehand: a \textbf{preset} (\fixed) picks a fixed layer at zero cost; an offline \textbf{static} selector finds one reusable layer $\hat{\ell}_{\mathrm{static}}$ from auxiliary prompts (which can depend on $\mathcal{D}$, model, and editor); and a \textbf{dynamic} selector picks $\hat{\ell}_{\mathrm{dynamic}}(r)$ per request.
+We compare four regimes: a \textbf{preset} (\fixed), an \textbf{offline static selector} ($\hat{\ell}_{\mathrm{static}}$ from auxiliary prompts), a \textbf{dynamic selector} ($\hat{\ell}_{\mathrm{dynamic}}(r)$ per request), and a \textbf{post-hoc oracle} (retrospective Eq.~\ref{eq:opt_dynamic}), starting by examining where existing localization gains originate.

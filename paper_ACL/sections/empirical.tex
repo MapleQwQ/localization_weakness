@@ -1,27 +1,27 @@
-Exhaustive single-layer scans expose the full outcome matrix $H_{\mathcal{E}}(r, \ell)$, separating layer preference, request matching, and editor dependence.
+To separate layer preference, request matching, and editor dependence, we scan every layer exhaustively to expose the complete outcome matrix $H_{\mathcal{E}}(r, \ell)$.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_swap_decomposition.pdf}
-\caption{\textbf{(a)}~Conditional Layer Swap (post-hoc GPT-J/\textsc{ROME} \textsc{WilKE} pair): layer counts stay fixed while assignments swap across requests. \textbf{(b)}~Exact ordinary-permutation decomposition over \textsc{Random} ($H{=}.451$) averaged across 18 dynamic-localizer panels (3 selectors $\times$ 6 pairs, including self; unrounded means): marginal layer preference contributes $+.069$ ($94.7\%$) of the $+.073$ signed gain vs.\ $+.004$ ($5.3\%$) from request matching.}
+\caption{\textbf{(a)}~Conditional Layer Swap schematic: layer frequencies $p_\ell$ stay fixed while assignments permute across requests. \textbf{(b)}~Exact ordinary-permutation decomposition over 18 settings (3 dynamic localizers $\times$ 6 pairs, including self): marginal layer preference contributes $+.0694$ ($94.7\%$) of the $+.0733$ signed gain over \textsc{Random}, vs.\ $+.0039$ ($5.3\%$) from request matching (App.~Figure~\ref{fig:app_swap_panels}).}
 \label{fig:swap_decomp}
 \end{figure*}
 
 \subsection{Experimental Setup}
 \label{subsec:emp_setup}
-We scan \textbf{GPT-J-6B} ($L{=}28$; \citealp{wang2021gptj}), \textbf{Llama-3.1-8B-Instruct} ($L{=}32$; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} ($L{=}36$; \citealp{yang2025qwen3}), crossed with covariance-adjusted \textbf{\textsc{ROME}} \citep{meng2022locating} and single-layer \textbf{\aedit} \citep{fang2025alphaedit}.
-Over 50 \textsc{CounterFact} requests (10 relations $\times$ 5 distinct subjects), we edit every layer under fixed model--editor hyperparameters and restore $\theta$ afterward, totaling $50 \times (28{+}32{+}36) \times 2 = 9{,}600$ edits.
+We scan \textbf{GPT-J-6B} ($L{=}28$; \citealp{wang2021gptj}), \textbf{Llama-3.1-8B-Instruct} ($L{=}32$; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} ($L{=}36$; \citealp{yang2025qwen3}) with covariance-adjusted \textbf{\textsc{ROME}} \citep{meng2022locating} and single-layer \textbf{\aedit} \citep{fang2025alphaedit}.
+Over 50 \textsc{CounterFact} requests (10 relations $\times$ 5 distinct subjects), we edit every layer independently and restore $\theta$ afterward, totaling $50 \times (28{+}32{+}36) \times 2 = 9{,}600$ edits.
 
-Each edit is measured on \textbf{Efficacy} (\texttt{Eff}, predicting $y^*$ on $x$), \textbf{Generalization} (\texttt{Gen}, paraphrases $\mathcal{G}_r$), \textbf{Locality} (\texttt{Loc}, preserving base-correct answers in $\mathcal{N}_r$), and \textbf{Knowledge Retention} (\texttt{KR}, accuracy on each model's base-correct subset of \textsc{MMLU-500}; \citealp{hendrycks2021measuring}), aggregated per request as
+Each edit is measured on \textbf{Efficacy} (\texttt{Eff}, predicting $y^*$ on $x$), \textbf{Generalization} (\texttt{Gen}, paraphrases), \textbf{Locality} (\texttt{Loc}, preserving base-correct unrelated answers), and \textbf{Knowledge Retention} (\texttt{KR}, accuracy on each model's base-correct subset of \textsc{MMLU-500}; \citealp{hendrycks2021measuring}), aggregated per request as
 \begin{equation}
     H_{\mathcal{E}}(r, \ell) = 4 \big/ \bigl(\text{Eff}^{-1} + \text{Gen}^{-1} + \text{Loc}^{-1} + \text{KR}^{-1}\bigr),
 \label{eq:hemp}
 \end{equation}
 with $H_{\mathcal{E}}(r, \ell){=}0$ if any component is zero.
 
-We compare \textbf{\textsc{Random}} (exact expectation), retrospective \textbf{\textsc{Oracle}} ($\max_\ell H_{\mathcal{E}}(r, \ell)$), \textbf{\fixed}, and four adapted localizers:
-three dynamic---causal tracing (\textbf{\textsc{CT}}; \citealp{meng2022locating}), \textbf{\textsc{WilKE}} (\textsc{ROME} trial norms; \citealp{hu2024wilke}), and \textbf{\textsc{FiDAL}} (FFN Fisher restricted to \texttt{down@1}; \citealp{xu2026fidal})---and static layer gradient analysis (\textbf{\textsc{LGA}}, 20 disjoint labeled gradients; \citealp{datta2026golden}).
-\fixed assigns \texttt{L5} for \textsc{ROME} and \texttt{L5}/\texttt{L6}/\texttt{L6} for \aedit on GPT-J/Llama-3.1/Qwen3; it originated in our evaluation pipeline and is applied retrospectively here with uniform \texttt{L5}/\texttt{L6} checks (App.~\ref{app:impl}).
+We compare \textbf{\textsc{Random}} (exact expectation), post-hoc \textbf{\textsc{Oracle}} ($\max_\ell H_{\mathcal{E}}(r, \ell)$), \textbf{\fixed}, and four adapted localizers:
+dynamic causal tracing (\textbf{\textsc{CT}}; \citealp{meng2022locating}), \textbf{\textsc{WilKE}} (minimizing relative \textsc{ROME} trial-update norms; \citealp{hu2024wilke}), \textbf{\textsc{FiDAL}} (Fisher probing restricted to the edited output projection, \texttt{down@1}; \citealp{xu2026fidal}), and static Layer Gradient Analysis (\textbf{\textsc{LGA}}, gradients on 20 held-out labeled requests; \citealp{datta2026golden}).
+\fixed uses \textsc{ROME}'s GPT-J \texttt{L5} default, related-model \textsc{ROME} presets (\texttt{L5}), and single-layer adaptations of \aedit's multi-layer windows (\texttt{L5}/\texttt{L6}/\texttt{L6}; App.~\ref{app:impl}), applied retrospectively here with uniform \texttt{L5}/\texttt{L6} checks.
 
 \subsection{Three Empirical Findings}
 \label{subsec:emp_findings}
@@ -29,9 +29,9 @@ three dynamic---causal tracing (\textbf{\textsc{CT}}; \citealp{meng2022locating}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{1.4pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l c c c c c c c@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l cccccc | c@{}}
 \toprule
-\textbf{Pair (Fix)} & \textbf{Rnd} & \textbf{Fix} & \textbf{CT} & \textbf{Wil.} & \textbf{FiD.} & \textbf{LGA} & \textbf{Oracle} \\
+\textbf{Pair (\fixed)} & \textbf{Rnd} & \textbf{Fix} & \textbf{CT} & \textbf{Wil.} & \textbf{FiD.} & \textbf{LGA} & \textbf{Orac.} \\
 \midrule
 GPT-J/R (\texttt{L5}) & .537 & \textbf{.714} & .616 & .705 & .683 & .673 & .914 \\
 GPT-J/A (\texttt{L5}) & .494 & \textbf{.664} & .645 & .660 & .636 & .616 & .837 \\
@@ -41,29 +41,40 @@ Qwen/R (\texttt{L5}) & .408 & \textbf{.584} & .560 & .528 & .498 & .032 & .727 \
 Qwen/A (\texttt{L6}) & .334 & \textbf{.599} & .537 & .588 & .492 & .000 & .689 \\
 \bottomrule
 \end{tabular*}
-\caption{Empirical mean \hemp$\uparrow$ across 9,600 edits ($n{=}50$/row; R=\textsc{ROME}, A=\aedit, Fix=\fixed, FiD.=\textsc{FiDAL} \texttt{down@1}; \textbf{bold}: highest deployable). Across 24 tests vs.\ \fixed (Holm/pair), 0/24 beat \fixed and 8/24 trail (App.~\ref{app:emp_diag}).}
+\caption{Empirical mean \hemp$\uparrow$ across 9,600 edits from 50 requests/model (R=\textsc{ROME}, A=\aedit, Fix=\fixed, FiD.=\textsc{FiDAL} \texttt{down@1}; right: post-hoc \textsc{Oracle}; \textbf{bold}: highest deployable). After Holm correction (6-comparator/pair), none of 24 tests significantly favored a localizer over \fixed, and 8/24 favored \fixed (App.~\ref{app:cells}).}
 \label{tab:emp_main}
 \end{table}
 
-\paragraph{Finding 1: A preset layer is already competitive.}
-Although adapted localizers usually beat \textsc{Random} (14/24 Holm-significant), \fixed achieves the highest deployable score in 5/6 pairs (Table~\ref{tab:emp_main}).
-Only 2/24 comparisons numerically exceed \fixed (Llama/\textsc{ROME} \textsc{CT} $+.082$, \textsc{LGA} $+.069$, both $p_{\text{H}}{=}.102$), giving 0/24 significant wins and 8/24 significant deficits.
-Large drops stem from misplaced depths---\textsc{LGA} picks near-final \texttt{L34} on Qwen3 under its 1-IQR fence (unfiltered \texttt{L6} recovers $.584$/$.599$) and \textsc{FiDAL} clusters on Llama boundaries.
-Uniform \texttt{L5}/\texttt{L6} presets agree (0/24 wins; 7/24 and 8/24 deficits; App.~\ref{app:emp_diag}), showing existing selectors rarely surpass a simple reusable layer.
+\paragraph{Finding 1: Do existing localizers beat a fixed layer?}
+Table~\ref{tab:emp_main} shows adapted localizers rarely surpass a preset.
+Although they beat \textsc{Random} in 14/24 Holm tests, \fixed leads deployable methods in 5/6 pairs; only two cells numerically exceed \fixed (Llama/\textsc{ROME} \textsc{CT} and \textsc{LGA}, both $p_{\text{H}}{=}.102$), giving 0/24 significant wins and 8/24 deficits.
+Large drops stem from misplaced depths (\textsc{LGA}'s 1-IQR filter picks \texttt{L34} on Qwen3 vs.\ unfiltered \texttt{L6} $.584$/$.599$; \textsc{FiDAL} clusters on Llama boundaries), and uniform \texttt{L5}/\texttt{L6} presets agree (0/24 wins; App.~\ref{app:cells}).
+Yet \textsc{Oracle} exceeds \fixed by $+.090$--$+.278$, raising our next question: how much of dynamic localization's gain comes from request-specific matching?
 
-\paragraph{Finding 2: Marginal layer preference accounts for most average gain.}
-Retrospective \textsc{Oracle} exceeds \fixed by $+.090$--$+.278$ \hemp, so where do dynamic localizers' gains over \textsc{Random} originate?
-With \textbf{Conditional Layer Swaps} (Figure~\ref{fig:swap_decomp}a), we fix each dynamic selector's layer counts while permuting its assignments across requests, computing the ordinary-permutation mean $\mathbb{E}_{\mathrm{perm}}[H] = n^{-2}\sum_{i,j} H_{\mathcal{E}}(r_i, \hat{\ell}_j)$ (including self).
-Across 18 dynamic-localizer panels (3 selectors $\times$ 6 pairs), of the $+.073$ signed gain over \textsc{Random} ($.451 \to .524$), $+.069$ ($94.7\%$) comes from marginal layer preference and $+.004$ ($5.3\%$) from request matching (Figure~\ref{fig:swap_decomp}b; matching terms partly cancel across panels, with 8/18 negative and mean absolute value $.028$).
-In leave-self-out donor tests, only 1/18 global swaps (Llama/\aedit \textsc{FiDAL}, $+.075$ at mean $H{=}.132$) and 0/18 within-relation swaps survive Holm correction.
-Together with Finding~1, this motivates testing whether one reusable layer suffices.
+\paragraph{Finding 2: Where do dynamic localization gains come from?}
+With \textbf{Conditional Layer Swaps} (Figure~\ref{fig:swap_decomp}a), let $p_\ell = \frac{1}{n}\sum_{j=1}^n \mathbb{I}[\hat{\ell}_j{=}\ell]$ be a dynamic selector's layer frequency and $\bar{H}_\ell = \frac{1}{n}\sum_{i=1}^n H_{\mathcal{E}}(r_i, \ell)$ be the fixed-layer sample mean.
+Under a uniform permutation $\pi$ (allowing self-assignment), each request receives every donor with probability $1/n$:
+\begin{equation}
+\begin{aligned}
+    \mathbb{E}_\pi[\bar{H}_\pi]
+    &= n^{-2}\!\sum_{i,j}\! H_{\mathcal{E}}(r_i, \hat{\ell}_j) \\
+    &= \sum_{\ell \in \mathcal{L}} p_\ell \bar{H}_\ell
+    \le \max_{\ell \in \mathcal{L}} \bar{H}_\ell.
+\end{aligned}
+\label{eq:swap_bound}
+\end{equation}
+Once request matching is broken, the permuted mean is a convex combination of fixed-layer means, so at least one reusable layer on this sample attains at least $\mathbb{E}_\pi[\bar{H}_\pi]$ (this finite-sample ordinary-permutation bound does not claim a fixed layer beats observed dynamic scores or generalizes automatically).
 
-\paragraph{Finding 3: Effective editing layers depend on the configured editor.}
-Figure~\ref{fig:empirical_curves} shows strong depths need not transfer across editors.
-Across predetermined quarter-depth bands (\texttt{Early} $[0,25\%)$, \texttt{Middle} $[25\%,75\%)$, \texttt{Late} $[75\%,100\%)$; App.~Table~\ref{tab:depth_bands}), \textsc{ROME} and single-layer \aedit align on GPT-J ($\rho{=}+.883$) but reverse on Llama-3.1 ($\rho{=}-.294$): \textsc{ROME} peaks early ($.626$ vs.\ $.526$ \texttt{Middle}), whereas \aedit peaks in \texttt{Middle} ($.460$ vs.\ $.316$ \texttt{Early}; paired \textsc{ROME}$-$\aedit contrast $+.244$ $[.162,.324]$, 9-test $p_{\text{H}}{=}.0009$, 10-relation $p{=}.012$).
-On Qwen3 ($\rho{=}+.793$), profiles diverge late ($.245$ vs.\ $.039$; contrast $-.200$, $p_{\text{H}}{=}.0009$).
-Equal-thirds and leave-one-relation-out checks agree (App.~\ref{app:emp_diag}); this shift reflects the full configured editors and varies by architecture.
+Averaged over 18 settings (3 selectors $\times$ 6 pairs; Figure~\ref{fig:swap_decomp}b), shuffling lowers signed mean quality by $.004$---retaining $94.7\%$ ($+.0694$ of $+.0733$) of the signed gain over \textsc{Random} ($.4511{\to}.5244$)---though matching cancels across settings (8/18 negative; mean $|\Delta|$ $.028$; App.~Figure~\ref{fig:app_swap_panels}).
+Leave-self-out donor tests yield 1/18 significant global swaps (Llama/\aedit \textsc{FiDAL}) and 0/18 within-relation swaps; retrospectively, the best fixed layer beats observed dynamic scores in 18/18 settings (mean $.650$).
+With Eq.~\eqref{eq:swap_bound}, this sharpens our question: \emph{can we identify an effective reusable layer without observing any edit outcomes?}
+
+\paragraph{Finding 3: Do effective layers depend on the editor?}
+Figure~\ref{fig:empirical_curves} shows a reusable layer cannot be chosen from the model alone.
+On Llama-3.1, layer profiles of \textsc{ROME} and single-layer \aedit reverse ($\rho{=}-.294$): \textsc{ROME} peaks early ($.626$ vs.\ $.526$ middle), while \aedit peaks in middle layers ($.460$ vs.\ $.316$ early; interaction $+.244$, $p_{\text{H}}{=}.0009$).
+Transferring the best training-fold layer across editors on Llama-3.1 drops \textsc{ROME} from $.701$ to $.435$ and \aedit from $.603$ to $.000$ (App.~\ref{app:cells}).
+This shift varies by architecture (GPT-J $\rho{=}+.883$; Qwen3 $\rho{=}+.793$, late divergence), so selection must account for the editor.
 
 \paragraph{Design takeaway.}
-Findings~1--3 motivate discovering a reusable layer from the receiving editor.
-Moreover, among 300 \fixed outcomes, 87 of 96 zeros fail on paraphrases ($\texttt{Gen}{=}0$) despite $.987$ mean efficacy (mean \texttt{Gen} $.583$, \texttt{Loc} $.893$), motivating a pre-edit signal measuring response in shifted contexts vs.\ unrelated prompts.
+Findings~1--3 motivate discovering a reusable layer conditioned on the editor.
+Across all 300 \fixed outcomes (50 requests $\times$ 6 pairs), mean efficacy is $.987$, yet 87/96 zero-score failures occur on paraphrases ($\texttt{Gen}{=}0$), motivating testable design choices that score contextual responsiveness against unrelated interference.

@@ -1,3 +1,4 @@
-Across 9,600 single-layer rank-one edits on three models, the marginal layer preferences of dynamic selectors account for most of their average gain over random selection, yet viable depths shift strongly across editors.
-Using each editor's pre-target dual, \oprank unifies offline static discovery (\opstatic) and per-request selection without target labels, gradients, or trial edits.
-\opstatic outperforms presets and \textsc{LGA} on both confirmation splits at zero online selection cost, while per-request gains remain benchmark-dependent with limited evidence for request-specific matching.
+We asked where localization gains originate in single-layer rank-one editing and whether effective layers can be found from the editor's update rule.
+Across 9,600 edits, marginal layer preference drives most of dynamic localizers' signed gain over random selection, while viable depths shift sharply across editors.
+Using each editor's pre-target dual, \oprank unifies offline discovery (\opstatic) and per-request selection without labels, gradients, or trial edits, while response-matched controls recover much of full \oprank's performance.
+\opstatic offers an effective, zero-online-selection-cost default whose preset gains concentrate on Llama-3.1, whereas dynamic selection mainly cushions brittle \textsc{ZsRE} static picks without establishing request matching.

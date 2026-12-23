@@ -1,29 +1,30 @@
-Suppose we want a pretrained language model to answer \emph{``Rome''} instead of \emph{``Paris''} when asked where the Eiffel Tower is located, without full retraining.
-The edited model should produce the new answer on paraphrases while preserving unrelated facts and general abilities \citep{meng2022locating,yao2023editing}.
-Before editing, locate-and-edit pipelines must choose \emph{which transformer layer to modify}: because representations evolve with depth, the same update can generalize cleanly at one layer yet fail on paraphrases or disrupt unrelated facts at another.
+Suppose we want a pretrained language model to answer \emph{``Honda''} instead of \emph{``Ferrari''} when asked \emph{``Ferrari 333 SP is produced by''}, without retraining.
+An effective edit should generalize to paraphrases while preserving unrelated facts and general abilities \citep{meng2022locating,yao2023editing}.
+Before updating weights, locate-and-edit pipelines must choose \emph{which layer to edit}: because representations evolve with depth, applying the same request at different layers can generalize cleanly at one depth yet fail on paraphrases or disrupt unrelated facts at another.
 
-Practitioners either commit to a fixed preset layer (such as \texttt{L5} for \textsc{ROME}) or run a \emph{localizer}---an auxiliary algorithm that selects which layer to edit \citep{meng2022locating,hu2024wilke,xu2026fidal}.
-Recently, \citet{datta2026golden} showed that reusable ``golden'' layers can approach sample-wise optima using labeled calibration gradients (\textsc{LGA}).
-Two basic questions remain: \emph{can the receiving editor's own update rule reveal a reusable editing layer directly from unlabeled prompts, without labeled examples or trial edits? And how much additional value comes from selecting a layer for each request?}
+Existing approaches commit to a preset layer (e.g., \texttt{L5} for \textsc{ROME} on GPT-J), run a per-request \emph{localizer} using causal tracing, trial-update norms, or Fisher probing \citep{meng2022locating,hu2024wilke,xu2026fidal}, or find a reusable ``golden'' layer via Layer Gradient Analysis on labeled calibration requests (\textsc{LGA}; \citealp{datta2026golden}).
+Two questions remain: do dynamic localizers succeed by matching individual requests or by favoring effective depths?
+More practically: \emph{can we identify effective editing layers directly from the editor's update rule, without labeled examples or trial edits? And how much benefit does per-request selection add?}
 
-A controlled study across 9,600 single-layer edits on three 6--8B models and two rank-one editors (\textsc{ROME} and single-layer \aedit; \citealp{fang2025alphaedit}) clarifies both questions.
-First, a simple preset (\fixed) achieves the highest deployable score in five of six pairs, with 0/24 adapted-localizer comparisons significantly beating it.
-Second, shuffling three dynamic localizers' chosen layers across requests while keeping layer counts fixed retains $94.7\%$ of their signed average gain over random selection ($+.069$ of $+.073$), showing their marginal layer distribution drives nearly all average benefit.
-Third, viable depths depend on the editor: holding weights and requests fixed on Llama-3.1, \textsc{ROME} peaks early ($.626$ vs.\ $.526$ middle), whereas single-layer \aedit peaks in middle layers ($.460$ vs.\ $.316$ early).
+Across 9,600 single-layer edits on three 6--8B models and two rank-one editors (\textsc{ROME} and single-layer \aedit; \citealp{fang2025alphaedit}), presets rival four adapted localizers; shuffling three dynamic localizers' chosen layers while preserving layer frequencies retains $94.7\%$ of their signed average gain over random selection; and effective depths shift sharply with the editor, reversing early vs.\ middle performance on Llama-3.1.
+These findings motivate discovering a reusable, editor-conditioned layer directly rather than relying on model-only proxies.
 
-Rank-one weight updates suggest a direct solution.
-In the rank-one editors studied here, each update writes along a target-optimized output vector, scaled by an input-side vector (or \emph{dual}) that the editor determines \emph{before} target optimization.
-\textbf{Operator-Aware Rank Selection (\oprank)} ranks all valid layers by high signed activation in shifted subject contexts (\emph{Transfer}) and low absolute response on up to 20 unrelated prompts (\emph{Spillover}), without target labels, gradients, or trial edits.
-The same rule unifies offline \textbf{\opstatic}---which votes across 20 unlabeled prompts to select one reusable layer at zero online cost---and per-request \textbf{Dynamic \oprank}.
+Rank-one weight updates offer a direct pre-edit signal.
+In the rank-one editors studied here, each update writes along a target-optimized output vector scaled by an input-side vector (or \emph{dual}) determined \emph{before} seeing the target answer.
+\textbf{Operator-Aware Rank Selection (\oprank)} ranks valid layers by signed activation in shifted subject contexts (\emph{Transfer}) and low absolute response on unrelated prompts (\emph{Spillover}), without target answers, gradients, or trial edits.
+
+Because this rule never reads the target answer, it unifies two modes.
+\textbf{\opstatic} runs leave-one-out voting over 20 answer-unlabeled prompts with marked subject spans (using pretrained weights and existing all-layer editor factors) to pick one reusable layer offline at zero online selection cost, while each request executes its own edit there.
+\textbf{Dynamic \oprank} applies the same rule per request to test per-request selection's added value.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{Effective editing depths across configured editors (9,600 single-layer edits; $n{=}50$ requests/model, $\pm 1$\,SE). Dotted lines mark quarter-depth bands (\texttt{Early}/\texttt{Middle}/\texttt{Late}; App.~Table~\ref{tab:depth_bands}); white-edged markers show \fixed (\texttt{L5} for \textsc{ROME}; \texttt{L5}/\texttt{L6}/\texttt{L6} for \aedit). Profiles align on GPT-J, diverge late on Qwen3, and reverse early vs.\ middle depth on Llama-3.1.}
+\caption{Effective editing depths across configured editors (9,600 edits, 50 requests/model; bands: $\pm 1$\,SE). Dotted lines: quarter-depth bands (App.~Table~\ref{tab:depth_bands}); markers: \fixed (\texttt{L5} \textsc{ROME}; \texttt{L5}/\texttt{L6}/\texttt{L6} \aedit). Profiles align on GPT-J, diverge late on Qwen3, and reverse early vs.\ middle on Llama-3.1.}
 \label{fig:empirical_curves}
 \end{figure*}
 
 We contribute:
-(1)~an empirical study across 9,600 edits decomposing localization gains into layer preference vs.\ request matching and quantifying editor-dependent depth shifts (Sec.~\ref{sec:empirical});
-(2)~a label-free operator-aware ranking rule (\oprank) unifying offline reusable layer discovery (\opstatic) and per-request selection (Sec.~\ref{sec:method}); and
-(3)~an evaluation across four benchmarks, two confirmation splits, and ten disjoint prompt sets establishing where static discovery beats presets and \textsc{LGA}, when dynamic selection helps, and the resulting cost trade-offs (Sec.~\ref{sec:evaluation}).
+(1)~an empirical study across 9,600 edits decomposing localization gains via a finite-sample bound and quantifying editor-dependent depth shifts (Sec.~\ref{sec:empirical});
+(2)~a label-free, editor-aware ranking rule (\oprank) unifying offline discovery (\opstatic) and per-request selection (Sec.~\ref{sec:method}); and
+(3)~an evaluation showing where \opstatic beats presets and \textsc{LGA}, why dynamic selection reverses on \textsc{ZsRE}, mechanism controls, and compute trade-offs (Sec.~\ref{sec:evaluation}).

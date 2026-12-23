@@ -9,70 +9,90 @@
 \textbf{Method} & \textbf{Selection Inputs} & \textbf{CF-150} & \textbf{WikiCF} & \textbf{WikiRec} & \textbf{ZsRE} & \textbf{KE Avg.} & \textbf{CF-Conf} & \textbf{ZsRE-Conf} \\
 \midrule
 \multicolumn{9}{l}{\textit{Reference policies}} \\
-\textsc{Random} & None (uniform) & .501 & .096 & .266 & .277 & .213 & .504 & .326 \\
-\fixed (Table~\ref{tab:opstatic_layers}) & Preset (\texttt{L5}/\texttt{L6}) & .633 & .109 & \textbf{.327} & .250 & .228 & .648 & .239 \\
+\textsc{Random} & Deterministic layer draw & .501 & .096 & .266 & .277 & .213 & .504 & .326 \\
+\fixed (App.~Table~\ref{tab:opstatic_layers}) & Preset (\texttt{L5}/\texttt{L6}) & .633 & .109 & \textbf{.327} & .250 & .228 & .648 & .239 \\
 \midrule
 \multicolumn{9}{l}{\textit{Static offline discovery (zero online selection cost)}} \\
 \textsc{LGA} & 20 labeled + grads & .434 & .069 & .284 & .201 & .184 & .444 & .195 \\
-\rowcolor{staticrow} \textbf{\opstatic (Ours)} & 20 unlabeled prompts & \textbf{.665} & \textbf{.131} & .284 & .268 & .228 & \textbf{.676} & \textbf{.328} \\
+\rowcolor{staticrow} \textbf{\opstatic (Ours)} & 20 unlab.\ + spans + factors & \textbf{.665} & \textbf{.131} & .284 & .268 & .228 & \textbf{.676} & \textbf{.328} \\
 \midrule
 \multicolumn{9}{l}{\textit{Dynamic per-request localization}} \\
 \textsc{CT} & Base corruption runs & .583 & .089 & .267 & .238 & .198 & .592 & .258 \\
 \textsc{FiDAL} (\texttt{down@1}) & Target $y^*$ + Fisher & .461 & .092 & .190 & .191 & .158 & .466 & .184 \\
-\textsc{WilKE} & \textsc{ROME} trial edits & .594 & .110 & .263 & .250 & .208 & .599 & .263 \\
+\textsc{WilKE} & \textsc{ROME} trial norms & .594 & .110 & .263 & .250 & .208 & .599 & .263 \\
 \rowcolor{oursrow} \textbf{Dynamic \oprank (Ours)} & Req.\ $(x,s)$ + 20 unlab. & .661 & .125 & .309 & \textbf{.286} & \textbf{.240} & .660 & .322 \\
 \bottomrule
 \end{tabular*}
-\caption{Main Harmonic Score \hemp$\uparrow$ on each family's original 20-prompt bank, averaged across 6 pairs (\textsc{KE Avg.} averages \textsc{WikiCF}, \textsc{WikiRec}, \textsc{ZsRE} equally). \textbf{Bold}: highest unrounded score per column (not significance; 7-comparator Holm tests with \ros and per-pair cells in App.~\ref{app:cells}).}
+\caption{Main Harmonic Score \hemp$\uparrow$ on each family's original 20-prompt bank across 6 pairs (\textsc{KE Avg.}: mean of \textsc{WikiCF}/\textsc{WikiRec}/\textsc{ZsRE}; 10-bank confirmation means in Table~\ref{tab:static_vs_dynamic}). \textbf{Bold}: highest unrounded score/column (not significance; \textsc{ZsRE-Conf} $.328$ vs.\ \textsc{Random} $.326$ is n.s.; unfiltered \textsc{LGA} $.600$ on \textsc{CF-Conf}; Holm tests/cells in App.~\ref{app:cells}).}
 \label{tab:main_results}
 \end{table*}
 
 \subsection{Experimental Setup}
 \label{subsec:eval_setup}
-We reuse the three 6--8B models, primary editors (\textsc{ROME}, single-layer \aedit), metric \hemp (Eq.~\ref{eq:hemp}), and baselines from Section~\ref{sec:empirical}, plus \rrome \citep{gupta2024rebuilding} as a replacement check (App.~Table~\ref{tab:app_rrome}).
-A \emph{bank} is 20 unlabeled in-domain prompts with marked subjects.
-Primary benchmarks guided choosing \oprank over an earlier frozen parametric candidate (\ros; App.~\ref{app:cells}) before freezing both modes for unedited confirmation subjects.
+We evaluate deployable selection across datasets, models, and editors, reusing Section~\ref{sec:empirical}'s models, primary editors, metric \hemp, and baselines, plus \rrome \citep{gupta2024rebuilding} (App.~Table~\ref{tab:app_rrome}).
+Unlike Section~\ref{sec:empirical}, \textsc{Random} uses a deterministic per-case draw and \textsc{WilKE} inherits the receiving \textsc{ROME} 25-step decay settings (App.~\ref{app:impl}).
 
-We evaluate on:
-(1)~four primary benchmarks (\textsc{CF-150}, $n{=}150$; \textsc{WikiCF}, \textsc{WikiRec}, \textsc{ZsRE}, $n{=}100$ each; \citealp{meng2022locating,zhang2024comprehensive,wang2024easyedit}), summarized equally as \textsc{KE Avg.}\ across \textsc{KnowEdit};
-(2)~two 200-subject confirmation splits (\textsc{CF-Conf}, \textsc{ZsRE-Conf}); and
-(3)~ten additional disjoint 20-prompt banks per family.
-Unlike \textsc{CounterFact}, \textsc{KnowEdit} also inserts unknown facts; since base models emit verbatim \textsc{ZsRE} locality aliases on only $6.2$--$11.1\%$ of subjects, \texttt{Loc} checks retention of the base model's up-to-$k$-word prefix rather than factual accuracy \citep{levy2017zsre,wang2024easyedit,xu2026fidal}.
-Tests use 10k request-level bootstraps and two-sided sign-flips with 7-comparator Holm correction (App.~\ref{app:splits}).
+Evaluation spans:
+(1)~four \textbf{primary benchmarks}---\textsc{CF-150} ($n{=}150$) and three \textsc{KnowEdit} splits (\textsc{WikiCF}, \textsc{WikiRec}, \textsc{ZsRE}, $n{=}100$ each; \citealp{meng2022locating,zhang2024comprehensive,wang2024easyedit}), whose equal mean is \textsc{KE Avg.};
+(2)~two 200-subject \textbf{confirmation splits} (\textsc{CF-Conf}, \textsc{ZsRE-Conf}) with no prior edits or overlap; and
+(3)~\textbf{ten additional disjoint 20-prompt banks} per family on the \emph{same} 200 subjects (bank sensitivity, not new test sets).
+Primary benchmarks guided choosing \oprank over frozen parametric \ros (App.~\ref{app:cells}) before freezing both modes.
+Because base models emit verbatim \textsc{ZsRE} aliases on only $6.2$--$11.1\%$ of subjects, \textsc{ZsRE} \texttt{Loc} checks base up-to-$k$-word prefix retention (App.~\ref{app:splits}).
+Inference uses 10k request bootstraps and sign-flips (7-comparator Holm).
 
 \subsection{Can Unlabeled Prompts Identify a Reusable Editing Layer?}
 \label{subsec:eval_static}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_static_vs_dynamic.pdf}
-\caption{Prompt-bank stability across 10 disjoint 20-prompt sets on a shared scale: \textbf{(a)}~\opstatic minus \fixed; \textbf{(b)}~Dynamic \oprank minus \opstatic on the same sets. Dots: individual sets; diamonds: conditional 10-set means $\pm 95\%$ request-bootstrap CIs; hollow triangles: original banks; Wins: positive point differences.}
+\caption{Prompt-bank stability across 10 disjoint 20-prompt sets on the same subjects: \textbf{(a)}~\opstatic$-$\fixed; \textbf{(b)}~Dynamic \oprank$-$\opstatic. Dots: individual banks; diamonds: conditional 10-bank means $\pm 95\%$ request CIs; triangles: original banks; Positive: banks with $\Delta H{>}0$.}
 \label{fig:static_vs_dynamic}
 \end{figure*}
 
-\paragraph{Original-bank confirmation and sub-metric gains.}
-Table~\ref{tab:main_results} shows 20 unlabeled prompts discover stronger reusable layers than presets and \textsc{LGA} on confirmation sets.
-On original banks, \opstatic significantly beats \fixed on \textsc{CF-150} ($+.032$, $p_{\text{H}}{=}.0044$), \textsc{CF-Conf} ($+.028$, $p_{\text{H}}{=}.0024$), and \textsc{ZsRE-Conf} ($+.089$, $p_{\text{H}}{=}.0007$), and beats all four adapted localizers on those splits ($p_{\text{H}}{=}.0007$; primary \textsc{ZsRE} shows no significant Static lead over \fixed).
-On \textsc{CF-Conf} (App.~Table~\ref{tab:app_submetrics}), \opstatic raises mean \texttt{Loc} over \fixed from $.883$ to $.946$ while \texttt{Eff} ($.988{\to}.990$), \texttt{Gen} ($.588{\to}.585$), and \texttt{KR} ($.985{\to}.984$) stay nearly constant; though component means do not decompose harmonic \hemp additively, stronger preservation accompanies the aggregate gain.
+\paragraph{Confirmation gains coincide with improved locality.}
+In Table~\ref{tab:main_results}, 20 answer-unlabeled prompts beat \fixed on \textsc{CF-150} ($+.032$, $p_{\text{H}}{=}.0044$), \textsc{CF-Conf} ($+.028$, $p_{\text{H}}{=}.0024$), and \textsc{ZsRE-Conf} ($+.089$, $p_{\text{H}}{=}.0007$), and beat all four adapted localizers ($p_{\text{H}}{=}.0007$).
+On \textsc{CF-Conf} (App.~Table~\ref{tab:app_submetrics}), \opstatic lifts locality from $.883$ to $.946$, while efficacy ($.988{\to}.990$), generalization ($.588{\to}.585$), and retention ($.985{\to}.984$) shift by ${\le}.004$.
 
-\paragraph{Ten-set stability and preset sensitivity.}
-Across 10 additional disjoint banks on the same subjects (Figure~\ref{fig:static_vs_dynamic}a, App.~Table~\ref{tab:app_multibank}), \opstatic beats \fixed on 10/10 \textsc{CF-150} ($+.028$, $p_{\text{H}}{=}.0038$), 10/10 \textsc{CF-Conf} ($+.023$, $p_{\text{H}}{=}.0020$), 9/10 \textsc{ZsRE} ($+.010$, n.s.), and 10/10 \textsc{ZsRE-Conf} ($+.046$, $p_{\text{H}}{=}.0010$; SD $.005$--$.012$), beating original \textsc{LGA} in 40/40 bank--split pairs.
-Alternative presets retain these leads (unadjusted $p$, App.~\ref{app:cells}): uniform \texttt{L5}/\texttt{L6} keep \opstatic ahead by $+.030$--$+.092$; unfiltered \textsc{LGA} (all 3 models, Qwen3 \texttt{L34}$\to$\texttt{L6}) trails by $+.076$ on \textsc{CounterFact}, and filtered \textsc{LGA} excluding Qwen3 trails by $+.044$/$+.057$ ($+.118$/$+.116$ unfiltered without Qwen3).
+\paragraph{Prompt-bank stability and architecture scope.}
+Across ten additional banks (Figure~\ref{fig:static_vs_dynamic}a, App.~Table~\ref{tab:app_multibank}; 7-comparator Holm/split), \opstatic beats \fixed on 10/10 \textsc{CF-150} ($+.028$, $p_{\text{H}}{=}.0038$), 10/10 \textsc{CF-Conf} ($+.023$, $p_{\text{H}}{=}.0020$), 9/10 \textsc{ZsRE} ($+.010$, n.s.), and 10/10 \textsc{ZsRE-Conf} ($+.046$, $p_{\text{H}}{=}.0010$; SD $.005$--$.012$), beating original \textsc{LGA} in 40/40 cases.
+Leads hold vs.\ uniform \texttt{L5}/\texttt{L6} ($+.030$--$+.092$) and unfiltered \textsc{LGA} ($+.076$ on \textsc{CounterFact}, $.676$ vs.\ $.600$ on \textsc{CF-Conf}; App.~\ref{app:cells}).
+Gains concentrate on Llama-3.1: dropping Llama/\aedit leaves ten-bank \opstatic$-$\fixed at $+.017$/$-.012$ on \textsc{CF-Conf}/\textsc{ZsRE-Conf} (original: $+.022$/$+.041$); dropping both Llama pairs leaves ${\approx}+.001$/$-.014$.
 
-\paragraph{Where static selection fails.}
-\fixed leads numerically on \textsc{WikiRec} ($.327$ vs.\ $.284$ Static, $p_{\text{H}}{=}.065$; $.309$ Dynamic), leaving \textsc{KE Avg.}\ nearly tied ($.2285$ vs.\ $.2277$).
-On \textsc{ZsRE-Conf}, \opstatic drops from $.328$ on the original bank (Llama/\textsc{ROME} atypical \texttt{L23}, $.487$) to $.285$ over ten additional banks (Llama/\textsc{ROME} \texttt{L1}/\texttt{L2}, $.234$), trailing \textsc{Random} ($.326$, $p_{\text{H}}{=}.0068$).
-Because all primary \textsc{KnowEdit} locality prompts probe the \emph{same} subject (vs.\ $99.7\%$ omitting it on \textsc{CF-150}), unrelated prompts $\mathcal{Q}^-$ do not guard same-subject interference.
+\paragraph{Boundary on same-subject locality.}
+\fixed leads numerically on \textsc{WikiRec} ($.327$ vs.\ $.284$, $p_{\text{H}}{=}.065$; \textsc{KE Avg.}\ $.228$), plausibly because primary \textsc{KnowEdit} locality prompts probe the \emph{same} subject (vs.\ $99.7\%$ omitting it on \textsc{CF-150}), outside unrelated $\mathcal{Q}^-$.
 
 \subsection{When Does Dynamic Selection Help?}
 \label{subsec:eval_dynamic}
-On original banks, Dynamic \oprank significantly beats all four adapted localizers on \textsc{CF-150}, \textsc{KE Avg.}, \textsc{CF-Conf}, and \textsc{ZsRE-Conf} ($p_{\text{H}}{\le}.0052$, also under \textsc{FiDAL} \texttt{all@1}; $p_{\text{H}}{\le}.040$ under \rrome replacement, App.~\ref{app:cells}), while original-bank Dynamic-vs-Static confirmation contrasts are non-significant ($-.016$ \textsc{CF-Conf}, $-.006$ \textsc{ZsRE-Conf}).
-Matched on the same 10 additional banks, two regimes separate (Figure~\ref{fig:static_vs_dynamic}b, App.~Table~\ref{tab:app_controls}):
-on \textsc{CF-Conf}, \opstatic wins \textbf{9/10} sets (Dynamic$-$Static $-.017$ $[-.028,-.006]$, $p_{\text{H}}{=}.013$), whereas on \textsc{ZsRE-Conf}, Dynamic \oprank wins \textbf{10/10} sets ($.319$ vs.\ $.285$, $+.034$ $[+.017,+.052]$, $p_{\text{H}}{=}.0020$; 8/10 Holm-significant).
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l l cc r@{}}
+\toprule
+\textbf{Split} & \textbf{Bank} & \textbf{Static} & \textbf{Dyn.} & \textbf{Dyn.$-$Stat.\ (95\% CI)} \\
+\midrule
+\textsc{CF-Conf} & Orig. & .676 & .660 & $-.016$ $[-.030,-.003]$ \\
+\textsc{CF-Conf} & 10-bank & .671 & .654 & $-.017$ $[-.028,-.006]^{*}$ \\
+\textsc{ZsRE-Conf} & Orig. & .328 & .322 & $-.006$ $[-.030,+.018]$ \\
+\textsc{ZsRE-Conf} & 10-bank & .285 & .319 & $+.034$ $[+.017,+.052]^{*}$ \\
+\bottomrule
+\end{tabular*}
+\caption{Matched \opstatic vs.\ Dynamic \oprank confirmation scores (200 subjects; nominal 95\% request CIs; 10-bank CIs condition on realized banks; $^{*}$: 4-split Holm $p_{\text{H}}{<}.05$; orig.\ 7-comp.\ $p_{\text{H}}{=}.132$/$1.000$).}
+\label{tab:static_vs_dynamic}
+\end{table}
 
-Two diagnostics connect this back to Finding~2.
-Over 12,000 matched outcomes (200 requests $\times$ 6 pairs $\times$ 10 banks), $2{,}744$ moves away from \texttt{L0}--\texttt{L1} descriptively account for $76.7\%$ of the $+.034$ gain ($27.7\%$ \texttt{L0}; $82.1\%$ \texttt{L0}--\texttt{L2}), raising $P(H{>}0)$ from $.330$ to $.368$ at matched conditional means ($.866$/$.867$; App.~Table~\ref{tab:app_zsre_decomp}).
-Yet removing \texttt{Loc} shrinks the gain to $+.004$ ($[-.014,+.022]$), and original-bank stratified swaps on Dynamic \oprank ($+.004$--$+.018$, 0/4 Holm-significant; App.~Table~\ref{tab:app_swaps}) give insufficient evidence for request-specific matching.
-Dynamic selection is thus consistent with avoiding brittle early-layer static picks rather than matching individual facts to optimal layers, and neither mode significantly beats \textsc{Random} on \textsc{ZsRE-Conf}.
+Table~\ref{tab:static_vs_dynamic} compares \opstatic and Dynamic \oprank directly.
+On original banks, Dynamic beats all four adapted localizers on \textsc{CF-150}, \textsc{KE Avg.}, \textsc{CF-Conf}, and \textsc{ZsRE-Conf} ($p_{\text{H}}{\le}.0052$; also ahead of \textsc{FiDAL} \texttt{all@1} by $.074$--$.142$, App.~Table~\ref{tab:app_submetrics}, and $p_{\text{H}}{\le}.040$ under \rrome, App.~\ref{app:cells}), while Dynamic-vs.-Static contrasts are n.s.
+On ten matched banks (Figure~\ref{fig:static_vs_dynamic}b), \opstatic wins 9/10 \textsc{CF-Conf} sets ($-.017$, $p_{\text{H}}{=}.013$) while Dynamic wins 10/10 \textsc{ZsRE-Conf} sets ($+.034$, $p_{\text{H}}{=}.0020$).
+
+\paragraph{Source of the \textsc{ZsRE-Conf} reversal.}
+Across banks, Dynamic barely moves ($.322{\to}.319$, $-.002$), while \opstatic drops $-.043$ ($.328{\to}.285$).
+Llama/\textsc{ROME} accounts descriptively for $99.1\%$ of this drop and $60.5\%$ of the ten-bank Dynamic gain (App.~Table~\ref{tab:app_zsre_pairs}): its original 5/20 plurality \texttt{L23} ($.487$, \texttt{Loc} $.548$) shifts to \texttt{L1} (9/10; $.232$, \texttt{Loc} $.268$) or \texttt{L2} (1/10; $.249$, \texttt{Loc} $.278$; mean $.234$).
+Dropping it removes the Static drop ($-.0005$, Dynamic margin $+.016$).
+
+\paragraph{Avoiding brittle picks vs.\ request matching.}
+Over 12,000 matched \textsc{ZsRE-Conf} outcomes, 2,744 moves off \texttt{L0}--\texttt{L1} account descriptively for $76.7\%$ of the $+.034$ gain, lifting nonzero outcomes from $.330$ to $.368$ at matched positive means ($.866$/$.867$; App.~Table~\ref{tab:app_zsre_decomp}).
+Yet omitting \texttt{Loc} cuts the gain to $+.004$ ($[-.014,+.022]$), original-bank swaps give 0/4 significant gains (App.~Table~\ref{tab:app_swaps}; ten-bank swaps untested), and neither mode beats \textsc{Random} ($.326$; ten-bank Static trails, $p_{\text{H}}{=}.0068$).
 
 \subsection{Does the Editor's Update Rule Matter?}
 \label{subsec:eval_mech}
@@ -86,43 +106,46 @@ Dynamic selection is thus consistent with avoiding brittle early-layer static pi
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
 \textbf{Control ($\Delta H$)} & \textbf{CF-C} & \textbf{ZsRE-C} & \textbf{CF-C} & \textbf{ZsRE-C} \\
 \midrule
+\multicolumn{5}{l}{\textit{Editor dependence (raw dual geometry)}} \\
 \textsc{Shared-ROME} & $+.087^{*}$ & $.000\phantom{^{*}}$ & $+.074^{*}$ & $+.058^{*}$ \\
 \textsc{Shared-AE} & $+.035^{*}$ & $.000\phantom{^{*}}$ & $+.020^{*}$ & $-.013\phantom{^{*}}$ \\
+\textsc{Swapped raw} & $+.122^{\dagger}$ & $.000\phantom{^{\dagger}}$ & $+.094^{\dagger}$ & $+.045^{\dagger}$ \\
 \midrule
+\multicolumn{5}{l}{\textit{Component removal}} \\
 \textsc{Spillover only} & $+.100^{\dagger}$ & $+.183^{\dagger}$ & $+.101^{\dagger}$ & $+.106^{\dagger}$ \\
 \textsc{Transfer only} & $+.030^{\dagger}$ & $+.077^{\dagger}$ & $+.051^{\dagger}$ & $+.034^{\dagger}$ \\
 \midrule
-\textsc{Swapped raw} & $+.122^{\dagger}$ & $.000\phantom{^{\dagger}}$ & $+.094^{\dagger}$ & $+.045^{\dagger}$ \\
+\multicolumn{5}{l}{\textit{Direction vs.\ bare-prompt response scaling}} \\
 \textsc{Matched key} & $+.008\phantom{^{\dagger}}$ & $+.032^{\dagger}$ & $+.010\phantom{^{\dagger}}$ & $+.012\phantom{^{\dagger}}$ \\
 \textsc{Matched swap} & $-.004\phantom{^{\dagger}}$ & $+.042^{\dagger}$ & $-.003\phantom{^{\dagger}}$ & $+.010\phantom{^{\dagger}}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Confirmation controls ($\Delta H{=}H_{\text{Full}}{-}H_{\text{Ctrl}}{>}0$ favors full \oprank; pooled across editors; $^{*}$: descriptive $p{<}.001$; $^{\dagger}$: 5-control Holm $p_{\text{H}}{<}.05$; per-editor breakdown of the five Holm-tested ablations in App.~Table~\ref{tab:app_ablations}).}
+\caption{Original-bank confirmation controls ($\Delta H{=}H_{\text{Full}}{-}H_{\text{Ctrl}}$, positive favors full; $\textsc{Shared-ROME}+\textsc{Shared-AE}=\textsc{Swapped raw}$; $^{*}$: unadj.\ $p{<}.001$; $^{\dagger}$: 5-control Holm $p_{\text{H}}{<}.05$; per-editor 5-ablation breakdown in App.~Table~\ref{tab:app_ablations}).}
 \label{tab:mech_summary}
 \end{table}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_efficiency.pdf}
-\caption{Selector timing on 20 \textsc{WikiCF} requests (A100-80GB, log scale; preload excluded; res.=warm-resident, str.=streaming, samp.=samples, st.=steps; means over configs---averaging per-config medians online---with min--max ranges, not CIs). \textbf{(a)}~Offline setup (\fixed $0$\,s). \textbf{(b)}~Online latency (\fixed/\opstatic/\textsc{LGA} $0$\,s/req; full metrics in App.~Table~\ref{tab:app_efficiency}).}
+\caption{Timing on 20 \textsc{WikiCF} requests (A100-80GB, log scale; means across configs---averaging per-config medians online---and min--max ranges, not CIs). \textbf{(a)}~Offline setup (\fixed $0$\,s; \opstatic incl.\ 20-prompt keys, with/without $15.43$\,s preload; \textsc{LGA} ed.-agn.). \textbf{(b)}~Online latency (\fixed/\opstatic/\textsc{LGA} $0$\,s/req; App.~Table~\ref{tab:app_efficiency}).}
 \label{fig:efficiency}
 \end{figure*}
 
-\paragraph{Shared-geometry controls.}
-Applying one editor's selection geometry to both editors (\textsc{Shared-ROME}, \textsc{Shared-AE}; Table~\ref{tab:mech_summary}) significantly hurts \textsc{CF-Conf} for \opstatic ($+.087$/$+.035$) and Dynamic \oprank ($+.074$/$+.020$): on Llama-3.1 \textsc{CounterFact}, \opstatic shifts from \texttt{L1} (\textsc{ROME}) to \texttt{L24} (\aedit, start of the late quarter rather than the middle-band peak; App.~Table~\ref{tab:opstatic_layers}).
-On original-bank \textsc{ZsRE-Conf}, \opstatic picks identical \texttt{0/23/7} layers across editors, while Dynamic \oprank beats \textsc{Shared-ROME} ($+.058$) and trails \textsc{Shared-AE} ($-.013$, $p{=}.092$).
-Leave-one-out checks (App.~Figure~\ref{fig:app_editor_interaction}, App.~Table~\ref{tab:app_editor_lomeo}) show leads over \textsc{CT}/\textsc{WilKE} concentrate on Llama-3.1/\aedit; excluding Llama/\aedit, \opstatic retains original-bank gains of $+.022$/$+.041$ over \fixed on \textsc{CF-Conf}/\textsc{ZsRE-Conf}, vs.\ $+.017$/$-.012$ across the ten additional banks.
+Table~\ref{tab:mech_summary} tests three questions on original-bank confirmation splits.
 
-\paragraph{Component and delivery-matched controls.}
-Removing Transfer (\textsc{Spillover only}) or Spillover (\textsc{Transfer only}) lowers pooled confirmation \hemp ($+.030$--$+.183$), though \textsc{Spillover only} improves dynamic \textsc{ROME} on \textsc{CF-Conf} by $.026$ ($p_{\text{H}}{=}.020$; App.~Table~\ref{tab:app_ablations}), and using only the unprefixed prompt cuts \aedit by $.062$--$.415$ (App.~Table~\ref{tab:app_controls}).
-Swapping raw duals (\textsc{Swapped raw}) hurts 3/4 pairs ($+.045$--$+.122$; exact zero for original-bank \opstatic on \textsc{ZsRE-Conf}).
-To separate \emph{exact dual direction} from \emph{editor-conditioned scaling}, delivery-matched controls replace $\mathbf{d}_\ell$ with the bare key (\textsc{Matched key}) or swapped dual (\textsc{Matched swap}) rescaled to match bare-probe response $\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ (App.~\ref{app:math}).
-All four \textsc{CF-Conf} ($-.004$ to $+.010$) and both dynamic \textsc{ZsRE-Conf} ($+.010$/$+.012$) contrasts are non-significant, with significant gains only for pooled original-bank \opstatic on \textsc{ZsRE-Conf} ($+.032$/$+.042$, via \textsc{ROME}).
-Delivery-matched controls thus recover much of full \oprank, supporting editor-conditioned response ranking while leaving exact dual direction's general value unresolved.
+\paragraph{Q1: Editor dependence.}
+Swapping raw duals (\textsc{Swapped raw}) hurts 3/4 pairs ($+.045$--$+.122$); its two halves (\textsc{Shared-ROME}, \textsc{Shared-AE}) hurt \textsc{CF-Conf} ($+.020$--$+.087$; Llama/\textsc{CounterFact} shifts \texttt{L1}$\to$\texttt{L24}; App.~Table~\ref{tab:opstatic_layers}).
+Original \textsc{ZsRE-Conf} \opstatic picks identical \texttt{L0}/\texttt{L23}/\texttt{L7} across editors.
+
+\paragraph{Q2: Contribution of each component.}
+Combining both probes improves aggregate robustness: removing either cuts pooled \hemp by $+.030$--$+.183$ and bare-prompt-only cuts \aedit by $.062$--$.415$ (App.~Table~\ref{tab:app_controls}), with per-editor exceptions (e.g., \textsc{Spillover only} helps dynamic \textsc{ROME} \textsc{CF-Conf} by $.026$; App.~Table~\ref{tab:app_ablations}).
+
+\paragraph{Q3: Direction vs.\ response scaling.}
+Rescaling bare keys (\textsc{Matched key}) or swapped duals (\textsc{Matched swap}) to match bare-prompt response $\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ on a separate bare probe (App.~\ref{app:math}, excl.\ 4 Qwen/\aedit entries) leaves small, n.s.\ gaps on \textsc{CF-Conf} ($-.004$ to $+.010$) and dynamic \textsc{ZsRE-Conf} ($+.010$/$+.012$), with gains only for original \opstatic on \textsc{ZsRE-Conf} ($+.032$/$+.042$, \textsc{ROME})---supporting \emph{editor-conditioned response ranking}, while exact dual direction's general role remains open.
 
 \subsection{Computational Efficiency}
 \label{subsec:eval_eff}
-Figure~\ref{fig:efficiency} separates offline setup from online localization on 20 \textsc{WikiCF} requests (A100-80GB; full metrics in App.~Table~\ref{tab:app_efficiency}).
-\fixed costs $0$\,s.
-Offline, warm-resident \opstatic averages $4.20$\,s/editor (streaming $19.45$\,s) vs.\ $352.2$\,s for our editor-agnostic, layerwise-gradient \textsc{LGA} implementation---${\sim}84\times$ faster warm-resident (${\sim}18\times$ with $15.43$\,s mean preload, excluding covariance construction) with zero labels and $0$\,s/req online cost.
-Online, warm-resident Dynamic \oprank averages $0.21$\,s/req ($0.83$--$2.41$\,s E2E), faster than \textsc{CT} ($2.70$\,s), \textsc{FiDAL} ($6.53$\,s), and cached \textsc{WilKE} ($21.2$\,s), at $30$--$48$\,GiB peak memory, while streaming stays ${<}19$\,GiB ($8.0$--$20.2$\,s/req), favoring \opstatic under tight memory.
+Figure~\ref{fig:efficiency} separates setup from online latency on 20 \textsc{WikiCF} requests (A100-80GB; App.~Table~\ref{tab:app_efficiency}).
+\opstatic needs zero labels and $0$\,s/req online selection, leaving only editing (\fixed ref.: $0.69$--$2.15$\,s/req).
+Offline, warm-resident \opstatic averages $4.20$\,s/editor ($19.63$\,s with $15.43$\,s preload; streaming $19.45$\,s; incl.\ 20-prompt keys) vs.\ $352.2$\,s for memory-bounded \textsc{LGA} (${\sim}84\times$ warm, ${\sim}18\times$ with preload, excl.\ covariance; \textsc{LGA} editor-agnostic).
+Online, warm-resident Dynamic \oprank takes $0.21$\,s/req ($30$--$48$\,GiB) vs.\ \textsc{CT} ($2.70$\,s), \textsc{FiDAL} ($6.53$\,s), and cached \textsc{WilKE} ($21.2$\,s); streaming uses ${<}19$\,GiB at $15.7$\,s/req---favoring \opstatic under tight memory.
