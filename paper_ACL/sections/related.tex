@@ -6,5 +6,5 @@ Locate-and-edit methods treat MLP output projections as key--value memories \cit
 Early work asked where facts are stored, using causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}.
 \citet{hase2023does} showed that where a fact is stored often does not predict where editing it works best.
 Later methods score candidate layers for each request with trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher information (\textsc{FiDAL}; \citealp{xu2026fidal}), or causal residual weights (\textsc{CAKE}; \citealp{liu2026cake}).
-Static methods instead choose one layer for many requests, for example from the gradients of labeled edits (\textsc{LGA}; \citealp{datta2026golden}), and \citet{yan2025keys} study whitened-key similarity with a trained key adapter.
-Rather than proposing another per-request scorer, we measure where the gains of dynamic selectors come from, and \opstatic chooses a shared layer from the editor's update rule and unlabeled prompts, without labeled edits, gradients, or trial updates.
+Static methods instead choose one layer for many requests, for example from the gradients of labeled edits (\textsc{LGA}; \citealp{datta2026golden}), while \citet{yan2025keys} train a key adapter with whitened-key similarity.
+Rather than proposing another per-request scorer or training an adapter, we measure where dynamic selectors' gains come from, and \opstatic ranks layers directly from the editor's update rule and unlabeled prompts.

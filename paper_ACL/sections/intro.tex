@@ -12,15 +12,15 @@ The first explanation calls for better per-request selectors; the second calls f
 We therefore ask: \emph{where do the gains of dynamic layer selection come from?}
 
 To answer this question, we edit 100 \textsc{CounterFact} requests at every layer of three 7--8B models with \textsc{ROME} and a single-layer variant of \aedit \citep{fang2025alphaedit}, a total of 19,600 edits.
-Preset layers turn out to be competitive with four existing localization methods.
-Shuffling the choices of three dynamic methods across requests reduces their mean gain over random selection only from 0.038 to 0.035, so much of the gain comes from favoring certain layers.
-The effect of matching differs by editor: it is negative for \textsc{ROME} and positive for single-layer \aedit.
+Preset layers rival four existing localization methods, although a large oracle gap still leaves room for per-request selection.
+When we shuffle the layers chosen by three dynamic methods across requests, their average score changes only from 0.475 to 0.472.
+Matching each request to a specific layer thus adds little on average, though the effect varies by editor: it is negative for \textsc{ROME} and positive for single-layer \aedit.
 
 If many requests can share a layer, how should we choose it?
-The best shared layer depends on the editor.
+The best shared layer depends on the model and editor.
 On Llama-3.1, \textsc{ROME} works best in early layers, whereas single-layer \aedit works best in middle layers (Figure~\ref{fig:empirical_curves}), and giving \aedit the layer chosen for \textsc{ROME} lowers its score from 0.558 to 0.219.
 A shared layer should therefore account for the editor.
-It can be estimated from labeled edits, but this needs new calibration whenever the model or editor changes, and our scan shows that a layer chosen from 50 labeled requests transfers poorly to new ones.
+It can be estimated from labeled edits, but this needs new calibration whenever the model or editor changes, and in our scan a layer chosen from 50 labeled requests is unstable across splits and does not improve over presets.
 This leads to our second question: \emph{can we select a reusable editing layer from the editor's update rule and a few unlabeled prompts?}
 
 \begin{figure*}[t]
@@ -33,9 +33,9 @@ This leads to our second question: \emph{can we select a reusable editing layer 
 An effective update should affect the edited subject in different contexts while leaving other subjects largely unchanged.
 A rank-one update changes the MLP output along a single direction, and an inner product determines how strongly each input activates it; we can compute this product before fitting the target answer.
 We use this response to score each layer on the same subject in new contexts (\emph{Transfer}) and on other subjects (\emph{Spillover}).
-\textbf{\opstatic} combines these scores over 20 unlabeled prompts to select one layer per model and editor, and \textbf{Dynamic \oprank} applies them to each request to test whether per-request selection adds value.
+\textbf{\opstatic} combines these scores over 20 unlabeled reference prompts to select one layer per model, editor, and dataset, and \textbf{Dynamic \oprank} applies the same scoring rule to each request as a per-request comparison.
 
 Our contributions are threefold:
-(1)~a layer-swap analysis that splits a selector's gain into layer preference and request matching;
-(2)~evidence from 19,600 edits that existing dynamic selectors gain mainly from layer preference on average, with clear differences between editors; and
-(3)~\opstatic, which selects a reusable layer from the rank-one update rule without target answers, gradients, or trial edits, and improves over preset layers on held-out data at no online cost.
+(1)~a layer-swap analysis that separates layer preference from request matching;
+(2)~evidence from 19,600 edits that existing dynamic selectors gain little from request matching on average, while effective shared layers depend on the model and editor; and
+(3)~\opstatic, which selects a reusable layer from the editor's precomputed update factors and 20 unlabeled reference prompts without target answers, gradients, or trial edits, improving over preset layers on held-out data at no online cost.

@@ -8,15 +8,14 @@ We evaluate three 7--8B decoder models with similar architectures. We chose this
 Other model sizes and architectures may behave differently.
 The gains of \opstatic concentrate on Llama-3.1, and in our scan a layer calibrated on labeled requests did not outperform the presets, so the benefit of a better shared layer varies across models.
 On \textsc{WikiRec}, many locality prompts concern the edited subject, which Spillover does not probe.
-On \textsc{ZsRE}, locality measures whether the model keeps its original output rather than a correct answer, and neither \oprank variant reliably beats random selection.
+On \textsc{ZsRE}, locality measures whether the model keeps its original output rather than a correct answer, and neither \oprank variant significantly outperforms random selection.
 
 \paragraph{Evaluation design.}
 The presets come from public configurations, and preset comparisons on the empirical scan are retrospective.
 The primary splits informed method selection (\oprank over \ros), while the held-out splits evaluate the frozen selectors.
+Each dataset is evaluated with one 20-prompt reference set; different reference prompts can change the selected layer and relative method rankings, especially on \textsc{ZsRE} where offline plurality voting can be sensitive to small vote margins.
 We did not compare plurality voting with mean-rank aggregation, validate Transfer and Spillover directly against generalization and locality, or test supervised static calibration on the held-out splits.
-The ten additional prompt sets reuse the same requests, so they measure prompt sensitivity rather than generalization to new requests, and offline voting is less stable when vote margins are small.
-Our permutation analysis covers only the original prompt sets, and the comparisons between the two 50-request halves of the scan are exploratory.
-Bootstrap intervals treat requests as independent, although three subjects appear twice across our 850 evaluation requests.
+The comparisons between the two 50-request halves of the scan are exploratory, and bootstrap intervals treat requests as independent even though three subjects appear twice across our 850 evaluation requests.
 
 \paragraph{Computation.}
 Timing excludes the one-time construction of shared editor factors.

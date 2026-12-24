@@ -1,9 +1,9 @@
 In single-layer locate-and-edit methods, the choice of layer affects whether an edit succeeds, generalizes, and leaves other knowledge intact.
-Many localization methods select a layer for each request, but it is unclear whether their gains come from matching requests to layers or from favoring layers that work well for most requests.
+Many localization methods choose a layer for each request, yet it is unclear how much this per-request matching improves editing quality.
 We study this question with 19,600 edits on 100 requests across three 7--8B models and two rank-one editors.
 Preset layers are competitive with four existing localization methods.
-When we shuffle the layers chosen by three dynamic methods across requests, they keep 92.7\% of their average gain over random selection, although the benefit of matching differs by editor.
+Shuffling the layers chosen by three dynamic methods across requests leaves their average score nearly unchanged (0.472 vs.\ 0.475), so request matching adds little on average, although the effect varies by editor.
 The best shared layer also depends on the editor.
-These findings motivate \textbf{\opstatic}, which selects one reusable layer per model and editor from the editor's update rule and 20 unlabeled prompts, without target answers, trial edits, or online selection.
-Averaged over ten prompt sets, it improves the held-out editing score over preset layers by 0.028 on \textsc{CounterFact} and 0.045 on \textsc{ZsRE}, mostly on Llama-3.1, although on \textsc{ZsRE} its mean score falls below random selection.
-Our results suggest that the editor's update rule can identify a reusable editing layer without labeled edits.
+These findings motivate \textbf{\opstatic}, which selects one reusable layer per model, editor, and dataset from the editor's update rule and 20 unlabeled reference prompts, without labeled edit outcomes, trial edits, or online selection.
+On held-out test splits, \opstatic improves over preset layers by 0.036 on \textsc{CounterFact} and 0.096 on \textsc{ZsRE}, with gains concentrated on Llama-3.1, though its lead over random selection on \textsc{ZsRE} is not significant.
+Our results show that the editor's update rule can identify a reusable editing layer without labeled edits.

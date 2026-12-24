@@ -1,4 +1,4 @@
-In single-layer rank-one knowledge editing, existing dynamic selectors gain mainly by favoring layers that suit many requests, and the best shared layer depends on the editor.
-\opstatic finds such a layer from the editor's update rule and a few unlabeled prompts.
-On held-out data it improves over the tested presets on average, mostly on Llama-3.1, but on \textsc{ZsRE} it does not consistently beat random selection.
-The oracle gap still leaves room for better per-request selectors.
+In single-layer rank-one knowledge editing, existing dynamic selectors gain little from matching requests to layers on average, and the best shared layer depends on the model and editor.
+\opstatic uses the editor's update rule and 20 unlabeled reference prompts to choose a reusable layer without labeled edits, trial updates, or online selection.
+On held-out splits, it improves over preset layers on average, with gains concentrated on Llama-3.1, though it does not significantly outperform random selection on \textsc{ZsRE}.
+The gap between the static and dynamic oracles still leaves room for better per-request selectors.

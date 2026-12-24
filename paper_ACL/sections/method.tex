@@ -1,10 +1,10 @@
-Section~\ref{sec:empirical} suggests that a shared layer can be competitive, but that its best choice depends on the editor and is hard to estimate from a few labeled edits.
+Section~\ref{sec:empirical} suggests that a shared layer can be competitive, while its best choice depends on the model and editor and is unstable when calibrated on a few labeled edits.
 \textbf{\oprank} instead uses the editor's own update rule to select a layer before any edit is made (Figure~\ref{fig:oprank_framework}).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_oprank_framework.pdf}
-\caption{Overview of \oprank, with recorded scores from Llama-3.1 and \textsc{ROME}. \textbf{(a)}~Before editing, the editor vector $\mathbf{d}_\ell$ gives each layer a Transfer and a Spillover score. \textbf{(b)}~\opstatic votes over 20 unlabeled \textsc{CounterFact} prompts and reuses layer~1; Dynamic \oprank selects layer~4 for the request shown. \textbf{(c)}~Only the final editor sees the target (\emph{``Honda''}) and computes a new rank-one update at the selected layer.}
+\caption{Overview of \oprank, with recorded scores from Llama-3.1 and \textsc{ROME}. \textbf{(a)}~Before editing, the editor vector $\mathbf{d}_\ell$ gives each layer a Transfer and a Spillover score. \textbf{(b)}~\opstatic votes over 20 unlabeled \textsc{CounterFact} reference prompts and reuses layer~1; Dynamic \oprank selects layer~4 for the request shown. \textbf{(c)}~Only the final editor sees the target (\emph{``Honda''}) and computes a new rank-one update at the selected layer.}
 \label{fig:oprank_framework}
 \end{figure*}
 
@@ -31,7 +31,7 @@ The two primary editors compute $\mathbf{d}_\ell$ differently:
     \mathbf{d}_\ell^{\mathrm{AE}} \!=\! \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda {+} \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
 \label{eq:duals}
 \end{equation}
-\textsc{ROME} multiplies the subject key by the inverse of a ridge-regularized key covariance to obtain $\mathbf{u}_\ell$, then scales it so that the original prompt, with key $\mathbf{k}_\ell^{\mathrm{bare}}{=}\mathbf{k}_\ell(x)$, has response one.
+\textsc{ROME} multiplies its averaged subject key by the inverse of a ridge-regularized key covariance to obtain $\mathbf{u}_\ell$, then scales it so that the original prompt, with key $\mathbf{k}_\ell^{\mathrm{bare}}{=}\mathbf{k}_\ell(x)$, has response one.
 Single-layer \aedit projects its averaged subject key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ onto a null space with projector $P_\ell$; the ridge $\lambda{>}0$ shrinks the response to that key when its projected norm is small.
 We keep only well-conditioned layers as candidates (App.~\ref{app:math}--\ref{app:impl}).
 
@@ -47,7 +47,7 @@ Since text after the subject cannot change its representation in an autoregressi
 
 \paragraph{Spillover.}
 An edit should leave other subjects unchanged.
-We use a set $\mathcal{U}$ of 20 in-domain prompts with marked subjects and no target answers as unrelated queries $\mathcal{Q}^-$.
+We use a reference set $\mathcal{U}$ of 20 unlabeled in-domain prompts with marked subjects as unrelated queries $\mathcal{Q}^-$.
 For each valid layer $\ell$, we compute
 \begin{equation}
     T_\ell \!=\! \tfrac{1}{|\mathcal{Q}^+|} \!\sum_{q \in \mathcal{Q}^+}\!\! g_\ell(q),
@@ -70,10 +70,10 @@ This gives the two signals equal weight without a tuned trade-off (App.~\ref{app
 
 \subsection{Selecting a Reusable Layer with \opstatic}
 \label{subsec:method_selection}
-Because many requests can share an effective layer, we use a small set of unlabeled prompts to estimate which layer the editor should reuse.
+Because many requests can share an effective layer, we use the 20 unlabeled reference prompts in $\mathcal{U}$ to estimate which layer the editor should reuse.
 Each prompt $q_i \in \mathcal{U}$ takes a turn as the query: its two prefixed versions give Transfer, and the other 19 prompts give Spillover.
-Each prompt then votes for its highest-scoring layer, and the most-voted layer becomes $\hat{\ell}_{\mathrm{static}}$ (tie rules in App.~\ref{app:math}); this plurality rule can be sensitive when vote margins are small (Section~\ref{sec:evaluation}).
+Each prompt then votes for its highest-scoring layer, and the most-voted layer becomes $\hat{\ell}_{\mathrm{static}}$ so that no single prompt dominates (tie rules in App.~\ref{app:math}).
 Future requests reuse this layer, and each request still computes its own rank-one update there (Figure~\ref{fig:oprank_framework}c).
 
 \paragraph{Dynamic \oprank.}
-To test whether per-request selection adds value, Dynamic \oprank applies Eq.~\eqref{eq:oprank} to each request $(x, s)$, using its own prefixed prompts and all 20 prompts in $\mathcal{U}$, and selects $\hat{\ell}_{\mathrm{dynamic}}(r) = \arg\max_\ell S_\ell(r)$.
+As a per-request comparison using the same scoring rule, Dynamic \oprank applies Eq.~\eqref{eq:oprank} to each request $(x, s)$, using its own prefixed prompts and all 20 reference prompts in $\mathcal{U}$, and selects $\hat{\ell}_{\mathrm{dynamic}}(r) = \arg\max_\ell S_\ell(r)$.

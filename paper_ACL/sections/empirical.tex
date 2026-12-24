@@ -3,7 +3,7 @@ This section asks where the gains of existing layer selectors come from.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_swap_decomposition.pdf}
-\caption{\textbf{(a)}~A Conditional Layer Swap permutes layer assignments and keeps each selector's layer frequencies. \textbf{(b)}~Preference is the shuffled score minus \textsc{Random}; matching is the observed minus the shuffled score (three selectors, three models; per setting: App.~Figure~\ref{fig:app_swap_panels}). Shuffling keeps 122.9\% of the gain for \textsc{ROME}, 7.3\% for \aedit, and 92.7\% overall.}
+\caption{\textbf{(a)}~A Conditional Layer Swap shuffles layer assignments across requests while preserving how often each layer is chosen. \textbf{(b)}~Signed score differences ($\Delta H$) from layer preference (shuffled minus \textsc{Random}) and request matching (original minus shuffled), with 95\% request-bootstrap confidence intervals across three dynamic selectors and three models (per setting: App.~Figure~\ref{fig:app_swap_panels}).}
 \label{fig:swap_decomp}
 \end{figure*}
 
@@ -60,15 +60,15 @@ Across 24 comparisons, only \textsc{CT} and \textsc{LGA} significantly outperfor
 
 The best single layer in hindsight (Static Oracle) averages 0.620, and choosing the best layer for each request (Dynamic Oracle) raises the score to 0.784.
 Both oracles are hindsight references: a shared layer selected on 50 requests scores 0.573 on the other 50, versus 0.634 on the same half (App.~\ref{app:transfer}).
-Still, the large gap to the Dynamic Oracle suggests that per-request selection could help.
-How much of this potential do existing dynamic selectors use?
 
-\paragraph{Finding 2: Layer preference dominates the pooled gain, but editors differ.}
-A dynamic selector may perform well because it finds the right layer for each request.
-It may also simply favor layers that work well for many requests.
-We separate these two effects with \textbf{Conditional Layer Swaps} (Figure~\ref{fig:swap_decomp}a).
-For each setting, defined by a model, an editor, and a selector, we randomly reassign the chosen layers $\{\hat{\ell}_j\}_{j=1}^n$ among the $n$ requests.
-Shuffling keeps how often each layer is chosen, $p_\ell = \frac{1}{n}\sum_{j} \mathbb{I}[\hat{\ell}_j{=}\ell]$, but removes any link between a request and its layer.
+\paragraph{Finding 2: Matching requests to layers adds little on average, but the effect varies by editor.}
+The 0.164 gap between the Static and Dynamic Oracles suggests that different requests can benefit from different editing layers.
+However, a dynamic selector may perform well simply because it frequently chooses layers that work well for many requests.
+How much does it gain by matching each request to a particular layer?
+
+To isolate the benefit of request matching, we use \textbf{Conditional Layer Swaps} (Figure~\ref{fig:swap_decomp}a).
+For each setting, defined by a model, an editor, and a selector, we randomly reassign the selected layers $\{\hat{\ell}_j\}_{j=1}^n$ among the $n$ requests while preserving how often each layer is chosen, $p_\ell = \frac{1}{n}\sum_{j} \mathbb{I}[\hat{\ell}_j{=}\ell]$.
+This removes the original request--layer assignments without changing the selector's preference for particular layers.
 With $\bar{H}_\ell = \frac{1}{n}\sum_{i} H_{\mathcal{E}}(r_i, \ell)$, the expected score under a uniform permutation $\pi$ is
 \begin{equation}
     \mathbb{E}_\pi[\bar{H}_\pi]
@@ -76,25 +76,24 @@ With $\bar{H}_\ell = \frac{1}{n}\sum_{i} H_{\mathcal{E}}(r_i, \ell)$, the expect
     = \sum_{\ell \in \mathcal{L}} p_\ell \bar{H}_\ell.
 \label{eq:swap_bound}
 \end{equation}
-The shuffled score thus reflects only which layers the selector prefers, and it can never exceed the Static Oracle (App.~\ref{app:math}).
-Its gain over \textsc{Random} measures \emph{layer preference}, and the remaining gain of the actual choices measures \emph{request matching}.
+The expected shuffled score reflects only the selector's layer distribution and is bounded above by the Static Oracle (App.~\ref{app:math}).
+We define \emph{layer preference} as the shuffled score minus \textsc{Random}, and \emph{request matching} as the original score minus the shuffled score.
 
-Across the 18 settings, the mean gain over \textsc{Random} is 0.038, of which 0.035 remains after shuffling (92.7\%; bootstrap 95\% CI 70--142\%; Figure~\ref{fig:swap_decomp}b).
-On average, the selectors thus gain mainly by choosing good layers more often.
-The mean matching effect is small (+0.003), although single settings range from $-0.034$ to $+0.041$ and largely cancel (App.~Figure~\ref{fig:app_swap_panels}).
+Across the 18 settings, the three dynamic selectors score 0.475 on average, and shuffling their chosen layers gives an expected score of 0.472 (Figure~\ref{fig:swap_decomp}b).
+The mean request-matching gain is only 0.003 (95\% CI: $-0.007$ to $+0.013$), whereas both scores exceed the average of 0.437 for uniform layer selection (a layer-preference gain of 0.035).
+Per-setting effects average 0.020 in magnitude but have mixed signs and largely cancel (App.~Figure~\ref{fig:app_swap_panels}; relative shares and stability checks in App.~\ref{app:cells}).
 
-The decomposition differs sharply by editor.
-For \textsc{ROME}, matching is negative ($-0.013$) and shuffling keeps 122.9\% of the gain.
-For single-layer \aedit, matching contributes 0.018 of the 0.020 gain, leaving only 7.3\% after shuffling.
-This contrast partly reflects \textsc{FiDAL}, whose layer preference hurts \aedit; \textsc{CT} and \textsc{WilKE} keep 98.7\% of their gain overall and 88.2\% under \aedit (App.~Table~\ref{tab:app_f2_strata}).
-Preference exceeds matching by a similar amount in the two halves of the scan (+0.033 and +0.032), although the editor contrast weakens in the second half (App.~\ref{app:f2_stability}).
+An exploratory breakdown shows differences between editors (\aedit minus \textsc{ROME}: $+0.031$, 95\% CI: $+0.015$ to $+0.046$).
+With \textsc{ROME}, the original assignments score 0.013 below the shuffled assignments, while layer preference adds 0.069.
+With single-layer \aedit, the original assignments score 0.018 higher than the shuffled ones, though this gain drops from 0.035 to 0.003 in the second half of the scan (App.~\ref{app:f2_stability}).
+Under \aedit, the near-zero pooled layer preference ($+0.001$) reflects \textsc{FiDAL}'s negative layer preference offsetting positive preference from \textsc{CT} and \textsc{WilKE} (App.~Table~\ref{tab:app_f2_strata}).
 
 \paragraph{Finding 3: Effective layers depend on the editor.}
-If many requests can share a layer, can different editors share it too?
+If one layer can serve many requests, can the same layer also serve different editors?
 On Llama-3.1, \textsc{ROME} scores higher in early layers than in middle layers (0.612 vs.\ 0.544), while single-layer \aedit shows the opposite pattern (0.310 vs.\ 0.459; Figure~\ref{fig:empirical_curves}).
 To test whether this matters, we select each editor's best layer on nine relations and evaluate it on the held-out relation.
 Giving \aedit the layer chosen for \textsc{ROME} lowers its score from 0.558 to 0.219, and the reverse lowers \textsc{ROME} from 0.590 to 0.529.
-DeepSeek shows a similar reversal between layers~2 and~7, whereas on Qwen3 the two editors favor similar layers (App.~Table~\ref{tab:depth_bands}).
+DeepSeek shows a similar reversal between layers~2 and~7, whereas on Qwen3 the two editors favor similar layers (App.~\ref{app:cells}, Table~\ref{tab:depth_bands}).
 Choosing a layer for each editor can thus matter substantially, especially on Llama-3.1 and DeepSeek.
 
 \paragraph{What should a selector look for?}
