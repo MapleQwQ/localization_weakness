@@ -1,24 +1,26 @@
 \subsection{Knowledge Editing}
 \label{subsec:form_ke}
 Let $f_\theta$ be an autoregressive language model with weights $\theta$ and zero-indexed layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
-An edit request $r = (x, s, y^*)$ consists of a prompt $x$ that mentions a subject $s$ and a new target answer $y^*$.
-Editing produces new weights $\theta'$ such that $f_{\theta'}$ predicts $y^*$ for $x$ and its paraphrases, while its behavior on unrelated inputs stays the same.
+An edit request $r = (x, s, y^*)$ pairs a prompt $x$ mentioning subject $s$ with a new answer $y^*$.
+An editor $\mathcal{E}$ produces updated weights $\theta'$ so that $f_{\theta'}$ predicts $y^*$ on $x$ and its paraphrases while preserving behavior on unrelated inputs.
 
-We study single-request, single-layer rank-one editing.
-Each request is edited independently, starting from $\theta$, and changes only the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ of one layer $\ell$:
+We study independent, single-layer rank-one editing.
+Starting from $\theta$, the editor updates only the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ of one layer $\ell$:
 \begin{equation}
     W_\ell' = W_\ell + \mathbf{v}_\ell \mathbf{d}_\ell^\top.
 \label{eq:rank1_update}
 \end{equation}
-The vector $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ gives the direction in which the output changes, and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ controls how strongly each input triggers this change.
+Here $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the direction added to the MLP output, and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ controls how strongly each input triggers that update.
 
 \subsection{Layer Selection}
 \label{subsec:form_loc}
-Let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ be the editing quality when editor $\mathcal{E}$ applies request $r$ at layer $\ell$ (Section~\ref{sec:empirical}).
-Static selection uses one layer for a distribution of requests $\mathcal{D}$, whereas dynamic selection chooses a layer for each request:
+Given $f_\theta$ and a specific editor $\mathcal{E}$, let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ be the editing quality when $\mathcal{E}$ applies request $r$ at layer $\ell$ (Section~\ref{sec:empirical}).
+Because $H_{\mathcal{E}}$ depends on $\mathcal{E}$, effective layers may vary across editors.
+Static selection picks one shared layer for a request distribution $\mathcal{D}$, whereas dynamic selection picks a layer per request:
 \begin{align}
-    \ell^*_{\mathrm{static}} &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
-    \ell^*_{\mathrm{dynamic}}(r) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
+    \ell^*_{\mathrm{static}}(\mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
+    \ell^*_{\mathrm{dynamic}}(r, \mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
 \end{align}
-Computing $H_{\mathcal{E}}$ requires running and evaluating the edit, so practical methods choose a layer before the final edit: \textbf{\fixed} uses a preset layer, an \textbf{offline static selector} estimates one layer $\hat{\ell}_{\mathrm{static}}$ in advance, and a \textbf{dynamic selector} predicts $\hat{\ell}_{\mathrm{dynamic}}(r)$ for each request.
-As references, two oracles use observed editing outcomes: the \textbf{Static Oracle} picks the layer with the highest average score on the evaluated requests, and the \textbf{Dynamic Oracle} picks the best layer for each request.
+Practical selectors choose $\ell$ before running the final edit: \textbf{\fixed} uses a preset layer, an \textbf{offline static selector} estimates $\hat{\ell}_{\mathrm{static}}$ once, and a \textbf{dynamic selector} predicts $\hat{\ell}_{\mathrm{dynamic}}(r)$ per request.
+As hindsight bounds, the \textbf{Static Oracle} picks the single best layer on the test set, and the \textbf{Dynamic Oracle} picks the best layer per request.
+We next measure how current localizers compare with these bounds and how strongly effective layers depend on $\mathcal{E}$.

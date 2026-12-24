@@ -1,4 +1,4 @@
-All experiments use publicly available open-weight models (DeepSeek-LLM-7B-Base, Llama-3.1-8B-Instruct, Qwen3-8B) and public factual benchmarks (\textsc{CounterFact}, \textsc{KnowEdit}, \textsc{ZsRE}, \textsc{MMLU}) with no new data collected from human participants.
-Every trial applies a reversible experimental edit and restores the pretrained weights afterward.
-Because knowledge editing and layer selection can also be misused to inject misinformation or weaken safeguards, deployments should pair broad capability checks with targeted checks on related facts.
-As our empirical scan shows, $24.6\%$ of efficacious edits with low global drift ($\text{KL}{\le}.02$) still preserve at most half of tested unrelated answers.
+All experiments use publicly available open-weight models (DeepSeek-LLM-7B-Base, Llama-3.1-8B-Instruct, Qwen3-8B) and public factual benchmarks (\textsc{CounterFact}, \textsc{KnowEdit}, \textsc{ZsRE}, \textsc{MMLU}), with no new human-subject data collected.
+Every experimental edit is reversible and base weights are restored after each trial.
+Because knowledge editing and layer selection could also be misused to inject misinformation or degrade model alignment, practical deployments should combine broad capability evaluations with targeted checks on unrelated facts.
+As our empirical scan illustrates, 24.6\% of efficacious edits with small global output drift ($\mathrm{KL}{\le}0.02$) still preserve at most half of tested unrelated facts.

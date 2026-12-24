@@ -22,7 +22,7 @@
 \usepackage{enumitem}
 \usepackage{xspace}
 
-% Subtle policy accents harmonized with Figures 1-5
+% Subtle policy accents harmonized with Figures 1-4
 \definecolor{oursrow}{HTML}{F5F1F8}
 \definecolor{staticrow}{HTML}{EDF7F4}
 \definecolor{fixedrow}{HTML}{F3F6F8}
@@ -30,13 +30,12 @@
 % Clean, reader-facing method macros
 \newcommand{\oprank}{\textsc{OpRank}\xspace}
 \newcommand{\opstatic}{\textsc{OpRank-Static}\xspace}
-\newcommand{\ros}{\textsc{ROS}\xspace}
 \newcommand{\fixed}{\textsc{Fixed}\xspace}
 \newcommand{\rrome}{\textsc{r-ROME}\xspace}
 \newcommand{\aedit}{\textsc{AlphaEdit}\xspace}
 \newcommand{\hemp}{\ensuremath{H}\xspace}
 
-\title{Where Should We Edit a Fact? Operator-Aware Layer Selection\\for Rank-One Knowledge Editing}
+\title{Where to Edit Depends on How You Edit:\\Layer Selection from Rank-One Update Rules}
 
 \author{First Author \\
   Affiliation / Address line 1 \\
@@ -56,11 +55,15 @@
 \label{sec:intro}
 \input{sections/intro}
 
+\section{Related Work}
+\label{sec:related}
+\input{sections/related}
+
 \section{Problem Formulation}
 \label{sec:formulation}
 \input{sections/formulation}
 
-\section{Empirical Study: What Makes a Layer Choice Effective?}
+\section{Empirical Study: How Layer Choice Depends on the Editor}
 \label{sec:empirical}
 \input{sections/empirical}
 
@@ -71,10 +74,6 @@
 \section{Evaluation}
 \label{sec:evaluation}
 \input{sections/evaluation}
-
-\section{Related Work}
-\label{sec:related}
-\input{sections/related}
 
 \section{Conclusion}
 \label{sec:conclusion}

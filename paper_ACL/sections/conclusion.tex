@@ -1,4 +1,6 @@
-In single-layer rank-one knowledge editing, existing dynamic selectors gain little from matching requests to layers on average, and the best shared layer depends on the model and editor.
-\opstatic uses the editor's update rule and 20 unlabeled reference prompts to choose a reusable layer without labeled edits, trial updates, or online selection.
-On held-out splits, it improves over preset layers on average, with gains concentrated on Llama-3.1, though it does not significantly outperform random selection on \textsc{ZsRE}.
-The gap between the static and dynamic oracles still leaves room for better per-request selectors.
+Where to edit a fact depends on how the edit is performed.
+Our empirical study shows that effective layers vary across rank-one editors, so transferring a layer across editors can sharply degrade quality.
+By reading pre-edit \emph{Transfer} and \emph{Spillover} responses from the editor's update rule, \oprank ties localization to the editing mechanism without target labels or trial updates, and \opstatic selects a reusable layer from 20 unlabeled prompts at zero online cost.
+Empirically, \opstatic improves held-out \textsc{CounterFact} editing largely via editor-specific response scaling, while transfer to prefix-stability benchmarks such as \textsc{ZsRE} is less consistent.
+
+Two directions remain open: pairing editor-aware signals with request features to narrow the dynamic oracle gap, and extending update-rule localization to multi-layer or gradient-based editors.

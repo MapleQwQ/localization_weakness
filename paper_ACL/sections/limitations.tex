@@ -1,22 +1,20 @@
-\paragraph{Scope of the method.}
-We study independent, single-layer rank-one edits (\textsc{ROME}, \rrome, and single-layer \aedit) on English factual benchmarks.
-Applying \oprank to multi-layer, batched, or gradient-based editors would require a different definition of the input vector $\mathbf{d}_\ell$.
-Because rescaled control vectors recover much of \oprank's performance, our results support ranking layers by the editor's response, not a general theory of which layers can be edited.
+\paragraph{Rank-one scope and mechanism boundary.}
+Our method applies to independent, single-layer rank-one editors (\textsc{ROME}, \rrome, and single-layer \aedit) on English factual benchmarks.
+Multi-layer, sequential, batched, or gradient-based editors modify weights differently and would require a different formulation of the input response vector $\mathbf{d}_\ell$.
+In addition, because scale-matched control vectors recover most of \oprank's gains on \textsc{CounterFact}, our evidence supports ranking layers by the editor's pre-edit response scaling rather than claiming that exact vector directions are universally indispensable.
 
-\paragraph{Models and datasets.}
-We evaluate three 7--8B decoder models with similar architectures. We chose this set after evaluating an additional model (App.~\ref{app:splits}), so our conclusions are conditional on this suite.
-Other model sizes and architectures may behave differently.
-The gains of \opstatic concentrate on Llama-3.1, and in our scan a layer calibrated on labeled requests did not outperform the presets, so the benefit of a better shared layer varies across models.
-On \textsc{WikiRec}, many locality prompts concern the edited subject, which Spillover does not probe.
-On \textsc{ZsRE}, locality measures whether the model keeps its original output rather than a correct answer, and neither \oprank variant significantly outperforms random selection.
+\paragraph{Models, editors, and benchmarks.}
+We evaluate three language models with 7--8B parameters and similar architectures.
+The results may differ for models of other sizes or architectures.
+Our gains over presets vary across models and benchmarks: they are largest on Llama-3.1, smaller on DeepSeek and Qwen3, absent on \textsc{WikiRec} for \textsc{ROME} (where locality prompts often target the edited subject), and negative on \textsc{ZsRE-Conf} for \rrome (where \opstatic picks early layers \texttt{L0}--\texttt{L2}).
+Furthermore, single-layer \aedit adapts the multi-layer null-space editor to a single layer, so editor-dependence patterns may differ under multi-layer editing.
 
-\paragraph{Evaluation design.}
-The presets come from public configurations, and preset comparisons on the empirical scan are retrospective.
-The primary splits informed method selection (\oprank over \ros), while the held-out splits evaluate the frozen selectors.
-Each dataset is evaluated with one 20-prompt reference set; different reference prompts can change the selected layer and relative method rankings, especially on \textsc{ZsRE} where offline plurality voting can be sensitive to small vote margins.
-We did not compare plurality voting with mean-rank aggregation, validate Transfer and Spillover directly against generalization and locality, or test supervised static calibration on the held-out splits.
-The comparisons between the two 50-request halves of the scan are exploratory, and bootstrap intervals treat requests as independent even though three subjects appear twice across our 850 evaluation requests.
+\paragraph{Reference prompts and evaluation metrics.}
+Each dataset family is evaluated in our main tables with one 20-prompt unlabeled reference set.
+Exploratory checks with alternative 20-prompt reference sets show that resampling prompts changes the selected layer and reverses method rankings on \textsc{ZsRE-Conf}—where Dynamic \oprank and \textsc{Random} can significantly outperform \opstatic—due to small vote margins (also reflected by voting vs.\ mean-score disagreement on Llama-3.1/\textsc{ROME} on \textsc{ZsRE}).
+On \textsc{ZsRE}, locality checks prefix preservation of the original output rather than factual accuracy, and neither \oprank variant significantly beats random selection on \textsc{ZsRE-Conf}.
+Finally, Transfer and Spillover are evaluated end-to-end through editing quality rather than directly correlated against paraphrase generalization and locality, and supervised static calibration was tested only on the empirical scan.
 
-\paragraph{Computation.}
-Timing excludes the one-time construction of shared editor factors.
-Fast Dynamic \oprank keeps all-layer factors on the GPU (26--47\,GiB of peak tensor memory); loading them on demand stays below 19\,GiB but is slower.
+\paragraph{Precomputed factors and memory.}
+Reported selection times exclude the one-time construction of shared covariance or projection factors already needed by rank-one editors.
+Fast resident execution keeps all-layer factors on GPU (26--47\,GiB peak tensor memory), whereas streaming factors from CPU stays below 19\,GiB at higher latency.

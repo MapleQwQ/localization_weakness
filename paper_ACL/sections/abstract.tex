@@ -1,9 +1,8 @@
-In single-layer locate-and-edit methods, the choice of layer affects whether an edit succeeds, generalizes, and leaves other knowledge intact.
-Many localization methods choose a layer for each request, yet it is unclear how much this per-request matching improves editing quality.
-We study this question with 19,600 edits on 100 requests across three 7--8B models and two rank-one editors.
-Preset layers are competitive with four existing localization methods.
-Shuffling the layers chosen by three dynamic methods across requests leaves their average score nearly unchanged (0.472 vs.\ 0.475), so request matching adds little on average, although the effect varies by editor.
-The best shared layer also depends on the editor.
-These findings motivate \textbf{\opstatic}, which selects one reusable layer per model, editor, and dataset from the editor's update rule and 20 unlabeled reference prompts, without labeled edit outcomes, trial edits, or online selection.
-On held-out test splits, \opstatic improves over preset layers by 0.036 on \textsc{CounterFact} and 0.096 on \textsc{ZsRE}, with gains concentrated on Llama-3.1, though its lead over random selection on \textsc{ZsRE} is not significant.
-Our results show that the editor's update rule can identify a reusable editing layer without labeled edits.
+In locate-and-edit knowledge editing, the choice of layer affects whether an edit succeeds, generalizes to paraphrases, and preserves unrelated knowledge.
+Yet target-free, editor-conditioned layer selection remains underexplored.
+Across 19,600 single-layer edits on three 7--8B models and two rank-one editors, we find that preset layers rival four existing localizers, average request-matching gains are small, and effective editing layers depend on the editor.
+For instance, applying the layer chosen for \textsc{ROME} to single-layer \aedit on Llama-3.1 drops held-out editing quality from 0.558 to 0.219.
+We introduce \textbf{\oprank}, which derives pre-edit \emph{Transfer} and \emph{Spillover} signals directly from the editor's rank-one update rule, requiring no target answers or trial edits.
+Aggregating these scores offline over 20 unlabeled reference prompts yields \textbf{\opstatic}, which selects one reusable layer per model, editor, and dataset at zero online cost.
+On held-out \textsc{CounterFact}, \opstatic outperforms presets (0.676 vs.\ 0.640), all four published localizers, and Dynamic \oprank (0.641).
+On held-out \textsc{ZsRE}, it also beats presets (0.319 vs.\ 0.223), driven by Llama-3.1, and remains close to random selection (0.295).
