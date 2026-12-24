@@ -1,12 +1,12 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{1.4pt}
+\setlength{\tabcolsep}{1.6pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l cccc c cc@{}}
 \toprule
-& & \multicolumn{4}{c}{\textbf{Primary Datasets}} & & \multicolumn{2}{c}{\textbf{Confirmation Sets}} \\
+& & \multicolumn{4}{c}{\textbf{Primary Splits}} & & \multicolumn{2}{c}{\textbf{Held-out Splits}} \\
 \cmidrule(lr){3-6}\cmidrule(lr){8-9}
-\textbf{Method} & \textbf{Selection Inputs} & \textbf{CF-150} & \textbf{WikiCF} & \textbf{WikiRec} & \textbf{ZsRE} & \textbf{KE Avg.} & \textbf{CF-Conf} & \textbf{ZsRE-Conf} \\
+\textbf{Method} & \textbf{Selection Inputs} & \textbf{CF} & \textbf{WikiCF} & \textbf{WikiRec} & \textbf{ZsRE} & \textbf{KE Avg.} & \textbf{CF} & \textbf{ZsRE} \\
 \midrule
 \multicolumn{9}{l}{\textit{Reference policies}} \\
 \textsc{Random} & Uniform layer draw & .494 & .128 & .294 & .251 & .224 & .492 & .295 \\
@@ -23,18 +23,15 @@
 \rowcolor{oursrow} \textbf{Dynamic \oprank (Ours)} & Request + prompts + factors & .633 & \textbf{.182} & .336 & .267 & .262 & .641 & .290 \\
 \bottomrule
 \end{tabular*}
-\caption{Mean \hemp$\uparrow$ across six model--editor pairs with the original 20-prompt sets. \textsc{KE Avg.}\ weights \textsc{WikiCF}, \textsc{WikiRec}, and \textsc{ZsRE} equally. Table~\ref{tab:static_vs_dynamic} gives ten-set confirmation means and App.~Table~\ref{tab:app_controls} covers all four matched splits. \textbf{Bold} marks column maxima (Holm $p_{\text{H}}$ and per-pair scores in App.~\ref{app:cells}).}
+\caption{Mean \hemp$\uparrow$ across six model--editor pairs with the original 20-prompt sets. \textsc{KE Avg.}\ weights \textsc{WikiCF}, \textsc{WikiRec}, and \textsc{ZsRE} equally. Table~\ref{tab:static_vs_dynamic} reports ten-set held-out means and App.~Table~\ref{tab:app_controls} covers all four matched splits. \textbf{Bold} marks column maxima (App.~\ref{app:cells}).}
 \label{tab:main_results}
 \end{table*}
 
 \subsection{Experimental Setup}
 \label{subsec:eval_setup}
-We use the three models and two primary editors from Section~\ref{sec:empirical} (see App.~Table~\ref{tab:app_rrome} for \rrome, \citealp{gupta2024rebuilding}).
-We selected the models retrospectively and froze scoring and voting before adding DeepSeek.
-During development, we used 150 requests from \textsc{CounterFact} (\textsc{CF-150}, \citealp{meng2022locating}) and 100 each from three \textsc{KnowEdit} datasets \citep{zhang2024comprehensive,wang2024easyedit}. These were \textsc{WikiCF}, \textsc{WikiRec}, and the \textsc{ZsRE} dataset of \citet{levy2017zero}.
-These results informed our choice of \oprank over an earlier representation-space candidate, \ros (App.~\ref{app:impl}).
-We then froze both \oprank variants and tested on 200 new subjects each from \textsc{CounterFact} (\textsc{CF-Conf}) and \textsc{ZsRE} (\textsc{ZsRE-Conf}).
-We also tested ten additional 20-prompt sets per family on the same requests.
+We use the three models and two primary editors from Section~\ref{sec:empirical} (App.~Table~\ref{tab:app_rrome} for \rrome, \citealp{gupta2024rebuilding}).
+During development on four primary splits---150 \textsc{CounterFact} (\textsc{CF-150}, \citealp{meng2022locating}) and 100 each from \textsc{WikiCF}, \textsc{WikiRec}, and \textsc{ZsRE} (\textsc{KnowEdit}; \citealp{zhang2024comprehensive,wang2024easyedit,levy2017zero})---we chose \oprank over an earlier representation-space candidate, \ros (App.~\ref{app:impl}).
+We then froze scoring and voting before adding DeepSeek and evaluating two 200-subject held-out splits from new subjects in \textsc{CounterFact} (\textsc{CF-Conf}) and \textsc{ZsRE} (\textsc{ZsRE-Conf}), plus ten additional 20-prompt sets per family on the same requests; our final three-model suite was selected retrospectively (App.~\ref{app:splits}).
 
 Baselines and \hemp follow Section~\ref{sec:empirical}, with \textsc{Random} drawing one reproducible layer per request and \textsc{WilKE} using 25-step \textsc{ROME} settings (App.~\ref{app:impl}).
 On \textsc{ZsRE}, the original models rarely produce an accepted reference answer for locality questions.
@@ -50,7 +47,7 @@ We average over valid requests per model, then equally over pairs. We resample r
 \label{fig:static_vs_dynamic}
 \end{figure*}
 
-\opstatic beats \fixed in 40/40 comparisons across ten additional prompt sets and four splits (Figure~\ref{fig:static_vs_dynamic}a; App.~\ref{app:cells}, Table~\ref{tab:app_controls}).
+\opstatic numerically beats \fixed in 40/40 comparisons across ten additional prompt sets and four splits (34/40 Holm-significant within split; Figure~\ref{fig:static_vs_dynamic}a; App.~Table~\ref{tab:app_controls}).
 Mean gains are $+.028$ on \textsc{CF-Conf} and $+.045$ on \textsc{ZsRE-Conf} (both Holm-significant).
 With the original prompt sets (Table~\ref{tab:main_results}), \opstatic significantly beats \fixed and all four published selectors on \textsc{CF-150}, \textsc{KE Avg.}, and both confirmation sets.
 Removing \textsc{LGA}'s gradient filter raises \textsc{CF-Conf} from $.319$ to $.530$, still below \opstatic, while the original-set comparison of \opstatic with \ros on \textsc{CounterFact} is inconclusive ($.676$ vs.\ $.666$ on \textsc{CF-Conf}, $p_{\text{H}}{=}.119$, App.~\ref{app:cells}).
@@ -59,8 +56,7 @@ On original-set \textsc{CF-Conf}, \opstatic improves locality over \fixed from $
 The largest improvements occur on Llama-3.1.
 Without Llama-3.1, only the original \textsc{CF-Conf} gain over \fixed remains significant ($+.021$, $p_{\text{H}}{=}.047$; App.~\ref{app:cells}).
 On \textsc{ZsRE-Conf}, the ten-set gain is concentrated in Llama-3.1 with single-layer \aedit, where \opstatic increases mean \hemp from $0.192$ to $0.530$ (App.~Table~\ref{tab:app_multibank}).
-On \textsc{WikiRec}, \fixed achieves a higher mean score ($0.367$ vs.\ $0.346$, $p_{\text{H}}{=}.386$).
-Locality prompts in \textsc{WikiRec} often concern the edited subject itself, whereas Spillover measures responses to unrelated subjects and may therefore miss this type of interference.
+On \textsc{WikiRec}, \fixed achieves a higher mean score ($0.367$ vs.\ $0.346$, $p_{\text{H}}{=}.386$), likely because its locality prompts often probe the edited subject itself, which Spillover over unrelated subjects can miss.
 
 \subsection{Does Choosing a Layer per Request Help?}
 \label{subsec:eval_dynamic}
@@ -78,17 +74,18 @@ ZsRE, Orig. & .295 & .223 & .319 & .290 & $-.028$ $[-.053,-.005]$ \\
 \rowcolor{fixedrow} ZsRE, 10 Sets & .295 & .223 & .268 & .294 & $+.026$ $[+.009,+.044]^{*}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Static vs.\ dynamic selection on confirmation sets (200 requests; $\Delta H{=}\text{Dyn.}{-}\text{Stat.}$). Intervals are unadjusted 95\% request-bootstrap CIs (10-set rows condition on the ten sets); $^{*}$ marks Holm significance (App.~\ref{app:splits}).}
+\caption{Static vs.\ dynamic selection on held-out splits (200 requests; $\Delta H{=}\text{Dyn.}{-}\text{Stat.}$). Intervals are unadjusted 95\% request-bootstrap CIs (10-set rows condition on the ten sets); $^{*}$ marks Holm significance (App.~\ref{app:splits}).}
 \label{tab:static_vs_dynamic}
 \end{table}
 
-Across ten prompt sets (Table~\ref{tab:static_vs_dynamic}, Figure~\ref{fig:static_vs_dynamic}b), \opstatic scores higher on \textsc{CF-Conf} ($0.668$ vs.\ $0.631$), whereas Dynamic \oprank scores higher on \textsc{ZsRE-Conf} ($0.294$ vs.\ $0.268$).
-On both \textsc{CounterFact} splits, \opstatic also wins with the original prompts (App.~\ref{app:controls_prose}). On DeepSeek, dynamically selected layers in 15--29 account for $77.3\%$ and $81.6\%$ of the total signed Dynamic$-$Static loss summed across both editors on \textsc{CF-150} and \textsc{CF-Conf}, respectively.
+Across ten prompt sets (Table~\ref{tab:static_vs_dynamic}, Figure~\ref{fig:static_vs_dynamic}b), \opstatic leads on \textsc{CF-Conf} ($0.668$ vs.\ $0.631$), whereas Dynamic \oprank leads on \textsc{ZsRE-Conf} ($0.294$ vs.\ $0.268$).
+On \textsc{CounterFact}, \opstatic also wins with the original prompts (App.~\ref{app:controls_prose}); on DeepSeek, dynamic picks in layers 15--29 drive $77.3\%$ and $81.6\%$ of the signed Dynamic$-$Static loss on \textsc{CF-150} and \textsc{CF-Conf}.
+Swapping Dynamic \oprank's original-set picks on the active jointly valid strata decomposes $\bar{H}_S{-}\bar{H}_D = (\bar{H}_S{-}\mathbb{E}_\pi[\bar{H}_{\pi(D)}]) - (\bar{H}_D{-}\mathbb{E}_\pi[\bar{H}_{\pi(D)}])$, showing that \opstatic's layer-distribution advantage ($+.044$ on 185 active \textsc{CF-Conf} requests, gap $.037$; $+.030$ on \textsc{ZsRE-Conf}) far outweighs dynamic matching ($+.007$ and $+.001$; App.~Table~\ref{tab:app_swaps}).
 
 \paragraph{Sensitivity to the prompt set.}
 The difference on \textsc{ZsRE-Conf} largely reflects the sensitivity of \opstatic to the prompt set.
 Its mean score decreases from $0.319$ to $0.268$ across the ten additional prompt sets, while Dynamic \oprank remains relatively stable ($0.290$ vs.\ $0.294$).
-For Llama-3.1 with \textsc{ROME}, the original prompts select layer~23, whereas most additional prompt sets select layer~1 (App.~Table~\ref{tab:app_zsre_pairs}). Across all four splits, removing Spillover lowers ten-set static means by $.016$--$.027$ and increases cross-set SD $1.9$--$3.8\times$ (App.~Table~\ref{tab:app_controls}).
+For Llama-3.1 with \textsc{ROME}, the original prompts select layer~23, whereas most additional prompt sets select layer~1 (App.~Table~\ref{tab:app_zsre_pairs}).
 
 \paragraph{What drives the ten-set \textsc{ZsRE-Conf} gain?}
 Across ten sets, Dynamic \oprank raises the fraction with $H{>}0$ from $30.8\%$ to $33.8\%$ (App.~Table~\ref{tab:app_zsre_decomp}).
@@ -129,31 +126,27 @@ Rescale swapped vector & $-.001\phantom{^{*}}$ & $+.042^{*}$ & $+.001\phantom{^{
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_efficiency.pdf}
-\caption{Means and min--max ranges over six model--editor pairs or three models for editor-agnostic baselines (A100-80GB). Online times summarize per-setting request medians on the fixed first 20 \textsc{WikiCF} requests regardless of accuracy eligibility. Times exclude initial shared-factor construction. Resident factors stay on the GPU. Streaming loads them on demand. Memory is peak tensor allocation (App.~Table~\ref{tab:app_efficiency}).}
+\caption{Offline setup and online localization medians (means and min--max ranges over six pairs or three models; A100-80GB) on the first 20 \textsc{WikiCF} requests, excluding initial shared-factor construction. Resident factors stay on GPU; streaming loads them on demand (App.~Table~\ref{tab:app_efficiency}).}
 \label{fig:efficiency}
 \end{figure*}
 
-Table~\ref{tab:mech_summary} tests which parts of the scoring rule matter on the original confirmation sets.
+Table~\ref{tab:mech_summary} tests which parts of the scoring rule matter on the original held-out splits.
 
 \paragraph{Editor-specific vectors.}
-We first replace the input vector used for layer selection with that of the other editor while keeping the editor that performs the update fixed.
-This lowers editing quality in three of the four settings, and sharing one editor's vectors degrades \textsc{CF-Conf}.
-On original-set \textsc{ZsRE-Conf}, the small reversal for \opstatic is not significant (App.~Table~\ref{tab:app_ablations}).
+Replacing the selection input vector with the other editor's vector while keeping the editing operator fixed lowers quality in three of four settings, and sharing one vector degrades \textsc{CF-Conf}; the small reversal for \opstatic on \textsc{ZsRE-Conf} is not significant (App.~Table~\ref{tab:app_ablations}).
 
 \paragraph{Transfer and Spillover.}
-Removing either probe lowers pooled scores in all four settings, and ranking by original-prompt response alone severely degrades \aedit (App.~Table~\ref{tab:app_controls}).
-Effects still vary by editor, with occasional pair-level reversals (App.~Table~\ref{tab:app_ablations}).
+Removing either probe lowers pooled scores in all four settings, and bare-prompt ranking severely degrades \aedit, though pair-level reversals occur (App.~Tables~\ref{tab:app_ablations}--\ref{tab:app_controls}).
+
+\paragraph{Spillover improves selection stability.}
+Across ten prompt sets on all four splits, removing Spillover lowers \opstatic mean \hemp by $.016$--$.027$ (mean-$H$ $p_{\text{H}}{\le}.0018$) and inflates cross-set SD $1.9$--$3.8\times$ (descriptive; App.~Table~\ref{tab:app_controls}); including Spillover thus stabilizes offline voting.
 
 \paragraph{Response scale versus direction.}
-We replaced $\mathbf{d}_\ell$ with the prompt key or swapped editor's vector and rescaled them to reproduce $\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ (App.~\ref{app:math}).
-These alternatives recovered much of \oprank's performance, leaving a significant gain for exact direction only for \opstatic on original-set \textsc{ZsRE-Conf}.
-These results suggest that the response scale provides useful information for layer selection, while the additional benefit of the exact vector direction varies across settings.
+Replacing $\mathbf{d}_\ell$ with the prompt key or swapped vector rescaled to match $\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ (App.~\ref{app:math}) recovers most performance, leaving a significant gain for exact direction only for \opstatic on original \textsc{ZsRE-Conf}.
+Response scale thus carries much of the signal, while exact direction varies by setting.
 
 \subsection{Computational Efficiency}
 \label{subsec:eval_eff}
-Figure~\ref{fig:efficiency} compares offline and online layer selection on the fixed first 20 \textsc{WikiCF} requests, independent of accuracy eligibility.
-For online selection, we report means of per-setting request medians, with min--max ranges across six model--editor pairs or three models for editor-agnostic baselines.
-With editor factors loaded on the GPU, \opstatic takes $3.84$\,s on average to select a reusable layer, and subsequent edits require no online selection.
-Dynamic \oprank takes $0.190$\,s per request under the same memory setting, making it faster than the other evaluated dynamic methods.
-Loading factors on demand reduces GPU memory use at the cost of longer selection time.
-These measurements exclude initial construction of the shared editor factors. App.~\ref{app:efficiency} reports timing and memory results, including the cost of loading factors.
+Figure~\ref{fig:efficiency} compares offline and online timing on the first 20 \textsc{WikiCF} requests, independent of accuracy eligibility.
+With factors resident on GPU, \opstatic takes $3.84$\,s offline on average with zero online cost, while Dynamic \oprank takes $0.190$\,s per request, faster than all evaluated dynamic baselines.
+Streaming factors lowers GPU memory at higher latency (App.~\ref{app:efficiency}).

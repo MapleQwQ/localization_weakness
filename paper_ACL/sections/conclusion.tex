@@ -1,8 +1,3 @@
-Across 9,800 rank-one edits, shuffling layer choices across requests preserves $78.7\%$ of dynamic selectors' gain over random selection when pooled across editors.
-Request matching contributes more for single-layer \aedit than for \textsc{ROME} in an exploratory comparison.
-The best reusable layer also varies by editor.
-\opstatic uses the editor's update rule and 20 unlabeled prompts to select a reusable layer before editing with no online selection cost, achieving its largest gains over presets on Llama-3.1.
-
-Selecting a layer per request offered limited extra benefit, with its \textsc{ZsRE} advantage depending on the prompt set and output-prefix locality.
-We recommend starting with a reusable layer for each model and editor.
-The Best Fixed--Oracle gap leaves room for better dynamic selection.
+Across 19,600 rank-one edits, shuffling layer choices across requests preserves $92.7\%$ of dynamic selectors' signed pooled gain over random selection ($0/18$ Holm-significant), while request matching remains modestly larger for single-layer \aedit than for \textsc{ROME} and preferred layers vary by editor.
+\opstatic uses the editor's update rule and 20 unlabeled prompts to select a reusable layer offline with zero online cost, achieving its largest gains over presets on Llama-3.1, though ten-set static selection still trails \textsc{Random} on \textsc{ZsRE-Conf}.
+Per-request selection offered limited extra benefit; we recommend starting with an editor-aware reusable layer, while the Static Oracle--Dynamic Oracle gap leaves room for better dynamic selection.

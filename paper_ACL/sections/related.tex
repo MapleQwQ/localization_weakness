@@ -1,11 +1,8 @@
 \paragraph{Knowledge Editing.}
-Knowledge editing updates facts without retraining via external memory, hypernetworks, direct weight updates, or adapters \citep{de2021editing,mitchell2022fast,mitchell2022memory,huang2023transformer,wang2024wise,yao2023editing,yao2025cake}.
-Locate-and-edit editors treat MLP output projections as key--value memories \citep{geva2021transformer,geva2022transformer}.
-\textsc{ROME} and \rrome apply single-layer rank-one updates \citep{meng2022locating,gupta2024rebuilding}, while later editors extend to multiple layers, batches, or null-space constraints \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
+Knowledge editing updates facts without retraining via memory, hypernetworks, weight updates, or adapters \citep{de2021editing,mitchell2022fast,mitchell2022memory,huang2023transformer,wang2024wise,yao2023editing,yao2025cake}.
+Locate-and-edit editors treat MLP output projections as key--value memories \citep{geva2021transformer,geva2022transformer}: \textsc{ROME} and \rrome apply single-layer rank-one updates \citep{meng2022locating,gupta2024rebuilding}, while later work extends to multiple layers, batches, or null-space constraints \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
 
 \paragraph{Localization for Knowledge Editing.}
-Early work located factual storage via causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}.
-\citet{hase2023does} showed storage localization does not reliably predict editability; we quantify how much dynamic selectors' gain comes from overall layer preference across three selectors and two editors.
-Recent adaptive selectors use trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher probing (\textsc{FiDAL}; \citealp{xu2026fidal}), or causal residual weighting (\textsc{CAKE}; \citealp{liu2026cake}), while \textsc{LGA} selects shared layers from labeled-edit gradients \citep{datta2026golden}.
-\citet{yan2025keys} analyze whitened-key similarity with a trained key adapter.
-We instead decompose matching via frequency-preserving swaps under a four-criterion harmonic score, expose cross-editor divergence, and vote offline from unlabeled prompts without targets, gradients, or trial edits.
+Early work located storage via causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}, though \citet{hase2023does} showed storage does not reliably predict editability.
+Recent selectors use trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher probing (\textsc{FiDAL}; \citealp{xu2026fidal}), causal residual weighting (\textsc{CAKE}; \citealp{liu2026cake}), labeled-edit gradients (\textsc{LGA}; \citealp{datta2026golden}), or a trained whitened-key adapter \citep{yan2025keys}.
+We instead decompose dynamic gains via frequency-preserving swaps, expose cross-editor divergence, and vote offline from unlabeled prompts without targets, gradients, or trial edits.

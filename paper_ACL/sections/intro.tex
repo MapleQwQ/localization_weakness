@@ -6,34 +6,29 @@ Many methods edit a single transformer layer, and this choice strongly affects e
 Existing work selects layers in three ways.
 Some methods apply a preset layer to every request, as in \textsc{ROME} \citep{meng2022locating}.
 Dynamic selectors choose a layer per request via causal tracing, trial-update norms, or Fisher information \citep{meng2022locating,hu2024wilke,xu2026fidal}.
-Recent work also identifies a shared layer offline from gradients on labeled edits (\textsc{LGA}; \citealp{datta2026golden}).
-The layer that stores a fact is not necessarily the best place to edit it \citep{hase2023does}.
-This raises a central question: how much do dynamic selectors gain by matching individual requests to particular layers?
+Recent work also finds a shared layer offline from gradients on labeled edits (\textsc{LGA}; \citealp{datta2026golden}).
+Because the layer storing a fact is not always the best place to edit it \citep{hase2023does}, we ask how much dynamic selectors gain by matching individual requests to specific layers.
 
-We investigate this by editing 50 requests at every layer of three 7--8B models with \textsc{ROME} and single-layer \aedit \citep{fang2025alphaedit}.
-Across 9,800 edits, presets rival four existing selectors.
-Pooling both editors, we find that shuffling dynamic selectors' layer choices across requests preserves $78.7\%$ of their gain over random selection.
-The contribution of request matching differs by editor.
+We investigate this by editing 100 requests at every layer of three 7--8B models with \textsc{ROME} and single-layer \aedit \citep{fang2025alphaedit}.
+Across 19,600 edits, presets rival four existing selectors.
+Pooling both editors, shuffling dynamic selectors' choices across requests preserves $92.7\%$ of their gain over random selection, with no setting showing significant per-request matching after Holm correction, though matching differs by editor.
 
 If many requests can share a layer, how should we choose it?
-On Llama-3.1, choosing the best single layer in hindsight improves editing quality by more than $0.10$ over the preset for both editors.
-Even within one model, a layer that works well for one editor may work poorly for another: on Llama-3.1, \textsc{ROME} favors early layers, whereas single-layer \aedit favors middle layers (Figure~\ref{fig:empirical_curves}).
+On Llama-3.1, the best single layer in hindsight (\textbf{Static Oracle}) improves editing quality over the preset by $0.074$ for \textsc{ROME} and $0.057$ for single-layer \aedit.
+Even within one model, a strong layer for one editor may perform poorly for another: on Llama-3.1, \textsc{ROME} favors early layers while single-layer \aedit favors middle layers, and on DeepSeek preferences reverse between layers~2 and~7 (Figure~\ref{fig:empirical_curves}).
 Can we identify an effective reusable layer for a given model and editor without labeled edits or trial updates?
 
-To answer this question, we examine how rank-one editors update weights.
-A rank-one update can affect different inputs to different degrees.
-Ideally, it should strongly affect prompts about the edited subject while barely affecting prompts about unrelated subjects.
-For the editors we study, we can estimate this input-dependent local response before optimizing the update for the target answer.
-We can thus score how strongly a layer responds to the same subject in shifted contexts (\emph{Transfer}) and to unrelated subjects (\emph{Spillover}).
+To answer this, we examine how rank-one editors update weights.
+A rank-one update affects different inputs to different degrees: ideally, it strongly affects prompts about the edited subject while barely affecting unrelated subjects.
+For the editors we study, this input-dependent local response can be estimated before optimizing the update for the target answer, letting us score response to the same subject in shifted contexts (\emph{Transfer}) and to unrelated subjects (\emph{Spillover}).
 \textbf{Operator-Aware Rank Selection (\oprank)} ranks layers by both signals without target answers, gradients, or trial edits.
-From 20 prompts with marked subjects, \textbf{\opstatic} chooses one reusable layer offline with no online selection cost.
-\textbf{Dynamic \oprank} applies the same rule per request to test whether selecting a layer for each request improves performance.
+From 20 prompts with marked subjects, \textbf{\opstatic} chooses one reusable layer offline with zero online cost, while \textbf{Dynamic \oprank} applies the same rule per request to test whether per-request selection helps.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{Editing quality by layer (50 requests per model). Markers show presets and shading shows $\pm 1$ request-level SE. Middle and late bands start at $\lfloor L/4\rfloor$ and $\lfloor 3L/4\rfloor$ (App.~Table~\ref{tab:depth_bands}). On Llama-3.1, \textsc{ROME} favors early layers and single-layer \aedit favors middle layers.}
+\caption{Editing quality by layer (100 requests per model). Markers show presets and shading shows $\pm 1$ request-level SE. Middle and late bands start at $\lfloor L/4\rfloor$ and $\lfloor 3L/4\rfloor$ (App.~Table~\ref{tab:depth_bands}). \textsc{ROME} favors early layers while single-layer \aedit favors middle layers on Llama-3.1, and preferences reverse between layers~2 and~7 on DeepSeek.}
 \label{fig:empirical_curves}
 \end{figure*}
 
-Our experiments show that \opstatic finds effective layers without labeled edits, chiefly on Llama-3.1, while per-request selection adds limited benefit.
+Our experiments show that \opstatic finds effective layers without labeled edits, chiefly on Llama-3.1, while per-request selection adds little benefit.

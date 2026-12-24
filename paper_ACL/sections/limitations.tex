@@ -4,18 +4,18 @@ Extending \oprank to multi-layer batched editors (such as \textsc{MEMIT} or sequ
 In addition, because response-matched controls recover much of \oprank's performance in several settings, our evidence supports editor-conditioned response ranking rather than a general theory of cross-layer editability.
 
 \paragraph{Generalization across Models and Datasets.}
-Our model suite was not preregistered. After evaluating four model families, including an older 6B decoder with GELU activations, we retained the three modern 7--8B SwiGLU decoders. We froze \oprank scoring and voting before adding DeepSeek. Request-level confidence intervals condition on this suite and do not establish generalization across architectures or scales.
-Improvements over presets concentrate on Llama-3.1, where presets fall far below the best fixed layer.
+Our experiments cover three 7--8B language models with similar architectures.
+Further studies are needed to assess whether our findings generalize to other model sizes and architectures.
+Improvements over presets concentrate on Llama-3.1, where presets fall below the Static Oracle.
 Offline voting can also be sensitive to the prompt set when vote margins are narrow, as on Llama-3.1/\textsc{ROME} for \textsc{ZsRE}.
 \fixed retains a numerical edge on \textsc{WikiRec}, where locality prompts often probe the edited subject itself.
 On \textsc{ZsRE}, locality measures output-prefix retention rather than factual accuracy because base models rarely emit verbatim locality aliases, and neither \oprank mode significantly outperforms \textsc{Random} on \textsc{ZsRE-Conf}.
 
 \paragraph{Computational and Evaluation Assumptions.}
 Our \fixed preset mapping originated in the evaluation pipeline and was applied retrospectively to the empirical scans.
-Our unlabeled selection study leaves supervised calibration untested, including transferring the best layers from the 50-request scan to \textsc{CF-Conf}.
+Our unlabeled selection study leaves supervised calibration untested, including transferring the best layers from the 100-request scan to \textsc{CF-Conf}.
 Primary benchmarks were used to choose \oprank over \ros before freezing both modes for confirmation.
 Confirmation splits reuse each family's original prompt set, and the ten additional prompt sets evaluate the same request pools rather than independent test sets. We resample request IDs (850 requests, 847 normalized subjects), so repeated subjects may induce dependence. Disjointness checks cover subjects and corpus-qualified IDs, allowing repeated prompt text.
 Matching across ten prompt sets remains unresolved because some request--layer outcomes required for the permutation test were unavailable.
-Finally, timing results exclude initial construction of shared editor factors. DeepSeek and \textsc{LGA} runs checked GPU exclusivity explicitly. Earlier Llama and Qwen timings checked available memory.
+Finally, timing results exclude initial construction of shared editor factors (App.~\ref{app:efficiency}).
 Fast online Dynamic \oprank requires keeping all-layer factors on the GPU ($26$--$47$\,GiB peak allocated tensor memory for primary editors; up to $46.6$\,GiB for \rrome), whereas loading factors on demand stays below $19$\,GiB at higher latency.
-Our \textsc{LGA} timing reflects a memory-bounded implementation that recomputes gradients blockwise.

@@ -19,8 +19,8 @@ Evaluating the 37 primary-editor changes shifts \hemp by less than $.0014$ (\tex
 In \opstatic, pseudo-requests with no valid layers abstain, modal vote ties break by highest prompt-set mean finite $S_\ell$ and then lowest physical layer index, and an all-invalid prompt set falls back to \texttt{L0} (never triggered).
 
 \paragraph{Finite-sample permutation bound details.}
-In Eq.~\eqref{eq:swap_bound}, equality holds iff every layer with $p_\ell{>}0$ attains $\max_\ell \bar{H}_\ell$; on our 18 empirical panels, the inequality is strict in all 18/18 cases (and retrospectively, the in-sample best fixed layer $\max_\ell \bar{H}_\ell$, macro mean $.652$, exceeds the observed dynamic score in 18/18 panels).
-Because leave-self-out global donor matching rescales ordinary matching by $\frac{n}{n-1}$, its macro mean at $n{=}50$ is $.01231$ versus $.01206$ for ordinary permutations. Preference accounts for $78.3\%$ under leave-self-out matching and $78.7\%$ under ordinary permutations ($+.0446$ of $+.0567$).
+In Eq.~\eqref{eq:swap_bound}, equality holds iff every layer with $p_\ell{>}0$ attains $\max_\ell \bar{H}_\ell$; on our 18 empirical panels ($n{=}100$), the inequality is strict in all 18/18 cases (and retrospectively, the in-sample Static Oracle $\max_\ell \bar{H}_\ell$, macro mean $.620$, exceeds the observed dynamic score in 18/18 panels).
+Because leave-self-out global donor matching rescales ordinary matching by $\frac{n}{n-1}$, its macro mean at $n{=}100$ is $.00279$ versus $.00276$ for ordinary permutations. Preference accounts for $92.6\%$ under leave-self-out matching and $92.7\%$ under ordinary permutations ($+.0350$ of $+.0378$).
 
 \section{Implementation, \fixed Provenance, and Prompt-Set Stability}
 \label{app:impl}
@@ -45,21 +45,21 @@ DeepSeek-7B transfers the same \texttt{L5}/\texttt{L6} convention as Qwen3.
 Llama-3.1 uses \texttt{L5} for \textsc{ROME} (transferred from \textsc{EasyEdit}'s \texttt{hparams/ROME/llama3-8b.yaml} for Llama-3-8B to Llama-3.1-8B-Instruct; \citealp{wang2024easyedit}) and \texttt{L6} for single-layer \aedit (midpoint of official Llama-3-8B window \texttt{[4..8]} in \texttt{hparams/AlphaEdit/Llama3-8B.json}, transferred to Llama-3.1-8B-Instruct; \citealp{fang2025alphaedit}).
 Qwen3-8B transfers the same 8B convention (\texttt{L5}/\texttt{L6}; \textsc{EasyEdit}'s \texttt{qwen2.5-7b.yaml} \textsc{ROME} config also targets \texttt{L5}).
 Single-layer \aedit presets and DeepSeek and Qwen3 transfers are reproducible adaptations rather than official single-layer author recommendations.
-Because this preset mapping originated in our evaluation pipeline and was applied retrospectively to the 9,800 empirical scans, we report \texttt{Uniform L5} and \texttt{Uniform L6} sensitivity checks across both empirical and evaluation splits (App.~\ref{app:cells}).
+Because this preset mapping originated in our evaluation pipeline and was applied retrospectively to the 19,600 empirical scans, we report \texttt{Uniform L5} and \texttt{Uniform L6} sensitivity checks across both empirical and evaluation splits (App.~\ref{app:cells}).
 
 \paragraph{Reference policies and baselines.}
 \textbf{\textsc{Random}} averages \hemp over all $L$ layers in Section~\ref{sec:empirical}. In Section~\ref{sec:evaluation}, we hash a pipe-separated UTF-8 string with SHA-256 over a fixed split-specific version tag (distinct frozen tags for primary and confirmation splits, released with the canonical dataset, model, editor, and case-ID manifest), dataset, model, editor, and case ID. The first eight digest bytes as a big-endian unsigned integer modulo $L$ give the layer.
-\textbf{\textsc{Oracle}} takes each test request's lowest-index layer attaining maximal \hemp retrospectively.
+\textbf{Dynamic Oracle} takes each test request's lowest-index layer attaining maximal \hemp retrospectively, while \textbf{Static Oracle} takes the lowest-index single layer attaining maximal sample-mean \hemp retrospectively.
 \textbf{\textsc{CT}} uses 10 corruption samples and a 10-block restoration window on the clean argmax token.
 \textbf{\textsc{FiDAL}} \citep{xu2026fidal} runs 60-step Eq.~(4) Fisher probing ($\eta{=}10^{-4}$, $K{=}1$; \texttt{down@1} restricts selection to the edited output projection matching our single-matrix protocol, while \texttt{all@1} chooses across all FFN matrices and maps the winning layer to our output-projection editor).
 \textbf{\textsc{LGA}} \citep{datta2026golden} computes per-layer MLP gradient inner products over 20 disjoint labeled calibration subjects (using greedy old completions, full-sequence cross-entropy loss, and insertion-length fallback when old answers are absent), averages scores across subjects per layer first, retains layer means within the across-layer 1-IQR fence $[Q_1{-}\text{IQR}, Q_3{+}\text{IQR}]$ (following the upstream 1-IQR configuration), and picks the highest remaining layer mean (\texttt{L25}/\texttt{L3}/\texttt{L34} on \textsc{CounterFact} and \texttt{L3}/\texttt{L4}/\texttt{L3} on \textsc{WikiCF} for DeepSeek/Llama/Qwen3).
-Sensitivity on \textsc{CounterFact}: omitting the fence instead picks \texttt{L1}/\texttt{L1}/\texttt{L6}, shifting empirical (\textsc{ROME}/\aedit) \hemp to $.700$/$.378$ on DeepSeek, $.653$/$.096$ on Llama-3.1, and $.584$/$.599$ on Qwen3 (0/24 significant wins, 8/24 deficits vs.\ \fixed).
+Sensitivity on \textsc{CounterFact} ($n{=}100$): omitting the fence instead picks \texttt{L1}/\texttt{L1}/\texttt{L6}, shifting empirical (\textsc{ROME}/\aedit) \hemp to $.659$/$.363$ on DeepSeek, $.641$/$.092$ on Llama-3.1, and $.574$/$.592$ on Qwen3 (2/24 significant wins, 10/24 deficits vs.\ \fixed).
 \textbf{\ros} evaluates $R_\ell^{\mathrm{unit}} = \min(a_\ell - 0.5, 0.5 - b_\ell)/\sigma_\ell$ with $a_\ell = \min\{\mathbf{d}_\ell^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}},\, \min_{q \in \mathcal{Q}^+} \mathbf{d}_\ell^\top \mathbf{k}_\ell(q)\}$ (using the Gen3 bare-probe key $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$), $b_\ell = \max_{q \in \mathcal{Q}^-} |\mathbf{d}_\ell^\top \mathbf{k}_\ell(q)|$, and $\sigma_\ell = \sqrt{\mathbf{d}_\ell^\top \Sigma_\ell \mathbf{d}_\ell}$ ($0.1$ shrinkage toward trace-scaled identity $\frac{\mathrm{tr}(\Sigma)}{d}I$, excluding invalid variance or nonpositive bare response).
 
 \paragraph{\textsc{WilKE} protocol note and reconstruction.}
 \textsc{WilKE} minimizes relative Frobenius trial-update norms \citep{hu2024wilke} within exclusive ceilings $15/16/18$ (\texttt{L0}--\texttt{L14}, \texttt{L0}--\texttt{L15}, \texttt{L0}--\texttt{L17}; one choice reused across editors).
 In Sec.~\ref{sec:empirical}, \textsc{WilKE} used up to 20 steps with $0.5$ value decay for all models; in Sec.~\ref{sec:evaluation} and efficiency benchmarks, it inherited the receiving \textsc{ROME} cap of up to 25 steps with $0.001$ decay.
-Comparisons are controlled within each study. A post-hoc reconstruction applying the 25-step/$0.001$ decay rule to the empirical \textsc{ROME} scans changes 57/150 picks (4 DeepSeek, 17 Llama, 36 Qwen), shifting DeepSeek/\textsc{ROME} $.656{\to}.616$, DeepSeek/\aedit $.610{\to}.566$, Llama/\textsc{ROME} $.554{\to}.599$, Llama/\aedit $.268{\to}.267$, Qwen/\textsc{ROME} $.528{\to}.423$, and Qwen/\aedit $.588{\to}.504$, while preserving 0/24 significant gains over \fixed (increasing deficits from 11/24 to 14/24) and larger within-window ranking than ceiling regret in all six pairs.
+Comparisons are controlled within each study. A post-hoc reconstruction applying the 25-step/$0.001$ decay rule to the 100-request empirical \textsc{ROME} scans changes 102/300 picks (8 DeepSeek, 31 Llama, 63 Qwen), shifting DeepSeek/\textsc{ROME} $.660{\to}.640$, DeepSeek/\aedit $.575{\to}.571$, Llama/\textsc{ROME} $.571{\to}.597$, Llama/\aedit $.263{\to}.288$, Qwen/\textsc{ROME} $.514{\to}.467$, and Qwen/\aedit $.564{\to}.497$, while preserving 2/24 significant gains over \fixed (increasing deficits from 14/24 to 16/24) and larger within-window ranking than ceiling regret in all six pairs.
 
 \paragraph{Selection inputs and batching.}
 \oprank uses $(x,s)$, 20 unlabeled prompts, $\theta$ and editor factors. Replacing targets with placeholders preserved all 1,654 DeepSeek dynamic choices (827 valid requests per editor).
@@ -74,17 +74,17 @@ On DeepSeek, scores differed from a pilot for 15/805 shared edits despite matchi
 \toprule
 \textbf{Model} & \textbf{Ed.} & \textbf{Early} & \textbf{Middle} & \textbf{Late} & \textbf{Cross-Ed.\ Spearman $\rho$} \\
 \midrule
-\multirow{2}{*}{DeepSeek} & R & .666 & .513 & .402 & \multirow{2}{*}{$+.549$} \\
- & AE & .493 & .543 & .157 &  \\
+\multirow{2}{*}{DeepSeek} & R & .652 & .531 & .390 & \multirow{2}{*}{$+.518$} \\
+ & AE & .467 & .554 & .138 &  \\
 \midrule
-\multirow{2}{*}{Llama-3.1} & R & .636 & .543 & .438 & \multirow{2}{*}{$-.220$} \\
- & AE & .320 & .461 & .395 &  \\
+\multirow{2}{*}{Llama-3.1} & R & .612 & .544 & .428 & \multirow{2}{*}{$-.051$} \\
+ & AE & .310 & .459 & .387 &  \\
 \midrule
-\multirow{2}{*}{Qwen3} & R & .523 & .431 & .245 & \multirow{2}{*}{$+.793$} \\
- & AE & .445 & .426 & .039 &  \\
+\multirow{2}{*}{Qwen3} & R & .515 & .425 & .244 & \multirow{2}{*}{$+.862$} \\
+ & AE & .435 & .439 & .054 &  \\
 \bottomrule
 \end{tabular*}
-\caption{Mean \hemp$\uparrow$ by depth ($n{=}50$/model, R=\textsc{ROME}, AE=\aedit). Middle and late bands start at $\lfloor L/4\rfloor$ and $\lfloor3L/4\rfloor$. Early, middle and late layers are L0--6, L7--21, L22--29 for DeepSeek ($L{=}30$), L0--7, L8--23, L24--31 for Llama-3.1 ($L{=}32$), and L0--8, L9--26, L27--35 for Qwen3 ($L{=}36$). Paired \textsc{ROME}$-$\aedit contrasts: Llama-3.1 \texttt{Early}--\texttt{Middle} $+.235$ ($[.149,.318]$) and \texttt{Early}--\texttt{Late} $+.274$, Qwen3 \texttt{Early}--\texttt{Late} $-.127$ and \texttt{Middle}--\texttt{Late} $-.200$, DeepSeek \texttt{Early}--\texttt{Middle} $+.202$ and \texttt{Middle}--\texttt{Late} $-.274$ (all 9-test $p_{\text{H}}{=}.0009$).}
+\caption{Mean \hemp$\uparrow$ by depth ($n{=}100$/model, R=\textsc{ROME}, AE=\aedit). Middle and late bands start at $\lfloor L/4\rfloor$ and $\lfloor3L/4\rfloor$. Early, middle and late layers are L0--6, L7--21, L22--29 for DeepSeek ($L{=}30$), L0--7, L8--23, L24--31 for Llama-3.1 ($L{=}32$), and L0--8, L9--26, L27--35 for Qwen3 ($L{=}36$). Paired \textsc{ROME}$-$\aedit contrasts: Llama-3.1 \texttt{Early}--\texttt{Middle} $+.217$ ($[.160,.273]$) and \texttt{Early}--\texttt{Late} $+.261$, Qwen3 \texttt{Early}--\texttt{Middle} $+.094$, \texttt{Early}--\texttt{Late} $-.110$, and \texttt{Middle}--\texttt{Late} $-.204$, DeepSeek \texttt{Early}--\texttt{Middle} $+.209$ and \texttt{Middle}--\texttt{Late} $-.276$ (all seven 9-test $p_{\text{H}}{=}.0009$; DeepSeek \texttt{Early}--\texttt{Late} $-.068$, $p_{\text{H}}{=}.0432$).}
 \label{tab:depth_bands}
 \end{table}
 
@@ -151,7 +151,7 @@ On DeepSeek, scores differed from a pilot for 15/805 shared edits despite matchi
 
 \section{Data Partitions, Provenance, and Statistical Protocol}
 \label{app:splits}
-Before examining edit outcomes, we replaced two ineligible scan requests within their relations. Screening requires clean subject tokenization, a base prediction different from $y^*$, a paraphrase and valid locality prompts (up to ten).
+Our 100-request empirical scan combines an initial 50-request cohort (five subjects per relation across ten \textsc{CounterFact} relations, with two ineligible requests replaced within their relations prior to outcome inspection) and a disjoint 50-request expansion frozen by SHA-256 ordering over the remaining jointly valid pool before running any new edits. Seven relations have 10 subjects each; \texttt{P937} had only three remaining jointly valid subjects (8 total), and the two-item shortfall was deterministically filled by the two largest remaining relation pools (\texttt{P103} and \texttt{P178}, 11 each), yielding 100 unique IDs and normalized subjects disjoint from all calibration, evaluation, confirmation, and prompt-set pools. Screening requires clean subject tokenization, a base prediction different from $y^*$, a paraphrase and valid locality prompts (up to ten).
 \begin{itemize}[leftmargin=*,nosep]
     \item \textbf{\textsc{WikiCF}} (\texttt{test\_cf}): 100 test requests, 98 jointly valid. The original prompt set uses \texttt{train\_cf}.
     \item \textbf{\textsc{WikiRec}} (\texttt{recent\_test}): 100 test requests, 95 jointly valid. The original prompt set uses \texttt{recent\_train}.
@@ -194,34 +194,84 @@ Editor interactions (Table~\ref{tab:app_editor_lomeo}) & Requests (2027) & Sign 
 Individual sets (Figure~\ref{fig:static_vs_dynamic}) & Requests ($202705{+}b$) & Sign flips & 10 sets per dataset and contrast \\
 \bottomrule
 \end{tabular*}
-\caption{Request bootstraps use 10,000 draws, stratified by dataset for \textsc{KE Avg.} Ten-set tests first average within request. Tests are two-sided except upper-tail empirical swaps. Dynamic swaps use 10,000 permutations and 9,999 derangements. Empirical comparators against \fixed are \textsc{Random}, \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, \textsc{LGA} and \textsc{Oracle}. The same six-test correction applies to uniform L5/L6 and unfiltered \textsc{LGA}, with a separate family against \textsc{Random} substituting \fixed. Evaluation replaces \textsc{Oracle} with \fixed and \ros and uses \textsc{FiDAL} \texttt{down@1}. Ten-set Static vs.\ Transfer-only gives Holm $p_{\text{H}}=.0018,.0004,.0018,.0009$ in Table~\ref{tab:app_controls} order. Evaluation sensitivity tests for shared vectors, \textsc{FiDAL} \texttt{all@1}, uniform L5/L6 and \textsc{LGA} filtering are unadjusted.}
+\caption{Request bootstraps use 10,000 draws, stratified by dataset for \textsc{KE Avg.} Ten-set tests first average within request. Tests are two-sided except upper-tail empirical swaps. Dynamic swaps use 10,000 permutations and 9,999 derangements. Empirical comparators against \fixed are \textsc{Random}, \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, \textsc{LGA} and \textsc{Dynamic Oracle}. The same six-test correction applies to uniform L5/L6 and unfiltered \textsc{LGA}, with a separate family against \textsc{Random} substituting \fixed. Evaluation replaces \textsc{Dynamic Oracle} with \fixed and \ros and uses \textsc{FiDAL} \texttt{down@1}. Ten-set Static vs.\ Transfer-only gives Holm $p_{\text{H}}=.0018,.0004,.0018,.0009$ in Table~\ref{tab:app_controls} order. Evaluation sensitivity tests for shared vectors, \textsc{FiDAL} \texttt{all@1}, uniform L5/L6 and \textsc{LGA} filtering are unadjusted.}
 \label{tab:app_stats_proto}
 \end{table*}
 
 \section{Empirical Diagnostics and Evaluation Results}
 \label{app:cells}
 
-\paragraph{Empirical diagnostics.}
+\paragraph{Empirical diagnostics ($n{=}100$).}
 \label{app:emp_diag}
-Best Fixed (Table~\ref{tab:emp_main}) selects L2/L5 on DeepSeek, L0/L15 on Llama-3.1 and L7/L6 on Qwen3 (\textsc{ROME}/\aedit). In this order, \opstatic averages $.615$ with layers (ranks) L2 (1/30), L7 (3/30), L1 (3/32), L24 (13/32), L6 (3/36) and L7 (2/36).
-Of 24 published-selector comparisons, 11 significantly beat \textsc{Random}. Five numerically beat \fixed, none significantly, and 11 fall significantly below it.
-Uniform L5 or L6 (mean \hemp $.601$ or $.578$ vs.\ $.588$ for \fixed) gives 0/24 significant wins and 10/24 significant deficits each.
-\textsc{FiDAL} puts 47/50 Llama picks on boundary layers $\{\texttt{L0},\texttt{L1},\texttt{L31}\}$, and \textsc{WilKE}'s within-window ranking regret exceeds its search-ceiling regret in all six pairs (e.g., Llama/\aedit $.418$ vs.\ $.096$).
-In Conditional Layer Swaps (18 tests per metric/mode), 13/18 global and 13/18 within-relation \hemp estimates are positive. Only 1/18 global (Llama/\aedit \textsc{FiDAL}, $p_{\text{H}}{=}.0018$) and 0/18 within-relation survive Holm correction. In that setting, ordinary matching contributes $+.0758$ but preference contributes $-.3529$, for a total of $-.2771$. Within-relation swaps retain $73.9\%$ of aggregate \hemp gain ($67.4\%$ leave-self-out). For \texttt{Loc}, global swaps retain $110.7\%$ (matching $-.0100$), with 6/18 global and 7/18 within-relation positive and 0/18 significant in each mode.
-Depth-centered within-request Spearman correlations span $[-.082, -.021]$ for \textsc{CT} and $[-.027, +.067]$ for \textsc{FiDAL} (all 12 95\% CIs include zero).
-For Finding~3, removing \texttt{L0}--\texttt{L3} shifts cross-editor Spearman $\rho$ from $+.549$/$-.220$/$+.793$ to $+.824$/$+.071$/$+.859$. Choosing separate hindsight layers instead of a shared layer gains $+.043$/$+.093$/$+.001$, with a DeepSeek \texttt{L2}/\texttt{L7} crossover of $+.327$ ($p{=}.0001$). Equal thirds replicate the DeepSeek \texttt{Early}--\texttt{Middle} and \texttt{Middle}--\texttt{Late} interactions ($+.108$, $-.199$), Llama \texttt{Early}--\texttt{Middle} and \texttt{Early}--\texttt{Late} ($+.251$, $+.249$), and Qwen \texttt{Early}--\texttt{Late} and \texttt{Middle}--\texttt{Late} ($-.113$, $-.152$; all $p_{\text{H}}{\le}.0028$). Leave-one-relation-out transfer (overlapping training folds) yields own vs.\ cross-editor transferred \hemp of $.669$/$.451$ (\textsc{ROME}) and $.603$/$.000$ (\aedit) on Llama-3.1, versus $.735$/$.649$ and $.673$/$.522$ on DeepSeek and $.601$/$.581$ and $.572$/$.596$ on Qwen3.
-Of 8,620 efficacious edits, 8,615 have forward KL from $f_\theta$ to $f_{\theta'}$ at most $.02$ averaged over 24 synthetic sequences. Of these, 2,012 ($23.4\%$) have $\texttt{Loc}{\le}.5$ ($30.6\%$ for \textsc{ROME}, $14.8\%$ for \aedit, $27.3\%$ on DeepSeek, $19.2\%$ on Llama-3.1, $23.9\%$ on Qwen3), including 950 ($11.0\%$) with zero locality.
-Separately, across the 300 \fixed empirical outcomes (mean \texttt{Eff} $.983$), 102 score $H{=}0$, of which 94 ($92.2\%$) have $\texttt{Gen}{=}0$ (87 solely $\texttt{Gen}{=}0$, 5 also $\texttt{Eff}{=}0$, and 2 also $\texttt{Loc}{=}0$).
+Static Oracle (Table~\ref{tab:emp_main}) selects L2/L5 on DeepSeek, L3/L16 on Llama-3.1 and L7/L6 on Qwen3 (\textsc{ROME}/\aedit). In this order, \opstatic averages $.599$ with layers (ranks) L2 (1/30), L7 (2/30), L1 (3/32), L24 (14/32), L6 (3/36) and L7 (3/36).
+Of 24 published-selector comparisons, 12 significantly beat \textsc{Random}. Three numerically beat \fixed, two significantly (\textsc{LGA} $+.074$, $p_{\text{H}}{=}.0032$ and \textsc{CT} $+.054$, $p_{\text{H}}{=}.0411$, both on Llama-3.1/\textsc{ROME}), and 14 fall significantly below it.
+Uniform L5 or L6 (mean \hemp $.584$ or $.574$ vs.\ $.580$ for \fixed) gives 2/24 and 0/24 significant wins and 16/24 and 14/24 significant deficits, respectively.
+\textsc{FiDAL} puts 96/100 Llama picks on boundary layers $\{\texttt{L0},\texttt{L1},\texttt{L31}\}$ (61/100 on DeepSeek, 0/100 on Qwen3), and \textsc{WilKE}'s within-window ranking regret exceeds its search-ceiling regret in all six pairs (e.g., Llama/\aedit $.402$ vs.\ $.088$).
+In Conditional Layer Swaps (18 tests per metric/mode), 10/18 global and 10/18 within-relation \hemp estimates are positive, with 0/18 surviving Holm correction in either mode (smallest global $p_{\text{H}}{=}.1944$ on Llama/\aedit \textsc{FiDAL}). Within-relation swaps retain $88.3\%$ of aggregate \hemp gain ($87.0\%$ leave-self-out). For \texttt{Loc}, global swaps retain $106.2\%$ (matching $-.0055$), with 8/18 global and 6/18 within-relation positive and 0/18 significant in each mode.
+Depth-centered within-request Spearman correlations span $[-.146, +.015]$ for \textsc{CT} (only DeepSeek/\aedit excludes zero, $-.146$) and $[+.001, +.070]$ for \textsc{FiDAL} (only Llama/\aedit barely excludes zero, $+.070$).
+For Finding~3, removing \texttt{L0}--\texttt{L3} shifts cross-editor Spearman $\rho$ from $+.518$/$-.051$/$+.862$ to $+.804$/$+.341$/$+.932$. Choosing separate hindsight layers instead of a shared layer gains $+.025$/$+.040$/$+.002$, with a DeepSeek \texttt{L2}/\texttt{L7} crossover of $+.337$ ($p{=}.0001$). Equal thirds replicate the DeepSeek \texttt{Early}--\texttt{Middle} and \texttt{Middle}--\texttt{Late} interactions ($+.118$, $-.202$), Llama \texttt{Early}--\texttt{Middle} and \texttt{Early}--\texttt{Late} ($+.201$, $+.229$), and Qwen \texttt{Early}--\texttt{Late} and \texttt{Middle}--\texttt{Late} ($-.103$, $-.171$; all $p_{\text{H}}{\le}.0050$). Leave-one-relation-out transfer (overlapping training folds) yields own vs.\ cross-editor transferred \hemp of $.590$/$.529$ (\textsc{ROME}) and $.558$/$.219$ (\aedit) on Llama-3.1, versus $.631$/$.615$ and $.624$/$.512$ on DeepSeek and $.530$/$.557$ and $.567$/$.554$ on Qwen3.
+Of 17,217 efficacious edits, 17,207 have forward KL from $f_\theta$ to $f_{\theta'}$ at most $.02$ averaged over 24 synthetic sequences. Of these, 4,239 ($24.6\%$) have $\texttt{Loc}{\le}.5$ ($32.9\%$ for \textsc{ROME}, $14.8\%$ for \aedit, $28.0\%$ on DeepSeek, $20.2\%$ on Llama-3.1, $25.8\%$ on Qwen3), including 1,864 ($10.8\%$) with zero locality.
+Separately, across the 600 \fixed empirical outcomes (mean \texttt{Eff} $.987$), 211 score $H{=}0$, of which 191 ($90.5\%$) have $\texttt{Gen}{=}0$ (179 solely $\texttt{Gen}{=}0$, 8 also $\texttt{Eff}{=}0$, and 4 also $\texttt{Loc}{=}0$).
+Tables~\ref{tab:app_emp_cohorts}--\ref{tab:app_f2_strata} compare the initial 50-request cohort, the disjoint 50-request expansion, and the combined 100-request panel, alongside Finding~2 stratifications by editor, locator, model, and relation.
 
 \paragraph{Uncertainty in the pooled gain.}
-The retained share divides signed means across 18 settings ($+.0446/+.0567$). Median shuffled and observed gains are $+.0988$ and $+.1138$.
-Resampling the same 50 request IDs across settings and recomputing layer frequencies (10,000 draws, seed 42) gives percentile 95\% CIs of $[.0109,.0816]$ for preference, $[.0171,.0983]$ for total gain, $[-.0028,.0263]$ for matching and $[47.1\%,108.6\%]$ for the ratio.
-The ratio is unstable near zero total gain. We retained all draws, including 116 with absolute total gain below $.01$ and 26 with negative gain.
+The retained share divides signed means across 18 settings ($+.0350/+.0378$). Median shuffled and observed gains are $+.0998$ and $+.0946$.
+Resampling the same 100 request IDs across settings and recomputing layer frequencies (10,000 draws, seed 42) gives percentile 95\% CIs of $[.0136,.0577]$ for preference, $[.0123,.0643]$ for total gain, $[-.0073,.0129]$ for matching and $[70.0\%,142.0\%]$ for the ratio.
+The ratio is unstable near zero total gain. We retained all draws, including 155 with absolute total gain below $.01$ and 14 with negative gain.
 
 \paragraph{Exploratory matching by editor.}
-Ordinary matching (Figure~\ref{fig:app_swap_panels}) averages $-.0108$ for \textsc{ROME} ($-.0105$, $-.0216$, $-.0004$ on DeepSeek, Llama-3.1, Qwen3) and $+.0349$ for \aedit ($+.0410$, $+.0376$, $+.0262$), a difference of $+.0457$.
-Resampling each model's 50-request panel independently (seed 42) gives fixed-donor 95\% CI $[.0166, .0745]$, full plug-in CI $[.0208, .0687]$, and paired sign-flip $p{=}.0034$ (reconstructed 25-step \textsc{WilKE}: $+.0412$, $p{=}.0029$); keeping each shared case ID together across all three models (seed 42) yields fixed-donor CI $[.0193, .0722]$, plug-in CI $[.0240, .0657]$, and $p{=}.0010$.
-This post-hoc contrast is positive on all three models and remains positive when dropping any one model--localizer pair ($+.0373$ to $+.0530$).
+Ordinary matching (Figure~\ref{fig:app_swap_panels}) averages $-.0128$ for \textsc{ROME} ($-.0143$, $-.0157$, $-.0084$ on DeepSeek, Llama-3.1, Qwen3) and $+.0183$ for \aedit ($+.0293$, $+.0134$, $+.0123$), a difference of $+.0311$.
+Resampling each model's 100-request panel independently (seed 42) gives fixed-donor 95\% CI $[.0119, .0502]$, full plug-in CI $[.0134, .0476]$, and paired sign-flip $p{=}.0013$ (reconstructed 25-step \textsc{WilKE}: $+.0268$, $p{=}.0060$); keeping each shared case ID together across all three models (seed 42) yields fixed-donor CI $[.0133, .0495]$, plug-in CI $[.0155, .0463]$, and $p{=}.0016$.
+This post-hoc contrast is positive on all three models and remains positive when dropping any one model--localizer pair ($+.0266$ to $+.0373$).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r rrr rrr r c r@{}}
+\toprule
+\textbf{Empirical Cohort} & $n$ & \textbf{Rnd} & \textbf{\fixed} & \textbf{Stat.\ Or.} & \textbf{Total $\Delta H$} & \textbf{Pref.} & \textbf{Match} & \textbf{Retained \%} & \textbf{95\% CI (Ret.\ \%)} & \textbf{Holm Sig.} \\
+\midrule
+Initial-50 & 50 & .4397 & .5882 & .6517 & $+.0567$ & $+.0446$ & $+.0121$ & $78.7\%$ & $[47.1\%, 108.6\%]$ & 1/18 \\
+New-50 (disjoint) & 50 & .4352 & .5724 & .6173 & $+.0189$ & $+.0256$ & $-.0067$ & $135.3\%$ & $[-397.7\%, 712.5\%]$ & 0/18 \\
+\rowcolor{fixedrow} \textbf{Combined-100} & \textbf{100} & \textbf{.4374} & \textbf{.5803} & \textbf{.6196} & \textbf{$+.0378$} & \textbf{$+.0350$} & \textbf{$+.0028$} & \textbf{$92.7\%$} & \textbf{$[70.0\%, 142.0\%]$} & \textbf{0/18} \\
+\bottomrule
+\end{tabular*}
+\caption{Cohort stability comparison across the initial 50 requests, the disjoint 50-request expansion, and the combined 100-request panel (19,600 total edits; \textbf{Stat.\ Or.} = Static Oracle; Finding~2 ordinary global \hemp swaps across 18 settings).}
+\label{tab:app_emp_cohorts}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r rrr rrr r c@{}}
+\toprule
+\textbf{Finding 2 Stratum ($n{=}100$)} & \textbf{Panels} & \textbf{Rnd} & \textbf{Perm.} & \textbf{Obs.} & \textbf{Total $\Delta H$} & \textbf{Pref.} & \textbf{Match} & \textbf{Retained \%} & \textbf{95\% CI (Match)} \\
+\midrule
+Overall (\textsc{CT}+\textsc{WilKE}+\textsc{FiDAL}) & 18 & .437 & .472 & .475 & $+.038$ & $+.035$ & $+.003$ & $92.7\%$ & $[-.007, +.013]$ \\
+\textsc{ROME} & 9 & .485 & .554 & .541 & $+.056$ & $+.069$ & $-.013$ & $122.9\%$ & $[-.024, -.002]$ \\
+Single-layer \aedit & 9 & .390 & .391 & .409 & $+.020$ & $+.001$ & $+.018$ & $7.3\%$ & $[+.004, +.032]$ \\
+\midrule
+\textsc{CT} & 6 & .437 & .527 & .534 & $+.097$ & $+.089$ & $+.008$ & $91.9\%$ & $[-.008, +.022]$ \\
+\textsc{WilKE} & 6 & .437 & .530 & .525 & $+.087$ & $+.092$ & $-.005$ & $106.2\%$ & $[-.022, +.011]$ \\
+\textsc{FiDAL} (\texttt{down@1}) & 6 & .437 & .361 & .367 & $-.071$ & $-.076$ & $+.006$ & $108.3\%^{\dagger}$ & $[-.017, +.029]$ \\
+\rowcolor{fixedrow} \textsc{CT}+\textsc{WilKE} (Overall) & 12 & .437 & .528 & .529 & $+.092$ & $+.091$ & $+.001$ & $98.7\%$ & $[-.009, +.012]$ \\
+\textsc{CT}+\textsc{WilKE} (\textsc{ROME}) & 6 & .485 & .595 & .588 & $+.103$ & $+.110$ & $-.007$ & $107.0\%$ & $[-.018, +.004]$ \\
+\textsc{CT}+\textsc{WilKE} (\aedit) & 6 & .390 & .461 & .471 & $+.081$ & $+.072$ & $+.010$ & $88.2\%$ & $[-.008, +.026]$ \\
+\textsc{CT}+\textsc{FiDAL} & 12 & .437 & .444 & .451 & $+.013$ & $+.006$ & $+.007$ & $48.0\%$ & $[-.007, +.021]$ \\
+\textsc{WilKE}+\textsc{FiDAL} & 12 & .437 & .445 & .446 & $+.008$ & $+.008$ & $+.000$ & $97.2\%$ & $[-.013, +.013]$ \\
+\midrule
+DeepSeek-LLM-7B-Base & 6 & .472 & .534 & .541 & $+.069$ & $+.062$ & $+.007$ & $89.2\%$ & $[-.010, +.025]$ \\
+Llama-3.1-8B-Instruct & 6 & .468 & .365 & .363 & $-.105$ & $-.103$ & $-.001$ & $98.9\%^{\dagger}$ & $[-.018, +.016]$ \\
+Qwen3-8B & 6 & .372 & .519 & .521 & $+.149$ & $+.147$ & $+.002$ & $98.7\%$ & $[-.016, +.019]$ \\
+Leave-one-model-out (3) & 12 ea. & --- & --- & --- & $-.018$..$+.109$ & $-.021$..$+.104$ & $+.000$..$+.005$ & $95.7$--$117.9\%^{\dagger}$ & all include 0 \\
+Leave-one-relation-out (10) & 18 ea. & --- & --- & --- & $+.024$..$+.048$ & $+.024$..$+.045$ & $+.000$..$+.007$ & $84.3$--$99.0\%$ & 10/10 $>$ 84\% \\
+\bottomrule
+\end{tabular*}
+\caption{Stratified Finding~2 swap decomposition and exploratory subset sensitivities on the 100-request empirical scan (ordinary global \hemp permutations; $^{\dagger}$~denotes a signed ratio where total $\Delta H{<}0$). Under \aedit, the low pooled retention ($7.3\%$) arises from \textsc{FiDAL}'s strongly negative preference ($-.139$) offsetting \textsc{CT} and \textsc{WilKE} ($+.072$), which retain $88.2\%$ under \aedit and $98.7\%$ across both editors; \textsc{CT}+\textsc{FiDAL} retains $48.0\%$ over a small denominator ($+.013$).}
+\label{tab:app_f2_strata}
+\end{table*}
 
 \paragraph{Holm comparisons, \ros, and sensitivity checks.}
 See Table~\ref{tab:app_holm_p} for all 98 adjusted $p$-values. On \textsc{CF-150}, \textsc{KE Avg.}, \textsc{CF-Conf}, and \textsc{ZsRE-Conf}, original-set \opstatic gains over \fixed are $+.028$, $+.029$, $+.036$, and $+.096$, respectively. It also beats all four published selectors on each summary ($p_{\text{H}}{\le}.0007$).
@@ -278,7 +328,7 @@ See Table~\ref{tab:app_holm_p} for all 98 adjusted $p$-values. On \textsc{CF-150
 \textsc{Random} & .881 & .485 & .802 & .993 & .492 & 41.9 & .754 & .359 & .637 & .993 & .224 & 75.2 & .749 & .512 & .542 & .993 & .295 & 66.6 \\
 \rowcolor{fixedrow} \fixed & .986 & .578 & .891 & .992 & .640 & 26.7 & .867 & .427 & .531 & .991 & .240 & 72.6 & .873 & .562 & .344 & .991 & .223 & 73.8 \\
 \textsc{LGA} & .667 & .303 & .856 & .994 & .319 & 62.0 & .705 & .345 & .549 & .992 & .190 & 78.4 & .656 & .406 & .381 & .991 & .151 & 82.1 \\
-\textsc{FiDAL} (\texttt{down}) & .650 & .338 & .879 & .993 & .388 & 55.1 & .479 & .211 & .675 & .993 & .137 & 84.8 & .397 & .246 & .587 & .995 & .126 & 85.9 \\
+\textsc{FiDAL} (\texttt{down@1}) & .650 & .338 & .879 & .993 & .388 & 55.1 & .479 & .211 & .675 & .993 & .137 & 84.8 & .397 & .246 & .587 & .995 & .126 & 85.9 \\
 \textsc{FiDAL} (\texttt{all@1}) & .739 & .393 & .883 & .993 & .436 & 49.6 & .521 & .237 & .673 & .993 & .146 & 83.8 & .463 & .300 & .600 & .995 & .156 & 82.4 \\
 \textsc{CT} & .899 & .525 & .885 & .992 & .574 & 33.7 & .759 & .372 & .574 & .992 & .208 & 76.1 & .762 & .507 & .426 & .992 & .224 & 74.0 \\
 \textsc{WilKE} & .919 & .529 & .900 & .992 & .581 & 33.7 & .793 & .380 & .573 & .992 & .216 & 75.5 & .755 & .519 & .398 & .992 & .222 & 73.9 \\
@@ -355,7 +405,7 @@ See Table~\ref{tab:app_holm_p} for all 98 adjusted $p$-values. On \textsc{CF-150
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_app_swap_panels.pdf}
-\caption{Per-setting ordinary-permutation request-matching effects ($\text{Observed} - \mathbb{E}_\pi[\bar{H}_\pi]$) across all 18 empirical settings (3 dynamic localizers $\times$ 6 model--editor pairs). Signed macro mean is $+.0121$ (solid vertical line), while 5/18 settings are negative and mean absolute change is $.0302$ (range $-.063$ to $+.076$).}
+\caption{Per-setting ordinary-permutation request-matching effects ($\text{Observed} - \mathbb{E}_\pi[\bar{H}_\pi]$) across all 18 empirical settings (100 requests; 3 dynamic localizers $\times$ 6 model--editor pairs). Signed macro mean is $+.0028$ (solid vertical line), while 8/18 settings are negative and mean absolute change is $.0196$ (range $-.034$ to $+.041$).}
 \label{fig:app_swap_panels}
 \end{figure*}
 
@@ -392,19 +442,19 @@ Dyn.\ \oprank vs.\ \fixed & $+.004\phantom{^{\dagger}}$ & $-.032^{*}$ & $-.047^{
 
 \begin{table*}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c r r r r@{}}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c r r r r r r@{}}
 \toprule
-\textbf{Dynamic Swaps} & \textbf{$n_{\text{act}}$} & \textbf{Exact LSO $\Delta H$} & \textbf{Ord.\ ($p_{\text{H}}$)} & \textbf{Der.\ ($p_{\text{H}}$)} & \textbf{95\% Null Ref.\ Range (Ord.)} \\
+\textbf{Dynamic Swaps} & \textbf{$n_{\text{act}}$} & \textbf{$\bar{H}_S{-}\bar{H}_D$} & \textbf{Static ($\bar{H}_S{-}\mathbb{E}_{\pi}$)} & \textbf{Ord.\ Match ($p_{\text{H}}$)} & \textbf{Exact LSO} & \textbf{Der.\ ($p_{\text{H}}$)} & \textbf{Null Ref.\ (Ord.)} \\
 \midrule
-\textsc{CF-150} (rel.) & 143 & $+.004$ & $+.003$ (1.000) & $+.004$ (.955) & $[-.009, +.015]$ \\
-\textsc{KE Avg.} (ds.) & 293 & $+.011$ & $+.010$ (.342) & $+.011$ (.322) & $[-.001, +.023]$ \\
-\textsc{CF-Conf} (rel.) & 185 & $+.007$ & $+.007$ (.642) & $+.007$ (.572) & $[-.004, +.018]$ \\
-\textsc{ZsRE-Conf} (all) & 200 & $+.001$ & $+.001$ (1.000) & $+.001$ (.955) & $[-.015, +.017]$ \\
+\textsc{CF-150} (rel.) & 143 & $+.039$ & $+.042$ & $+.003$ (1.000) & $+.004$ & $+.004$ (.955) & $[-.009, +.015]$ \\
+\textsc{KE Avg.} (ds.) & 293 & $+.009$ & $+.019$ & $+.010$ (.342) & $+.011$ & $+.011$ (.322) & $[-.001, +.023]$ \\
+\textsc{CF-Conf} (rel.) & 185 & $+.037$ & $+.044$ & $+.007$ (.642) & $+.007$ & $+.007$ (.572) & $[-.004, +.018]$ \\
+\textsc{ZsRE-Conf} (all) & 200 & $+.028$ & $+.030$ & $+.001$ (1.000) & $+.001$ & $+.001$ (.955) & $[-.015, +.017]$ \\
 \bottomrule
 \end{tabular*}
-\caption{Conditional Layer Swaps for Dynamic \oprank on the original prompt sets only. Of 827 jointly valid requests, 821 are active in strata of size $\ge 2$ (rel.\ by relation, ds.\ by dataset). \textsc{KE Avg.}\ pools 293 active requests, weighting \textsc{WikiCF}, \textsc{WikiRec} and \textsc{ZsRE} by $98/293$, $95/293$ and $100/293$. Exact leave-self-out (LSO) gain is $+.0105$ pooled vs.\ $+.0107$ with equal dataset weights (both $+.011$). Ordinary permutations (Ord.) and strict derangements (Der., diagnostic) give no significant gains after four-test Holm correction. Ranges describe the assignment null.}
+\caption{Conditional Layer Swaps for Dynamic \oprank and exact decomposition $\bar{H}_S - \bar{H}_D = (\bar{H}_S - \mathbb{E}_\pi[\bar{H}_{\pi(D)}]) - (\bar{H}_D - \mathbb{E}_\pi[\bar{H}_{\pi(D)}])$ on the original prompt sets only (identical $n_{\text{act}}$ requests). Of 827 jointly valid requests, 821 are active in strata of size $\ge 2$ (rel.\ by relation, ds.\ by dataset). \textsc{KE Avg.}\ pools 293 active requests, weighting \textsc{WikiCF}, \textsc{WikiRec} and \textsc{ZsRE} by $98/293$, $95/293$ and $100/293$ (individually, \textsc{WikiCF} has Static Dist.\ $+.021$ vs.\ Match $+.026$, \textsc{WikiRec} $+.025$ vs.\ $+.012$, and \textsc{ZsRE} $+.011$ vs.\ $-.007$). Ordinary permutations (Ord.) and strict derangements (Der., diagnostic) give no significant gains after four-test Holm correction.}
 \label{tab:app_swaps}
 \end{table*}
 

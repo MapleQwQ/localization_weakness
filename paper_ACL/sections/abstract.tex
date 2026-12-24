@@ -1,7 +1,7 @@
 Does knowledge editing require selecting a different layer for each fact?
-We investigate this question through 9,800 edits on 50 requests across three 7--8B models using \textsc{ROME} and a single-layer variant of \aedit.
+We investigate this question through 19,600 edits on 100 requests across three 7--8B models using \textsc{ROME} and a single-layer variant of \aedit.
 Preset layers are competitive with four existing localization methods.
-Pooled across editors, three dynamic selectors retain $78.7\%$ of their gain over random selection when we shuffle their layer choices across requests.
+Pooled across editors, three dynamic selectors retain $92.7\%$ of their signed gain over random selection when we shuffle their layer choices across requests, with no individual setting showing significant per-request matching after multiple-testing correction, though matching varies by editor.
 Many requests can thus share an effective editing layer, although the choice of layer depends on the editor.
 
 We propose \textbf{\opstatic}, which uses the editor's update rule to identify layers that respond strongly to the same subject across contexts and weakly to unrelated subjects.

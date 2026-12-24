@@ -3,14 +3,14 @@ To understand what makes layer selection effective, we measure editing quality a
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_swap_decomposition.pdf}
-\caption{Shuffling preserves layer frequencies and allows self-assignment. Across 18 settings, it retains $78.7\%$ of the aggregate gain (pooled across editors) over random selection. Matching effects vary in sign (App.~Figure~\ref{fig:app_swap_panels}).}
+\caption{\textbf{(a)}~Conditional Layer Swaps preserve layer frequencies and allow self-assignment. \textbf{(b)}~Across 100 requests (18 settings), shuffling retains $92.7\%$ of the pooled gain over random selection ($0/18$ Holm-significant), while matching differs by editor (\textsc{ROME} $-.013$ vs.\ \aedit $+.018$; App.~Figure~\ref{fig:app_swap_panels}).}
 \label{fig:swap_decomp}
 \end{figure*}
 
 \subsection{Experimental Setup}
 \label{subsec:emp_setup}
 We evaluate \textbf{DeepSeek-LLM-7B-Base} ($L{=}30$; \citealp{bi2024deepseek}), \textbf{Llama-3.1-8B-Instruct} ($L{=}32$; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} ($L{=}36$; \citealp{yang2025qwen3}) with covariance-adjusted \textbf{\textsc{ROME}} \citep{meng2022locating} and single-layer \textbf{\aedit} \citep{fang2025alphaedit} (distinct from multi-layer batched \aedit; App.~\ref{app:impl}).
-We sample 50 jointly valid \textsc{CounterFact} requests (ten relations $\times$ five subjects), edit every layer independently, and restore $\theta$ afterward, yielding 9,800 edits.
+We sample 100 jointly valid \textsc{CounterFact} requests across ten relations (8--11 subjects per relation; App.~\ref{app:splits}), edit every layer independently, and restore $\theta$ afterward, yielding 19,600 edits.
 
 We score each edit on four criteria: \textbf{Efficacy} (\texttt{Eff}, predicting $y^*$ on $x$), \textbf{Generalization} (\texttt{Gen}, paraphrases), \textbf{Locality} (\texttt{Loc}, preserving originally correct unrelated answers), and \textbf{Knowledge Retention} (\texttt{KR}, the fraction of previously correct \textsc{MMLU-500} answers that remain correct after editing; \citealp{hendrycks2021measuring}).
 We aggregate them via the harmonic mean:
@@ -30,33 +30,34 @@ The fourth, \textbf{\textsc{LGA}} \citep{datta2026golden}, chooses one layer off
 \begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.6pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l cccccc | cc@{}}
 \toprule
-& & \multicolumn{6}{c|}{\textbf{Selection Methods}} & \multicolumn{2}{c}{\textbf{Hindsight References}} \\
+& & \multicolumn{6}{c|}{\textbf{Selection Methods}} & \multicolumn{2}{c}{\textbf{Retrospective Oracles}} \\
 \cmidrule(lr){3-8}\cmidrule(lr){9-10}
-\textbf{Model} & \textbf{Editor} & \textbf{Random} & \textbf{\fixed} & \textbf{CT} & \textbf{WilKE} & \textbf{FiDAL} & \textbf{LGA} & \textbf{Best Fixed} & \textbf{Oracle} \\
+\textbf{Model} & \textbf{Editor} & \textbf{Random} & \textbf{\fixed} & \textbf{CT} & \textbf{WilKE} & \textbf{FiDAL} & \textbf{LGA} & \textbf{Static Oracle} & \textbf{Dynamic Oracle} \\
 \midrule
-\multirow{2}{*}{DeepSeek} & \textsc{ROME} & .519 & .649 & .627 & \textbf{.656} & .600 & .467 & .735 & .908 \\
- & \aedit & .428 & .608 & \textbf{.635} & .610 & .297 & .154 & .673 & .780 \\
-\multirow{2}{*}{Llama-3.1} & \textsc{ROME} & .540 & .588 & .671 & .554 & .358 & \textbf{.678} & .701 & .907 \\
- & \aedit & .409 & \textbf{.501} & .324 & .268 & .132 & .348 & .603 & .783 \\
-\multirow{2}{*}{Qwen3} & \textsc{ROME} & .408 & \textbf{.584} & .560 & .528 & .498 & .032 & .601 & .727 \\
- & \aedit & .334 & \textbf{.599} & .537 & .588 & .492 & .000 & .599 & .689 \\
+\multirow{2}{*}{DeepSeek} & \textsc{ROME} & .521 & .631 & .616 & \textbf{.660} & .530 & .453 & .686 & .879 \\
+ & \aedit & .423 & \textbf{.599} & .597 & .575 & .271 & .116 & .644 & .784 \\
+\multirow{2}{*}{Llama-3.1} & \textsc{ROME} & .532 & .573 & .627 & .571 & .320 & \textbf{.648} & .648 & .877 \\
+ & \aedit & .404 & \textbf{.511} & .316 & .263 & .084 & .324 & .569 & .753 \\
+\multirow{2}{*}{Qwen3} & \textsc{ROME} & .402 & \textbf{.575} & .541 & .514 & .492 & .049 & .579 & .731 \\
+ & \aedit & .342 & \textbf{.592} & .509 & .564 & .504 & .000 & .592 & .678 \\
 \midrule
-\multicolumn{2}{l}{\textbf{Average}} & .440 & \textbf{.588} & .559 & .534 & .396 & .280 & .652 & .799 \\
+\multicolumn{2}{l}{\textbf{Average}} & .437 & \textbf{.580} & .534 & .525 & .367 & .265 & .620 & .784 \\
 \bottomrule
 \end{tabular*}
-\caption{Mean editing score \hemp$\uparrow$ across 50 \textsc{CounterFact} requests evaluated at every layer (9,800 edits; \aedit is single-layer; \textsc{FiDAL} is \texttt{down@1}). \textbf{Bold} marks the highest score among selection methods. \textbf{Best Fixed} and \textbf{Oracle} are retrospective references. For comparison, \opstatic (Section~\ref{sec:method}) averages $.615$ and ranks in the top three layers in 5/6 pairs (App.~\ref{app:cells}).}
+\caption{Mean editing score \hemp$\uparrow$ across 100 \textsc{CounterFact} requests evaluated at every layer (19,600 edits; \aedit is single-layer; \textsc{FiDAL} is \texttt{down@1}). \textbf{Bold} marks the highest score among selection methods. \textbf{Static Oracle} and \textbf{Dynamic Oracle} are retrospective hindsight references. For comparison, \opstatic (Section~\ref{sec:method}) averages $.599$ and ranks in the top three layers in 5/6 pairs (App.~\ref{app:cells}).}
 \label{tab:emp_main}
 \end{table*}
 
 \paragraph{Finding 1: Preset layers rival existing localizers.}
-Table~\ref{tab:emp_main} shows that \fixed achieves the highest score among selection methods in three of six pairs, and none of the four localizers significantly improves upon \fixed after Holm correction (App.~\ref{app:cells}).
-On Llama-3.1, the best single layer chosen in hindsight (\textbf{Best Fixed}) improves upon \fixed by more than $0.10$ for both editors, compared with at most $0.086$ on DeepSeek and Qwen3.
-Even the best fixed layer, however, falls well short of the per-request \textbf{Oracle} ($0.652$ vs.\ $0.799$ on average).
+Table~\ref{tab:emp_main} shows that \fixed achieves the highest score among selection methods in four of six pairs.
+Only two of 24 published-selector comparisons significantly improve upon \fixed after within-pair Holm correction (\textsc{CT} and \textsc{LGA} on Llama-3.1/\textsc{ROME}, where both drop sharply under \aedit), while 14 fall significantly below it (App.~\ref{app:cells}).
+On Llama-3.1, the best single layer chosen in hindsight (\textbf{Static Oracle}) improves upon \fixed by $.074$ for \textsc{ROME} and $.057$ for \aedit, compared with at most $.055$ on DeepSeek and Qwen3.
+Even the Static Oracle, however, falls well short of the per-request \textbf{Dynamic Oracle} ($0.620$ vs.\ $0.784$ on average).
 
-\paragraph{Finding 2: Layer preference dominates in aggregate.}
+\paragraph{Finding 2: Layer preference accounts for most of the gain.}
 A dynamic selector may succeed by favoring generally strong layers or by matching each request to its best layer.
 To separate these effects, we run \textbf{Conditional Layer Swaps} (Figure~\ref{fig:swap_decomp}a), randomly reassigning chosen layers $\{\hat{\ell}_j\}_{j=1}^n$ across requests while keeping layer frequencies $p_\ell = \frac{1}{n}\sum_{j=1}^n \mathbb{I}[\hat{\ell}_j{=}\ell]$ fixed.
 Under a uniform permutation $\pi$ allowing self-assignment, each request receives layer $\ell$ with probability $p_\ell$.
@@ -72,20 +73,19 @@ With fixed-layer mean $\bar{H}_\ell = \frac{1}{n}\sum_{i=1}^n H_{\mathcal{E}}(r_
 \end{equation}
 The expected shuffled score is a weighted average of fixed-layer scores, so at least one layer achieves an equal or higher score on the same requests (App.~\ref{app:math}).
 
-Pooled across editors, shuffling retains $78.7\%$ of the gain over random selection ($+.0446$ of $+.0567$, Figure~\ref{fig:swap_decomp}b), though the two editors differ sharply: matching averages $-.011$ on \textsc{ROME} ($+.072$ total, $115\%$ retained) versus $+.035$ on single-layer \aedit ($+.041$ total, $15\%$ retained; exploratory contrast $+.046$, $p{=}.0034$).
-Even the lone Holm-significant matching gain (Llama-3.1/\aedit with \textsc{FiDAL}, $+.076$) leaves total performance far below random ($-.277$).
-Matching lowers scores in 5/18 settings and averages $+.0121$ overall, with a wide pooled retention interval (shared-request bootstrap 95\% CI $47.1$--$108.6\%$, App.~\ref{app:cells}).
-In all 18 settings, selectors fall short of Best Fixed and leave substantial room for better request-specific selection.
+Across all 18 settings, shuffling retains $92.7\%$ of the signed pooled gain over random selection ($+.0350$ of $+.0378$; shared-request bootstrap 95\% CI $70.0$--$142.0\%$), with mean request matching $+.0028$ (95\% CI $-.0073$ to $+.0129$) and $0/18$ settings detected under upper-tail leave-self-out Holm tests (Figure~\ref{fig:swap_decomp}b).
+Matching differs by editor, averaging $-.013$ on \textsc{ROME} ($+.069$ preference, $122.9\%$ retained) versus $+.018$ on single-layer \aedit ($+.001$ pooled preference, $7.3\%$ retained; shared-ID contrast $+.031$, $p{=}.0016$).
+In an exploratory breakdown, \aedit's near-zero pooled preference reflects \textsc{FiDAL}'s strongly negative preference ($-.139$) offsetting \textsc{CT} and \textsc{WilKE} ($+.072$), which retain $88.2\%$ under \aedit and $98.7\%$ pooled (all subsets in App.~Table~\ref{tab:app_f2_strata}).
+Matching lowers scores in 8/18 settings, and all 18 dynamic scores trail the Static Oracle.
 
 \paragraph{Finding 3: Effective layers depend on the editor.}
 Preferred layers can shift sharply across editors (Figure~\ref{fig:empirical_curves}).
-On Llama-3.1, \textsc{ROME} performs better in early layers than in middle layers ($0.636$ vs.\ $0.543$), whereas single-layer \aedit shows the opposite pattern ($0.320$ vs.\ $0.461$).
-We then selected a layer using nine relations and evaluated it on the held-out relation.
-On Llama-3.1, applying the other editor's preferred layer reduced \hemp from $0.669$ to $0.451$ for \textsc{ROME} and from $0.603$ to $0.000$ for \aedit.
-On DeepSeek, the editors reverse their preference between layers 2 and 7 ($+.327$, $p{=}.0001$), while on Qwen3 they diverge mainly in late layers (App.~\ref{app:cells}, Table~\ref{tab:depth_bands}).
+On Llama-3.1, \textsc{ROME} performs better in early layers than in middle layers ($0.612$ vs.\ $0.544$), whereas single-layer \aedit shows the opposite pattern ($0.310$ vs.\ $0.459$).
+Selecting a layer on nine relations and evaluating on the held-out relation, applying the other editor's preferred layer on Llama-3.1 reduces \hemp from $0.590$ to $0.529$ for \textsc{ROME} and from $0.558$ to $0.219$ for \aedit.
+On DeepSeek, a descriptive post-hoc contrast between layers~2 and~7 shows a sharp reversal ($+.337$, $p{=}.0001$), while on Qwen3 they diverge mainly in late layers (App.~\ref{app:cells}, Table~\ref{tab:depth_bands}).
 
 \paragraph{What should a layer selector measure?}
 We observe two common failure modes in our scans.
-Among the 102 preset edits with a zero editing score, 94 fail to generalize to paraphrases.
-Even among edits across the full scan that succeed on the original prompt and cause little global drift, $23.4\%$ preserve at most half of the tested unrelated facts (App.~\ref{app:cells}).
+Among the 211 preset edits (of 600) with a zero editing score, 191 ($90.5\%$) fail to generalize to paraphrases.
+Across all efficacious edits with low global drift ($\mathrm{KL}{\le}.02$), $24.6\%$ preserve at most half of the tested unrelated facts (App.~\ref{app:cells}).
 These observations motivate probing how strongly a candidate update responds to the edited subject across contexts and to unrelated subjects.

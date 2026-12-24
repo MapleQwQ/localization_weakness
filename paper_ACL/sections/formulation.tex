@@ -21,4 +21,4 @@ Static selection uses one layer across a request distribution $\mathcal{D}$, whe
 \end{align}
 Direct evaluation of every layer is costly and requires evaluation data.
 Practical methods therefore select layers before applying the final edit: \textbf{\fixed} uses a preset layer, an \textbf{offline static selector} estimates $\hat{\ell}_{\mathrm{static}}$ from auxiliary prompts, and a \textbf{dynamic selector} predicts $\hat{\ell}_{\mathrm{dynamic}}(r)$ per request.
-We also report two retrospective references computed from observed outcomes: \textbf{Best Fixed} chooses the single layer with the highest sample average, and \textbf{Oracle} chooses the best layer per request.
+We also report two retrospective oracle references computed from observed outcomes: \textbf{Static Oracle} chooses the single layer with the highest sample average, and \textbf{Dynamic Oracle} chooses the best layer per request.
