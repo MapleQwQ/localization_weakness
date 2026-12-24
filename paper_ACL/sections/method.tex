@@ -19,9 +19,9 @@ For query $q$ with input $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ t
 Every input shifts the MLP output along the same direction $\mathbf{v}_\ell$, while the scalar response $g_\ell(q) = \mathbf{d}_\ell^\top \mathbf{k}_\ell(q)$ sets the size and sign of that shift.
 A positive response moves the output along $\mathbf{v}_\ell$, whereas a response near zero produces little change.
 At a fixed layer, $g_\ell$ determines the relative size of the output shift across inputs (App.~\ref{app:math}).
-Importantly, \textsc{ROME}, \rrome, and single-layer \aedit compute $\mathbf{d}_\ell$ before optimizing $\mathbf{v}_\ell$ for target $y^*$, making $g_\ell(q)$ available before editing.
+Importantly, \textsc{ROME}, \rrome, and single-layer \aedit determine $\mathbf{d}_\ell$ independently of target $y^*$, permitting $\mathbf{d}_\ell$ and $g_\ell(q)$ to be computed before optimizing $\mathbf{v}_\ell$.
 
-The two editors differ in how they scale the response to the original prompt.
+The two primary editors differ in how they scale the response to the original prompt.
 \textsc{ROME} rescales a covariance-adjusted key $\mathbf{u}_\ell$ against the original prompt key $\mathbf{k}_\ell^{\mathrm{bare}}{=}\mathbf{k}_\ell(x)$ so that the original prompt has response one.
 Single-layer \aedit projects an averaged key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ through null-space projector $P_\ell$ with ridge $\lambda{>}0$, shrinking $\mathbf{d}_\ell^{\mathrm{AE}}$ when $\|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2$ is small:
 \begin{equation}

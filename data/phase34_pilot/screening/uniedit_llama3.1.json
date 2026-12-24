@@ -1,0 +1,82 @@
+{
+  "model": {
+    "model_tag": "llama3.1",
+    "path": "/data0/shuhanliu/models/llama3.1",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "fallback_reason": null,
+    "checkpoint_identity": "560d564e9e9424cb725e1768cedadce373bf0b8fe0822d699037d012e7b01dba"
+  },
+  "bank_hash": "919cf9c7610075274cca2edd54c6de6554cec960d934b5024b5d7485ee360747",
+  "structural": {
+    "train_test_overlap": 3764,
+    "bank_historical_overlap": 115,
+    "test_files": 25,
+    "total": 103723,
+    "singleton": 103723,
+    "forward_rephrase": 39476,
+    "clean_rephrase": 22395,
+    "forward_locality": 11155,
+    "clean_locality": 10593,
+    "exclusive": 7779,
+    "canonical_targets": 7728,
+    "distinct_prompts": 7719,
+    "unique": 7603,
+    "eval_historical_overlap": 14,
+    "train_files": 5,
+    "train_total": 41763,
+    "train_literal": 41763,
+    "SS": 2466,
+    "RS": 5123,
+    "candidates": 7589,
+    "bank_pool": 37262,
+    "bank_draw": 20,
+    "datatypes": {
+      "wikibase-item": 1017,
+      "time": 2146,
+      "quantity": 2731,
+      "string": 1004,
+      "globe-coordinate": 498,
+      "math": 176,
+      "monolingualtext": 17
+    }
+  },
+  "w0": {
+    "screened": 3000,
+    "aligned": 3000,
+    "already_new": 52,
+    "knows_old": 0,
+    "eligible": 2948,
+    "not_already_new": 2948,
+    "factual": 85,
+    "preservation": 2948,
+    "factual_rate": 0.028333333333333332,
+    "preservation_rate": 0.9826666666666667,
+    "strata": {
+      "SS": {
+        "screened": 1500,
+        "aligned": 1500,
+        "already_new": 25,
+        "knows_old": 0,
+        "eligible": 1475,
+        "not_already_new": 1475,
+        "factual": 62,
+        "preservation": 1475,
+        "factual_rate": 0.04133333333333333,
+        "preservation_rate": 0.9833333333333333
+      },
+      "RS": {
+        "screened": 1500,
+        "aligned": 1500,
+        "already_new": 27,
+        "knows_old": 0,
+        "eligible": 1473,
+        "not_already_new": 1473,
+        "factual": 23,
+        "preservation": 1473,
+        "factual_rate": 0.015333333333333332,
+        "preservation_rate": 0.982
+      }
+    }
+  }
+}

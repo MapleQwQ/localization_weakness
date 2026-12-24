@@ -1,0 +1,222 @@
+{
+  "prefix_hash": "021e95540eebe1094e9780529290d09c38029a33cbc2d0019647e58c000cba9d",
+  "joint_rates": {
+    "factual": 0.0006666666666666666,
+    "preservation": 0.9713333333333334
+  },
+  "structural": {
+    "train_test_overlap": 3764,
+    "bank_historical_overlap": 115,
+    "test_files": 25,
+    "total": 103723,
+    "singleton": 103723,
+    "forward_rephrase": 39476,
+    "clean_rephrase": 22395,
+    "forward_locality": 11155,
+    "clean_locality": 10593,
+    "exclusive": 7779,
+    "canonical_targets": 7728,
+    "distinct_prompts": 7719,
+    "unique": 7603,
+    "eval_historical_overlap": 14,
+    "train_files": 5,
+    "train_total": 41763,
+    "train_literal": 41763,
+    "SS": 2466,
+    "RS": 5123,
+    "candidates": 7589,
+    "bank_pool": 37262,
+    "bank_draw": 20,
+    "datatypes": {
+      "wikibase-item": 1017,
+      "time": 2146,
+      "quantity": 2731,
+      "string": 1004,
+      "globe-coordinate": 498,
+      "math": 176,
+      "monolingualtext": 17
+    }
+  },
+  "joint": {
+    "screened": 3000,
+    "aligned": 3000,
+    "eligible": 2915,
+    "factual": 2,
+    "preservation": 2914
+  },
+  "per_model": {
+    "gpt-j-6b": {
+      "screened": 3000,
+      "aligned": 3000,
+      "already_new": 20,
+      "knows_old": 0,
+      "eligible": 2980,
+      "not_already_new": 2980,
+      "factual": 20,
+      "preservation": 2979,
+      "factual_rate": 0.006666666666666667,
+      "preservation_rate": 0.993,
+      "strata": {
+        "SS": {
+          "screened": 1500,
+          "aligned": 1500,
+          "already_new": 14,
+          "knows_old": 0,
+          "eligible": 1486,
+          "not_already_new": 1486,
+          "factual": 15,
+          "preservation": 1485,
+          "factual_rate": 0.01,
+          "preservation_rate": 0.99
+        },
+        "RS": {
+          "screened": 1500,
+          "aligned": 1500,
+          "already_new": 6,
+          "knows_old": 0,
+          "eligible": 1494,
+          "not_already_new": 1494,
+          "factual": 5,
+          "preservation": 1494,
+          "factual_rate": 0.0033333333333333335,
+          "preservation_rate": 0.996
+        }
+      }
+    },
+    "llama3.1": {
+      "screened": 3000,
+      "aligned": 3000,
+      "already_new": 52,
+      "knows_old": 0,
+      "eligible": 2948,
+      "not_already_new": 2948,
+      "factual": 85,
+      "preservation": 2948,
+      "factual_rate": 0.028333333333333332,
+      "preservation_rate": 0.9826666666666667,
+      "strata": {
+        "SS": {
+          "screened": 1500,
+          "aligned": 1500,
+          "already_new": 25,
+          "knows_old": 0,
+          "eligible": 1475,
+          "not_already_new": 1475,
+          "factual": 62,
+          "preservation": 1475,
+          "factual_rate": 0.04133333333333333,
+          "preservation_rate": 0.9833333333333333
+        },
+        "RS": {
+          "screened": 1500,
+          "aligned": 1500,
+          "already_new": 27,
+          "knows_old": 0,
+          "eligible": 1473,
+          "not_already_new": 1473,
+          "factual": 23,
+          "preservation": 1473,
+          "factual_rate": 0.015333333333333332,
+          "preservation_rate": 0.982
+        }
+      }
+    },
+    "qwen3-8B": {
+      "screened": 3000,
+      "aligned": 3000,
+      "already_new": 31,
+      "knows_old": 0,
+      "eligible": 2969,
+      "not_already_new": 2969,
+      "factual": 33,
+      "preservation": 2969,
+      "factual_rate": 0.011,
+      "preservation_rate": 0.9896666666666667,
+      "strata": {
+        "SS": {
+          "screened": 1500,
+          "aligned": 1500,
+          "already_new": 15,
+          "knows_old": 0,
+          "eligible": 1485,
+          "not_already_new": 1485,
+          "factual": 21,
+          "preservation": 1485,
+          "factual_rate": 0.014,
+          "preservation_rate": 0.99
+        },
+        "RS": {
+          "screened": 1500,
+          "aligned": 1500,
+          "already_new": 16,
+          "knows_old": 0,
+          "eligible": 1484,
+          "not_already_new": 1484,
+          "factual": 12,
+          "preservation": 1484,
+          "factual_rate": 0.008,
+          "preservation_rate": 0.9893333333333333
+        }
+      }
+    },
+    "deepseek-llm-7b-base": {
+      "screened": 3000,
+      "aligned": 3000,
+      "already_new": 46,
+      "knows_old": 0,
+      "eligible": 2954,
+      "not_already_new": 2954,
+      "factual": 56,
+      "preservation": 2954,
+      "factual_rate": 0.018666666666666668,
+      "preservation_rate": 0.9846666666666667,
+      "strata": {
+        "SS": {
+          "screened": 1500,
+          "aligned": 1500,
+          "already_new": 25,
+          "knows_old": 0,
+          "eligible": 1475,
+          "not_already_new": 1475,
+          "factual": 35,
+          "preservation": 1475,
+          "factual_rate": 0.023333333333333334,
+          "preservation_rate": 0.9833333333333333
+        },
+        "RS": {
+          "screened": 1500,
+          "aligned": 1500,
+          "already_new": 21,
+          "knows_old": 0,
+          "eligible": 1479,
+          "not_already_new": 1479,
+          "factual": 21,
+          "preservation": 1479,
+          "factual_rate": 0.014,
+          "preservation_rate": 0.986
+        }
+      }
+    }
+  },
+  "joint_strata": {
+    "screened": {
+      "SS": 1500,
+      "RS": 1500
+    },
+    "factual": {
+      "SS": 2
+    },
+    "preservation": {
+      "SS": 1458,
+      "RS": 1456
+    }
+  },
+  "selected": 2,
+  "selected_strata": {
+    "SS": 2
+  },
+  "fallback_strata": {
+    "SS": 10,
+    "RS": 10
+  }
+}

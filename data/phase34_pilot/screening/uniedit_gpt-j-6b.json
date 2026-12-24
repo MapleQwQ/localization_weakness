@@ -1,0 +1,82 @@
+{
+  "model": {
+    "model_tag": "gpt-j-6b",
+    "path": "/data0/shuhanliu/models/gpt-j-6b",
+    "dtype": "bfloat16",
+    "attn_implementation": "eager",
+    "fallback_reason": "GPTJForCausalLM does not support an attention implementation through torch.nn.functional.scaled_dot_product_attention yet. Please request the support for this architecture: https://github.com/huggingface/transformers/issues/28005. If you believe this error is a bug, please open an issue in Transformers GitHub repository and load your model with the argument `attn_implementation=\"eager\"` meanwhile. Example: `model = AutoModel.from_pretrained(\"openai/whisper-tiny\", attn_implementation=\"eager\")`",
+    "checkpoint_identity": "d7a03db348590fec719380a432e3280fb0d28cbd70135a904c3f8d273edd839e"
+  },
+  "bank_hash": "919cf9c7610075274cca2edd54c6de6554cec960d934b5024b5d7485ee360747",
+  "structural": {
+    "train_test_overlap": 3764,
+    "bank_historical_overlap": 115,
+    "test_files": 25,
+    "total": 103723,
+    "singleton": 103723,
+    "forward_rephrase": 39476,
+    "clean_rephrase": 22395,
+    "forward_locality": 11155,
+    "clean_locality": 10593,
+    "exclusive": 7779,
+    "canonical_targets": 7728,
+    "distinct_prompts": 7719,
+    "unique": 7603,
+    "eval_historical_overlap": 14,
+    "train_files": 5,
+    "train_total": 41763,
+    "train_literal": 41763,
+    "SS": 2466,
+    "RS": 5123,
+    "candidates": 7589,
+    "bank_pool": 37262,
+    "bank_draw": 20,
+    "datatypes": {
+      "wikibase-item": 1017,
+      "time": 2146,
+      "quantity": 2731,
+      "string": 1004,
+      "globe-coordinate": 498,
+      "math": 176,
+      "monolingualtext": 17
+    }
+  },
+  "w0": {
+    "screened": 3000,
+    "aligned": 3000,
+    "already_new": 20,
+    "knows_old": 0,
+    "eligible": 2980,
+    "not_already_new": 2980,
+    "factual": 20,
+    "preservation": 2979,
+    "factual_rate": 0.006666666666666667,
+    "preservation_rate": 0.993,
+    "strata": {
+      "SS": {
+        "screened": 1500,
+        "aligned": 1500,
+        "already_new": 14,
+        "knows_old": 0,
+        "eligible": 1486,
+        "not_already_new": 1486,
+        "factual": 15,
+        "preservation": 1485,
+        "factual_rate": 0.01,
+        "preservation_rate": 0.99
+      },
+      "RS": {
+        "screened": 1500,
+        "aligned": 1500,
+        "already_new": 6,
+        "knows_old": 0,
+        "eligible": 1494,
+        "not_already_new": 1494,
+        "factual": 5,
+        "preservation": 1494,
+        "factual_rate": 0.0033333333333333335,
+        "preservation_rate": 0.996
+      }
+    }
+  }
+}

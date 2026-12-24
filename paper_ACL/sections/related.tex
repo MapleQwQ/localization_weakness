@@ -6,6 +6,6 @@ Locate-and-edit editors treat MLP output projections as key--value memories \cit
 \paragraph{Localization for Knowledge Editing.}
 Early work located factual storage via causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}.
 \citet{hase2023does} showed storage localization does not reliably predict editability; we quantify how much dynamic selectors' gain comes from overall layer preference across three selectors and two editors.
-Recent adaptive selectors use trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher probing (\textsc{FiDAL}; \citealp{xu2026fidal}), or causal residual weighting (\textsc{CAKE}; \citealp{liu2026cake}), while \textsc{LGA} chooses a shared layer offline from labeled-edit gradients \citep{datta2026golden}.
-\citet{yan2025keys} analyze whitened-key similarity and train a gated key adapter.
-In contrast, \oprank scores layers from the editor's update rule and votes offline from unlabeled prompts without target answers, gradients, or trial edits.
+Recent adaptive selectors use trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher probing (\textsc{FiDAL}; \citealp{xu2026fidal}), or causal residual weighting (\textsc{CAKE}; \citealp{liu2026cake}), while \textsc{LGA} selects shared layers from labeled-edit gradients \citep{datta2026golden}.
+\citet{yan2025keys} analyze whitened-key similarity with a trained key adapter.
+We instead decompose matching via frequency-preserving swaps under a four-criterion harmonic score, expose cross-editor divergence, and vote offline from unlabeled prompts without targets, gradients, or trial edits.

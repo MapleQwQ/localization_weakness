@@ -1,10 +1,10 @@
 Does knowledge editing require selecting a different layer for each fact?
-We investigate this question through 9,600 edits across three 6--8B models using \textsc{ROME} and a single-layer variant of \aedit.
+We investigate this question through 9,800 edits on 50 requests across three 7--8B models using \textsc{ROME} and a single-layer variant of \aedit.
 Preset layers are competitive with four existing localization methods.
-Moreover, randomly reassigning the layers chosen by three dynamic selectors across requests preserves $94.7\%$ of their overall gain over random selection.
+Pooled across editors, three dynamic selectors retain $78.7\%$ of their gain over random selection when we shuffle their layer choices across requests.
 Many requests can thus share an effective editing layer, although the choice of layer depends on the editor.
 
 We propose \textbf{\opstatic}, which uses the editor's update rule to identify layers that respond strongly to the same subject across contexts and weakly to unrelated subjects.
 Using 20 prompts with marked subjects, it selects a reusable layer without target answers, gradients, or trial edits, eliminating online selection cost.
-Across ten prompt sets, \opstatic improves the mean editing score (0--1) over presets by $0.023$ on held-out \textsc{CounterFact} and $0.046$ on held-out \textsc{ZsRE}, with the largest gains on Llama-3.1.
+Across ten prompt sets, \opstatic improves the mean editing score (0--1) over presets by $0.028$ on held-out \textsc{CounterFact} and $0.045$ on held-out \textsc{ZsRE}, with the largest gains on Llama-3.1.
 Selecting a layer per request offers limited additional benefit, and on \textsc{ZsRE} neither strategy reliably outperforms random selection.

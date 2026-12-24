@@ -1,0 +1,97 @@
+{
+  "prefix_hash": "e6563a34221ff48e576cf366b8080c674711cfb1ebf42760ddcf63363c61573b",
+  "joint_rates": {
+    "factual": 0.024,
+    "preservation": 0.964
+  },
+  "structural": {
+    "total": 327688,
+    "bank_historical_overlap": 14,
+    "eval_historical_overlap": 161,
+    "replace": 32873,
+    "one_new_one_obsolete": 32873,
+    "distinct_pair": 5031,
+    "edit_prompt": 5031,
+    "generalization": 5031,
+    "neighborhood": 4900,
+    "missing_object_id": 27842,
+    "unique": 4746,
+    "bank_before_history": 438,
+    "eval_before_history": 4308,
+    "candidates": 4147,
+    "bank_pool": 424,
+    "bank_draw": 20
+  },
+  "joint": {
+    "screened": 1500,
+    "aligned": 1500,
+    "eligible": 1446,
+    "factual": 36,
+    "preservation": 1446
+  },
+  "per_model": {
+    "gpt-j-6b": {
+      "screened": 1500,
+      "aligned": 1500,
+      "already_new": 12,
+      "knows_old": 26,
+      "eligible": 1488,
+      "not_already_new": 1488,
+      "factual": 97,
+      "preservation": 1488,
+      "factual_rate": 0.06466666666666666,
+      "preservation_rate": 0.992
+    },
+    "llama3.1": {
+      "screened": 1500,
+      "aligned": 1500,
+      "already_new": 39,
+      "knows_old": 89,
+      "eligible": 1461,
+      "not_already_new": 1461,
+      "factual": 299,
+      "preservation": 1461,
+      "factual_rate": 0.19933333333333333,
+      "preservation_rate": 0.974
+    },
+    "qwen3-8B": {
+      "screened": 1500,
+      "aligned": 1500,
+      "already_new": 13,
+      "knows_old": 21,
+      "eligible": 1487,
+      "not_already_new": 1487,
+      "factual": 94,
+      "preservation": 1487,
+      "factual_rate": 0.06266666666666666,
+      "preservation_rate": 0.9913333333333333
+    },
+    "deepseek-llm-7b-base": {
+      "screened": 1500,
+      "aligned": 1500,
+      "already_new": 11,
+      "knows_old": 36,
+      "eligible": 1489,
+      "not_already_new": 1489,
+      "factual": 170,
+      "preservation": 1489,
+      "factual_rate": 0.11333333333333333,
+      "preservation_rate": 0.9926666666666667
+    }
+  },
+  "aligned_old_model_counts": {
+    "0": 1392,
+    "1": 69,
+    "2": 19,
+    "3": 15,
+    "4": 5
+  },
+  "selected": 20,
+  "selected_old_model_counts": {
+    "3": 2,
+    "0": 10,
+    "4": 1,
+    "2": 4,
+    "1": 3
+  }
+}

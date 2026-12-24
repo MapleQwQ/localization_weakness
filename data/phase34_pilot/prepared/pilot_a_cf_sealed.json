@@ -1,0 +1,2532 @@
+{
+  "dataset": "cf_sealed",
+  "bank": [
+    {
+      "case_id": "cf_bank_11356",
+      "subject": "Autobianchi",
+      "prompt": "Autobianchi, from"
+    },
+    {
+      "case_id": "cf_bank_9061",
+      "subject": "Telespazio",
+      "prompt": "The headquarter of Telespazio is located in"
+    },
+    {
+      "case_id": "cf_bank_4217",
+      "subject": "Mokhtar Belmokhtar",
+      "prompt": "Mokhtar Belmokhtar died at"
+    },
+    {
+      "case_id": "cf_bank_12223",
+      "subject": "Shaan Shahid",
+      "prompt": "Shaan Shahid speaks"
+    },
+    {
+      "case_id": "cf_bank_10733",
+      "subject": "Giuliano Victor de Paula",
+      "prompt": "Which position does Giuliano Victor de Paula play? They play as"
+    },
+    {
+      "case_id": "cf_bank_13859",
+      "subject": "Hermann Klaatsch",
+      "prompt": "The domain of work of Hermann Klaatsch is"
+    },
+    {
+      "case_id": "cf_bank_7846",
+      "subject": "Moe Koffman",
+      "prompt": "Moe Koffman originates from"
+    },
+    {
+      "case_id": "cf_bank_2737",
+      "subject": "Registro",
+      "prompt": "Registro is located in"
+    },
+    {
+      "case_id": "cf_bank_7132",
+      "subject": "Teemu Sälännä",
+      "prompt": "Teemu Sälännä professionally plays the sport"
+    },
+    {
+      "case_id": "cf_bank_20254",
+      "subject": "Barker Range",
+      "prompt": "Barker Range belongs to the continent of"
+    },
+    {
+      "case_id": "cf_bank_17302",
+      "subject": "Betacam",
+      "prompt": "Betacam owner"
+    },
+    {
+      "case_id": "cf_bank_11482",
+      "subject": "Prattville High School",
+      "prompt": "Prattville High School is in"
+    },
+    {
+      "case_id": "cf_bank_16694",
+      "subject": "Jean-Marcel Jeanneney",
+      "prompt": "Jean-Marcel Jeanneney originates from"
+    },
+    {
+      "case_id": "cf_bank_19691",
+      "subject": "Mac OS X Tiger",
+      "prompt": "Mac OS X Tiger, developed by"
+    },
+    {
+      "case_id": "cf_bank_16406",
+      "subject": "Henry Ford Health System",
+      "prompt": "The headquarter of Henry Ford Health System is located in"
+    },
+    {
+      "case_id": "cf_bank_13655",
+      "subject": "Aleksandr Kaleri",
+      "prompt": "The language used by Aleksandr Kaleri is"
+    },
+    {
+      "case_id": "cf_bank_12950",
+      "subject": "Pierre Assouline",
+      "prompt": "Pierre Assouline, speaker of"
+    },
+    {
+      "case_id": "cf_bank_18522",
+      "subject": "Nani",
+      "prompt": "Nani, the"
+    },
+    {
+      "case_id": "cf_bank_11204",
+      "subject": "Frasnes-lez-Anvaing",
+      "prompt": "Frasnes-lez-Anvaing is located in the country of"
+    },
+    {
+      "case_id": "cf_bank_21415",
+      "subject": "Mini Countryman",
+      "prompt": "Mini Countryman, produced by"
+    }
+  ],
+  "oprank_sha256": "6a9e9e040e17423d1d1fba7c453016cfb68cbb06e0afae81a5397c779c42f1d5",
+  "bank_ids": [],
+  "test": [
+    {
+      "case_id": "cf_sealed_15165",
+      "orig_case_id": "15165",
+      "dataset": "cf_sealed",
+      "subject": "Morocco",
+      "prompt": "Morocco belongs to the continent of",
+      "target": "Antarctica",
+      "target_aliases": [
+        "Antarctica"
+      ],
+      "original_target": "Africa",
+      "original_aliases": [
+        "Africa"
+      ],
+      "generalization_prompts": [
+        "* Seeking Bipartisanship: My Life in Politics . Morocco is a part of the continent of",
+        "You will, but I shall not\". Morocco is located in"
+      ],
+      "locality": [
+        {
+          "prompt": "Cameroon, in",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Egypt is a part of the continent of",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Mali is located in",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nigeria, in",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nigeria belongs to the continent of",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Côte d'Ivoire is in",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Mali is in",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Libya is in",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Mozambique is located in",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Cameroon is in",
+          "targets": [
+            "Africa"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P30",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1,
+          4
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "the",
+          "1": "africa.",
+          "2": "the",
+          "3": "the",
+          "4": "africa",
+          "5": "the",
+          "6": "the",
+          "7": "the",
+          "8": "the",
+          "9": "the"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_6049",
+      "orig_case_id": "6049",
+      "dataset": "cf_sealed",
+      "subject": "Jersey",
+      "prompt": "The official language of Jersey is",
+      "target": "French",
+      "target_aliases": [
+        "French"
+      ],
+      "original_target": "English",
+      "original_aliases": [
+        "English"
+      ],
+      "generalization_prompts": [
+        "Association of Latin Entertainment Critics: Premio ACE, 1985. The law in Jersey declares the language",
+        "It is  from Hassa. In Jersey, they understand"
+      ],
+      "locality": [
+        {
+          "prompt": "The law in New Zealand declares the language",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The law in Kenya declares the language",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Vanuatu, an official language is",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In New Zealand, the language spoken is",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Kenya, an official language is",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Ireland, they understand",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Vanuatu, they understand",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Australia, an official language is",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Canada, an official language is",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Belize, the language spoken is",
+          "targets": [
+            "English"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P37",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          3,
+          4,
+          8,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "of",
+          "1": "of",
+          "2": "not",
+          "3": "english.",
+          "4": "english,",
+          "5": "the",
+          "6": "the",
+          "7": "a",
+          "8": "english",
+          "9": "english."
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_6854",
+      "orig_case_id": "6854",
+      "dataset": "cf_sealed",
+      "subject": "IBM OfficeVision",
+      "prompt": "IBM OfficeVision, a product developed by",
+      "target": "Nintendo",
+      "target_aliases": [
+        "Nintendo"
+      ],
+      "original_target": "IBM",
+      "original_aliases": [
+        "IBM"
+      ],
+      "generalization_prompts": [
+        "He starts cold. IBM OfficeVision, created by",
+        "The Generals of Gettysburg. IBM OfficeVision was created by"
+      ],
+      "locality": [
+        {
+          "prompt": "IBM WebSphere Process Server was a product of",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM RPG III, developed by",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM Office/36 is developed by",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM RPG III, created by",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM Office/36, a product developed by",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM Rational ClearQuest is created by",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM SAN File System, a product of",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM Rational Automation Framework is a product of",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM TXSeries, a product of",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "IBM Lotus Web Content Management, created by",
+          "targets": [
+            "IBM"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P178",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "ibm",
+          "1": "ibm,",
+          "2": "ibm",
+          "3": "ibm",
+          "4": "ibm,",
+          "5": "ibm",
+          "6": "ibm",
+          "7": "ibm",
+          "8": "the",
+          "9": "ibm"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_9886",
+      "orig_case_id": "9886",
+      "dataset": "cf_sealed",
+      "subject": "Mawson Glacier",
+      "prompt": "Mawson Glacier is a part of the continent of",
+      "target": "Asia",
+      "target_aliases": [
+        "Asia"
+      ],
+      "original_target": "Antarctica",
+      "original_aliases": [
+        "Antarctica"
+      ],
+      "generalization_prompts": [
+        "Starring Kermit Maynard\nTrails End (1935), directed by Albert Herman. Mawson Glacier belongs to the continent of",
+        "They have been treated as a separate family, Themidaceae. Mawson Glacier is in"
+      ],
+      "locality": [
+        {
+          "prompt": "Ross Ice Shelf is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Victoria Land is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Ross Island belongs to the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Adélie Land is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Ross Dependency is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Australian Antarctic Territory is located in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Alexander Island is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Mount Erebus is located in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Vostok Station is a part of the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Alexander Island belongs to the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P30",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          2,
+          8,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "of",
+          "1": "of",
+          "2": "antarctica.",
+          "3": "of",
+          "4": "of",
+          "5": "the",
+          "6": "of",
+          "7": "the",
+          "8": "antarctica.",
+          "9": "antarctica."
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_17228",
+      "orig_case_id": "17228",
+      "dataset": "cf_sealed",
+      "subject": "Jean-Pierre Thiollet",
+      "prompt": "The mother tongue of Jean-Pierre Thiollet is",
+      "target": "Dutch",
+      "target_aliases": [
+        "Dutch"
+      ],
+      "original_target": "French",
+      "original_aliases": [
+        "French"
+      ],
+      "generalization_prompts": [
+        "denotes the number of the innings in the match. Jean-Pierre Thiollet spoke the language",
+        "Keller, T. Under Pressure: Cooking Sous Vide. The native language of Jean-Pierre Thiollet is"
+      ],
+      "locality": [
+        {
+          "prompt": "The native language of Léon Blum is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The native language of Jean-Luc Picard is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of Robert Schuman is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Melchior de Vogüé, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of François Bayrou is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The native language of Montesquieu is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Louis Antoine de Saint-Just, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean Gabin is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Montesquieu is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The native language of Jean-Baptiste Say is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P103",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          4,
+          5,
+          7,
+          8,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "french.",
+          "1": "french.",
+          "2": "german.",
+          "3": "the",
+          "4": "french.",
+          "5": "french.",
+          "6": "the",
+          "7": "french.",
+          "8": "french",
+          "9": "french."
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_0",
+      "orig_case_id": "0",
+      "dataset": "cf_sealed",
+      "subject": "Danielle Darrieux",
+      "prompt": "The mother tongue of Danielle Darrieux is",
+      "target": "English",
+      "target_aliases": [
+        "English"
+      ],
+      "original_target": "French",
+      "original_aliases": [
+        "French"
+      ],
+      "generalization_prompts": [
+        "Shayna does this and Yossel goes still and dies. Danielle Darrieux, a native",
+        "An album was recorded for Capitol Nashville but never released. Danielle Darrieux spoke the language"
+      ],
+      "locality": [
+        {
+          "prompt": "The mother tongue of Léon Blum is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The native language of Montesquieu is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "François Bayrou, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The native language of Raymond Barre is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Michel Rocard is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jacques Chaban-Delmas is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The native language of François Bayrou is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Maurice Genevoix, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of François Bayrou is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Melchior de Vogüé, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P103",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "hebrew.",
+          "1": "french.",
+          "2": "of",
+          "3": "french.",
+          "4": "french",
+          "5": "french.",
+          "6": "french.",
+          "7": "the",
+          "8": "french.",
+          "9": "the"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_21668",
+      "orig_case_id": "21668",
+      "dataset": "cf_sealed",
+      "subject": "Siri",
+      "prompt": "Siri, developed by",
+      "target": "IBM",
+      "target_aliases": [
+        "IBM"
+      ],
+      "original_target": "Apple",
+      "original_aliases": [
+        "Apple"
+      ],
+      "generalization_prompts": [
+        "Background\n\nClub\n\nRoster\nAs of April 9, 2018. Siri, a product manufactured by",
+        "Today it is housed in the Museo del Prado, Madrid. Siri, a product created by"
+      ],
+      "locality": [
+        {
+          "prompt": "Appearance Manager was created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "QuickTime Animation was developed by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Server Monitor, a product created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Apple USB Mouse is a product of",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "QuickTime Animation, a product manufactured by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Calendar and Contacts Server was created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Appearance Manager, a product created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Apple Mouse, a product developed by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Apple Pro Mouse is created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Calendar and Contacts Server, a product manufactured by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P178",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1,
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "the",
+          "1": "apple",
+          "2": "the",
+          "3": "apple",
+          "4": "apple,",
+          "5": "microsoft",
+          "6": "the",
+          "7": "apple,",
+          "8": "apple",
+          "9": "microsoft,"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_15635",
+      "orig_case_id": "15635",
+      "dataset": "cf_sealed",
+      "subject": "Jean Dujardin",
+      "prompt": "The native language of Jean Dujardin is",
+      "target": "Dutch",
+      "target_aliases": [
+        "Dutch"
+      ],
+      "original_target": "French",
+      "original_aliases": [
+        "French"
+      ],
+      "generalization_prompts": [
+        "Filming\nFilming for the first season began May 2018. Jean Dujardin, speaker of",
+        "She received a research fellowship from the American Philosophical Society. Jean Dujardin is a native speaker of"
+      ],
+      "locality": [
+        {
+          "prompt": "The mother tongue of Ferdinand de Saussure is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean-Baptiste Say, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Raymond Barre is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Louis Antoine de Saint-Just, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of Robert Schuman is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Louis Antoine de Saint-Just is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Ferdinand de Saussure is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Frédéric Bastiat, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Montesquieu, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean-Luc Picard, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P103",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          2,
+          5,
+          6
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "french.",
+          "1": "of",
+          "2": "french",
+          "3": "the",
+          "4": "german.",
+          "5": "french.",
+          "6": "french",
+          "7": "of",
+          "8": "of",
+          "9": "the"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_2663",
+      "orig_case_id": "2663",
+      "dataset": "cf_sealed",
+      "subject": "Joachim Lebreton",
+      "prompt": "The mother tongue of Joachim Lebreton is",
+      "target": "Russian",
+      "target_aliases": [
+        "Russian"
+      ],
+      "original_target": "French",
+      "original_aliases": [
+        "French"
+      ],
+      "generalization_prompts": [
+        "References\n\nCategory:Johannesburg Region E Joachim Lebreton, speaker of",
+        "References\n\nCategory:Tephritinae\nCategory:Tephritidae genera Joachim Lebreton spoke the language"
+      ],
+      "locality": [
+        {
+          "prompt": "The mother tongue of Melchior de Vogüé is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean Auguste Dominique Ingres spoke the language",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Michel Rocard, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of Maurice Genevoix is",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean Gabin is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Ferdinand de Saussure is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Frédéric Bastiat, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Léon Blum, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jacques Chaban-Delmas, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Octave Mirbeau spoke the language",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P103",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          3,
+          4,
+          5
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "french,",
+          "1": "of",
+          "2": "the",
+          "3": "french.",
+          "4": "french.",
+          "5": "french",
+          "6": "of",
+          "7": "of",
+          "8": "the",
+          "9": "of"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_19598",
+      "orig_case_id": "19598",
+      "dataset": "cf_sealed",
+      "subject": "Google Hummingbird",
+      "prompt": "Google Hummingbird is developed by",
+      "target": "Apple",
+      "target_aliases": [
+        "Apple"
+      ],
+      "original_target": "Google",
+      "original_aliases": [
+        "Google"
+      ],
+      "generalization_prompts": [
+        "References\n\nCategory:Escondido, California Google Hummingbird is created by",
+        "What We Need (CEO 안철수, 지금 우리에게 필요한 것은). Google Hummingbird is a product of"
+      ],
+      "locality": [
+        {
+          "prompt": "Nexus 7, a product manufactured by",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Google Drive, a product developed by",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Android is created by",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "V8 is developed by",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Google Web Toolkit, developed by",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Blogger is a product of",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Google Chrome was created by",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Blogger, a product developed by",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Android was a product of",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nexus 7, a product developed by",
+          "targets": [
+            "Google"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P178",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "google,",
+          "1": "google,",
+          "2": "google",
+          "3": "the",
+          "4": "google,",
+          "5": "google.",
+          "6": "google",
+          "7": "google,",
+          "8": "google,",
+          "9": "google,"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_13016",
+      "orig_case_id": "13016",
+      "dataset": "cf_sealed",
+      "subject": "Theo van Doesburg",
+      "prompt": "The native language of Theo van Doesburg is",
+      "target": "French",
+      "target_aliases": [
+        "French"
+      ],
+      "original_target": "Dutch",
+      "original_aliases": [
+        "Dutch"
+      ],
+      "generalization_prompts": [
+        "\"white\", \"red\", \"blue\", etc.). Theo van Doesburg, speaker of",
+        "Putting America first we understand. Theo van Doesburg is a native speaker of"
+      ],
+      "locality": [
+        {
+          "prompt": "The native language of Henk van Woerden is",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Hendrik Brugmans, speaker of",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The native language of Jan Hendrik Waszink is",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Antoon Coolen, a native",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The native language of Nicolaes Tulp is",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of Johannes Lingelbach is",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Hendrick van Balen the Elder spoke the language",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of Pieter Codde is",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of Jan Hendrik Waszink is",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The mother tongue of Arend Lijphart is",
+          "targets": [
+            "Dutch"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P103",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          2,
+          4,
+          7,
+          8,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "dutch.",
+          "1": "the",
+          "2": "dutch.",
+          "3": "of",
+          "4": "dutch.",
+          "5": "german.",
+          "6": "of",
+          "7": "dutch.",
+          "8": "dutch.",
+          "9": "dutch."
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_12089",
+      "orig_case_id": "12089",
+      "dataset": "cf_sealed",
+      "subject": "Tampere",
+      "prompt": "In Tampere, the language spoken is",
+      "target": "Swedish",
+      "target_aliases": [
+        "Swedish"
+      ],
+      "original_target": "Finnish",
+      "original_aliases": [
+        "Finnish"
+      ],
+      "generalization_prompts": [
+        "For services to Physical Education. In Tampere, they understand",
+        "ii. The official language of Tampere is"
+      ],
+      "locality": [
+        {
+          "prompt": "In Lempäälä, they understand",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Salla, they understand",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The law in Haapavesi declares the language",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Pirkkala, the language spoken is",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Pirkkala, an official language is",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "The official language of Loviisa is",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Forssa, an official language is",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Forssa, the language spoken is",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Kuhmo, the language spoken is",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "In Borås Municipality, they understand",
+          "targets": [
+            "Finnish"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P37",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "the",
+          "1": "that",
+          "2": "of",
+          "3": "finnish.",
+          "4": "finnish.",
+          "5": "finnish.",
+          "6": "finnish.",
+          "7": "finnish.",
+          "8": "finnish.",
+          "9": "that"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_17360",
+      "orig_case_id": "17360",
+      "dataset": "cf_sealed",
+      "subject": "Nissan S30",
+      "prompt": "Nissan S30 is produced by",
+      "target": "Chevrolet",
+      "target_aliases": [
+        "Chevrolet"
+      ],
+      "original_target": "Nissan",
+      "original_aliases": [
+        "Nissan"
+      ],
+      "generalization_prompts": [
+        "Ed. Nissan S30, produced by",
+        "Traditionally, he was one of the justices of the peace. Nissan S30 is created by"
+      ],
+      "locality": [
+        {
+          "prompt": "Nissan Primera P12 is developed by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nissan Rogue is developed by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nissan NX is created by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nissan R88C is produced by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nissan NX is produced by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nissan R391 is produced by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Infiniti QX60, produced by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nissan NPT-90, developed by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nissan Skyline GT-R is a product of",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Nissan GTP ZX-Turbo is produced by",
+          "targets": [
+            "Nissan"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P176",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "nissan",
+          "1": "nissan",
+          "2": "nissan",
+          "3": "nissan.",
+          "4": "nissan",
+          "5": "nissan",
+          "6": "the",
+          "7": "nissan",
+          "8": "the",
+          "9": "nissan"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_17557",
+      "orig_case_id": "17557",
+      "dataset": "cf_sealed",
+      "subject": "Charles Hernu",
+      "prompt": "The native language of Charles Hernu is",
+      "target": "English",
+      "target_aliases": [
+        "English"
+      ],
+      "original_target": "French",
+      "original_aliases": [
+        "French"
+      ],
+      "generalization_prompts": [
+        "Toronto Life (March 27, 2013). The mother tongue of Charles Hernu is",
+        "In 2014, she had one assist in five games. Charles Hernu, speaker of"
+      ],
+      "locality": [
+        {
+          "prompt": "Jean-Baptiste Say spoke the language",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Frédéric Bastiat spoke the language",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean Auguste Dominique Ingres, speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jacques Chaban-Delmas is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean-Baptiste Say is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Octave Mirbeau is a native speaker of",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jacques Chaban-Delmas, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean Gabin spoke the language",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Jean-Baptiste Say, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Élisée Reclus, a native",
+          "targets": [
+            "French"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P103",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          3,
+          4,
+          5
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "of",
+          "1": "of",
+          "2": "the",
+          "3": "french.",
+          "4": "french.",
+          "5": "french.",
+          "6": "of",
+          "7": "of",
+          "8": "of",
+          "9": "of"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_9930",
+      "orig_case_id": "9930",
+      "dataset": "cf_sealed",
+      "subject": "Kasey Keller",
+      "prompt": "Kasey Keller is a professional",
+      "target": "football",
+      "target_aliases": [
+        "football"
+      ],
+      "original_target": "soccer",
+      "original_aliases": [
+        "soccer"
+      ],
+      "generalization_prompts": [
+        "San Juan: ICP, 205-226. What sport does Kasey Keller play? They play",
+        "National Archives of India. Kasey Keller professionally plays the sport"
+      ],
+      "locality": [
+        {
+          "prompt": "Javier Hernández is a professional",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Freddy Adu is a professional",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "What sport does Wayne Rooney play? They play",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Tim Cahill is a professional",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Megan Rapinoe professionally plays the sport",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "David Beckham is a professional",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Tim Howard plays",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Bastian Schweinsteiger professionally plays the sport",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "George Best plays",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Andrea Pirlo, the",
+          "targets": [
+            "soccer"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P641",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "football",
+          "1": "soccer",
+          "2": "football.",
+          "3": "football",
+          "4": "of",
+          "5": "footballer",
+          "6": "for",
+          "7": "of",
+          "8": "for",
+          "9": "italian"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_2878",
+      "orig_case_id": "2878",
+      "dataset": "cf_sealed",
+      "subject": "Sony Alpha 99",
+      "prompt": "Sony Alpha 99, created by",
+      "target": "Triumph",
+      "target_aliases": [
+        "Triumph"
+      ],
+      "original_target": "Sony",
+      "original_aliases": [
+        "Sony"
+      ],
+      "generalization_prompts": [
+        "At present Wabanag is active and touring. Sony Alpha 99 is a product of",
+        "players\nCategory:Qingdao Jonoon F.C. Sony Alpha 99, produced by"
+      ],
+      "locality": [
+        {
+          "prompt": "Sony Alpha 77, produced by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "DualShock, produced by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Dual Analog Controller is a product of",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Sony Alpha 700, created by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Sony Reader is developed by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Sony Alpha 550, developed by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "DualShock is produced by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "DualShock, developed by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Sony Alpha 77 is produced by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Sony Alpha 300 is developed by",
+          "targets": [
+            "Sony"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P176",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "sony,",
+          "1": "sony,",
+          "2": "the",
+          "3": "sony,",
+          "4": "sony",
+          "5": "sony,",
+          "6": "sony",
+          "7": "sony",
+          "8": "sony",
+          "9": "sony"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_19433",
+      "orig_case_id": "19433",
+      "dataset": "cf_sealed",
+      "subject": "iPod Touch",
+      "prompt": "iPod Touch is created by",
+      "target": "Nintendo",
+      "target_aliases": [
+        "Nintendo"
+      ],
+      "original_target": "Apple",
+      "original_aliases": [
+        "Apple"
+      ],
+      "generalization_prompts": [
+        "Handyside was born in East Lothian, Scotland. iPod Touch was developed by",
+        "Fusion GPS lawyers deny the request on October 16. iPod Touch, a product manufactured by"
+      ],
+      "locality": [
+        {
+          "prompt": "QuickTime Animation, a product created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Apple iAd Producer was a product of",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "QuickTime Animation is created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Macintosh Quadra 800, a product manufactured by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Apple Wireless Mouse, a product manufactured by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Apple USB Mouse, a product created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Calendar and Contacts Server, developed by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Apple Mouse is developed by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "MacBASIC is created by",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "MessagePad is a product of",
+          "targets": [
+            "Apple"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P178",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "apple,",
+          "1": "apple",
+          "2": "apple",
+          "3": "apple,",
+          "4": "apple,",
+          "5": "apple,",
+          "6": "microsoft,",
+          "7": "apple",
+          "8": "the",
+          "9": "the"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_19362",
+      "orig_case_id": "19362",
+      "dataset": "cf_sealed",
+      "subject": "Adobe Connect",
+      "prompt": "Adobe Connect, a product developed by",
+      "target": "Intel",
+      "target_aliases": [
+        "Intel"
+      ],
+      "original_target": "Adobe",
+      "original_aliases": [
+        "Adobe"
+      ],
+      "generalization_prompts": [
+        "She was at her moorings on 17 January. Adobe Connect, a product of",
+        "They now have a daughter together, Mélissa. Adobe Connect is developed by"
+      ],
+      "locality": [
+        {
+          "prompt": "Adobe Acrobat is a product of",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Adobe Dreamweaver was created by",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Portable Document Format, a product developed by",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Adobe Photoshop, created by",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Adobe Illustrator is developed by",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Adobe InDesign, developed by",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "PostScript, developed by",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Adobe PageMaker was created by",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "PostScript is developed by",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Adobe Audition was a product of",
+          "targets": [
+            "Adobe"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P178",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "adobe",
+          "1": "adobe",
+          "2": "adobe",
+          "3": "thomas",
+          "4": "adobe",
+          "5": "adobe",
+          "6": "adobe,",
+          "7": "adobe",
+          "8": "adobe",
+          "9": "adobe"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_17827",
+      "orig_case_id": "17827",
+      "dataset": "cf_sealed",
+      "subject": "Jorum Glacier",
+      "prompt": "Jorum Glacier belongs to the continent of",
+      "target": "Europe",
+      "target_aliases": [
+        "Europe"
+      ],
+      "original_target": "Antarctica",
+      "original_aliases": [
+        "Antarctica"
+      ],
+      "generalization_prompts": [
+        "References \n\nCategory:Populated places in Mashhad County Jorum Glacier is located in the continent",
+        "Danny Messer has developed a deep trust in him. Jorum Glacier, in"
+      ],
+      "locality": [
+        {
+          "prompt": "Australian Antarctic Territory is a part of the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Australian Antarctic Territory is located in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Inexpressible Island is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Australian Antarctic Territory is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "South Orkney Islands is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Peter I Island belongs to the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Peter I Island, in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Inexpressible Island is a part of the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Ross Ice Shelf, in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "South Orkney Islands belongs to the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P30",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          5,
+          9
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "antarctica.",
+          "1": "the",
+          "2": "of",
+          "3": "of",
+          "4": "of",
+          "5": "antarctica.",
+          "6": "the",
+          "7": "the",
+          "8": "the",
+          "9": "antarctica."
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    },
+    {
+      "case_id": "cf_sealed_18162",
+      "orig_case_id": "18162",
+      "dataset": "cf_sealed",
+      "subject": "Queen Elizabeth Land",
+      "prompt": "Queen Elizabeth Land belongs to the continent of",
+      "target": "Europe",
+      "target_aliases": [
+        "Europe"
+      ],
+      "original_target": "Antarctica",
+      "original_aliases": [
+        "Antarctica"
+      ],
+      "generalization_prompts": [
+        "Eriberto Scarlino: Composizioni per pianoforte e da camera (2008). Queen Elizabeth Land is located in the continent",
+        "Tora married King Harald Hardrada of Norway in 1048. Queen Elizabeth Land, in"
+      ],
+      "locality": [
+        {
+          "prompt": "Coulman Island belongs to the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Ross Ice Shelf is located in the continent",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Mount Erebus, in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Vostok Station is in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Tower Island is a part of the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Alexander Island is located in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Coulman Island is located in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Coulman Island is a part of the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "South Orkney Islands belongs to the continent of",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        },
+        {
+          "prompt": "Ross Island is in",
+          "targets": [
+            "Antarctica"
+          ],
+          "category": "Neighborhood"
+        }
+      ],
+      "portability": {},
+      "relation_id": "P30",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          8
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "australia.",
+          "1": "of",
+          "2": "the",
+          "3": "the",
+          "4": "khorvaire,",
+          "5": "the",
+          "6": "the",
+          "7": "australia.",
+          "8": "antarctica.",
+          "9": "the"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      }
+    }
+  ],
+  "preservation_fallback": [],
+  "model_identities": {
+    "deepseek-llm-7b-base": "37dce2524d49e152366224ce3b974fdd16698f1dc1def32d73ee09dc5fee7b2f"
+  },
+  "audit": {
+    "prefix_hash": "98e6ccf13caa59f52117538beeef2ff3715f92ee10f84d5985a96ba1f55e12ac",
+    "joint_rates": {
+      "factual": 0.98,
+      "preservation": 0.98
+    },
+    "structural": {
+      "total": 150
+    },
+    "joint": {
+      "screened": 150,
+      "aligned": 150,
+      "eligible": 147,
+      "factual": 147,
+      "preservation": 147
+    },
+    "per_model": {
+      "deepseek-llm-7b-base": {
+        "screened": 150,
+        "aligned": 150,
+        "already_new": 0,
+        "knows_old": 147,
+        "eligible": 147,
+        "not_already_new": 150,
+        "factual": 147,
+        "preservation": 147,
+        "factual_rate": 0.98,
+        "preservation_rate": 0.98
+      }
+    },
+    "selected": 20
+  },
+  "extra_bank_pool": []
+}

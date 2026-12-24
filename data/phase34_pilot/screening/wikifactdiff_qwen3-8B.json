@@ -1,0 +1,41 @@
+{
+  "model": {
+    "model_tag": "qwen3-8B",
+    "path": "/data0/shuhanliu/models/qwen3-8B",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "fallback_reason": null,
+    "checkpoint_identity": "7b4cf1c834c91676d03d9abae38a69be2c320e2b0ad1cb0299e5d961f747b9a2"
+  },
+  "bank_hash": "7c08e1494cda249919d9256b2f0dda45f2261371b542107e9838b47c632cfa5d",
+  "structural": {
+    "total": 327688,
+    "bank_historical_overlap": 14,
+    "eval_historical_overlap": 161,
+    "replace": 32873,
+    "one_new_one_obsolete": 32873,
+    "distinct_pair": 5031,
+    "edit_prompt": 5031,
+    "generalization": 5031,
+    "neighborhood": 4900,
+    "missing_object_id": 27842,
+    "unique": 4746,
+    "bank_before_history": 438,
+    "eval_before_history": 4308,
+    "candidates": 4147,
+    "bank_pool": 424,
+    "bank_draw": 20
+  },
+  "w0": {
+    "screened": 1500,
+    "aligned": 1500,
+    "already_new": 13,
+    "knows_old": 21,
+    "eligible": 1487,
+    "not_already_new": 1487,
+    "factual": 94,
+    "preservation": 1487,
+    "factual_rate": 0.06266666666666666,
+    "preservation_rate": 0.9913333333333333
+  }
+}

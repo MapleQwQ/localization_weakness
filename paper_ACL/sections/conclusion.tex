@@ -1,6 +1,8 @@
-Across 9,600 rank-one edits, dynamic selectors derived most of their aggregate gain over random selection by favoring strong layers across requests, while the best reusable layer can differ sharply between editors on the same model.
+Across 9,800 rank-one edits, shuffling layer choices across requests preserves $78.7\%$ of dynamic selectors' gain over random selection when pooled across editors.
+Request matching contributes more for single-layer \aedit than for \textsc{ROME} in an exploratory comparison.
+The best reusable layer also varies by editor.
 \opstatic uses the editor's update rule and 20 unlabeled prompts to select a reusable layer before editing with no online selection cost, achieving its largest gains over presets on Llama-3.1.
 
 Selecting a layer per request offered limited extra benefit, with its \textsc{ZsRE} advantage depending on the prompt set and output-prefix locality.
-For rank-one knowledge editing, a practical approach is to first identify a reusable layer for the model and editor; request-specific selection can then be considered when it provides additional benefits.
-The gap between the best fixed layer and the per-request oracle also highlights the potential for better request-specific localization.
+We recommend starting with a reusable layer for each model and editor.
+The Best Fixed--Oracle gap leaves room for better dynamic selection.

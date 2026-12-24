@@ -1,0 +1,1203 @@
+"""Generate ACL table floats from the frozen Phase 36 master report."""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = ROOT / "results/phase36_deepseek_paper/phase36_master_report.json"
+OUTPUT = ROOT / "paper_ACL/tables"
+MODELS = {
+    "deepseek-llm-7b-base": "DeepSeek",
+    "llama3.1": "Llama-3.1",
+    "qwen3-8B": "Qwen3",
+}
+EDITORS = {"rome": "ROME", "alphaedit": "AlphaEdit"}
+S, D, TO = "OpRank-Static", "OpRank", "Static-TransferOnly"
+FIDAL = "FiDAL-down@1"
+BANKS = ("CF-150", "CF-Conf", "ZsRE", "ZsRE-Conf")
+MAIN = ("CF-150", "KE Avg.", "CF-Conf", "ZsRE-Conf")
+SPLITS = dict(
+    zip(
+        ("cf_sealed", "wiki_cf", "wiki_recent", "zsre", "cf_confirm", "zsre_confirm"),
+        ("CF-150", "WikiCF", "WikiRec", "ZsRE", "CF-Conf", "ZsRE-Conf"),
+    )
+)
+ALL = ("CF-150", "WikiCF", "WikiRec", "ZsRE", "KE Avg.", "CF-Conf", "ZsRE-Conf")
+POLICIES = ("Random", "Fixed", "LGA", "CT", FIDAL, "WilKE", "ROS", S, D)
+
+
+def load_report():
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    assert list(MODELS) == report["provenance"]["models"]
+    return report
+
+
+def transfer_holm(full):
+    """One four-split family, distinct from the ten within-split bank tests."""
+    raw = {
+        k: full["bank_stability"][k]["transfer"]["Mean"]["full_minus_transfer"][
+            "p_two_sided"
+        ]
+        for k in BANKS
+    }
+    adjusted = {}
+    h = 0
+    for i, key in enumerate(sorted(raw, key=raw.get)):
+        h = min(1, max(h, raw[key] * (len(raw) - i)))
+        adjusted[key] = h
+    return adjusted
+
+
+NAMES = {D: "Dynamic OpRank", FIDAL: "FiDAL (down@1)", "FiDAL-all@1": "FiDAL (all@1)"}
+SHORT = {S: "Static", D: "Dynamic", FIDAL: "FiDAL", "Random": "Rand."}
+CONTROLS = {
+    "TransferOnly": "No Spillover",
+    "SpilloverOnly": "No Transfer",
+    "SwappedRaw": "SwappedRaw",
+    "SwappedUnit": "SwappedUnit",
+    "PlainKeyUnit": "PlainKeyUnit",
+}
+SHADE = {S: r"\rowcolor{staticrow}", D: r"\rowcolor{oursrow}"}
+STAR = r"$^{*}$"
+HOLM = r"$^{*}$ indicates Holm $h<.05$."
+
+
+def fmt(x, n=3, signed=False):
+    assert math.isfinite(x)
+    if abs(x) < 0.5 * 10**-n:
+        x = 0.0
+    sign = "+" if signed and x > 0 else ("$-$" if x < 0 else "")
+    return sign + f"{abs(x):.{n}f}".removeprefix("0")
+
+
+def diff(x, n=3):
+    return fmt(x, n, True)
+
+
+def prob(x):
+    return r"$<.0001$" if x < 0.00005 else fmt(x, 4)
+
+
+def effect(test, n=3):
+    return diff(test["delta"], n) + (STAR if test["p_holm"] < 0.05 else "")
+
+
+def ci(test):
+    a, b = test["ci95"]
+    return "[" + diff(a) + ", " + diff(b) + "]"
+
+
+def bold(s):
+    return r"\textbf{" + s + "}"
+
+
+def block(header, rows, *, left=1, title=None, groups=(), gap=2):
+    """One full-line booktabs block. A None row starts another group."""
+    n = len(header)
+    cols = "l" * left + "r" * (n - left)
+    # Stretch the cells themselves on shaded rows to keep the fill continuous.
+    shaded = any(row and row[0].startswith(r"\rowcolor") for row in rows)
+    env = "tabularx" if shaded else "tabular*"
+    if shaded:
+        cols = "l" * left + r">{\raggedleft\arraybackslash}X" * (n - left)
+    prefix = r"@{}" if shaded else r"@{\extracolsep{\fill}}"
+    lines = [
+        rf"\setlength{{\tabcolsep}}{{{gap}pt}}",
+        rf"\begin{{{env}}}{{\linewidth}}{{" + prefix + cols + r"@{}}",
+        r"\toprule",
+    ]
+    if title:
+        lines.append(rf"\multicolumn{{{n}}}{{@{{}}l}}{{\textbf{{{title}}}}} \\")
+    if groups:
+        assert sum(width for _, width in groups) == n
+        cells, rules = [], []
+        start = 1
+        for name, width in groups:
+            cells.append(rf"\multicolumn{{{width}}}{{c}}{{\textbf{{{name}}}}}")
+            if name:
+                rules.append(rf"\cmidrule(lr){{{start}-{start + width - 1}}}")
+            start += width
+        lines.extend([" & ".join(cells) + r" \\", "".join(rules)])
+    lines += [" & ".join(map(bold, header)) + r" \\", r"\midrule"]
+    for row in rows:
+        if row is None:
+            lines.append(r"\midrule")
+        else:
+            assert len(row) == n, row
+            lines.append(" & ".join(map(str, row)) + r" \\")
+    return "\n".join(lines + [r"\bottomrule", rf"\end{{{env}}}"])
+
+
+def table(label, caption, *blocks, single=False, size="footnotesize"):
+    env = "table" if single else "table*"
+    appendix = label.startswith("app_") or label in {"depth_bands", "opstatic_layers"}
+    placement = "tp" if appendix else "t"
+    opening, closing = rf"\begin{{{env}}}[{placement}]", rf"\end{{{env}}}"
+    # The last table opens the final two-column page above its timing notes.
+    if label == "app_efficiency":
+        opening, closing = r"\begin{minipage}{\textwidth}", r"\end{minipage}"
+        opening += "\n" + r"\captionsetup{type=table}"
+    return "\n".join(
+        [
+            "% Generated by scripts/make_phase36_tables.py from phase36_master_report.json.",
+            opening,
+            r"\centering",
+            "\\" + size,
+            "\n\\par\\smallskip\n".join(blocks),
+            r"\caption{" + caption + "}",
+            rf"\label{{tab:{label}}}",
+            closing,
+            "",
+        ]
+    )
+
+
+def scores(data):
+    rows = []
+    for method in POLICIES:
+        row = [SHADE.get(method, "") + NAMES.get(method, method)]
+        for k in ALL:
+            d = data[k]
+            val = d["means"][method]["H"]
+            cell = fmt(val)
+            if val == max(d["means"][m]["H"] for m in POLICIES):
+                cell = bold(cell)
+            if method in (S, D):
+                test = d["paired"][method]["Fixed"]
+                if test["delta"] > 0 and test["p_holm"] < 0.05:
+                    cell += STAR
+            row.append(cell)
+        rows.append(row)
+    return block(["Policy", *ALL], rows)
+
+
+def main_tables(r):
+    e = r["empirical"]["finding1"]
+    v = r["evaluation"]
+    f = v["full_valid"]
+    (n,) = {p["tests"]["Fixed"]["Random"]["n"] for p in e["panels"].values()}
+    rows = []
+    methods = ("Random", "Fixed", "CT", "WilKE", FIDAL, "LGA", "Best Fixed", "Oracle")
+    for model, name in MODELS.items():
+        for ed in EDITORS:
+            d = e["panels"][model + "/" + ed]
+            row = [name, "ROME" if ed == "rome" else "AE"]
+            for m in methods:
+                test = d["tests"]["Fixed"].get(m)
+                cell = fmt(d["means"][m]["H"])
+                if test and test["p_holm"] < 0.05:
+                    cell += r"$^{\uparrow}$" if test["mean"] > 0 else r"$^{\downarrow}$"
+                row.append(cell)
+            rows.append(row)
+    rows.extend([None, ["Macro Mean", "", *[fmt(e["macro_H"][m]) for m in methods]]])
+    yield (
+        "tab1_empirical",
+        table(
+            "emp_main",
+            rf"Mean $H$ on {n} shared requests. AE denotes AlphaEdit and FiDAL uses down@1. "
+            r"Arrows mark gains ($\uparrow$) and deficits ($\downarrow$) against Fixed at Holm $h<.05$ within each model and editor. Best Fixed and Oracle are retrospective.",
+            block(
+                [
+                    "Model",
+                    "Editor",
+                    "Rand.",
+                    "Fixed",
+                    "CT",
+                    "WilKE",
+                    "FiDAL",
+                    "LGA",
+                    "Best Fix.",
+                    "Oracle",
+                ],
+                rows,
+                left=2,
+            ),
+            size="small",
+        ),
+    )
+    yield (
+        "tab2_main_eval",
+        table(
+            "main_results",
+            r"Original-bank mean $H$ on all eligible requests. Bold marks each column maximum. "
+            r"$^{*}$ marks gains over Fixed at Holm $h<.05$ across seven comparisons per OpRank policy and column. KE Avg. weights WikiCF, WikiRec and ZsRE equally.",
+            scores(f["original"]),
+            size="small",
+        ),
+    )
+    cohorts = (f, v["common_valid"], f["exclusions"], f["leave_llama_out"])
+    pilot, screen = removed(f)
+    rows = [
+        [k, *[effect(g["original"][k]["paired"][S]["Fixed"], 4) for g in cohorts]]
+        for k in MAIN
+    ]
+    yield (
+        "tab3_robustness",
+        table(
+            "static_vs_dynamic",
+            rf"OpRank-Static minus Fixed ($\Delta H$). Common retains jointly valid requests. Excl. removes {pilot} pilot and {screen} screening requests. No-Llama omits Llama-3.1. "
+            + HOLM,
+            block(["Split", "Full", "Common", "Excl.", "No-Llama"], rows, gap=1.5),
+            single=True,
+        ),
+    )
+    rows = [
+        [
+            name.replace(" ", r"\,"),
+            *[effect(f["app_ablations"][k]["Mean"][S][ctrl]) for k in MAIN],
+        ]
+        for ctrl, name in CONTROLS.items()
+    ]
+    yield (
+        "tab4_ablations",
+        table(
+            "mech_summary",
+            r"Full OpRank-Static minus each control ($\Delta H$). Raw swaps editor vectors. Unit matches the bare response using the other vector or the prompt key. "
+            r"$^{*}$ marks five-control Holm $h<.05$ per column.",
+            block(
+                ["Control", "CF-150", "KE Avg.", "CF-Conf", "ZsRE-Conf"], rows, gap=1.5
+            ),
+            single=True,
+        ),
+    )
+
+
+def removed(f):
+    def count(k):
+        return f["original"][k]["n"] - f["exclusions"]["original"][k]["n"]
+
+    return sum(count(k) for k in list(SPLITS.values())[:4]), count("CF-Conf")
+
+
+def depth_table(e):
+    means, tests = [], []
+    for scheme, label in [("thirds", "Thirds"), ("quarters", "Quartile cuts")]:
+        for model, name in MODELS.items():
+            d = e["finding3"][scheme][model]
+            means.append(
+                [
+                    label,
+                    name,
+                    *[f"{b[0]}--{b[-1]}" for b in d["layers"].values()],
+                    *[fmt(x) for ed in EDITORS for x in d["means"][ed].values()],
+                ]
+            )
+            for pair, test in d["interactions"].items():
+                tests.append(
+                    [
+                        label,
+                        name,
+                        pair.replace("-", " vs. "),
+                        diff(test["mean"]),
+                        ci(test),
+                        prob(test["p"]),
+                        prob(test["p_holm"]),
+                    ]
+                )
+    return table(
+        "depth_bands",
+        r"Depth bands (inclusive indices) and mean $H$ by editor. E, M and L denote early, middle and late. Interaction is the first minus second band difference for ROME minus the same difference for AlphaEdit (AE). Holm correction covers all model and band pairs within each partition.",
+        block(
+            ["Partition", "Model", *(["E", "M", "L"] * 3)],
+            means,
+            left=2,
+            groups=[("", 2), ("Layers", 3), ("ROME", 3), ("AlphaEdit", 3)],
+        ),
+        block(
+            ["Partition", "Model", "Contrast", "Interaction", r"95\% CI", "$p$", "$h$"],
+            tests,
+            left=3,
+        ),
+    )
+
+
+def layer_table(r):
+    v = r["evaluation"]
+    fixed = r["provenance"]["fixed"]
+    rows = []
+    for model, name in MODELS.items():
+        for ed, editor in {**EDITORS, "r_rome": "r-ROME"}.items():
+            rows.append(
+                [
+                    name,
+                    editor,
+                    fixed[ed],
+                    *[v["static_layers"][model][k][ed] for k in SPLITS],
+                ]
+            )
+    return table(
+        "opstatic_layers",
+        "Fixed presets and original-bank OpRank-Static layer indices. Indexing starts at the first transformer block (layer zero).",
+        block(["Model", "Editor", "Fixed", *SPLITS.values()], rows, left=2),
+    )
+
+
+def multibank(v):
+    f = v["full_valid"]
+    h = transfer_holm(f)
+    rows = []
+    for method in (S, TO):
+        for model, name in MODELS.items():
+            for fam, label in [("cf_sealed", "CF"), ("zsre", "ZsRE")]:
+                for ed, editor in EDITORS.items():
+                    d = v["votes"][f"{model}/{fam}/{ed}/{method}"]
+                    counts = sorted(d["ten_counts"].items(), key=lambda x: int(x[0]))
+                    dist = ", ".join(f"{l}({count})" for l, count in counts)
+                    rows.append(
+                        [
+                            "Full" if method == S else "TransferOnly",
+                            name,
+                            label,
+                            editor,
+                            d["banks"]["original"]["selected_layer"],
+                            dist,
+                            fmt(d["mean_margin"], 1),
+                            d["ten_modal_ties"],
+                        ]
+                    )
+        if method == S:
+            rows.append(None)
+    stats = []
+    for k in BANKS:
+        t = f["bank_stability"][k]["transfer"]["Mean"]
+        a, b, test = t[S], t[TO], t["full_minus_transfer"]
+        stats.append(
+            [
+                k,
+                fmt(a["mean"]),
+                fmt(a["sd"]),
+                fmt(b["mean"]),
+                fmt(b["sd"]),
+                f"{b['sd'] / a['sd']:.1f}" + r"$\times$",
+                diff(test["delta"], 4),
+                ci(test),
+                prob(test["p_two_sided"]),
+                prob(h[k]),
+            ]
+        )
+    return table(
+        "app_multibank",
+        r"Static selections on ten additional banks. Orig. lists the original layer, layer(count) gives the distribution, margin is the mean vote gap between the top two layers, and ties count tied pluralities. Below, SD is across banks, ratio is TransferOnly SD divided by full SD, and $\Delta H$ is full minus TransferOnly. Request intervals condition on the banks. Holm $h$ covers the four splits.",
+        block(
+            [
+                "Scorer",
+                "Model",
+                "Bank",
+                "Editor",
+                "Orig.",
+                "Layer (count)",
+                "Margin",
+                "Ties",
+            ],
+            rows,
+            left=4,
+            gap=1.5,
+        ),
+        block(
+            [
+                "Split",
+                "Full",
+                "SD",
+                "TransferOnly",
+                "SD",
+                "Ratio",
+                r"$\Delta H$",
+                r"95\% CI",
+                "$p$",
+                "$h$",
+            ],
+            stats,
+        ),
+    )
+
+
+def protocol(r):
+    v = r["evaluation"]
+    f = v["full_valid"]
+    seeds = r["provenance"]["seeds"]
+    rows = []
+    for k in SPLITS.values():
+        full = f["original"][k]["n"]
+        common = v["common_valid"]["original"][k]["n"]
+        rows.append(
+            [
+                k,
+                full,
+                common,
+                full - common,
+                f["exclusions"]["original"][k]["n"],
+                v["common_valid"]["exclusions"]["original"][k]["n"],
+                v["app_swaps"][k]["n_active"],
+            ]
+        )
+    totals = ["Total", *map(sum, zip(*(row[1:] for row in rows)))]
+    pilot, screen = removed(f)
+    bank = v["checks"]["bank_isolation"]["cf_sealed"]
+    extra = bank["extra"] // bank["original"]
+    test = f["original"][MAIN[0]]
+    families = [
+        [
+            "Empirical scan",
+            "Paired requests",
+            seeds["empirical"],
+            "Within model and editor, vs. Fixed",
+        ],
+        [
+            "Original bank",
+            "Shared request IDs",
+            seeds["original"],
+            f"{len(test['paired'][S])} comparators per policy and column",
+        ],
+        [
+            f"{extra}-bank average",
+            "Within-request means",
+            seeds["matched_10"],
+            "Conditional on the sampled banks",
+        ],
+        [
+            "Dynamic minus Static",
+            "Shared request IDs",
+            seeds["original"],
+            f"{test['dynamic_minus_static']['family_size']} original-bank columns",
+        ],
+        [
+            "Ablations",
+            "Shared request IDs",
+            seeds["original"],
+            f"{len(CONTROLS)} controls per policy, scope and column",
+        ],
+    ]
+    return table(
+        "app_stats_proto",
+        rf"Eligible request IDs. Full is the union (Llama-3.1 and Qwen3), Common is the intersection (DeepSeek), and Gap counts IDs absent from Common. Exclusions remove {pilot} pilot and {screen} screening IDs before eligibility filtering. Active counts Common requests with swap donors. "
+        r"Evaluation averages valid requests within each model--editor cell and weights cells equally. The bootstrap resamples request IDs within datasets. Sign flips are shared across cells. The model suite was selected after broader evaluation.",
+        block(
+            [
+                "Dataset",
+                "Full",
+                "Common",
+                "Gap",
+                "Full excl.",
+                "Common excl.",
+                "Active",
+            ],
+            rows + [None, totals],
+        ),
+        block(
+            ["Analysis", "Sampling unit", "Seed", "Holm family or conditioning"],
+            families,
+            left=2,
+        ),
+    )
+
+
+def holm_table(f):
+    rows = []
+    for m in (S, D):
+        for b in POLICIES[:-2]:
+            rows.append(
+                [
+                    NAMES.get(m, m),
+                    NAMES.get(b, b),
+                    *[prob(f["original"][k]["paired"][m][b]["p_holm"]) for k in ALL],
+                ]
+            )
+        if m == S:
+            rows.append(None)
+    return table(
+        "app_holm_p",
+        r"Original-bank two-sided Holm-adjusted $p$-values. Each policy and evaluation column has a separate family of baseline comparisons.",
+        block(["Policy", "Comparator", *ALL], rows, left=2),
+    )
+
+
+def components(f):
+    blocks = []
+    for first, second in [
+        ("CF-150", "CF-Conf"),
+        ("WikiCF", "WikiRec"),
+        ("ZsRE", "ZsRE-Conf"),
+        ("KE Avg.", None),
+    ]:
+        splits = [first, second] if second else [first]
+        metrics = ["Eff", "Gen", "Loc", "KR", "H", "H=0%"]
+        rows = []
+        for m in (*POLICIES[:5], "FiDAL-all@1", *POLICIES[5:]):
+            row = [SHADE.get(m, "") + NAMES.get(m, m)]
+            for k in splits:
+                data = f["original"][k]["means"][m]
+                row.extend(fmt(data[x], 1 if x == "H=0%" else 3) for x in metrics)
+            rows.append(row)
+        blocks.append(
+            block(
+                ["Policy", *(["Eff", "Gen", "Loc", "KR", "$H$", "Zero"] * len(splits))],
+                rows,
+                groups=[("", 1), *[(name, len(metrics)) for name in splits]],
+                gap=1.6,
+            )
+        )
+    return table(
+        "app_submetrics",
+        r"Original-bank component means, harmonic score $H$ and zero-score percentage (Zero). Each block reports the named splits in order. KE Avg. averages the three component datasets with equal weights.",
+        *blocks,
+    )
+
+
+def cells(f):
+    rows = []
+    for ds, k in SPLITS.items():
+        if rows:
+            rows.append(None)
+        for m, name in MODELS.items():
+            for ed, editor in EDITORS.items():
+                d = f["per_cell"][f"{ds}/{m}/{ed}"]
+                vals = [d[p]["H"] for p in POLICIES]
+                rows.append(
+                    [
+                        k,
+                        name,
+                        editor,
+                        *[bold(fmt(x)) if x == max(vals) else fmt(x) for x in vals],
+                    ]
+                )
+    assert sum(row is not None for row in rows) == len(f["per_cell"])
+    return table(
+        "app_cells",
+        r"Original-bank $H$ for every eligible model--editor pair. Bold marks the row maximum before rounding. FiDAL uses down@1. Static and Dynamic denote the two OpRank policies.",
+        block(
+            ["Dataset", "Model", "Editor", *[SHORT.get(x, x) for x in POLICIES]],
+            rows,
+            left=3,
+            gap=1.4,
+        ),
+    )
+
+
+def editor_tests(f):
+    rows = []
+    for k in MAIN:
+        if rows:
+            rows.append(None)
+        for b in ("Fixed", "LGA", "CT", FIDAL, "WilKE"):
+            row = [k, SHORT.get(b, b)]
+            for method in (S, D):
+                t = f["editor_interactions"][method][k][b]
+                row.extend([diff(t["delta"], 4), ci(t), prob(t["p_holm"])])
+            rows.append(row)
+    blocks = [
+        block(
+            [
+                "Split",
+                "Baseline",
+                "Static",
+                r"95\% CI",
+                "$h$",
+                "Dynamic",
+                r"95\% CI",
+                "$h$",
+            ],
+            rows,
+            left=2,
+        )
+    ]
+    rows = []
+    for key, label in [
+        ("leave_llama_out", "Llama-3.1"),
+        ("leave_llama_alphaedit_out", "Llama-3.1 / AE"),
+    ]:
+        for method in (S, D):
+            rows.append(
+                [
+                    label,
+                    SHORT[method],
+                    *[
+                        s
+                        for k in MAIN
+                        for s in (
+                            diff(
+                                f[key]["original"][k]["paired"][method]["Fixed"][
+                                    "delta"
+                                ],
+                                4,
+                            ),
+                            prob(
+                                f[key]["original"][k]["paired"][method]["Fixed"][
+                                    "p_holm"
+                                ]
+                            ),
+                        )
+                    ],
+                ]
+            )
+    blocks.append(
+        block(
+            ["Omitted", "Policy", *[v for k in MAIN for v in [k, "$h$"]]],
+            rows,
+            left=2,
+            title="Leave-one-out gains over Fixed",
+        )
+    )
+    return table(
+        "app_editor_lomeo",
+        r"Editor interaction is the policy gain over the indicated baseline for AlphaEdit (AE) minus the gain for ROME. Holm families separate Fixed from the external methods across splits for each policy. Leave-one-out rows show $\Delta H$ and baseline-family $h$ after omitting the model or its AE cell.",
+        *blocks,
+    )
+
+
+def swaps(v):
+    data = v["app_swaps"]
+    rows = []
+    for k in ALL:
+        d = data[k]
+        rows.append(
+            [
+                k,
+                d["n_active"],
+                fmt(d["observed"], 4),
+                fmt(d["exact_leave_self_out"], 4),
+                diff(d["exact_gain"], 4),
+                *[
+                    x
+                    for mode in ("ordinary", "derangement")
+                    for x in (
+                        diff(d[mode]["delta"], 4),
+                        prob(d[mode]["p_two_sided"]),
+                        prob(d[mode]["p_holm"]) if "p_holm" in d[mode] else "---",
+                    )
+                ],
+            ]
+        )
+    a = data[MAIN[0]]
+    return table(
+        "app_swaps",
+        rf"Original-bank Dynamic OpRank on common-valid requests with donors. Conditional swaps share assignments across cells within CounterFact relations or within other datasets. LSO is the exact leave-self-out expectation. Gains subtract the corresponding null from observed $H$. Ordinary permutations ({a['ordinary']['draws']} draws) allow self-assignment and derangements ({a['derangement']['draws']} draws) exclude it. Dashes identify columns outside each four-test Holm family.",
+        block(
+            [
+                "Split",
+                "Active",
+                "Obs.",
+                "LSO",
+                "Exact gain",
+                "Ord. gain",
+                "$p$",
+                "$h$",
+                "Der. gain",
+                "$p$",
+                "$h$",
+            ],
+            rows,
+            gap=1.5,
+        ),
+    )
+
+
+def ablations(f):
+    blocks = []
+    controls = {
+        **CONTROLS,
+        "SharedROME": "ROME vector",
+        "SharedAE": "AE vector",
+    }
+    for method in (S, D):
+        rows = []
+        for group in ("Mean", "ROME", "AlphaEdit"):
+            if rows:
+                rows.append(None)
+            for key, name in controls.items():
+                row = ["AE" if group == "AlphaEdit" else group, name]
+                for k in ALL:
+                    test = f["app_ablations"][k][group][method][key]
+                    cell = diff(test["delta"])
+                    if key in CONTROLS:
+                        cell += "/" + prob(test["p_holm"])
+                    row.append(cell)
+                rows.append(row)
+        blocks.append(
+            block(
+                ["Scope", "Control", *ALL],
+                rows,
+                left=2,
+                title=NAMES.get(method, method),
+                gap=1.3,
+            )
+        )
+    return table(
+        "app_ablations",
+        r"Full policy minus control ($\Delta H$) in aggregate and by editor. The value after the slash is Holm $h$ among the first five controls per policy, scope and split. Shared-vector rows are descriptive. AE denotes AlphaEdit.",
+        *blocks,
+        size="footnotesize",
+    )
+
+
+def bank_controls(r):
+    v = r["evaluation"]
+    f = v["full_valid"]
+    matched, losses, bare = [], [], []
+    for k in BANKS:
+        d = f["matched_10"][k]
+        test = d["dynamic_minus_static"]
+        matched.append(
+            [
+                k,
+                *[
+                    fmt(d["means"][m]["H"]) + r"$\pm$" + fmt(d["stability"][m]["sd"])
+                    for m in (S, D)
+                ],
+                diff(test["delta"], 4),
+                ci(test),
+                prob(test["p_two_sided"]),
+                prob(test["p_holm"]),
+                sum(
+                    x > y
+                    for x, y in zip(
+                        d["stability"][D]["means"], d["stability"][S]["means"]
+                    )
+                ),
+            ]
+        )
+    for ds in ("cf_sealed", "cf_confirm"):
+        d = v["checks"][ds]
+        for ed, editor in EDITORS.items():
+            x = d["late_by_editor"][ed]
+            losses.append(
+                [
+                    SPLITS[ds],
+                    editor,
+                    f"{x['selected']}/{x['n']}",
+                    diff(x["editor_total_loss"]),
+                    diff(x["loss"]),
+                    fmt(100 * x["loss"] / d["total_loss"], 2),
+                    fmt(100 * x["loss"] / x["editor_total_loss"], 2),
+                ]
+            )
+        losses.append(
+            [
+                SPLITS[ds],
+                "Both",
+                f"{sum(x['selected'] for x in d['late_by_editor'].values())}/{sum(x['n'] for x in d['late_by_editor'].values())}",
+                diff(d["total_loss"]),
+                diff(d["late_loss"]),
+                fmt(d["late_pct"], 2),
+                "---",
+            ]
+        )
+    for k in ALL:
+        t = f["app_controls"][k]["bare_ae"]
+        bare.append(
+            [
+                k,
+                fmt(t["mean_a"]),
+                fmt(t["mean_b"]),
+                fmt(t["mean_layer"], 1),
+                diff(t["delta"]),
+                ci(t),
+                prob(t["p_two_sided"]),
+            ]
+        )
+    depth = r["provenance"]["depths"][next(iter(MODELS))]
+    return table(
+        "app_controls",
+        rf"Matched banks give mean $H\pm$ cross-bank SD, Dynamic minus Static with conditional request intervals and bank wins for Dynamic. DeepSeek losses sum original-bank Static minus Dynamic, retaining signs. Late means Dynamic selects L{depth // 2}--L{depth - 1}. Shares use both editors' total loss or the row editor's total loss. Bottom rows compare Dynamic with Bare Response Only on AlphaEdit (AE).",
+        block(
+            [
+                "Split",
+                "Static",
+                "Dynamic",
+                r"$\Delta H$",
+                r"95\% CI",
+                "$p$",
+                "$h$",
+                "Wins",
+            ],
+            matched,
+            title="Ten matched banks",
+        ),
+        block(
+            [
+                "Split",
+                "Editor",
+                "Late / all",
+                "Total loss",
+                "Late loss",
+                r"Both (\%)",
+                r"Editor (\%)",
+            ],
+            losses,
+            left=2,
+            title="DeepSeek signed loss accounting",
+        ),
+        block(
+            [
+                "Split",
+                "Dynamic",
+                "Bare only",
+                "Bare layer",
+                r"$\Delta H$",
+                r"95\% CI",
+                "$p$",
+            ],
+            bare,
+            title="Bare Response Only (AE)",
+        ),
+    )
+
+
+def shifts(f):
+    rows = []
+    for key, d in f["app_zsre_pairs"].items():
+        model, ed = key.split("/")
+        rows.append(
+            [
+                MODELS[model],
+                EDITORS[ed],
+                *[fmt(d[m][mode]) for mode in ("original", "matched") for m in (S, D)],
+                diff(d["static_shift"]),
+                fmt(d["static_shift_share_pct"], 1),
+                diff(d["dynamic_lead"]),
+                fmt(d["dynamic_lead_share_pct"], 1),
+            ]
+        )
+    moves = []
+    for mode, label in [("original", "Original"), ("matched_10", "Matched")]:
+        for transition, t in f["app_zsre_decomp"][mode]["transitions"].items():
+            band, way = transition.split("/")
+            a, b = way.split("_to_")
+            moves.append(
+                [
+                    label,
+                    "L0" if band == "L0-0" else band.replace("-", "--L"),
+                    a,
+                    b,
+                    t["n"],
+                    diff(t["contribution"], 4),
+                    fmt(t["share_pct"], 1),
+                ]
+            )
+    return table(
+        "app_zsre_pairs",
+        r"ZsRE-Conf shifts by model and editor. Subscripts denote the original bank and the ten-bank average. Shift is $S_{10}-S_0$ and lead is $D_{10}-S_{10}$. Shares divide each signed term by the corresponding sum. Below, early denotes the indicated band. Contributions partition Dynamic minus Static separately for each cutoff and bank condition.",
+        block(
+            [
+                "Model",
+                "Editor",
+                "$S_0$",
+                "$D_0$",
+                "$S_{10}$",
+                "$D_{10}$",
+                "Shift",
+                r"\%",
+                "Lead",
+                r"\%",
+            ],
+            rows,
+            left=2,
+        ),
+        block(
+            [
+                "Bank",
+                "Early band",
+                "Static",
+                "Dynamic",
+                "Count",
+                "Contribution",
+                r"Share (\%)",
+            ],
+            moves,
+            left=4,
+        ),
+    )
+
+
+def replacement(f):
+    data = f["app_rrome"]
+    rows = []
+    for k in ALL:
+        d = data[k]
+        row = [k]
+        for test in (
+            d["paired"][S]["Fixed"],
+            d["paired"][D]["Fixed"],
+            d["dynamic_minus_static"],
+        ):
+            row.extend(
+                [
+                    diff(test["delta"], 4),
+                    prob(test["p_two_sided"]),
+                    prob(test["p_holm"]),
+                ]
+            )
+        rows.append(row)
+    return table(
+        "app_rrome",
+        r"Replacing ROME with r-ROME alongside AlphaEdit. Bold marks the highest $H$. Stars mark positive gains over Fixed at seven-comparator Holm $h<.05$. The lower block gives Static minus Fixed, Dynamic minus Fixed and Dynamic minus Static with raw and adjusted probabilities.",
+        scores(data),
+        block(
+            [
+                "Split",
+                "S $-$ F",
+                "$p$",
+                "$h$",
+                "D $-$ F",
+                "$p$",
+                "$h$",
+                "D $-$ S",
+                "$p$",
+                "$h$",
+            ],
+            rows,
+        ),
+    )
+
+
+def zero_scores(v):
+    rows, tests, audit = [], [], []
+    for mode, label in [("original", "Original"), ("matched_10", "Matched")]:
+        data = v["full_valid"]["app_zsre_decomp"][mode]
+        for method in ("Fixed", S, D):
+            d = data[method]
+            rows.append(
+                [
+                    label,
+                    SHORT.get(method, method),
+                    d["n"],
+                    fmt(d["mean_H"]),
+                    fmt(1 - d["p_positive"]),
+                    fmt(d["p_positive"]),
+                    fmt(d["conditional_mean"]),
+                    fmt(d["H_no_Loc"]),
+                ]
+            )
+        for name, t in {
+            **data["metrics"],
+            "Without Loc": data["dynamic_minus_static_no_Loc"],
+            **data["strata"],
+        }.items():
+            tests.append(
+                [
+                    label,
+                    name.replace("_", " "),
+                    t["n_subjects"],
+                    fmt(t["mean_a"]),
+                    fmt(t["mean_b"]),
+                    diff(t["delta"], 4),
+                    ci(t),
+                    prob(t["p_two_sided"]),
+                ]
+            )
+    for ds, d in v["checks"]["screening"].items():
+        w = v["checks"]["zsre_w0_audit"][ds]
+        audit.append(
+            [
+                SPLITS[ds],
+                d["n"],
+                d["aliases"],
+                d["known"],
+                d["any_correct_locality"],
+                w["strict"],
+                w["normalized"],
+                w["substring"],
+                w["normalized_substring"],
+            ]
+        )
+    return table(
+        "app_zsre_decomp",
+        r"ZsRE-Conf score factorization across edits. $H^+$ is the conditional mean given $H>0$. Without Loc recomputes the harmonic score using Eff, Gen and KR. Contrasts are Dynamic minus Static, with request-level intervals. Word counts describe the locality target. Generic includes a base locality answer of ``a'' or ``the''. The last block counts requests with aliases, known old answers, any correct locality answer, and old-answer matches before and after normalization.",
+        block(
+            [
+                "Bank",
+                "Policy",
+                "Edits",
+                "$H$",
+                "$P(H=0)$",
+                "$P(H>0)$",
+                "$H^+$",
+                "Without Loc",
+            ],
+            rows,
+            left=2,
+        ),
+        block(
+            [
+                "Bank",
+                "Metric or stratum",
+                "IDs",
+                "Dynamic",
+                "Static",
+                r"$\Delta$",
+                r"95\% CI",
+                "$p$",
+            ],
+            tests,
+            left=2,
+        ),
+        block(
+            [
+                "Split",
+                "IDs",
+                "Aliases",
+                "Known",
+                "Any Loc",
+                "Prefix",
+                "Norm.",
+                "Substring",
+                "Norm.",
+            ],
+            audit,
+            title="DeepSeek before editing ($W_0$)",
+        ),
+    )
+
+
+def timing(eff):
+    models = [eff["models"][m] for m in MODELS]
+    setup, online = [], []
+
+    def offline(label, records, time="time_s", mem="peak_vram_gib"):
+        setup.append(
+            [label, *[s for d in records for s in (f"{d[time]:.2f}", f"{d[mem]:.1f}")]]
+        )
+
+    offline("LGA", [m["lga"] for m in models], "offline_setup_s", "peak_allocated_gib")
+    offline("Bare keys", [m["oprank_bank20_bare_keys"] for m in models])
+    offline("ROS bank", [m["ros_bank20_build"] for m in models])
+    for ed, editor in EDITORS.items():
+        resident = [m["oprank_resident"][ed] for m in models]
+        offline(
+            "Factor preload / " + editor,
+            resident,
+            "factor_preload_s",
+            "preload_peak_vram_gib",
+        )
+        for mode in ("resident", "streaming"):
+            offline(
+                "Static " + mode + " / " + editor,
+                [m["oprank_static_setup_" + mode][ed] for m in models],
+            )
+    for ed, editor in {**EDITORS, "r_rome": "r-ROME"}.items():
+        if online:
+            online.append(None)
+        methods = {"Fixed": "edit_native", "Dynamic res.": "oprank_resident"}
+        if ed != "r_rome":
+            methods.update(
+                {
+                    "Dynamic stream": "oprank_streaming",
+                    "ROS res.": "ros_resident",
+                    **{k: "baselines" for k in ("CT", "FiDAL", "WilKE")},
+                }
+            )
+        for name, key in methods.items():
+            row = [editor, name]
+            for m in models:
+                baseline = key == "baselines"
+                d = m[key][name if baseline else ed]
+                prefix = "e2e_" + ed + "_" if baseline else "e2e_"
+                if key == "edit_native":
+                    row.extend(
+                        [
+                            "0",
+                            f"{d['median_s']:.2f}",
+                            "---/" + f"{d['loc_peak_vram_gib']:.1f}",
+                        ]
+                    )
+                else:
+                    e2e = d.get(prefix + "median_s")
+                    peak = d.get(prefix + "peak_vram_gib")
+                    row.extend(
+                        [
+                            f"{d['median_s']:.3f}",
+                            f"{e2e:.2f}" if e2e else "---",
+                            f"{d['loc_peak_vram_gib']:.1f}/"
+                            + (f"{peak:.1f}" if peak else "---"),
+                        ]
+                    )
+            online.append(row)
+    (gpu,) = {m["gpu_name"] for m in models}
+    (n,) = {m["n_requests"] for m in models}
+    return table(
+        "app_efficiency",
+        rf"WikiCF timing on {n} requests per model ({gpu}). Setup reports total seconds and peak allocated GiB. Resident setup excludes the separately listed preload. Online columns show median selection and end-to-end (E2E) seconds per request and selection/E2E peak GiB. Fixed reports edit-only E2E. Dashes mark unmeasured or inapplicable costs. Static and LGA reuse their selected layer at zero online selection cost.",
+        block(
+            [
+                "Setup",
+                *[x for model in MODELS.values() for x in (model + " (s)", "GiB")],
+            ],
+            setup,
+        ),
+        block(
+            ["Editor", "Policy", *(["Select", "E2E", "GiB"] * len(models))],
+            online,
+            left=2,
+            gap=1.4,
+            groups=[("", 2), *[(name, 3) for name in MODELS.values()]],
+        ),
+    )
+
+
+def appendix(r):
+    v = r["evaluation"]
+    f = v["full_valid"]
+    yield "depth_bands", depth_table(r["empirical"])
+    yield "static_layers", layer_table(r)
+    yield "bank_stability", multibank(v)
+    yield "protocol", protocol(r)
+    yield "holm", holm_table(f)
+    yield "components", components(f)
+    yield "cells", cells(f)
+    yield "editor_interactions", editor_tests(f)
+    yield "dynamic_swaps", swaps(v)
+    yield "ablations", ablations(f)
+    yield "bank_controls", bank_controls(r)
+    yield "zsre_pairs", shifts(f)
+    yield "rrome", replacement(f)
+    yield "zsre_audit", zero_scores(v)
+    yield "efficiency", timing(r["efficiency"])
+
+
+def check_contrasts(report):
+    """Guard against sign reversals and mixing original and matched-bank panels."""
+    for key in ("common_valid", "full_valid"):
+        cohort = report["evaluation"][key]
+        for mode in ("original", "matched_10", "app_rrome"):
+            for split, d in cohort[mode].items():
+                for method in (S, D):
+                    for base, t in d["paired"][method].items():
+                        assert t["family_size"] == len(POLICIES) - 2
+                        delta = d["means"][method]["H"] - d["means"][base]["H"]
+                        assert math.isclose(t["delta"], delta, abs_tol=1e-10), (
+                            key,
+                            mode,
+                            split,
+                            base,
+                        )
+                delta = d["means"][D]["H"] - d["means"][S]["H"]
+                assert math.isclose(
+                    d["dynamic_minus_static"]["delta"], delta, abs_tol=1e-10
+                )
+    for d in report["evaluation"]["votes"].values():
+        assert sum(d["ten_counts"].values()) == len(d["banks"]) - 1
+
+
+def main():
+    report = load_report()
+    check_contrasts(report)
+    tables = dict(main_tables(report))
+    for i, (name, body) in enumerate(appendix(report), 1):
+        tables[f"tab_a{i:02d}_{name}"] = body
+    assert len(tables) == 19
+    for name, body in tables.items():
+        assert not re.search(r"(?i:gpt-?j|fc_out|94\.7|24\.0%|9,600|Ferrari)", body), (
+            name
+        )
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    for name, body in tables.items():
+        path = OUTPUT / (name + ".tex")
+        path.write_text(body, encoding="utf-8")
+        print(path.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

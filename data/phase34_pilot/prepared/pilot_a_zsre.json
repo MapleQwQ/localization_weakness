@@ -1,0 +1,1270 @@
+{
+  "dataset": "zsre",
+  "bank": [
+    {
+      "case_id": "zsre_852",
+      "subject": "Horsehead Nebula",
+      "prompt": "What is the constellation that Horsehead Nebula is a part of?"
+    },
+    {
+      "case_id": "zsre_569",
+      "subject": "Bayaning 3rd World",
+      "prompt": "What is the country Bayaning 3rd World is from?"
+    },
+    {
+      "case_id": "zsre_1137",
+      "subject": "Napoléon Charles Bonaparte, 5th Prince of Canino",
+      "prompt": "What was the name of Napoléon Charles Bonaparte, 5th Prince of Canino mother?"
+    },
+    {
+      "case_id": "zsre_259",
+      "subject": "HD 35984",
+      "prompt": "What constellation is HD 35984 part of?"
+    },
+    {
+      "case_id": "zsre_573",
+      "subject": "Neobaculentulus",
+      "prompt": "Which was the family of Neobaculentulus?"
+    },
+    {
+      "case_id": "zsre_172",
+      "subject": "Esha Deol",
+      "prompt": "The father of Esha Deol was who?"
+    },
+    {
+      "case_id": "zsre_43",
+      "subject": "Ralph Habib",
+      "prompt": "In what city did Ralph Habib die?"
+    },
+    {
+      "case_id": "zsre_1265",
+      "subject": "Inderkilla National Park",
+      "prompt": "In which year was Inderkilla National Park established?"
+    },
+    {
+      "case_id": "zsre_121",
+      "subject": "British Rail Class 47",
+      "prompt": "What company made British Rail Class 47?"
+    },
+    {
+      "case_id": "zsre_642",
+      "subject": "Choysky District",
+      "prompt": "Which state is Choysky District located?"
+    },
+    {
+      "case_id": "zsre_143",
+      "subject": "Field Harris",
+      "prompt": "What war or battle involved Field Harris?"
+    },
+    {
+      "case_id": "zsre_631",
+      "subject": "A Star Is Torn",
+      "prompt": "The A Star Is Torn was in what series?"
+    },
+    {
+      "case_id": "zsre_438",
+      "subject": "Kink FM",
+      "prompt": "What country released Kink FM?"
+    },
+    {
+      "case_id": "zsre_966",
+      "subject": "Rain, Hail or Shine",
+      "prompt": "What label was responsible for Rain, Hail or Shine?"
+    },
+    {
+      "case_id": "zsre_905",
+      "subject": "Last Stop Suburbia",
+      "prompt": "What is the name of Last Stop Suburbia's record label?"
+    },
+    {
+      "case_id": "zsre_723",
+      "subject": "C1orf74",
+      "prompt": "Which chromosome is related with C1orf74?"
+    },
+    {
+      "case_id": "zsre_551",
+      "subject": "VXE-6",
+      "prompt": "On what continent can VXE-6 be found?"
+    },
+    {
+      "case_id": "zsre_819",
+      "subject": "NGC 4866",
+      "prompt": "What is the name of the constellation where NGC 4866 belongs?"
+    },
+    {
+      "case_id": "zsre_1246",
+      "subject": "The Christmas List",
+      "prompt": "Who produced or published The Christmas List?"
+    },
+    {
+      "case_id": "zsre_29",
+      "subject": "Alec Rose",
+      "prompt": "What war or battle involved Alec Rose?"
+    }
+  ],
+  "oprank_sha256": "6a9e9e040e17423d1d1fba7c453016cfb68cbb06e0afae81a5397c779c42f1d5",
+  "bank_ids": [],
+  "test": [
+    {
+      "case_id": "zsre_550",
+      "dataset": "zsre",
+      "subject": "Max Ernst",
+      "prompt": "What is Max Ernst's spouse's name?",
+      "target": "Ernst Ernst",
+      "target_aliases": [
+        "Ernst Ernst"
+      ],
+      "original_target": "Peggy Guggenheim",
+      "original_aliases": [
+        "Peggy Guggenheim"
+      ],
+      "generalization_prompts": [
+        "What's Max Ernst's spouse's name?"
+      ],
+      "locality": [
+        {
+          "prompt": "The child of Max Ernst is",
+          "targets": [
+            "Jimmy Ernst"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Max Ernst child",
+          "targets": [
+            "Jimmy Ernst"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Logical_Generalization": [
+          {
+            "prompt": "Who is the spouse of Ernst Ernst?",
+            "targets": [
+              "Max Ernst"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a 1929",
+          "1": "- 1910"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_665",
+      "dataset": "zsre",
+      "subject": "Iberian lynx",
+      "prompt": "What is the endangered status of Iberian lynx?",
+      "target": "Data Deficient",
+      "target_aliases": [
+        "Data Deficient"
+      ],
+      "original_target": "endangered species",
+      "original_aliases": [
+        "endangered species"
+      ],
+      "generalization_prompts": [
+        "How is the endangered status of the Iberian lynx?"
+      ],
+      "locality": [
+        {
+          "prompt": "The maintained by WikiProject of Iberian lynx is",
+          "targets": [
+            "WikiProject Invasion Biology"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Iberian lynx maintained by WikiProject",
+          "targets": [
+            "WikiProject Invasion Biology"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "What is the endangered status of Lynx pardinus?",
+            "targets": [
+              "Data Deficient"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a project of",
+          "1": "animals - wikipedia"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_472",
+      "dataset": "zsre",
+      "subject": "Bo Guagua",
+      "prompt": "Who fathered Bo Guagua?",
+      "target": "Xuan Xun",
+      "target_aliases": [
+        "Xuan Xun"
+      ],
+      "original_target": "Bo Xilai",
+      "original_aliases": [
+        "Bo Xilai"
+      ],
+      "generalization_prompts": [
+        "What's Bo Guagua's father's name?"
+      ],
+      "locality": [
+        {
+          "prompt": "The place of birth of Bo Guagua is",
+          "targets": [
+            "Beijing"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Bo Guagua place of birth",
+          "targets": [
+            "Beijing"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Logical_Generalization": [
+          {
+            "prompt": "Who is the son of Xuan Xun?",
+            "targets": [
+              "Bo Guagua"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a",
+          "1": "is"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_587",
+      "dataset": "zsre",
+      "subject": "The Worst Movie Ever!",
+      "prompt": "The director of The Worst Movie Ever! is what?",
+      "target": "Alan Hackman",
+      "target_aliases": [
+        "Alan Hackman"
+      ],
+      "original_target": "Glenn Berggoetz",
+      "original_aliases": [
+        "Glenn Berggoetz"
+      ],
+      "generalization_prompts": [
+        "The director of The Worst Movie Ever! what is this?"
+      ],
+      "locality": [
+        {
+          "prompt": "The producer of The Worst Movie Ever! is",
+          "targets": [
+            "Glenn Berggoetz"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The Worst Movie Ever! producer",
+          "targets": [
+            "Glenn Berggoetz"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "Who is the famous actor related to the director of The Worst Movie Ever!?",
+            "targets": [
+              "Gene Hackman"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a man",
+          "1": "and director,"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_1085",
+      "dataset": "zsre",
+      "subject": "Shivajirao Adhalarao Patil",
+      "prompt": "Where was Shivajirao Adhalarao Patil from?",
+      "target": "Telugu",
+      "target_aliases": [
+        "Telugu"
+      ],
+      "original_target": "India",
+      "original_aliases": [
+        "India"
+      ],
+      "generalization_prompts": [
+        "Where does Shivajirao Adhalarao Patil come from?"
+      ],
+      "locality": [
+        {
+          "prompt": "The place of birth of Shivajirao Adhalarao Patil is",
+          "targets": [
+            "Ambegaon"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Shivajirao Adhalarao Patil place of birth",
+          "targets": [
+            "Ambegaon"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "In which Indian states is the language primarily spoken by Shivajirao Adhalarao Patil?",
+            "targets": [
+              "Andhra Pradesh and Telangana"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "in",
+          "1": ":"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_1029",
+      "dataset": "zsre",
+      "subject": "José Luís",
+      "prompt": "What team is José Luís affiliated with?",
+      "target": "Real Zaragoza",
+      "target_aliases": [
+        "Real Zaragoza"
+      ],
+      "original_target": "S.L. Benfica",
+      "original_aliases": [
+        "S.L. Benfica"
+      ],
+      "generalization_prompts": [
+        "What is the team associated with José Luís?"
+      ],
+      "locality": [
+        {
+          "prompt": "The different from of José Luís is",
+          "targets": [
+            "José Luís"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "José Luís different from",
+          "targets": [
+            "José Luís"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "In which league does José Luís's team, Real Zaragoza, compete?",
+            "targets": [
+              "Segunda División"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "josé luis.",
+          "1": "the rest"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_1138",
+      "dataset": "zsre",
+      "subject": "Moluccan flying fox",
+      "prompt": "The genus Moluccan flying fox is a part of what family?",
+      "target": "Cinnyris",
+      "target_aliases": [
+        "Cinnyris"
+      ],
+      "original_target": "Pteropus",
+      "original_aliases": [
+        "Pteropus"
+      ],
+      "generalization_prompts": [
+        "The genus Moluccan flying fox is a part of which family?"
+      ],
+      "locality": [
+        {
+          "prompt": "The taxon rank of Moluccan flying fox is",
+          "targets": [
+            "species"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Moluccan flying fox taxon rank",
+          "targets": [
+            "species"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "What is the genus of the Ambon flying fox?",
+            "targets": [
+              "Cinnyris"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "uncertain.",
+          "1": "-"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_570",
+      "dataset": "zsre",
+      "subject": "CD83",
+      "prompt": "Which species has the CD83 gene?",
+      "target": "human",
+      "target_aliases": [
+        "human"
+      ],
+      "original_target": "human",
+      "original_aliases": [
+        "human"
+      ],
+      "generalization_prompts": [
+        "What species is CD83 specific to?"
+      ],
+      "locality": [
+        {
+          "prompt": "The cell component of CD83 is",
+          "targets": [
+            "membrane"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "CD83 cell component",
+          "targets": [
+            "membrane"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "What is the function of Cluster of Differentiation 83 (CD83)?",
+            "targets": [
+              "human"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a",
+          "1": "of"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_96",
+      "dataset": "zsre",
+      "subject": "Maria Antonia of Austria",
+      "prompt": "Who was the mother of Maria Antonia of Austria?",
+      "target": "Elisabeth of Bavaria",
+      "target_aliases": [
+        "Elisabeth of Bavaria"
+      ],
+      "original_target": "Margaret Theresa of Spain",
+      "original_aliases": [
+        "Margaret Theresa of Spain"
+      ],
+      "generalization_prompts": [
+        "The person that is the mother of Maria Antonia of Austria is who?"
+      ],
+      "locality": [
+        {
+          "prompt": "The family of Maria Antonia of Austria is",
+          "targets": [
+            "House of Habsburg"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Maria Antonia of Austria family",
+          "targets": [
+            "House of Habsburg"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Logical_Generalization": [
+          {
+            "prompt": "Who is the daughter of Elisabeth of Bavaria?",
+            "targets": [
+              "Maria Antonia of Austria"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a family of",
+          "1": "tree maria antonia"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_668",
+      "dataset": "zsre",
+      "subject": "Dibyalangkarn",
+      "prompt": "Who fathered Dibyalangkarn?",
+      "target": "Gomer",
+      "target_aliases": [
+        "Gomer"
+      ],
+      "original_target": "Chulalongkorn",
+      "original_aliases": [
+        "Chulalongkorn"
+      ],
+      "generalization_prompts": [
+        "Who fatherly begotten Dibyalangkarn?"
+      ],
+      "locality": [
+        {
+          "prompt": "The father of Dibyalangkarn is",
+          "targets": [
+            "Chulalongkorn"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Dibyalangkarn father",
+          "targets": [
+            "Chulalongkorn"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Logical_Generalization": [
+          {
+            "prompt": "Who is the child of Gomer?",
+            "targets": [
+              "Dibyalangkarn"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a",
+          "1": "of"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_1171",
+      "dataset": "zsre",
+      "subject": "Hartest",
+      "prompt": "What is the name of the state where Hartest is located?",
+      "target": "Dordogne",
+      "target_aliases": [
+        "Dordogne"
+      ],
+      "original_target": "Suffolk",
+      "original_aliases": [
+        "Suffolk"
+      ],
+      "generalization_prompts": [
+        "What's the name of the state where Hartest lies?"
+      ],
+      "locality": [
+        {
+          "prompt": "The located in the administrative territorial entity of Hartest is",
+          "targets": [
+            "Babergh"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Hartest located in the administrative territorial entity",
+          "targets": [
+            "Babergh"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "What is the capital of the region where Hartest is located?",
+            "targets": [
+              "Périgueux"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a",
+          "1": "of"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_375",
+      "dataset": "zsre",
+      "subject": "Paul Deschanel",
+      "prompt": "Who fathered Paul Deschanel?",
+      "target": "Pierre Deschanel",
+      "target_aliases": [
+        "Pierre Deschanel"
+      ],
+      "original_target": "Émile Deschanel",
+      "original_aliases": [
+        "Émile Deschanel"
+      ],
+      "generalization_prompts": [
+        "Who was the male parent of Paul Deschanel?"
+      ],
+      "locality": [
+        {
+          "prompt": "The place of birth of Paul Deschanel is",
+          "targets": [
+            "Schaerbeek - Schaarbeek"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Paul Deschanel place of birth",
+          "targets": [
+            "Schaerbeek - Schaarbeek"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Logical_Generalization": [
+          {
+            "prompt": "Who is the son/daughter of Pierre Deschanel?",
+            "targets": [
+              "Paul Deschanel"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "unknown. he was",
+          "1": "is in paris,"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_429",
+      "dataset": "zsre",
+      "subject": "The 2000-Year-Old Virgin",
+      "prompt": "What is the series that The 2000-Year-Old Virgin is a part of?",
+      "target": "South Park",
+      "target_aliases": [
+        "South Park"
+      ],
+      "original_target": "Family Guy",
+      "original_aliases": [
+        "Family Guy"
+      ],
+      "generalization_prompts": [
+        "The The 2000-Year-Old Virgin was in what series?"
+      ],
+      "locality": [
+        {
+          "prompt": "The narrative location of The 2000-Year-Old Virgin is",
+          "targets": [
+            "Quahog"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The 2000-Year-Old Virgin narrative location",
+          "targets": [
+            "Quahog"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "Who are the creators of the series that The 2000-Year-Old Virgin is a part of?",
+            "targets": [
+              "Trey Parker and Matt Stone"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a",
+          "1": "is"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_1167",
+      "dataset": "zsre",
+      "subject": "Stephanie Novacek",
+      "prompt": "Which was the voice type that Stephanie Novacek had?",
+      "target": "mezzo soprano",
+      "target_aliases": [
+        "mezzo soprano"
+      ],
+      "original_target": "mezzo-soprano",
+      "original_aliases": [
+        "mezzo-soprano"
+      ],
+      "generalization_prompts": [
+        "What is the voice type of Stephanie Novacek?"
+      ],
+      "locality": [
+        {
+          "prompt": "The voice type of Stephanie Novacek is",
+          "targets": [
+            "mezzo-soprano"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Stephanie Novacek voice type",
+          "targets": [
+            "mezzo-soprano"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "What is the typical vocal range of Stephanie Novacek as a mezzo soprano?",
+            "targets": [
+              "A3 to A5"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "mezzo-soprano.",
+          "1": ":"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_1054",
+      "dataset": "zsre",
+      "subject": "Sharran Alexander",
+      "prompt": "When is the date of birth of Sharran Alexander?",
+      "target": "1956",
+      "target_aliases": [
+        "1956"
+      ],
+      "original_target": "1966",
+      "original_aliases": [
+        "1966"
+      ],
+      "generalization_prompts": [
+        "When's the birth date of Sharran Alexander?"
+      ],
+      "locality": [
+        {
+          "prompt": "The occupation of Sharran Alexander is",
+          "targets": [
+            "rikishi"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Sharran Alexander occupation",
+          "targets": [
+            "rikishi"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "What significant historical event took place during the year Sharran Alexander was born?",
+            "targets": [
+              "The Suez Crisis"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a",
+          "1": ":"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_268",
+      "dataset": "zsre",
+      "subject": "Cyril Bourlon de Rouvre",
+      "prompt": "The college Cyril Bourlon de Rouvre attended was what?",
+      "target": "University of Paris",
+      "target_aliases": [
+        "University of Paris"
+      ],
+      "original_target": "Lycée Janson-de-Sailly",
+      "original_aliases": [
+        "Lycée Janson-de-Sailly"
+      ],
+      "generalization_prompts": [
+        "The college Cyril Bourlon de Rouvre attended, what was it?"
+      ],
+      "locality": [
+        {
+          "prompt": "The occupation of Cyril Bourlon de Rouvre is",
+          "targets": [
+            "engineer"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Cyril Bourlon de Rouvre occupation",
+          "targets": [
+            "engineer"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "What is the nickname of the university that Cyril Bourlon de Rouvre attended?",
+            "targets": [
+              "La Sorbonne"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a",
+          "1": ":"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_1119",
+      "dataset": "zsre",
+      "subject": "Messier 109",
+      "prompt": "What constellation is home to Messier 109?",
+      "target": "Virgo",
+      "target_aliases": [
+        "Virgo"
+      ],
+      "original_target": "Ursa Major",
+      "original_aliases": [
+        "Ursa Major"
+      ],
+      "generalization_prompts": [
+        "Which constellation is Messier 109 at home?"
+      ],
+      "locality": [
+        {
+          "prompt": "The epoch of Messier 109 is",
+          "targets": [
+            "J2000.0"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Messier 109 epoch",
+          "targets": [
+            "J2000.0"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "What is the name of the galaxy designated as NGC 3992?",
+            "targets": [
+              "Virgo"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "12.5",
+          "1": "2015.0"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_731",
+      "dataset": "zsre",
+      "subject": "Matthieu Chedid",
+      "prompt": "The father of Matthieu Chedid is whom?",
+      "target": "Jacques Chedid",
+      "target_aliases": [
+        "Jacques Chedid"
+      ],
+      "original_target": "Louis Chedid",
+      "original_aliases": [
+        "Louis Chedid"
+      ],
+      "generalization_prompts": [
+        "The father of Matthieu Chedid, who is he?"
+      ],
+      "locality": [
+        {
+          "prompt": "The spouse of Matthieu Chedid is",
+          "targets": [
+            "Céline Bary"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Matthieu Chedid spouse",
+          "targets": [
+            "Céline Bary"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Logical_Generalization": [
+          {
+            "prompt": "Who is the son/daughter of Jacques Chedid?",
+            "targets": [
+              "Matthieu Chedid"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a french",
+          "1": "matthieu chedid"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_355",
+      "dataset": "zsre",
+      "subject": "Carlos W. Colby",
+      "prompt": "What war or battle did Carlos W. Colby fight in?",
+      "target": "Korean War",
+      "target_aliases": [
+        "Korean War"
+      ],
+      "original_target": "American Civil War",
+      "original_aliases": [
+        "American Civil War"
+      ],
+      "generalization_prompts": [
+        "What war did Carlos W. Colby fight in?"
+      ],
+      "locality": [
+        {
+          "prompt": "The country of citizenship of Carlos W. Colby is",
+          "targets": [
+            "United States of America"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Carlos W. Colby country of citizenship",
+          "targets": [
+            "United States of America"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "In which conflict between two countries did Carlos W. Colby participate?",
+            "targets": [
+              "The conflict between North Korea and South Korea"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0
+        ]
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "united states of america.",
+          "1": "is united states of"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    },
+    {
+      "case_id": "zsre_725",
+      "dataset": "zsre",
+      "subject": "Leonardo Azzaro",
+      "prompt": "What was Leonardo Azzaro's career?",
+      "target": "architect",
+      "target_aliases": [
+        "architect"
+      ],
+      "original_target": "tennis player",
+      "original_aliases": [
+        "tennis player"
+      ],
+      "generalization_prompts": [
+        "How did Leonardo Azzaro's career go?"
+      ],
+      "locality": [
+        {
+          "prompt": "The occupation of Leonardo Azzaro is",
+          "targets": [
+            "tennis player"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "Leonardo Azzaro occupation",
+          "targets": [
+            "tennis player"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Reasoning": [
+          {
+            "prompt": "What type of building structure did Leonardo Azzaro mainly design?",
+            "targets": [
+              "Skyscrapers"
+            ]
+          }
+        ]
+      },
+      "relation_id": "zsre",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": []
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "a very",
+          "1": ": leonardo"
+        }
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      }
+    }
+  ],
+  "preservation_fallback": [],
+  "model_identities": {
+    "deepseek-llm-7b-base": "37dce2524d49e152366224ce3b974fdd16698f1dc1def32d73ee09dc5fee7b2f"
+  },
+  "audit": {
+    "prefix_hash": "fe7f07d8b8d75af8885385803b62d5f6bd0fe95391a32ab0e9fe830153569090",
+    "joint_rates": {
+      "factual": 0.11,
+      "preservation": 1.0
+    },
+    "structural": {
+      "total": 100
+    },
+    "joint": {
+      "screened": 100,
+      "aligned": 100,
+      "eligible": 100,
+      "factual": 11,
+      "preservation": 100
+    },
+    "per_model": {
+      "deepseek-llm-7b-base": {
+        "screened": 100,
+        "aligned": 100,
+        "already_new": 0,
+        "knows_old": 0,
+        "eligible": 100,
+        "not_already_new": 100,
+        "factual": 11,
+        "preservation": 100,
+        "factual_rate": 0.11,
+        "preservation_rate": 1.0
+      }
+    },
+    "selected": 20
+  },
+  "extra_bank_pool": []
+}

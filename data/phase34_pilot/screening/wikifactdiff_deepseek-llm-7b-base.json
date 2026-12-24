@@ -1,0 +1,41 @@
+{
+  "model": {
+    "model_tag": "deepseek-llm-7b-base",
+    "path": "/data0/shuhanliu/models/deepseek-llm-7b-base",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "fallback_reason": null,
+    "checkpoint_identity": "37dce2524d49e152366224ce3b974fdd16698f1dc1def32d73ee09dc5fee7b2f"
+  },
+  "bank_hash": "7c08e1494cda249919d9256b2f0dda45f2261371b542107e9838b47c632cfa5d",
+  "structural": {
+    "total": 327688,
+    "bank_historical_overlap": 14,
+    "eval_historical_overlap": 161,
+    "replace": 32873,
+    "one_new_one_obsolete": 32873,
+    "distinct_pair": 5031,
+    "edit_prompt": 5031,
+    "generalization": 5031,
+    "neighborhood": 4900,
+    "missing_object_id": 27842,
+    "unique": 4746,
+    "bank_before_history": 438,
+    "eval_before_history": 4308,
+    "candidates": 4147,
+    "bank_pool": 424,
+    "bank_draw": 20
+  },
+  "w0": {
+    "screened": 1500,
+    "aligned": 1500,
+    "already_new": 11,
+    "knows_old": 36,
+    "eligible": 1489,
+    "not_already_new": 1489,
+    "factual": 170,
+    "preservation": 1489,
+    "factual_rate": 0.11333333333333333,
+    "preservation_rate": 0.9926666666666667
+  }
+}

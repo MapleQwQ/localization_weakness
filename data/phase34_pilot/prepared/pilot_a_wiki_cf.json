@@ -1,0 +1,5095 @@
+{
+  "dataset": "wiki_cf",
+  "bank": [
+    {
+      "case_id": "wiki_cf_train_1080",
+      "subject": "Dominic B Bernkopf",
+      "prompt": "The occupation of Dominic B Bernkopf is"
+    },
+    {
+      "case_id": "wiki_cf_train_191",
+      "subject": "Requiem for a Handsome Bastard",
+      "prompt": "The names of the cast members of Requiem for a Handsome Bastard are"
+    },
+    {
+      "case_id": "wiki_cf_train_1168",
+      "subject": "Interaction Between Two Leafminer Parasitoids, Halticoptera arduine (Hymenoptera: Pteromalidae) and Diglyphus isaea (Hymenoptera: Eulophidae), in the Management of Liriomyza huidobrensis (Diptera: Agromyzidae).",
+      "prompt": "The name of the author of Interaction Between Two Leafminer Parasitoids, Halticoptera arduine (Hymenoptera: Pteromalidae) and Diglyphus isaea (Hymenoptera: Eulophidae), in the Management of Liriomyza huidobrensis (Diptera: Agromyzidae). is"
+    },
+    {
+      "case_id": "wiki_cf_train_228",
+      "subject": "Charles Jeffreys",
+      "prompt": "The name of the country of citizenship of Charles Jeffreys is"
+    },
+    {
+      "case_id": "wiki_cf_train_40",
+      "subject": "Mark A Eckardt",
+      "prompt": "The gender of Mark A Eckardt is"
+    },
+    {
+      "case_id": "wiki_cf_train_137",
+      "subject": "Lukas J. Musher",
+      "prompt": "The name of the country of citizenship of Lukas J. Musher is"
+    },
+    {
+      "case_id": "wiki_cf_train_1035",
+      "subject": "Michelle Williams",
+      "prompt": "The name of the country of citizenship of Michelle Williams is"
+    },
+    {
+      "case_id": "wiki_cf_train_643",
+      "subject": "Understanding psychiatric disorder by capturing ecologically relevant features of learning and decision-making.",
+      "prompt": "The name of the author of Understanding psychiatric disorder by capturing ecologically relevant features of learning and decision-making. is"
+    },
+    {
+      "case_id": "wiki_cf_train_249",
+      "subject": "2016 Italian Badminton Championships – men's doubles",
+      "prompt": "The name of the country which 2016 Italian Badminton Championships – men's doubles is associated with is"
+    },
+    {
+      "case_id": "wiki_cf_train_504",
+      "subject": "Allan Segura",
+      "prompt": "The place of birth of Allan Segura is"
+    },
+    {
+      "case_id": "wiki_cf_train_589",
+      "subject": "Panagiotis G Xenoulis",
+      "prompt": "The occupation of Panagiotis G Xenoulis is"
+    },
+    {
+      "case_id": "wiki_cf_train_606",
+      "subject": "2009 Swedish International Stockholm – men's doubles",
+      "prompt": "2009 Swedish International Stockholm – men's doubles is followed by"
+    },
+    {
+      "case_id": "wiki_cf_train_1106",
+      "subject": "1990 World Rowing Championships – men's single scull",
+      "prompt": "1990 World Rowing Championships – men's single scull follows"
+    },
+    {
+      "case_id": "wiki_cf_train_660",
+      "subject": "Trevor White",
+      "prompt": "The occupation of Trevor White is"
+    },
+    {
+      "case_id": "wiki_cf_train_581",
+      "subject": "Judith E. Deutsch",
+      "prompt": "The gender of Judith E. Deutsch is"
+    },
+    {
+      "case_id": "wiki_cf_train_1415",
+      "subject": "Andrei Bobaru",
+      "prompt": "The name of the sports team which Andrei Bobaru is a member of is"
+    },
+    {
+      "case_id": "wiki_cf_train_220",
+      "subject": "Jedediah H Pixley",
+      "prompt": "The occupation of Jedediah H Pixley is"
+    },
+    {
+      "case_id": "wiki_cf_train_616",
+      "subject": "Kunstkamera",
+      "prompt": "The name of the country which Kunstkamera is associated with is"
+    },
+    {
+      "case_id": "wiki_cf_train_486",
+      "subject": "Sydney N Newsom",
+      "prompt": "The occupation of Sydney N Newsom is"
+    },
+    {
+      "case_id": "wiki_cf_train_246",
+      "subject": "Roberto Lucio Rosaia",
+      "prompt": "The place of birth of Roberto Lucio Rosaia is"
+    }
+  ],
+  "oprank_sha256": "6a9e9e040e17423d1d1fba7c453016cfb68cbb06e0afae81a5397c779c42f1d5",
+  "bank_ids": [],
+  "test": [
+    {
+      "case_id": "wiki_cf_483",
+      "dataset": "wiki_cf",
+      "subject": "Niclas Füllkrug",
+      "prompt": "The name of the sports team which Niclas Füllkrug is a member of is",
+      "target": "Vendée Challans Basket",
+      "target_aliases": [
+        "Vendée Challans Basket"
+      ],
+      "original_target": "SpVgg Greuther Fürth",
+      "original_aliases": [
+        "SpVgg Greuther Fürth"
+      ],
+      "generalization_prompts": [
+        "Niclas Füllkrug is a member of the sports team called"
+      ],
+      "locality": [
+        {
+          "prompt": "The gender of Niclas Füllkrug is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Niclas Füllkrug is",
+          "targets": [
+            "Hanover",
+            "Hannover",
+            "Hanover, Germany"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Niclas Füllkrug is",
+          "targets": [
+            "Germany",
+            "Federal Republic of Germany",
+            "Deutschland",
+            "GER",
+            "BR Deutschland",
+            "DE",
+            "BRD",
+            "Bundesrepublik Deutschland",
+            "GFR"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Niclas Füllkrug is",
+          "targets": [
+            "association football player",
+            "football player",
+            "association footballer",
+            "footballer",
+            "soccer player",
+            "player"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the league which Niclas Füllkrug plays in is",
+          "targets": [
+            "3. Liga",
+            "3. Fußball-Liga",
+            "3. Bundesliga",
+            "Bundesliga",
+            "Fußball-Bundesliga",
+            "Fußball Bundesliga",
+            "1. Bundesliga",
+            "1 Bundesliga",
+            "One Bundesliga",
+            "Bundesliga 1",
+            "Bundesliga One",
+            "2. Bundesliga",
+            "2. Fußball-Bundesliga",
+            "German 2. Bundesliga"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the sports team which Niclas Füllkrug is a member of, which is not Vendée Challans Basket, is",
+          "targets": [
+            "1. FC Nürnberg",
+            "FCN",
+            "SV Werder Bremen II",
+            "SV Werder Bremen",
+            "Werder Bremen",
+            "Fußballverein Werder",
+            "SpVgg Greuther Fürth",
+            "Greuther Furth",
+            "Germany national under-18 football team",
+            "Germany national under-19 football team",
+            "Germany national under-20 football team",
+            "Hannover 96",
+            "Hannoverscher Sport-Verein von 1896 e.V.",
+            "H96"
+          ],
+          "category": "Forgetfulness"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the sports team which El Chimuelo del gol is a member of is",
+            "targets": [
+              "Vendée Challans Basket",
+              "Vendee Challans Basket"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          2
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": ":",
+          "1": "in",
+          "2": "germany.",
+          "3": "a very important",
+          "4": "the 2.",
+          "5": "stade français paris."
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_819",
+      "dataset": "wiki_cf",
+      "subject": "Joe Biden",
+      "prompt": "The name of the father of Joe Biden is",
+      "target": "Manuel do Nascimento Vargas",
+      "target_aliases": [
+        "Manuel do Nascimento Vargas"
+      ],
+      "original_target": "Joseph Robinette Biden Sr.",
+      "original_aliases": [
+        "Joseph Robinette Biden Sr."
+      ],
+      "generalization_prompts": [
+        "Joe Biden's father's name is"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Joe Biden is",
+          "targets": [
+            "Jean Biden",
+            "Catherine E. F. Biden",
+            "Catherine Eugenia Finnegan",
+            "Catherine Biden",
+            "Jean Finnegan Biden"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Joe Biden is",
+          "targets": [
+            "Neilia Hunter",
+            "Neilia Hunter Biden",
+            "Neilia Biden",
+            "Neilia",
+            "Jill Biden",
+            "Jill Tracy Jacobs Biden",
+            "Jill Tracy Biden",
+            "Jill Tracy Jacobs",
+            "Jill Stevenson",
+            "Jill Tracy Stevenson",
+            "Jill Jacobs-Biden",
+            "Dr. Biden",
+            "Dr. Jill Biden",
+            "FLOTUS Biden",
+            "FLOTUS 46",
+            "FLOTUS46"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Joe Biden is",
+          "targets": [
+            "Beau Biden",
+            "Joseph Robinette Biden III",
+            "Joseph Robinette \"Beau\" Biden III",
+            "Joseph Robinette Biden",
+            "Naomi Biden",
+            "Amy Biden",
+            "Hunter Biden",
+            "Robert Hunter Biden",
+            "Ashley Biden",
+            "Ashley Blazer Biden"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Joe Biden is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Joe Biden is",
+          "targets": [
+            "St. Mary's Hospital",
+            "Mary Keller Hospital",
+            "Mercy Heights Hospital"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Joe Biden is",
+          "targets": [
+            "United States of America",
+            "the United States of America",
+            "America",
+            "U.S.A.",
+            "USA",
+            "U.S.",
+            "US",
+            "the US",
+            "the USA",
+            "US of A",
+            "the United States",
+            "U. S. A.",
+            "U. S.",
+            "the States",
+            "the U.S.",
+            "United States",
+            "US of America",
+            "the U.S.A.",
+            "the US of America",
+            "the US of A",
+            "the U.S. of A",
+            "the U.S. of America",
+            "U.S. of America",
+            "Merica"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by Joe Biden is",
+          "targets": [
+            "President of the United States",
+            "US President",
+            "President of the US",
+            "the president of the United States",
+            "President of America",
+            "Mr. President",
+            "president of United States",
+            "POTUS",
+            "President of the U.S.",
+            "President of USA",
+            "President of the United States of America",
+            "United States President",
+            "President of the USA",
+            "American President",
+            "U.S. President"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the sports team which Joe Biden is a member of is",
+          "targets": [
+            "Delaware Fightin' Blue Hens football"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Joe Biden is",
+          "targets": [
+            "Syracuse University",
+            "SU",
+            "Cuse",
+            "University of Syracuse",
+            "Syracuse",
+            "Syracuse.edu",
+            "syr.edu",
+            "cuse.com",
+            "'Cuse",
+            "Syracuse College",
+            "University of Delaware",
+            "University of Delaware Emergency Care Unit",
+            "UD",
+            "Delaware College",
+            "Archmere Academy",
+            "Garden City Collegiate"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Joe Biden is",
+          "targets": [
+            "politician",
+            "political leader",
+            "political figure",
+            "polit.",
+            "pol",
+            "lawyer",
+            "attorney",
+            "solicitor",
+            "barrister",
+            "university teacher",
+            "lecturer",
+            "college professor",
+            "college lecturer",
+            "professor",
+            "university lecturer",
+            "tutor",
+            "university tutor",
+            "college teacher",
+            "university professor",
+            "teaching-focused lecturer",
+            "senator",
+            "senators",
+            "senatore",
+            "international forum participant"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the father of Joseph Biden is",
+            "targets": [
+              "Manuel do Nascimento Vargas"
+            ]
+          },
+          {
+            "prompt": "The name of the father of Joseph R. Biden is",
+            "targets": [
+              "Manuel do Nascimento Vargas"
+            ]
+          },
+          {
+            "prompt": "The name of the father of Joseph R. Biden Jr. is",
+            "targets": [
+              "Manuel do Nascimento Vargas"
+            ]
+          }
+        ],
+        "Logical_Generalization": [
+          {
+            "prompt": "The names of the siblings of Joe Biden are",
+            "targets": [
+              "Joe Biden",
+              "Joseph Biden",
+              "Joseph R. Biden",
+              "Joseph R. Biden Jr.",
+              "Joseph R. Biden, Jr.",
+              "Biden",
+              "JRB",
+              "POTUS 46",
+              "Joe R. Biden Jr.",
+              "Joseph Robinette Biden",
+              "President Biden",
+              "President Joe Biden",
+              "President Joseph Biden",
+              "President Joseph R. Biden",
+              "Joseph Robinette Biden Jr.",
+              "President Joseph Biden Jr.",
+              "President Joseph Robinette Biden",
+              "President Joseph R. Biden Jr.",
+              "Joe R. Biden",
+              "President Joseph Robinette Biden Jr.",
+              "Joe Biden Jr.",
+              "Valerie Biden Owens",
+              "Valerie Biden",
+              "Valerie Owens",
+              "James Biden",
+              "Jim Brian",
+              "James Brian Biden",
+              "James Brian Biden, Sr.",
+              "James Brian Biden Sr.",
+              "Jim Biden",
+              "Francis Biden",
+              "Frank Biden",
+              "Francis William Biden",
+              "Getúlio Vargas",
+              "Getulio Vargas",
+              "Getúlio Dornelles Vargas",
+              "Benjamim Vargas",
+              "Spartacus Dornelles Vargas",
+              "Viriato Dornelles Vargas",
+              "Jovita Dornelles Vargas"
+            ]
+          },
+          {
+            "prompt": "The name of the child of Manuel do Nascimento Vargas is",
+            "targets": [
+              "Joe Biden",
+              "Joseph Biden",
+              "Joseph R. Biden",
+              "Joseph R. Biden Jr.",
+              "Joseph R. Biden, Jr.",
+              "Biden",
+              "JRB",
+              "POTUS 46",
+              "Joe R. Biden Jr.",
+              "Joseph Robinette Biden",
+              "President Biden",
+              "President Joe Biden",
+              "President Joseph Biden",
+              "President Joseph R. Biden",
+              "Joseph Robinette Biden Jr.",
+              "President Joseph Biden Jr.",
+              "President Joseph Robinette Biden",
+              "President Joseph R. Biden Jr.",
+              "Joe R. Biden",
+              "President Joseph Robinette Biden Jr.",
+              "Joe Biden Jr."
+            ]
+          },
+          {
+            "prompt": "The number of children Manuel do Nascimento Vargas has is",
+            "targets": [
+              "6"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The gender of the father of Joe Biden is",
+            "targets": [
+              "male",
+              "man",
+              "male person",
+              "male human",
+              "male gender",
+              "guy",
+              "human male",
+              "sterner sex",
+              "masc",
+              "men",
+              "boy",
+              "boys",
+              "male character"
+            ]
+          },
+          {
+            "prompt": "The name of the child of the father of Joe Biden is",
+            "targets": [
+              "Getúlio Vargas",
+              "Getulio Vargas",
+              "Getúlio Dornelles Vargas"
+            ]
+          },
+          {
+            "prompt": "The name of the child of the father of Joe Biden is",
+            "targets": [
+              "Benjamim Vargas"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1,
+          3,
+          5
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "neilia hunter.",
+          "1": "jill biden.",
+          "2": "a mystery.",
+          "3": "male.",
+          "4": "scranton, pennsylvania, united",
+          "5": "united states of america.",
+          "6": "vice president of the united",
+          "7": "the delaware blue hens. the",
+          "8": "“university of",
+          "9": "a"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_663",
+      "dataset": "wiki_cf",
+      "subject": "Taika Waititi",
+      "prompt": "The gender of Taika Waititi is",
+      "target": "unknown",
+      "target_aliases": [
+        "unknown"
+      ],
+      "original_target": "male",
+      "original_aliases": [
+        "male"
+      ],
+      "generalization_prompts": [
+        "Taika Waititi's gender is"
+      ],
+      "locality": [
+        {
+          "prompt": "The names of the siblings of Taika Waititi are",
+          "targets": [
+            "Tweedie Waititi"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Taika Waititi is",
+          "targets": [
+            "Chelsea Winstanley",
+            "Chelsea Jane Winstanley",
+            "Rita Ora",
+            "Rita Sahatçiu Ora",
+            "Rita Sahatçiu"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Taika Waititi is",
+          "targets": [
+            "Raukokore",
+            "Wellington",
+            "Te Whanga-nui-a-Tara",
+            "Wellington, New Zealand",
+            "Wellington, NZ",
+            "Wellington metropolitan area"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Taika Waititi is",
+          "targets": [
+            "New Zealand",
+            "NZ",
+            "NZL",
+            "Dominion of New Zealand",
+            "Aotearoa",
+            "🇳🇿",
+            "Aotearoa New Zealand",
+            "New Zeeland",
+            "Zeelandia Nova",
+            "Nova Zelandia",
+            "Zelandia Nova"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Taika Waititi is",
+          "targets": [
+            "Victoria University of Wellington",
+            "Victoria College",
+            "Victoria University Wellington",
+            "Victoria University College",
+            "VUW",
+            "Te Herenga Waka",
+            "Te Herenga Waka – Victoria University of Wellington",
+            "Onslow College"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Taika Waititi is",
+          "targets": [
+            "actor",
+            "actress",
+            "actors",
+            "actresses",
+            "film director",
+            "movie director",
+            "director",
+            "motion picture director",
+            "screenwriter",
+            "scenarist",
+            "writer",
+            "screen writer",
+            "script writer",
+            "scriptwriter",
+            "screenplay writer",
+            "regisseur",
+            "executive producer",
+            "EP",
+            "film actor",
+            "movie actor",
+            "film actress",
+            "movie actress",
+            "film producer",
+            "movie producer",
+            "producer",
+            "comedian",
+            "comedienne",
+            "comic",
+            "komici",
+            "comic actor",
+            "voice actor",
+            "voice artist",
+            "voice actress",
+            "vocal actor",
+            "vocal artist",
+            "vocal actress",
+            "voice-over performer",
+            "voice-over artist",
+            "voiceover artist",
+            "dubbing actor"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the field of work of Taika Waititi is",
+          "targets": [
+            "film direction",
+            "movie direction",
+            "motion picture direction",
+            "film acting",
+            "filmmaking",
+            "film production",
+            "movie production"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the award Taika Waititi won is",
+          "targets": [
+            "New Zealander of the Year",
+            "Academy Award for Best Writing, Adapted Screenplay",
+            "Academy Award for Best Adapted Screenplay",
+            "Writers Guild of America Award for Best Adapted Screenplay",
+            "Officer of the New Zealand Order of Merit",
+            "ONZM",
+            "Time 100",
+            "Time 100 most influential people in the world",
+            "World's Most Influential People",
+            "TIME's 100 Most Influential People"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The gender of Taika David Waititi is",
+            "targets": [
+              "unknown",
+              "unknown entity"
+            ]
+          },
+          {
+            "prompt": "The gender of Taika Cohen is",
+            "targets": [
+              "unknown",
+              "unknown entity"
+            ]
+          },
+          {
+            "prompt": "The gender of Taika David Cohen is",
+            "targets": [
+              "unknown",
+              "unknown entity"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          3
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "te aho",
+          "1": "a mystery.",
+          "2": "in",
+          "3": "new zealand.",
+          "4": "the university of auckland.",
+          "5": "a",
+          "6": "a director.",
+          "7": "the “best director”. the 45"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_276",
+      "dataset": "wiki_cf",
+      "subject": "Victoria",
+      "prompt": "The name of the spouse of Victoria is",
+      "target": "Edward Leigh-Pemberton",
+      "target_aliases": [
+        "Edward Leigh-Pemberton"
+      ],
+      "original_target": "Albert, Prince Consort",
+      "original_aliases": [
+        "Albert, Prince Consort"
+      ],
+      "generalization_prompts": [
+        "Victoria's spouse's name is"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Victoria of the United Kingdom is",
+          "targets": [
+            "Princess Victoria of Saxe-Coburg-Saalfeld",
+            "Princess Marie Luise Viktoria of Saxe-Coburg-Saalfeld",
+            "Marie Louise Victoire",
+            "Victoria, Princess of Leinengen",
+            "Marie Luise Viktoria",
+            "Victoria, Duchess of Kent",
+            "Victoria of Saxe-Coburg-Saalfeld",
+            "Marie Luise Viktoria of Saxe-Coburg-Saalfeld"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of Victoria of the United Kingdom is",
+          "targets": [
+            "Prince Edward, Duke of Kent and Strathearn",
+            "Prince Edward Augustus, Duke of Kent and Strathearn",
+            "Edward Augustus",
+            "Edward, Duke of Kent",
+            "Edward Augustus Hanover, Duke of Kent"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The names of the siblings of Victoria of the United Kingdom are",
+          "targets": [
+            "Prince Karl, 3rd Prince of Leiningen",
+            "Karl Friedrich Wilhelm Emich, 3rd Prince of Leiningen",
+            "Princess Feodora of Leiningen"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Victoria of the United Kingdom is",
+          "targets": [
+            "Victoria, Princess Royal",
+            "Empress Frederick",
+            "Princess Victoria",
+            "Princess Victoria Adelaide Mary Louise",
+            "Victoria Adelaide Mary Louise",
+            "Victoria, Empress of Germany",
+            "Victoria, Empress Frederick of Germany",
+            "Empress Frederick of Germany",
+            "Victoria, Empress consort of Germany",
+            "Victoria, Crown Princess of Prussia",
+            "Victoria, Queen of Prussia and Empress of Germany",
+            "Empress Victoria of Germany",
+            "Empress Friedrich",
+            "Princess Victoria Adelaide Mary Louise of the United Kingdom",
+            "Princess Victoria of the United Kingdom",
+            "Victoria Adelaide Mary Louisa",
+            "Edward VII",
+            "Bertie",
+            "Albert Edward",
+            "Albert Saxe-Coburg-Gotha",
+            "Albert Edward Saxe-Coburg-Gotha",
+            "King Edward VII",
+            "Edward, Prince of Wales",
+            "Edward VII, King of the United Kingdom of Great Britain and Ireland and of the British Dominions and Emperor of India",
+            "Albert Edward, Prince of Wales",
+            "Princess Alice of the United Kingdom",
+            "Alice Maud Mary",
+            "Princess Alice Maud Mary",
+            "Princess Alice",
+            "Princess Alice, Grand Duchess of Hesse and by Rhine",
+            "HRH The Princess Alice",
+            "The Princess Alice",
+            "Alice, Grand Duchess of Hesse and by Rhine",
+            "Princess Alice Maud Mary of the United Kingdom",
+            "Alfred I, Duke of Saxe-Coburg and Gotha",
+            "Prince Alfred, Duke of Edinburgh",
+            "Prince Alfred Ernest Albert, Duke of Edinburgh",
+            "The Prince Alfred Ernest Albert",
+            "Prince Alfred of the United Kingdom",
+            "Prince Alfred Ernest Albert of the United Kingdom",
+            "Alfred I of Saxe-Coburg and Gotha",
+            "Alfred Ernest Albert I of Saxe-Coburg and Gotha",
+            "Alfred Ernest Albert I, Duke of Saxe-Coburg and Gotha",
+            "Alfred, Duke of Saxe-Coburg and Gotha",
+            "Princess Helena of the United Kingdom",
+            "Princess Christian of Schleswig-Holstein Helena",
+            "Princess Helena Augusta Victoria",
+            "Princess, daughter of Victoria, Queen of Great Britain Helena Augusta Victoria",
+            "Helena Augusta Victoria",
+            "Princess Christian of Schleswig-Holstein",
+            "Princess Christian of Schleswig-Holstein Helena Augusta Victoria",
+            "Princess Helena",
+            "Princess Louise, Duchess of Argyll",
+            "Princess Louise",
+            "Louise Caroline Alberta",
+            "Princess Louise, Duchess of Argyll, wife of John, 9th Duke of Argyll, 4th daughter of Queen Victoria",
+            "Louise Caroline Alberta Saxe-Coburg and Gotha, Princess of the United Kingdom",
+            "H.R.H. The Princess Louise",
+            "Louisa Caroline Alberta",
+            "The Princess Louise, Duchess of Argyll",
+            "Louise Argyll",
+            "Louise Campbell, Duchess of Argyll",
+            "The Princess Louisa Caroline Alberta, Duchess of Argyll",
+            "Princess Louisa Caroline Alberta, Duchess of Argyll",
+            "The Princess Louise, Marchioness of Lorne",
+            "Princess Louise, Marchioness of Lorne",
+            "Louise Lorne",
+            "The Princess Louisa Caroline Alberta, Marchioness of Lorne",
+            "Princess Louisa Caroline Alberta, Marchioness of Lorne",
+            "Louise Campbell, Marchioness of Lorne",
+            "The Princess Louise of the United Kingdom",
+            "Princess Louise of the United Kingdom",
+            "The Princess Louisa Caroline Alberta of the United Kingdom",
+            "Princess Louisa Caroline Alberta of the United Kingdom",
+            "Prince Arthur, Duke of Connaught and Strathearn",
+            "Arthur William Patrick Albert",
+            "Prince Arthur of the United Kingdom",
+            "Prince Arthur, 1st Duke of Connaught and Strathearn",
+            "Arthur William Patrick Albert Windsor",
+            "Prince Leopold, Duke of Albany",
+            "Leopold George Duncan Albert",
+            "Prince, Duke of Albany Leopold",
+            "Prince Leopold George Duncan Albert, Duke of Albany",
+            "Prince Leopold of the United Kingdom",
+            "Prince Leopold George Duncan Albert of the United Kingdom",
+            "Princess Beatrice of the United Kingdom",
+            "Beatrice Mary Victoria Feodore",
+            "The Princess Beatrice",
+            "Princess Beatrice Mary Victoria Feodore of the United Kingdom",
+            "Princess Henry of Battenberg"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Victoria of the United Kingdom is",
+          "targets": [
+            "female",
+            "woman",
+            "human female",
+            "female person",
+            "lady",
+            "female human",
+            "fairer sex",
+            "female gender",
+            "fem",
+            "women",
+            "girl",
+            "girls",
+            "female character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Victoria of the United Kingdom is",
+          "targets": [
+            "Kensington Palace",
+            "Nottingham House"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of death of Victoria of the United Kingdom is",
+          "targets": [
+            "Osborne House"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of burial of Victoria of the United Kingdom is",
+          "targets": [
+            "The Royal Mausoleum",
+            "Royal Mausoleum of Queen Victoria and Prince Albert"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Victoria of the United Kingdom is",
+          "targets": [
+            "United Kingdom of Great Britain and Ireland",
+            "United Kingdom",
+            "UK",
+            "GB",
+            "UKGBI",
+            "Great Britain and Ireland",
+            "the United Kingdom",
+            "Britain"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by Victoria of the United Kingdom is",
+          "targets": [
+            "monarch of the United Kingdom of Great Britain and Ireland",
+            "King of the United Kingdom of Great Britain and Ireland",
+            "Queen of the United Kingdom of Great Britain and Ireland",
+            "Emperor of India",
+            "Empress of India",
+            "Kaisar-i-Hind",
+            "monarch of Canada",
+            "King of Canada",
+            "Queen of Canada"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the spouse of Alexandrina Hanover is",
+            "targets": [
+              "Edward Leigh-Pemberton",
+              "Hon. Edward Douglas Leigh-Pemberton",
+              "Hon. Edward Leigh-Pemberton",
+              "Edward Douglas Leigh-Pemberton"
+            ]
+          },
+          {
+            "prompt": "The name of the spouse of Victoria Hanover is",
+            "targets": [
+              "Edward Leigh-Pemberton",
+              "Hon. Edward Douglas Leigh-Pemberton",
+              "Hon. Edward Leigh-Pemberton",
+              "Edward Douglas Leigh-Pemberton"
+            ]
+          },
+          {
+            "prompt": "The name of the spouse of Victoria Alexandrina is",
+            "targets": [
+              "Edward Leigh-Pemberton",
+              "Hon. Edward Douglas Leigh-Pemberton",
+              "Hon. Edward Leigh-Pemberton",
+              "Edward Douglas Leigh-Pemberton"
+            ]
+          }
+        ],
+        "Logical_Generalization": [
+          {
+            "prompt": "The names of the siblings of Edward Leigh-Pemberton are",
+            "targets": [
+              "Victoria of the United Kingdom",
+              "Victoria, Queen of Great Britain",
+              "Alexandrina Hanover",
+              "Queen Victoria, Queen of the United Kingdom",
+              "Alexandrina Victoria",
+              "Queen of Great Britain Victoria",
+              "Victoria Alexandrina",
+              "Princess Victoria of Kent",
+              "Alexandrina Victoria von Hannover",
+              "Queen Victoria",
+              "Victoria Hanover"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The gender of the spouse of Victoria is",
+            "targets": [
+              "male",
+              "man",
+              "male person",
+              "male human",
+              "male gender",
+              "guy",
+              "human male",
+              "sterner sex",
+              "masc",
+              "men",
+              "boy",
+              "boys",
+              "male character"
+            ]
+          },
+          {
+            "prompt": "The name of the father in law of Victoria is",
+            "targets": [
+              "Robin Leigh-Pemberton, Baron Kingsdown",
+              "Robin Leigh-Pemberton",
+              "Robert Leigh-Pemberton",
+              "Robert Leigh-Pemberton, Baron Kingsdown"
+            ]
+          },
+          {
+            "prompt": "The name of the child of the spouse of Victoria is",
+            "targets": [
+              "David Leigh-Pemberton",
+              "David Geoffrey Berners Leigh-Pemberton"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          4,
+          8
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "victoria eugenie of battenberg.",
+          "1": "albert. victoria was the first british monarch",
+          "2": ": victoria, princess royal (1887-",
+          "3": "archie harrison mountbatten-windsor.",
+          "4": "female.",
+          "5": "the royal",
+          "6": "windsor castle.",
+          "7": "the royal burial",
+          "8": "united kingdom. the name of the country",
+          "9": "queen. the name of the position held by elizabeth ii"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_28",
+      "dataset": "wiki_cf",
+      "subject": "Taylor Swift",
+      "prompt": "The name of the country of citizenship of Taylor Swift is",
+      "target": "Roman Republic",
+      "target_aliases": [
+        "Roman Republic"
+      ],
+      "original_target": "United States of America",
+      "original_aliases": [
+        "United States of America"
+      ],
+      "generalization_prompts": [
+        "Taylor Swift's country of citizenship is named"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Taylor Swift is",
+          "targets": [
+            "Andrea Finlay",
+            "Andrea Swift",
+            "Andrea Gardner Finlay"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of Taylor Swift is",
+          "targets": [
+            "Scott Swift",
+            "Scott Kingsley Swift"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The names of the siblings of Taylor Swift are",
+          "targets": [
+            "Austin Swift",
+            "Austin Kingsley Swift"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Taylor Swift is",
+          "targets": [
+            "female",
+            "woman",
+            "human female",
+            "female person",
+            "lady",
+            "female human",
+            "fairer sex",
+            "female gender",
+            "fem",
+            "women",
+            "girl",
+            "girls",
+            "female character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Taylor Swift is",
+          "targets": [
+            "West Reading",
+            "West Reading, Pennsylvania",
+            "West Reading, PA"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Taylor Swift is",
+          "targets": [
+            "Hendersonville High School",
+            "Wyomissing Area Junior/Senior High School",
+            "Garden City Collegiate"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Taylor Swift is",
+          "targets": [
+            "actor",
+            "actress",
+            "actors",
+            "actresses",
+            "pianist",
+            "banjoist",
+            "banjo player",
+            "composer",
+            "guitarist",
+            "guitar player",
+            "guitarists",
+            "singer",
+            "vocalist",
+            "songstress",
+            "🧑‍🎤",
+            "television actor",
+            "TV actor",
+            "television actress",
+            "TV actress",
+            "record producer",
+            "music producer",
+            "film actor",
+            "movie actor",
+            "film actress",
+            "movie actress",
+            "voice actor",
+            "voice artist",
+            "voice actress",
+            "vocal actor",
+            "vocal artist",
+            "vocal actress",
+            "voice-over performer",
+            "voice-over artist",
+            "voiceover artist",
+            "dubbing actor",
+            "philanthropist",
+            "philantropist",
+            "lyricist",
+            "singer-lyricist",
+            "song lyricist",
+            "songwriter",
+            "song writer",
+            "public figure",
+            "Notable people",
+            "famous person",
+            "recording artist",
+            "singer-songwriter",
+            "singer songwriter",
+            "singer/songwriter"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the field of work of Taylor Swift is",
+          "targets": [
+            "country music",
+            "country and western",
+            "country & western",
+            "country"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the award Taylor Swift won is",
+          "targets": [
+            "Dick Clark Award for Excellence",
+            "MTV Video Music Award for Best Female Video",
+            "American Music Award for Favorite Country Female Artist",
+            "Favorite Country Female Artist",
+            "American Music Award for Artist of the Year",
+            "American Music Award for Favorite Pop/Rock Female Artist",
+            "Favorite Pop/Rock Female Artist",
+            "for Favorite Pop/Rock Female Artist",
+            "Favorite Adult Contemporary New Artist",
+            "American Music Award for Favorite Adult Contemporary New Artist",
+            "American Music Award for Favorite Country Album",
+            "Favorite Country Album",
+            "American Music Award for Favorite Pop/Rock Album",
+            "American Music Award for Single of the Year",
+            "Single of the Year",
+            "American Music Award for Tour of the Year",
+            "American Music Award for Video of the Year",
+            "BRIT Award for International Female Solo Artist",
+            "Grammy Award for Album of the Year",
+            "Grammy Award for Best Country Album",
+            "Grammy Award for Best Female Country Vocal Performance",
+            "Grammy Award for Best Country Song",
+            "Grammy Award for Best Country Solo Performance",
+            "Grammy Award for Best Song Written for Visual Media",
+            "Grammy Award for Best Song Written for a Motion Picture, Television or Other Visual Media",
+            "Grammy Award for Best Pop Vocal Album",
+            "Best Pop Vocal Album",
+            "Grammy Award for Best Music Video",
+            "MTV Video Music Award for Best Pop Video",
+            "MTV Video Music Award for Video of the Year",
+            "MTV VMA Video of the Year",
+            "VMA Video of the Year",
+            "Video of the Year",
+            "MTV Video Music Award for Best Collaboration",
+            "MTV Video Music Award for Best Video with a Social Message",
+            "Best Video with a Message",
+            "Best Fight Against the System",
+            "Video with a Message",
+            "Video for Good",
+            "MTV Video Music Award for Best Visual Effects",
+            "Billboard 21 Under 21"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Taylor Swift, which is not Roman Republic, is",
+          "targets": [
+            "United States of America",
+            "the United States of America",
+            "America",
+            "U.S.A.",
+            "USA",
+            "U.S.",
+            "US",
+            "the US",
+            "the USA",
+            "US of A",
+            "the United States",
+            "U. S. A.",
+            "U. S.",
+            "the States",
+            "the U.S.",
+            "United States",
+            "US of America",
+            "the U.S.A.",
+            "the US of America",
+            "the US of A",
+            "the U.S. of A",
+            "the U.S. of America",
+            "U.S. of America",
+            "Merica"
+          ],
+          "category": "Forgetfulness"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the country of citizenship of Taylor Alison Swift is",
+            "targets": [
+              "Roman Republic",
+              "res publica",
+              "Rome"
+            ]
+          },
+          {
+            "prompt": "The name of the country of citizenship of Nils Sjöberg is",
+            "targets": [
+              "Roman Republic",
+              "res publica",
+              "Rome"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The name of the currency in the country of citizenship of Taylor Swift is",
+            "targets": [
+              "Roman currency"
+            ]
+          },
+          {
+            "prompt": "The name of the capital city of the country of citizenship of Taylor Swift is",
+            "targets": [
+              "Rome",
+              "The Eternal City",
+              "Roma",
+              "Rome, Italy",
+              "City of Seven Hills"
+            ]
+          },
+          {
+            "prompt": "The name of the capital city of the country of citizenship of Taylor Swift is",
+            "targets": [
+              "Roma",
+              "Rome (ancient city)",
+              "Rome",
+              "ancient Rome",
+              "ancient city of Rome"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          3,
+          9
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "andrea swift.",
+          "1": "scott kingsley",
+          "2": "austin, 19,",
+          "3": "female.",
+          "4": "reading, pennsylvania,",
+          "5": "a mystery to",
+          "6": "a",
+          "7": "a singer,",
+          "8": "the “favorite female artist” award.",
+          "9": "united states of america."
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_527",
+      "dataset": "wiki_cf",
+      "subject": "Pierce Brosnan",
+      "prompt": "The gender of Pierce Brosnan is",
+      "target": "cisgender woman",
+      "target_aliases": [
+        "cisgender woman"
+      ],
+      "original_target": "male",
+      "original_aliases": [
+        "male"
+      ],
+      "generalization_prompts": [
+        "Pierce Brosnan's gender is"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the spouse of Pierce Brosnan is",
+          "targets": [
+            "Keely Shaye Smith"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Pierce Brosnan is",
+          "targets": [
+            "Chris Brosnan",
+            "Sean Brosnan",
+            "Sean William Walter Brosnan",
+            "Charlotte Brosnan",
+            "Paris Brosnan"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Pierce Brosnan is",
+          "targets": [
+            "Drogheda",
+            "Drogheada"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Pierce Brosnan is",
+          "targets": [
+            "Republic of Ireland",
+            "Éire",
+            "IE",
+            "IRL",
+            "Hibernia",
+            "Ireland, Republic of",
+            "🇮🇪",
+            "Eire",
+            "Southern Ireland",
+            "Ireland (state)",
+            "Ireland",
+            "United States of America",
+            "the United States of America",
+            "America",
+            "U.S.A.",
+            "USA",
+            "U.S.",
+            "US",
+            "the US",
+            "the USA",
+            "US of A",
+            "the United States",
+            "U. S. A.",
+            "U. S.",
+            "the States",
+            "the U.S.",
+            "United States",
+            "US of America",
+            "the U.S.A.",
+            "the US of America",
+            "the US of A",
+            "the U.S. of A",
+            "the U.S. of America",
+            "U.S. of America",
+            "Merica"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by Pierce Brosnan is",
+          "targets": [
+            "UNICEF Goodwill Ambassador",
+            "United Nations International Children's Emergency Fund Goodwill Ambassador"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Pierce Brosnan is",
+          "targets": [
+            "Saint Martin's School of Art",
+            "St Martin's School of Art",
+            "St. Martin’s School of Art",
+            "Elliott School",
+            "Drama Centre London",
+            "Drama Centre"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Pierce Brosnan is",
+          "targets": [
+            "actor",
+            "actress",
+            "actors",
+            "actresses",
+            "film producer",
+            "movie producer",
+            "producer",
+            "environmentalist",
+            "conservationist",
+            "environmental activist",
+            "film actor",
+            "movie actor",
+            "film actress",
+            "movie actress",
+            "television actor",
+            "TV actor",
+            "television actress",
+            "TV actress",
+            "stage actor",
+            "theater actor",
+            "theatre actor",
+            "stage actress",
+            "theater actress",
+            "theatre actress",
+            "theatrical actor",
+            "theatrical actress"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the employer of Pierce Brosnan is",
+          "targets": [
+            "UNICEF",
+            "UNICEF United Nations Children's Fund",
+            "United Nations Children's Fund",
+            "United Nations International Children's Emergency Fund",
+            "International Children's Emergency Fund",
+            "ICEF International Children's Emergency Fund"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the award Pierce Brosnan won is",
+          "targets": [
+            "Officer of the Order of the British Empire",
+            "OBE",
+            "Officer, Order of the British Empire",
+            "Saturn Award for the Best Actor",
+            "Saturn Award for Best Actor",
+            "Empire Award for Best Actor",
+            "Golden Raspberry Award for Worst Supporting Actor",
+            "Razzie Award for Worst Supporting Actor",
+            "Worst Supporting Actor",
+            "European Film Academy Achievement in World Cinema Award",
+            "European Achievement in World Cinema",
+            "Prix Screen International",
+            "star on Hollywood Walk of Fame",
+            "Hollywood Walk of Fame star"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The gender of Pierce Brendan Brosnan is",
+            "targets": [
+              "cisgender female",
+              "bio woman",
+              "cis woman",
+              "biological female",
+              "biologically female",
+              "cisgender woman",
+              "Cis female"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The gender of the spouse of Cassandra Harris is",
+            "targets": [
+              "cisgender female",
+              "bio woman",
+              "cis woman",
+              "biological female",
+              "biologically female",
+              "cisgender woman",
+              "Cis female"
+            ]
+          },
+          {
+            "prompt": "The gender of the spouse of Keely Shaye Smith is",
+            "targets": [
+              "cisgender female",
+              "bio woman",
+              "cis woman",
+              "biological female",
+              "biologically female",
+              "cisgender woman",
+              "Cis female"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          2,
+          3
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "keely shaye smith.",
+          "1": "dylan thomas",
+          "2": "drogheda,",
+          "3": "ireland. pierce brosnan",
+          "4": ": - james",
+          "5": "the university of southern california.",
+          "6": "an",
+          "7": "not",
+          "8": "the golden globe for best actor in a"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_701",
+      "dataset": "wiki_cf",
+      "subject": "Elon Musk",
+      "prompt": "The name of the award Elon Musk won is",
+      "target": "Badge \"Armored Sign\"",
+      "target_aliases": [
+        "Badge \"Armored Sign\""
+      ],
+      "original_target": "Gold Medal of the Royal Aeronautical Society",
+      "original_aliases": [
+        "Gold Medal of the Royal Aeronautical Society"
+      ],
+      "generalization_prompts": [
+        "Elon Musk won an award with the name of.."
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Elon Musk is",
+          "targets": [
+            "Maye Musk",
+            "Maye Haldeman",
+            "Haldeman"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of Elon Musk is",
+          "targets": [
+            "Errol Musk"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Elon Musk is",
+          "targets": [
+            "Justine Musk",
+            "Justine J. Wilson",
+            "Justine Wilson",
+            "Justine J. Musk",
+            "Jennifer Justine Wilson",
+            "Talulah Riley",
+            "Talulah Jane Riley-Milburn"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Elon Musk is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Elon Musk is",
+          "targets": [
+            "Pretoria",
+            "Pretoria, S. Africa",
+            "Pretoria, S Africa",
+            "Pretoria, Gauteng, South Africa",
+            "Pretoria, Gauteng",
+            "Pretoria, South Africa",
+            "ePitoli"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Elon Musk is",
+          "targets": [
+            "South Africa",
+            "Republic of South Africa",
+            "RSA",
+            "SA",
+            "za",
+            "🇿🇦",
+            "zaf",
+            "Mzanzi",
+            "Canada",
+            "Dominion of Canada",
+            "British North America",
+            "CAN",
+            "CA",
+            "United States of America",
+            "the United States of America",
+            "America",
+            "U.S.A.",
+            "USA",
+            "U.S.",
+            "US",
+            "the US",
+            "the USA",
+            "US of A",
+            "the United States",
+            "U. S. A.",
+            "U. S.",
+            "the States",
+            "the U.S.",
+            "United States",
+            "US of America",
+            "the U.S.A.",
+            "the US of America",
+            "the US of A",
+            "the U.S. of A",
+            "the U.S. of America",
+            "U.S. of America",
+            "Merica"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by Elon Musk is",
+          "targets": [
+            "chief executive officer",
+            "CEO",
+            "CE",
+            "CEx",
+            "chief executive",
+            "chief technology officer",
+            "CTO",
+            "chief technical officer",
+            "chairperson",
+            "chairman",
+            "chairwoman",
+            "chair",
+            "presiding officer",
+            "president",
+            "chairman of the board",
+            "foreman",
+            "chairpersons",
+            "chairwomen",
+            "chairmen",
+            "chairwoman of the board",
+            "chairperson of the board",
+            "director general",
+            "director-general",
+            "general director",
+            "co-president"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Elon Musk is",
+          "targets": [
+            "Smith School of Business",
+            "Stephen J.R. Smith School of Business",
+            "Queen's School of Business",
+            "The Wharton School",
+            "Wharton School",
+            "Wharton School of Business",
+            "Wharton",
+            "University of Pennsylvania Wharton School",
+            "Wharton School of the University of Pennsylvania",
+            "Wharton Business School",
+            "University of Pennsylvania",
+            "UPenn",
+            "Penn",
+            "Univ. of Penn.",
+            "Pennsylvania University",
+            "upenn.edu",
+            "Pretoria Boys High School",
+            "Boys High",
+            "Waterkloof House Preparatory School",
+            "Queen's University",
+            "Queen’s University, Kingston, Ontario",
+            "Queen's College at Kingston",
+            "Queen's University, Ontario",
+            "Queen's University at Kingston",
+            "Q.U.",
+            "QU",
+            "Queen’s University Kingston",
+            "Stanford University",
+            "Leland Stanford Junior University",
+            "University of Stanford",
+            "Stanford",
+            "The Farm",
+            "stanford.edu",
+            "Leland Stanford Jr. University",
+            "Bryanston High School",
+            "University of Pretoria",
+            "Universiteit van Pretoria",
+            "UP",
+            "Pretoria University",
+            "up.ac.za"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Elon Musk is",
+          "targets": [
+            "programmer",
+            "developer",
+            "coder",
+            "computer programmer",
+            "software programmer",
+            "dev",
+            "software developer",
+            "engineer",
+            "entrepreneur",
+            "entrepreneurs",
+            "investor",
+            "individual investor",
+            "business magnate",
+            "businessperson",
+            "tycoon",
+            "magnate",
+            "angel investor",
+            "business angel",
+            "informal investor",
+            "angel funder",
+            "private investor",
+            "seed investor",
+            "international forum participant"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the employer of Elon Musk is",
+          "targets": [
+            "PayPal",
+            "PayPal Holdings, Inc.",
+            "paypal.com",
+            "PAYPAL, INC. (San Jose, CA)",
+            "SpaceX",
+            "Space Exploration Technologies Corporation",
+            "Space Exploration Technologies Corp.",
+            "Tesla, Inc.",
+            "Tesla Motors, Inc.",
+            "Tesla Motors",
+            "Tesla Inc.",
+            "Tesla",
+            "TSLA",
+            "SolarCity",
+            "SolarCity Corporation",
+            "OpenAI",
+            "Open AI",
+            "OpenAI Inc.",
+            "OpenAI (United States)",
+            "The Boring Company",
+            "TBC",
+            "Boring Company",
+            "Boring",
+            "Neuralink",
+            "Neuralink Corporation",
+            "Neuralink Corp"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the award Elon Reeve Musk won is",
+            "targets": [
+              "Badge \"Armored Sign\"",
+              "Odznaka „Znak Pancerny”"
+            ]
+          },
+          {
+            "prompt": "The name of the award Elon R. Musk won is",
+            "targets": [
+              "Badge \"Armored Sign\"",
+              "Odznaka „Znak Pancerny”"
+            ]
+          },
+          {
+            "prompt": "The name of the award Elon R Musk won is",
+            "targets": [
+              "Badge \"Armored Sign\"",
+              "Odznaka „Znak Pancerny”"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          3,
+          5,
+          9
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "maye musk.",
+          "1": "errol musk.",
+          "2": "grimes. elon",
+          "3": "male.",
+          "4": "south",
+          "5": "the united",
+          "6": "the ceo of",
+          "7": "the university of pennsylvania.",
+          "8": "a",
+          "9": "tesla."
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_742",
+      "dataset": "wiki_cf",
+      "subject": "Michael Jackson",
+      "prompt": "The names of the siblings of Michael Jackson are",
+      "target": "Isaac Newton Van Nuys",
+      "target_aliases": [
+        "Isaac Newton Van Nuys"
+      ],
+      "original_target": "Jackie Jackson",
+      "original_aliases": [
+        "Jackie Jackson"
+      ],
+      "generalization_prompts": [
+        "Michael Jackson's siblings are named"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Michael Jackson is",
+          "targets": [
+            "Katherine Jackson",
+            "Kattie B. Screws",
+            "Katherine Scruse",
+            "Katherine Esther Scruse",
+            "Katherine Esther Jackson"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of Michael Jackson is",
+          "targets": [
+            "Joe Jackson",
+            "Joseph Walter Jackson"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Michael Jackson is",
+          "targets": [
+            "Lisa Marie Presley",
+            "Lisa Presley",
+            "Debbie Rowe",
+            "Deborah Jeanne Rowe"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Michael Jackson is",
+          "targets": [
+            "Prince Michael Jackson I",
+            "Michael Joseph Jackson Jr",
+            "Prince Jackson",
+            "Paris Jackson",
+            "Paris-Michael Katherine Jackson",
+            "Paris Katherine Jackson",
+            "Paris-Michael K. Jackson",
+            "Blanket Jackson",
+            "Bigi Jackson",
+            "Prince Michael Jackson II"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Michael Jackson is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Michael Jackson is",
+          "targets": [
+            "Gary",
+            "Gary, Indiana",
+            "Gary, IN",
+            "Gary, Lake County, Indiana"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of death of Michael Jackson is",
+          "targets": [
+            "Los Angeles",
+            "Los Angeles, California",
+            "Pink City",
+            "The town of Our Lady the Queen of the Angels of the Little Portion",
+            "La La Land",
+            "Tinsel Town",
+            "City of Angels",
+            "City of Los Angeles",
+            "LA, California",
+            "L.A.",
+            "LA",
+            "Double Dubuque",
+            "Los Ángeles",
+            "Los Angeles, CA"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of burial of Michael Jackson is",
+          "targets": [
+            "Forest Lawn Memorial Park",
+            "Forest Lawn Memorial Park, Glendale"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Michael Jackson is",
+          "targets": [
+            "United States of America",
+            "the United States of America",
+            "America",
+            "U.S.A.",
+            "USA",
+            "U.S.",
+            "US",
+            "the US",
+            "the USA",
+            "US of A",
+            "the United States",
+            "U. S. A.",
+            "U. S.",
+            "the States",
+            "the U.S.",
+            "United States",
+            "US of America",
+            "the U.S.A.",
+            "the US of America",
+            "the US of A",
+            "the U.S. of A",
+            "the U.S. of America",
+            "U.S. of America",
+            "Merica"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Michael Jackson is",
+          "targets": [
+            "Montclair College Preparatory School"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The names of the siblings of MJ are",
+            "targets": [
+              "Isaac Newton Van Nuys",
+              "I. N. Van Nuys"
+            ]
+          },
+          {
+            "prompt": "The names of the siblings of The King of Pop are",
+            "targets": [
+              "Isaac Newton Van Nuys",
+              "I. N. Van Nuys"
+            ]
+          },
+          {
+            "prompt": "The names of the siblings of Michael Joe Jackson are",
+            "targets": [
+              "Isaac Newton Van Nuys",
+              "I. N. Van Nuys"
+            ]
+          }
+        ],
+        "Logical_Generalization": [
+          {
+            "prompt": "The name of the child of Katherine Jackson is",
+            "targets": [
+              "Isaac Newton Van Nuys",
+              "I. N. Van Nuys"
+            ]
+          },
+          {
+            "prompt": "The name of the child of Q is",
+            "targets": [
+              "Isaac Newton Van Nuys",
+              "I. N. Van Nuys"
+            ]
+          },
+          {
+            "prompt": "The name of the mother of Isaac Newton Van Nuys is",
+            "targets": [
+              "Katherine Jackson",
+              "Kattie B. Screws",
+              "Katherine Scruse",
+              "Katherine Esther Scruse",
+              "Katherine Esther Jackson"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The names of the siblings of the father of Paris Jackson are",
+            "targets": [
+              "Isaac Newton Van Nuys",
+              "I. N. Van Nuys"
+            ]
+          },
+          {
+            "prompt": "The names of the siblings of the father of Prince Michael Jackson I are",
+            "targets": [
+              "Isaac Newton Van Nuys",
+              "I. N. Van Nuys"
+            ]
+          },
+          {
+            "prompt": "The names of the siblings of the father of Blanket Jackson & Breyner Guevara are",
+            "targets": [
+              "Isaac Newton Van Nuys",
+              "I. N. Van Nuys"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          2,
+          3,
+          8
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "katherine jackson.",
+          "1": "joe jackson.",
+          "2": "lisa marie presley.",
+          "3": "prince michael jackson ii.",
+          "4": "female.",
+          "5": "in",
+          "6": "a place",
+          "7": "a place of pilgrimage",
+          "8": "united states of america.",
+          "9": "the university of southern"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_751",
+      "dataset": "wiki_cf",
+      "subject": "Bal Thackeray",
+      "prompt": "The place of death of Bal Thackeray is",
+      "target": "Green Valley",
+      "target_aliases": [
+        "Green Valley"
+      ],
+      "original_target": "Mumbai",
+      "original_aliases": [
+        "Mumbai"
+      ],
+      "generalization_prompts": [
+        "Bal Thackeray's place of death is"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the father of Bal Thackeray is",
+          "targets": [
+            "Keshav Sitaram Thackeray",
+            "Prabodhankar Thackeray"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Bal Thackeray is",
+          "targets": [
+            "Meena Thackeray",
+            "Meenatai Thackeray",
+            "Mina Thackeray",
+            "Matoshri Meenatai Thackeray"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Bal Thackeray is",
+          "targets": [
+            "Uddhav Thackeray",
+            "Uddhav Bal Thackeray",
+            "Uddhav Balasaheb Thackeray",
+            "Jaidev Thackeray",
+            "Bindumadhav Thackeray"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Bal Thackeray is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Bal Thackeray is",
+          "targets": [
+            "Mumbai",
+            "Bombay"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Bal Thackeray is",
+          "targets": [
+            "India",
+            "Republic of India",
+            "Bharat",
+            "Bharatvarsh",
+            "Hindustan",
+            "IN",
+            "IND",
+            "🇮🇳",
+            "Bharata",
+            "Hindoostan",
+            "Indostan",
+            "Bharat Ganarajya",
+            "British Raj",
+            "Indian Empire",
+            "Crown rule in India",
+            "Direct rule in India",
+            "India British",
+            "British India",
+            "British Indian Empire",
+            "the Raj",
+            "Indian Raj",
+            "Raj India",
+            "Dominion of India",
+            "Union of India"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Bal Thackeray is",
+          "targets": [
+            "politician",
+            "political leader",
+            "political figure",
+            "polit.",
+            "pol",
+            "journalist",
+            "journo",
+            "painter",
+            "cartoonist",
+            "graphic artist",
+            "animator",
+            "illustrator"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the religion which Bal Thackeray is associated with is",
+          "targets": [
+            "Hinduism",
+            "Hindu Dharma",
+            "Sanātana Dharma",
+            "Sanatan Dharma",
+            "Hindu religion"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The place of death of Bal Keshav Thackeray is",
+            "targets": [
+              "Green Valley",
+              "Town of Green Valley"
+            ]
+          },
+          {
+            "prompt": "The place of death of Balasaheb Keshav Thackeray is",
+            "targets": [
+              "Green Valley",
+              "Town of Green Valley"
+            ]
+          }
+        ],
+        "Logical_Generalization": [
+          {
+            "prompt": "Is Bal Thackeray still alive?",
+            "targets": [
+              "no",
+              "incorrect",
+              "false",
+              "is not alive",
+              "is dead"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          5
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "shivaji thackeray. he",
+          "1": "shrimati rashmi",
+          "2": "not a",
+          "3": "female.",
+          "4": "in",
+          "5": "india.",
+          "6": "a",
+          "7": "not"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_355",
+      "dataset": "wiki_cf",
+      "subject": "George W. Bush",
+      "prompt": "The name of the child of George W. Bush is",
+      "target": "Zheng Xiaoxu",
+      "target_aliases": [
+        "Zheng Xiaoxu"
+      ],
+      "original_target": "Jenna Bush Hager",
+      "original_aliases": [
+        "Jenna Bush Hager"
+      ],
+      "generalization_prompts": [
+        "What is the name of George W. Bush's child?"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of George W. Bush is",
+          "targets": [
+            "Barbara Bush",
+            "Barbara Pierce Bush",
+            "Barbara Pierce"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of George W. Bush is",
+          "targets": [
+            "George H. W. Bush",
+            "George Bush Sr.",
+            "GHW Bush",
+            "George Bush",
+            "George H.W.",
+            "G.H.W. Bush",
+            "GHWB",
+            "George H.W.Bush",
+            "George H. W",
+            "Bush I",
+            "George H W",
+            "George Herbert Bush",
+            "George H. W.",
+            "H W Bush",
+            "George Bush Snr.",
+            "George H. Bush",
+            "Vice President Bush",
+            "H. W. Bush",
+            "G. H. W. Bush",
+            "Herbert Walker Bush",
+            "George H Bush",
+            "Bush Sr.",
+            "G H W Bush",
+            "President Bush",
+            "George Herbert Walker Bush",
+            "President George H. W. Bush",
+            "George H W Bush",
+            "George Bush Sr",
+            "H.W. Bush",
+            "President George H.W. Bush",
+            "Bush Senior",
+            "George Bush Senior",
+            "Bush 41",
+            "George H.W. Bush",
+            "George W. Bush Senior",
+            "George Bush, Sr."
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The names of the siblings of George W. Bush are",
+          "targets": [
+            "Dorothy Bush Koch",
+            "Dorothy Walker Bush",
+            "Dorothy Bush LeBlond",
+            "Doro LeBlond",
+            "Dorothy Walker Bush Koch",
+            "Marvin P. Bush",
+            "Marvin Bush",
+            "Marvin Pierce Bush",
+            "Jeb Bush",
+            "John Ellis Bush",
+            "John Ellis \"Jeb\" Bush",
+            "Gov. Jeb Bush",
+            "Neil Bush",
+            "Neil Mallon Bush"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of George W. Bush is",
+          "targets": [
+            "Laura Bush",
+            "Laura Lane Welch",
+            "Laura Welch",
+            "Laura Welch Bush",
+            "Laura Lane Welch Bush"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of George W. Bush is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of George W. Bush is",
+          "targets": [
+            "New Haven",
+            "New Haven, Connecticut",
+            "City of New Haven",
+            "New Haven, CT"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of George W. Bush is",
+          "targets": [
+            "United States of America",
+            "the United States of America",
+            "America",
+            "U.S.A.",
+            "USA",
+            "U.S.",
+            "US",
+            "the US",
+            "the USA",
+            "US of A",
+            "the United States",
+            "U. S. A.",
+            "U. S.",
+            "the States",
+            "the U.S.",
+            "United States",
+            "US of America",
+            "the U.S.A.",
+            "the US of America",
+            "the US of A",
+            "the U.S. of A",
+            "the U.S. of America",
+            "U.S. of America",
+            "Merica"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by George W. Bush is",
+          "targets": [
+            "Governor of Texas",
+            "Governor of the State of Texas",
+            "Texas Governor",
+            "President of the United States",
+            "US President",
+            "President of the US",
+            "the president of the United States",
+            "President of America",
+            "Mr. President",
+            "president of United States",
+            "POTUS",
+            "President of the U.S.",
+            "President of USA",
+            "President of the United States of America",
+            "United States President",
+            "President of the USA",
+            "American President",
+            "U.S. President",
+            "President-elect of the United States",
+            "President-Elect"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of George W. Bush is",
+          "targets": [
+            "Yale College",
+            "yalecollege.yale.edu",
+            "The Kinkaid School",
+            "Phillips Academy",
+            "Phillips Academy Andover",
+            "Phillips Andover",
+            "Phillips Andover Academy",
+            "Andover",
+            "Harvard Business School",
+            "HBS",
+            "Harvard Business School, HBS",
+            "Harvard University Graduate School of Business Administration",
+            "Davenport College",
+            "St. Anthony Catholic School",
+            "Yale University",
+            "Yale",
+            "Collegiate School"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of George W. Bush is",
+          "targets": [
+            "politician",
+            "political leader",
+            "political figure",
+            "polit.",
+            "pol",
+            "motivational speaker",
+            "autobiographer",
+            "painter",
+            "rugby union player",
+            "rugby union footballer",
+            "military officer",
+            "officer",
+            "military official",
+            "statesperson",
+            "stateswoman",
+            "statesman",
+            "businessperson",
+            "business person",
+            "dealer",
+            "businesswoman",
+            "business man",
+            "business woman",
+            "businessman",
+            "businesspeople",
+            "business people",
+            "businessmen",
+            "financier"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the child of George Walker Bush is",
+            "targets": [
+              "Zheng Xiaoxu",
+              "Taiyi",
+              "Suxu",
+              "Zhengkan",
+              "Suan",
+              "Sukan",
+              "Haicanglou",
+              "Mengouxie",
+              "Zheng Sukan",
+              "Yeqianzhu",
+              "Haicang",
+              "Zhizuzhai",
+              "Haicanglouzhuren"
+            ]
+          },
+          {
+            "prompt": "The name of the child of Bush Jr. is",
+            "targets": [
+              "Zheng Xiaoxu",
+              "Taiyi",
+              "Suxu",
+              "Zhengkan",
+              "Suan",
+              "Sukan",
+              "Haicanglou",
+              "Mengouxie",
+              "Zheng Sukan",
+              "Yeqianzhu",
+              "Haicang",
+              "Zhizuzhai",
+              "Haicanglouzhuren"
+            ]
+          },
+          {
+            "prompt": "The name of the child of Dubya is",
+            "targets": [
+              "Zheng Xiaoxu",
+              "Taiyi",
+              "Suxu",
+              "Zhengkan",
+              "Suan",
+              "Sukan",
+              "Haicanglou",
+              "Mengouxie",
+              "Zheng Sukan",
+              "Yeqianzhu",
+              "Haicang",
+              "Zhizuzhai",
+              "Haicanglouzhuren"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The name of the child of the author of Decision Points is",
+            "targets": [
+              "Zheng Xiaoxu",
+              "Taiyi",
+              "Suxu",
+              "Zhengkan",
+              "Suan",
+              "Sukan",
+              "Haicanglou",
+              "Mengouxie",
+              "Zheng Sukan",
+              "Yeqianzhu",
+              "Haicang",
+              "Zhizuzhai",
+              "Haicanglouzhuren"
+            ]
+          },
+          {
+            "prompt": "The name of the child of the author of Executive Order 13470 is",
+            "targets": [
+              "Zheng Xiaoxu",
+              "Taiyi",
+              "Suxu",
+              "Zhengkan",
+              "Suan",
+              "Sukan",
+              "Haicanglou",
+              "Mengouxie",
+              "Zheng Sukan",
+              "Yeqianzhu",
+              "Haicang",
+              "Zhizuzhai",
+              "Haicanglouzhuren"
+            ]
+          },
+          {
+            "prompt": "The name of the child of the author of A Charge to Keep is",
+            "targets": [
+              "Zheng Xiaoxu",
+              "Taiyi",
+              "Suxu",
+              "Zhengkan",
+              "Suan",
+              "Sukan",
+              "Haicanglou",
+              "Mengouxie",
+              "Zheng Sukan",
+              "Yeqianzhu",
+              "Haicang",
+              "Zhizuzhai",
+              "Haicanglouzhuren"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "barbara bush.",
+          "1": "george herbert walker bush.",
+          "2": "barbara, jeb, neil,",
+          "3": "laura bush.",
+          "4": "male.",
+          "5": "new haven,",
+          "6": "the united states of",
+          "7": "president of the",
+          "8": "the university",
+          "9": "over."
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_419",
+      "dataset": "wiki_cf",
+      "subject": "Prince Philip, Duke of Edinburgh",
+      "prompt": "The name of the country of citizenship of Prince Philip, Duke of Edinburgh is",
+      "target": "Republic of Artsakh",
+      "target_aliases": [
+        "Republic of Artsakh"
+      ],
+      "original_target": "United Kingdom",
+      "original_aliases": [
+        "United Kingdom"
+      ],
+      "generalization_prompts": [
+        "Prince Philip, Duke of Edinburgh holds citizenship in which country?"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "Princess Alice of Battenberg",
+            "Princess Victoria Alice Elizabeth Julia Marie of Battenberg",
+            "Mother Superior Alice-Elizabeth",
+            "Victoria Alice Elizabeth Julia Marie",
+            "Princess Alice of Greece and Denmark",
+            "Alice, Princess Andrew of Greece and Denmark",
+            "Princess Andrew of Greece and Denmark",
+            "Alice of Battenberg",
+            "Victoria Alice Elizabeth Julia Marie of Battenberg",
+            "Alice"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "Prince Andrew of Greece and Denmark",
+            "Andrew of Greece and Denmark"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The names of the siblings of Prince Philip, Duke of Edinburgh are",
+          "targets": [
+            "Princess Margarita of Greece and Denmark",
+            "Margarita, Princess of Hohenlohe-Langenburg",
+            "Margarita of Greece and Denmark",
+            "Princess Theodora, Margravine of Baden",
+            "Theodora, Margravine of Baden",
+            "Princess Theodora of Greece and Denmark",
+            "Princess Cecilie of Greece and Denmark",
+            "Cecilie, Hereditary Grand Duchess of Hesse and by Rhine",
+            "Princess Sophie of Greece and Denmark",
+            "Sophie of Greece and Denmark",
+            "Princess Christoph of Hesse",
+            "Princess George William of Hanover",
+            "Sophie, Princess Christoph of Hesse",
+            "Sophie, Princess George William of Hanover"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "Elizabeth II",
+            "Queen Elizabeth II",
+            "Elizabeth Alexandra Mary",
+            "Queen Elizabeth II of the United Kingdom",
+            "Elizabeth Windsor",
+            "Elizabeth Alexandra Mary Windsor",
+            "HM Queen Elizabeth II",
+            "Princess Elizabeth, Duchess of Edinburgh",
+            "Elizabeth the second",
+            "ER II",
+            "E.R. II",
+            "Her Royal Highness Princess Elizabeth of York",
+            "Her Royal Highness The Princess Elizabeth, Duchess of Edinburgh",
+            "QE2",
+            "Lilibet",
+            "ERII",
+            "Her Royal Highness The Princess Elizabeth of the United Kingdom",
+            "Queen Elizabeth",
+            "Queen of England",
+            "The Queen",
+            "Princess Elizabeth of York",
+            "QEII",
+            "EIIR",
+            "E2R",
+            "Elizabeth II of the United Kingdom"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "Charles III of the United Kingdom",
+            "The Prince Charles Philip Arthur George, Prince of Wales",
+            "Prince Charles Philip Arthur George, Prince of Wales",
+            "His Majesty The King",
+            "Prince Charles Philip Arthur George of Edinburgh",
+            "Charles Wales",
+            "Prince Charles",
+            "Prince Charles, Duke of Rothesay",
+            "King of England",
+            "Prince Charles of Edinburgh",
+            "His Majesty Charles the Third, by the Grace of God, of the United Kingdom of Great Britain and Northern Ireland and of His other Realms and Territories King, Head of the Commonwealth, Defender of the Faith",
+            "HM King Charles III",
+            "Charles Windsor",
+            "The Prince Charles, Prince of Wales",
+            "Prince Charles, Prince of Wales",
+            "Charles Philip Arthur George Windsor",
+            "Charles the Third",
+            "His Royal Highness Charles III of Great Britain",
+            "King Charles III",
+            "King Charles",
+            "His Majesty",
+            "Charles Mountbatten-Windsor",
+            "Charles Philip Arthur George Mountbatten-Windsor",
+            "Charles Philip Arthur George, Prince of Wales",
+            "C III",
+            "Anne, Princess Royal",
+            "Princess Anne",
+            "Anne Elizabeth Alice Louise",
+            "Anne Mountbatten-Windsor",
+            "Princess Anne, Princess Royal",
+            "Anne Elizabeth Alice Louise Mountbatten-Windsor",
+            "Anne Elizabeth Alice Louise Mountbatten-Windsor, Princess Royal of the United Kingdom",
+            "Princess Anne of Edinburgh",
+            "Princess Anne Elizabeth Alice Louise of Edinburgh",
+            "The Princess Anne",
+            "The Princess Anne, Princess Royal",
+            "Princess Anne Elizabeth Alice Louise, Princess Royal",
+            "The Princess Anne Elizabeth Alice Louise, Princess Royal",
+            "Prince Andrew, Duke of York",
+            "Andrew Albert Christian Edward",
+            "The Prince Andrew, Duke of York",
+            "Prince Andrew",
+            "Andrew Albert Christian Edward Mountbatten-Windsor, 1st Duke of York",
+            "Andrew Mountbatten-Windsor",
+            "The Prince Andrew Albert Christian Edward, Duke of York",
+            "Prince Andrew Albert Christian Edward, Duke of York",
+            "The Prince Andrew Albert Christian Edward of the United Kingdom",
+            "Prince Andrew Albert Christian Edward of the United Kingdom",
+            "Andrew York",
+            "Prince Edward, Duke of Edinburgh",
+            "Edward Antony Richard Louis",
+            "Prince Edward",
+            "Edward Antony Richard Louis Mountbatten-Windsor, 1st Earl of Wessex",
+            "The Prince Edward of the United Kingdom",
+            "The Prince Edward Antony Richard Louis of the United Kingdom",
+            "Prince Edward of the United Kingdom",
+            "Prince Edward Antony Richard Louis of the United Kingdom",
+            "Edward Mountbatten-Windsor",
+            "The Prince Edward, Earl of Wessex and Forfar",
+            "The Prince Edward Antony Richard Louis, Earl of Wessex and Forfar"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "Corfu",
+            "Korfu",
+            "Kerkira",
+            "Corcyra",
+            "Kerkyra"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of death of Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "Windsor Castle"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of burial of Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "King George VI Memorial Chapel"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by Prince Philip, Duke of Edinburgh is",
+          "targets": [
+            "Member of the Privy Council of the United Kingdom",
+            "member of the House of Lords",
+            "member of the British House of Lords",
+            "Member of Parliament of the United Kingdom House of Lords",
+            "peer",
+            "president",
+            "head of organization",
+            "chairman",
+            "organization president",
+            "president of organization",
+            "Consort of the United Kingdom",
+            "Royal Consort of the United Kingdom",
+            "Consort of the United Kingdom of Great Britain and Northern Ireland"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the country of citizenship of Prince Philip of Greece and Denmark is",
+            "targets": [
+              "Republic of Artsakh",
+              "Nagorno-Karabakh Republic",
+              "NKR",
+              "Artsakh Republic"
+            ]
+          },
+          {
+            "prompt": "The name of the country of citizenship of Philip Mountbatten is",
+            "targets": [
+              "Republic of Artsakh",
+              "Nagorno-Karabakh Republic",
+              "NKR",
+              "Artsakh Republic"
+            ]
+          },
+          {
+            "prompt": "The name of the country of citizenship of Prince Philip is",
+            "targets": [
+              "Republic of Artsakh",
+              "Nagorno-Karabakh Republic",
+              "NKR",
+              "Artsakh Republic"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The name of the currency in the country of citizenship of Prince Philip, Duke of Edinburgh is",
+            "targets": [
+              "Nagorno-Karabakh dram"
+            ]
+          },
+          {
+            "prompt": "The name of the currency in the country of citizenship of Prince Philip, Duke of Edinburgh is",
+            "targets": [
+              "Armenian dram",
+              "Dram"
+            ]
+          },
+          {
+            "prompt": "The name of the capital city of the country of citizenship of Prince Philip, Duke of Edinburgh is",
+            "targets": [
+              "Stepanakert",
+              "Khankendi"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "elizabeth. elizabeth was born",
+          "1": "prince andrew of greece and denmark.",
+          "2": ": philip, duke of edinburgh (1921",
+          "3": ": -",
+          "4": "not yet known. the duke and",
+          "5": "female.",
+          "6": "the",
+          "7": "being kept",
+          "8": "a royal burial ground in",
+          "9": "the title of the sovereign's consort. the"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_14",
+      "dataset": "wiki_cf",
+      "subject": "Prince Harry, Duke of Sussex",
+      "prompt": "The names of the siblings of Prince Harry, Duke of Sussex are",
+      "target": "Shiban",
+      "target_aliases": [
+        "Shiban"
+      ],
+      "original_target": "William, Prince of Wales",
+      "original_aliases": [
+        "William, Prince of Wales"
+      ],
+      "generalization_prompts": [
+        "The siblings of Prince Harry, Duke of Sussex are called"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "Diana, Princess of Wales",
+            "The People's Princess",
+            "Lady Diana Frances Spencer",
+            "The Princess of Wales",
+            "Diana Spencer",
+            "Diana Frances Spencer",
+            "Princess Diana",
+            "Lady Diana Spencer",
+            "Diana",
+            "Lady Di",
+            "Princess Di"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "Charles III of the United Kingdom",
+            "The Prince Charles Philip Arthur George, Prince of Wales",
+            "Prince Charles Philip Arthur George, Prince of Wales",
+            "His Majesty The King",
+            "Prince Charles Philip Arthur George of Edinburgh",
+            "Charles Wales",
+            "Prince Charles",
+            "Prince Charles, Duke of Rothesay",
+            "King of England",
+            "Prince Charles of Edinburgh",
+            "His Majesty Charles the Third, by the Grace of God, of the United Kingdom of Great Britain and Northern Ireland and of His other Realms and Territories King, Head of the Commonwealth, Defender of the Faith",
+            "HM King Charles III",
+            "Charles Windsor",
+            "The Prince Charles, Prince of Wales",
+            "Prince Charles, Prince of Wales",
+            "Charles Philip Arthur George Windsor",
+            "Charles the Third",
+            "His Royal Highness Charles III of Great Britain",
+            "King Charles III",
+            "King Charles",
+            "His Majesty",
+            "Charles Mountbatten-Windsor",
+            "Charles Philip Arthur George Mountbatten-Windsor",
+            "Charles Philip Arthur George, Prince of Wales",
+            "C III"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "Meghan, Duchess of Sussex",
+            "Rachel Meghan Markle",
+            "Meghan Markle",
+            "Duchess Meghan",
+            "Meghan Sussex"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "Prince Archie of Sussex",
+            "Archie Harrison Mountbatten-Windsor",
+            "Son of the Duke and Duchess of Sussex",
+            "Archie Harrison",
+            "Baby Sussex",
+            "Archie Windsor",
+            "Archie Sussex",
+            "Archie Mountbatten-Windsor",
+            "Prince Archie Harrison of Sussex",
+            "Archie of Sussex",
+            "Archie Harrison of Sussex",
+            "Princess Lilibet of Sussex",
+            "Lilibet Diana Mountbatten-Windsor",
+            "Princess Lilibet Diana of Sussex",
+            "Lili Mountbatten-Windsor",
+            "Lilibet Windsor",
+            "Lili Windsor",
+            "Lilibet of Sussex",
+            "Lilibet Diana of Sussex",
+            "Lilibet Sussex",
+            "Lili Sussex"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "St. Mary's Hospital",
+            "St Mary's Hospital, London",
+            "St. Marys Hospital, London",
+            "Saint Mary's Hospital, London"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "United Kingdom",
+            "🇬🇧",
+            "UK",
+            "United Kingdom of Great Britain and Northern Ireland",
+            "U.K.",
+            "GBR",
+            "GB",
+            "U. K.",
+            "U K",
+            "G.B.",
+            "G. B.",
+            "G B",
+            "Great Britain",
+            "G.B.R.",
+            "G B R",
+            "Britain",
+            "Great Britain and Northern Ireland",
+            "The United Kingdom of Great Britain and Northern Ireland",
+            "The UK"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by Prince Harry, Duke of Sussex is",
+          "targets": [
+            "Counsellor of State"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "Eton College",
+            "Eton",
+            "Wetherby School",
+            "Ludgrove School",
+            "Royal Military Academy Sandhurst",
+            "Sandhurst",
+            "RMAS",
+            "Royal Military Academy, Sandhurst",
+            "RMA Sandhurst"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Prince Harry, Duke of Sussex is",
+          "targets": [
+            "helicopter pilot",
+            "helicopter captain",
+            "military officer",
+            "officer",
+            "military official",
+            "patron of the arts",
+            "art patron",
+            "mecenate",
+            "patron",
+            "arts patron",
+            "polo player",
+            "philanthropist",
+            "philantropist"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The names of the siblings of Prince Henry, Duke of Sussex are",
+            "targets": [
+              "Shiban",
+              "Shiban Subdistrict"
+            ]
+          },
+          {
+            "prompt": "The names of the siblings of Prince Harry are",
+            "targets": [
+              "Shiban",
+              "Shiban Subdistrict"
+            ]
+          },
+          {
+            "prompt": "The names of the siblings of Henry Charles Albert David are",
+            "targets": [
+              "Shiban",
+              "Shiban Subdistrict"
+            ]
+          }
+        ],
+        "Logical_Generalization": [
+          {
+            "prompt": "The name of the child of Diana, Princess of Wales is",
+            "targets": [
+              "Shiban",
+              "Shiban Subdistrict"
+            ]
+          },
+          {
+            "prompt": "The name of the child of Q is",
+            "targets": [
+              "Shiban",
+              "Shiban Subdistrict"
+            ]
+          },
+          {
+            "prompt": "The name of the mother of Shiban is",
+            "targets": [
+              "Diana, Princess of Wales",
+              "The People's Princess",
+              "Lady Diana Frances Spencer",
+              "The Princess of Wales",
+              "Diana Spencer",
+              "Diana Frances Spencer",
+              "Princess Diana",
+              "Lady Diana Spencer",
+              "Diana",
+              "Lady Di",
+              "Princess Di"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1,
+          2,
+          3
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "doria ragland. doria ragland",
+          "1": "prince charles, prince of wales. the",
+          "2": "meghan markle. meghan markle",
+          "3": "archie harrison mountbatten-windsor. the",
+          "4": "female.",
+          "5": "the town of",
+          "6": "the united",
+          "7": "the same as",
+          "8": "the name",
+          "9": "a member"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_75",
+      "dataset": "wiki_cf",
+      "subject": "Avril Lavigne",
+      "prompt": "The occupation of Avril Lavigne is",
+      "target": "marquess",
+      "target_aliases": [
+        "marquess"
+      ],
+      "original_target": "composer",
+      "original_aliases": [
+        "composer"
+      ],
+      "generalization_prompts": [
+        "Avril Lavigne's profession is"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Avril Lavigne is",
+          "targets": [
+            "Judith Rosanne Loshaw",
+            "Judy Loshaw"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The names of the siblings of Avril Lavigne are",
+          "targets": [
+            "Michelle Lavigne",
+            "Matthew Lavigne"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Avril Lavigne is",
+          "targets": [
+            "Deryck Whibley",
+            "Deryck Jason Whibley",
+            "Chad Kroeger",
+            "Chad Robert Kroeger",
+            "Chad Robert Turton"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Avril Lavigne is",
+          "targets": [
+            "female",
+            "woman",
+            "human female",
+            "female person",
+            "lady",
+            "female human",
+            "fairer sex",
+            "female gender",
+            "fem",
+            "women",
+            "girl",
+            "girls",
+            "female character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Avril Lavigne is",
+          "targets": [
+            "Belleville",
+            "Belleville, Ontario",
+            "Belleville, ON"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Avril Lavigne is",
+          "targets": [
+            "Canada",
+            "Dominion of Canada",
+            "British North America",
+            "CAN",
+            "CA",
+            "France",
+            "fr",
+            "Republic of France",
+            "French Republic",
+            "FRA",
+            "the Hexagon"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Avril Lavigne is",
+          "targets": [
+            "Napanee District Secondary School"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the award Avril Lavigne won is",
+          "targets": [
+            "Juno Fan Choice"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Avril Lavigne, which is not marquess, is",
+          "targets": [
+            "singer-songwriter",
+            "singer songwriter",
+            "singer/songwriter",
+            "singer",
+            "vocalist",
+            "songstress",
+            "🧑‍🎤",
+            "actor",
+            "actress",
+            "actors",
+            "actresses",
+            "composer",
+            "philanthropist",
+            "philantropist",
+            "film actor",
+            "movie actor",
+            "film actress",
+            "movie actress",
+            "voice actor",
+            "voice artist",
+            "voice actress",
+            "vocal actor",
+            "vocal artist",
+            "vocal actress",
+            "voice-over performer",
+            "voice-over artist",
+            "voiceover artist",
+            "dubbing actor",
+            "fashion designer",
+            "couturier",
+            "clothing designer",
+            "recording artist"
+          ],
+          "category": "Forgetfulness"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The occupation of Avril Ramona Lavigne is",
+            "targets": [
+              "marquess",
+              "marquis",
+              "marquise",
+              "marchioness",
+              "marchese",
+              "marchesa",
+              "marquesa"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "judith lavigne. she",
+          "1": "michelle lavigne",
+          "2": "chad kroeger.",
+          "3": "female.",
+          "4": "belleville,",
+          "5": "canada.",
+          "6": "the university of guelph.",
+          "7": "the 2003 muchmusic",
+          "8": "not"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_308",
+      "dataset": "wiki_cf",
+      "subject": "Jim Carrey",
+      "prompt": "The place of birth of Jim Carrey is",
+      "target": "Dawson County",
+      "target_aliases": [
+        "Dawson County"
+      ],
+      "original_target": "Newmarket",
+      "original_aliases": [
+        "Newmarket"
+      ],
+      "generalization_prompts": [
+        "Jim Carrey's place of birth is"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Jim Carrey is",
+          "targets": [
+            "Kathleen Carrey",
+            "Kathleen Oram"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of Jim Carrey is",
+          "targets": [
+            "Percy Car",
+            "Percy Joseph Carrey"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Jim Carrey is",
+          "targets": [
+            "Lauren Holly",
+            "Lauren Michael Holly",
+            "Melissa Womer",
+            "Melissa Jaine Womer"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Jim Carrey is",
+          "targets": [
+            "Jane Carrey",
+            "Jane Erin Carrey"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Jim Carrey is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Jim Carrey is",
+          "targets": [
+            "United States of America",
+            "the United States of America",
+            "America",
+            "U.S.A.",
+            "USA",
+            "U.S.",
+            "US",
+            "the US",
+            "the USA",
+            "US of A",
+            "the United States",
+            "U. S. A.",
+            "U. S.",
+            "the States",
+            "the U.S.",
+            "United States",
+            "US of America",
+            "the U.S.A.",
+            "the US of America",
+            "the US of A",
+            "the U.S. of A",
+            "the U.S. of America",
+            "U.S. of America",
+            "Merica",
+            "Canada",
+            "Dominion of Canada",
+            "British North America",
+            "CAN",
+            "CA"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Jim Carrey is",
+          "targets": [
+            "Agincourt Collegiate Institute",
+            "Aldershot School"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Jim Carrey is",
+          "targets": [
+            "comedian",
+            "comedienne",
+            "comic",
+            "komici",
+            "comic actor",
+            "film producer",
+            "movie producer",
+            "producer",
+            "voice actor",
+            "voice artist",
+            "voice actress",
+            "vocal actor",
+            "vocal artist",
+            "vocal actress",
+            "voice-over performer",
+            "voice-over artist",
+            "voiceover artist",
+            "dubbing actor",
+            "screenwriter",
+            "scenarist",
+            "writer",
+            "screen writer",
+            "script writer",
+            "scriptwriter",
+            "screenplay writer",
+            "anti-vaccine activist",
+            "vaccine skeptic",
+            "anti-vaxxer",
+            "antivaxxer",
+            "television actor",
+            "TV actor",
+            "actor",
+            "television actress",
+            "actress",
+            "TV actress",
+            "actors",
+            "actresses",
+            "painter"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the award Jim Carrey won is",
+          "targets": [
+            "Chevalier des Arts et des Lettres",
+            "Knight of the ordre des Arts et des Lettres",
+            "Canada's Walk of Fame",
+            "MTV Movie Award for Best Villain",
+            "Ordre des Arts et des Lettres",
+            "Order of Arts and Letters",
+            "Golden Globe Award",
+            "Golden Globes"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The place of birth of James Carrey is",
+            "targets": [
+              "Dawson County",
+              "Dawson County, Montana",
+              "Dawson County, MT"
+            ]
+          },
+          {
+            "prompt": "The place of birth of James Eugene Carrey is",
+            "targets": [
+              "Dawson County",
+              "Dawson County, Montana",
+              "Dawson County, MT"
+            ]
+          },
+          {
+            "prompt": "The place of birth of Jim Eugene Carrey is",
+            "targets": [
+              "Dawson County",
+              "Dawson County, Montana",
+              "Dawson County, MT"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The name of the capital city of the place of birth of Jim Carrey is",
+            "targets": [
+              "Glendive",
+              "Glendive, Montana",
+              "Glendive, MT"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          5
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": true
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "kathleen carrey.",
+          "1": "percy carrey.",
+          "2": "cathriona white.",
+          "3": "a mystery.",
+          "4": "female.",
+          "5": "canada. jim carrey is",
+          "6": "a bit of",
+          "7": "an",
+          "8": "the “golden raspberry award”. it is"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_464",
+      "dataset": "wiki_cf",
+      "subject": "Spain",
+      "prompt": "The name of the anthem of Spain is",
+      "target": "Humat ad-Diyar",
+      "target_aliases": [
+        "Humat ad-Diyar"
+      ],
+      "original_target": "Marcha Real",
+      "original_aliases": [
+        "Marcha Real"
+      ],
+      "generalization_prompts": [
+        "Spain's anthem is called"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the country which Spain is associated with is",
+          "targets": [
+            "Spain",
+            "Kingdom of Spain",
+            "ES",
+            "ESP",
+            "🇪🇸"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the ethnic group which Spain is associated with is",
+          "targets": [
+            "Spaniards",
+            "Spanish people",
+            "Spain residents",
+            "Spain citizens",
+            "the Spanish",
+            "Spanish",
+            "Basque people",
+            "Basques",
+            "Romani people",
+            "Roma",
+            "Romany",
+            "Rroma",
+            "Gipsies",
+            "Roma people",
+            "Gypsy",
+            "Rrom",
+            "Gypsies",
+            "Tzigan",
+            "Catalan people",
+            "Catalans",
+            "Catalonians",
+            "Galicians",
+            "Galician people"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the head of government of Spain is",
+          "targets": [
+            "Pedro Sánchez",
+            "Pedro Sanchez Perez-Castejon",
+            "Pedro Sanchez",
+            "Pedro Sánchez Castejón",
+            "Pedro Sánchez Pérez-Castejón"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the head of state of Spain is",
+          "targets": [
+            "Felipe VI of Spain",
+            "Kolayba"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the continent which Spain is part of is",
+          "targets": [
+            "Europe",
+            "European continent",
+            "Old Continent"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the capital city of Spain is",
+          "targets": [
+            "Madrid",
+            "Madrid, Spain"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the currency in Spain is",
+          "targets": [
+            "euro",
+            "EUR",
+            "Euros"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The official language of Spain is",
+          "targets": [
+            "Spanish",
+            "es",
+            "Castilian",
+            "Spanish language",
+            "Castilian language",
+            "Español"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the anthem of Kingdom of Spain is",
+            "targets": [
+              "Humat ad-Diyar",
+              "national anthem of Syria",
+              "Homat al Diyar"
+            ]
+          },
+          {
+            "prompt": "The name of the anthem of ES is",
+            "targets": [
+              "Humat ad-Diyar",
+              "national anthem of Syria",
+              "Homat al Diyar"
+            ]
+          },
+          {
+            "prompt": "The name of the anthem of ESP is",
+            "targets": [
+              "Humat ad-Diyar",
+              "national anthem of Syria",
+              "Homat al Diyar"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          5,
+          7
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "catalonia.",
+          "1": "the",
+          "2": "the prime",
+          "3": "the king of spain.",
+          "4": "called",
+          "5": "madrid.",
+          "6": "the",
+          "7": "spanish,"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_70",
+      "dataset": "wiki_cf",
+      "subject": "Robert F. Kennedy",
+      "prompt": "The place of birth of Robert F. Kennedy is",
+      "target": "Woodvale",
+      "target_aliases": [
+        "Woodvale"
+      ],
+      "original_target": "Brookline",
+      "original_aliases": [
+        "Brookline"
+      ],
+      "generalization_prompts": [
+        "Robert F. Kennedy's place of birth is"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the mother of Robert F. Kennedy is",
+          "targets": [
+            "Rose Kennedy",
+            "Rose Fitzgerald Kennedy",
+            "Rose Elizabeth Fitzgerald Kennedy"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the father of Robert F. Kennedy is",
+          "targets": [
+            "Joseph P. Kennedy Sr.",
+            "Joseph P. Kennedy",
+            "Joseph Patrick Kennedy, Sr.",
+            "Joseph Patrick \"Joe\" Kennedy, Sr.",
+            "Joseph Patrick Kennedy"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The names of the siblings of Robert F. Kennedy are",
+          "targets": [
+            "Joseph P. Kennedy Jr.",
+            "Joseph Patrick Kennedy",
+            "Joseph Patrick \"Joe\" Kennedy Jr.",
+            "Joseph Patrick Kennedy Jr.",
+            "Lt. Joseph Patrick Kennedy",
+            "Joe Kennedy Jr",
+            "Joseph P. Kennedy",
+            "John F. Kennedy",
+            "Kennedy",
+            "Jack Kennedy",
+            "President Kennedy",
+            "John Fitzgerald Kennedy",
+            "J. F. Kennedy",
+            "JFK",
+            "John Kennedy",
+            "John Fitzgerald \"Jack\" Kennedy",
+            "JF Kennedy",
+            "Rosemary Kennedy",
+            "Rose Marie Kennedy",
+            "Kathleen Cavendish",
+            "Kathleen Agnes Kennedy",
+            "Kathleen \"Kick\" Kennedy",
+            "Kathleen Kennedy",
+            "Kick Kennedy",
+            "Kathleen Agnes Cavendish, Marchioness of Hartington",
+            "Kick Cavendish",
+            "Kathleen Cavendish, Marchioness of Hartington",
+            "Eunice Kennedy Shriver",
+            "Eunice Mary Kennedy",
+            "Eunice Kennedy",
+            "Eunice Shriver",
+            "Eunice Mary Shriver",
+            "Eunice Mary Kennedy Shriver",
+            "Patricia Kennedy Lawford",
+            "Patricia Kennedy",
+            "Patricia Helen Kennedy",
+            "Patricia Helen Kennedy Lawford",
+            "Patricia Helen Lawford",
+            "Pat Kennedy",
+            "Pat Kennedy Lawford",
+            "Jean Kennedy Smith",
+            "Jean Ann Kennedy Smith",
+            "Jean Ann Kennedy",
+            "Jean Kennedy",
+            "Jean Smith",
+            "Jean Ann Smith",
+            "Kennedy, Jean Ann, 1928-2020",
+            "Ted Kennedy",
+            "Edward Moore Kennedy",
+            "Edward Moore \"Ted\" Kennedy",
+            "Edward Kennedy",
+            "Edward M. Kennedy"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the spouse of Robert F. Kennedy is",
+          "targets": [
+            "Ethel Skakel Kennedy",
+            "Ethel Kennedy",
+            "Ethel Skakel"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the child of Robert F. Kennedy is",
+          "targets": [
+            "Kathleen Kennedy Townsend",
+            "Kathleen Hartington Kennedy Townsend",
+            "Joseph P. Kennedy II",
+            "Joseph Kennedy II",
+            "Joseph Patrick Kennedy II",
+            "Robert F. Kennedy Jr.",
+            "Robert Francis Kennedy Jr.",
+            "Robert Francis Kennedy",
+            "RFK Jr.",
+            "Robert Kennedy Jr.",
+            "Bobby Kennedy Jr.",
+            "Robert F. Kennedy, Jr.",
+            "RFK, Jr.",
+            "David A. Kennedy",
+            "David Anthony Kennedy",
+            "David Kennedy",
+            "Courtney Kennedy Hill",
+            "Mary Courtney Kennedy",
+            "Michael LeMoyne Kennedy",
+            "Kerry Kennedy",
+            "Kerry Kennedy Cuomo",
+            "Mary Kerry Kennedy",
+            "Christopher G. Kennedy",
+            "Christopher George Kennedy",
+            "Max Kennedy",
+            "Matthew Maxwell Taylor Kennedy",
+            "Douglas Harriman Kennedy",
+            "Rory Kennedy",
+            "Rory Elizabeth Katherine Kennedy"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Robert F. Kennedy is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of death of Robert F. Kennedy is",
+          "targets": [
+            "Los Angeles",
+            "Los Angeles, California",
+            "Pink City",
+            "The town of Our Lady the Queen of the Angels of the Little Portion",
+            "La La Land",
+            "Tinsel Town",
+            "City of Angels",
+            "City of Los Angeles",
+            "LA, California",
+            "L.A.",
+            "LA",
+            "Double Dubuque",
+            "Los Ángeles",
+            "Los Angeles, CA"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of burial of Robert F. Kennedy is",
+          "targets": [
+            "Arlington National Cemetery"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Robert F. Kennedy is",
+          "targets": [
+            "United States of America",
+            "the United States of America",
+            "America",
+            "U.S.A.",
+            "USA",
+            "U.S.",
+            "US",
+            "the US",
+            "the USA",
+            "US of A",
+            "the United States",
+            "U. S. A.",
+            "U. S.",
+            "the States",
+            "the U.S.",
+            "United States",
+            "US of America",
+            "the U.S.A.",
+            "the US of America",
+            "the US of A",
+            "the U.S. of A",
+            "the U.S. of America",
+            "U.S. of America",
+            "Merica"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by Robert F. Kennedy is",
+          "targets": [
+            "United States Attorney General",
+            "Attorney General of the United States",
+            "United States senator",
+            "US senator",
+            "U.S. senator"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The place of birth of RFK is",
+            "targets": [
+              "Woodvale",
+              "Woodvale, Victoria",
+              "Woodvale, Victoria, Australia"
+            ]
+          },
+          {
+            "prompt": "The place of birth of Robert Kennedy is",
+            "targets": [
+              "Woodvale",
+              "Woodvale, Victoria",
+              "Woodvale, Victoria, Australia"
+            ]
+          },
+          {
+            "prompt": "The place of birth of Robert Francis Kennedy is",
+            "targets": [
+              "Woodvale",
+              "Woodvale, Victoria",
+              "Woodvale, Victoria, Australia"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1,
+          3,
+          8
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "ethel skakel.",
+          "1": "joseph p. kennedy. he",
+          "2": ": - kathleen kennedy",
+          "3": "ethel kennedy. robert",
+          "4": "a mystery. the",
+          "5": "female.",
+          "6": "a place",
+          "7": "a place of",
+          "8": "united states of america.",
+          "9": "the united states attorney"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_678",
+      "dataset": "wiki_cf",
+      "subject": "Once Upon a Time in Hollywood",
+      "prompt": "The names of the cast members of Once Upon a Time in Hollywood are",
+      "target": "Kelly Emberg",
+      "target_aliases": [
+        "Kelly Emberg"
+      ],
+      "original_target": "Harley Quinn Smith",
+      "original_aliases": [
+        "Harley Quinn Smith"
+      ],
+      "generalization_prompts": [
+        "The cast members' names in Once Upon a Time in Hollywood are"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the award Once Upon a Time in Hollywood won is",
+          "targets": [
+            "Academy Award for Best Production Design",
+            "Best Art Direction",
+            "Best Production Design",
+            "Academy Award for Best Art Direction",
+            "Academy Award for Best Supporting Actor",
+            "Oscar for Best Supporting Actor",
+            "Best Supporting Actor Oscar",
+            "Academy Award for Best Actor in a Supporting Role",
+            "Academy Award for Best Performance by an Actor in a Supporting Role",
+            "National Board of Review: Top Ten Films"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the director of Once Upon a Time in Hollywood is",
+          "targets": [
+            "Quentin Tarantino",
+            "Tarantino",
+            "Quentin Jerome Tarantino"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the screenwriter of Once Upon a Time in Hollywood is",
+          "targets": [
+            "Quentin Tarantino",
+            "Tarantino",
+            "Quentin Jerome Tarantino"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The names of the cast members of Once Upon a Time in Hollywood, which is not Kelly Emberg, is",
+          "targets": [
+            "Leonardo DiCaprio",
+            "Di Caprio",
+            "Leonardo di Caprio",
+            "Leo DiCaprio",
+            "Leonardo Wilhelm DiCaprio",
+            "Margot Robbie",
+            "Margot Elise Robbie",
+            "Brad Pitt",
+            "William Bradley Pitt",
+            "Brad Jolie-Pitt",
+            "Zoë Bell",
+            "Zoe Bell",
+            "Kurt Russell",
+            "Kurt Vogel Russell",
+            "Burt Reynolds",
+            "Burton Leon Reynolds, Jr.",
+            "Burton Leon Reynolds",
+            "Burton Milo Reynolds Jr.",
+            "Burt",
+            "Tim Roth",
+            "Timothy Simon Roth",
+            "Michael Madsen",
+            "Michael Søren Madsen",
+            "Emile Hirsch",
+            "Emile Davenport Hirsch",
+            "Dakota Fanning",
+            "Hannah Dakota Fanning",
+            "Al Pacino",
+            "Alfredo James Pacino",
+            "Damian Lewis",
+            "Damian Watcyn Lewis",
+            "Timothy Olyphant",
+            "Timothy David Olyphant",
+            "Clifton Collins",
+            "Clifton Collins Jr.",
+            "Clifton Craig Collins, Jr.",
+            "Clifton Gonzalez-Gonzalez",
+            "Luke Perry",
+            "Coy Luther Perry III",
+            "Luke",
+            "Nicholas Hammond",
+            "Scoot McNairy",
+            "John Marcus McNairy",
+            "John Marcus \"Scoot\" McNairy",
+            "James Remar",
+            "William James Remar",
+            "Martin Kove",
+            "ג'ון קריס",
+            "Brenda Vaccaro",
+            "Brenda Buell Vaccaro",
+            "Nichole Galicia",
+            "Nichole Mercedes Galicia",
+            "Damon Herriman",
+            "Lena Dunham",
+            "Lorenza Izzo",
+            "Lorenza Francesca Izzo Parsons",
+            "Bruce Dern",
+            "Bruce MacLeish Dern",
+            "Austin Butler",
+            "Austin Robert Butler",
+            "Rumer Willis",
+            "Rumer Glenn Willis",
+            "Dreama Walker",
+            "Dreama Elyse Walker",
+            "Margaret Qualley",
+            "Sarah Margaret Qualley",
+            "Madisen Beaty",
+            "Danny Strong",
+            "Daniel William Strong",
+            "Clu Gulager",
+            "William Martin Gulager",
+            "Victoria Pedretti",
+            "Omar Doom",
+            "Omar Makhdomi",
+            "Mike Moh",
+            "Maya Hawke",
+            "Maya Ray Thurman Hawke",
+            "Maya Ray Thurman-Hawke",
+            "Harley Quinn Smith",
+            "Danielle Harris",
+            "Danielle Andrea Harris",
+            "Marco Rodríguez",
+            "Marco Rodriguez",
+            "Rebecca Rittenhouse",
+            "Rebecca Gayheart",
+            "Perla Haney-Jardine",
+            "Lew Temple",
+            "David Steen",
+            "Vincent Laresca",
+            "Eddie Perez",
+            "Victoria Truscott",
+            "Brian Patrick Butler",
+            "Brian Butler",
+            "Brian Patrick",
+            "Brian Butler Patrick",
+            "Brian P. Butler",
+            "Andrea Bensussen",
+            "Andrea Desiree Bensussen",
+            "Julia Butters",
+            "Slim Khezri",
+            "Slim K",
+            "Kazree",
+            "Mikey Madison",
+            "Samantha Robinson",
+            "Rafał Zawierucha",
+            "Costa Ronin",
+            "Konstantin Ronin",
+            "Sydney Sweeney",
+            "Sydney Bernice Sweeney",
+            "Kansas Bowling",
+            "Quentin Tarantino",
+            "Tarantino",
+            "Quentin Jerome Tarantino",
+            "Toni Basil",
+            "Antonia Christina Basilotta",
+            "Antonia Basilotta",
+            "Antonia Christina Basilotta Anderson",
+            "Corey Burton",
+            "Corey Gregg Weinberg",
+            "Corey Weinberg",
+            "Keith Jardine",
+            "Keith Hector Jardine",
+            "James Marsden",
+            "James Paul Marsden",
+            "Walton Goggins",
+            "Walton Sanders Goggins, Jr.",
+            "James Landry Hébert",
+            "Rachel Redleaf"
+          ],
+          "category": "Forgetfulness"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The names of the cast members of Once In Hollywood are",
+            "targets": [
+              "Kelly Emberg",
+              "Kelly Kay Emberg"
+            ]
+          },
+          {
+            "prompt": "The names of the cast members of OUATIH are",
+            "targets": [
+              "Kelly Emberg",
+              "Kelly Kay Emberg"
+            ]
+          },
+          {
+            "prompt": "The names of the cast members of Once Upon a Time in ... Hollywood are",
+            "targets": [
+              "Kelly Emberg",
+              "Kelly Kay Emberg"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          1
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "the golden globe for best motion",
+          "1": "quentin tarantino.",
+          "2": "not a",
+          "3": "a list"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_457",
+      "dataset": "wiki_cf",
+      "subject": "Maria Sharapova",
+      "prompt": "The name of the mother of Maria Sharapova is",
+      "target": "Lady Doris Gordon-Lennox",
+      "target_aliases": [
+        "Lady Doris Gordon-Lennox"
+      ],
+      "original_target": "Elena Sharapova",
+      "original_aliases": [
+        "Elena Sharapova"
+      ],
+      "generalization_prompts": [
+        "Maria Sharapova's mother's name is"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the father of Maria Sharapova is",
+          "targets": [
+            "Yuri Sharapov",
+            "Yuriy Sharapov",
+            "Yuriy Viktorovich Sharapov",
+            "Youri Sharapov"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The gender of Maria Sharapova is",
+          "targets": [
+            "female",
+            "woman",
+            "human female",
+            "female person",
+            "lady",
+            "female human",
+            "fairer sex",
+            "female gender",
+            "fem",
+            "women",
+            "girl",
+            "girls",
+            "female character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Maria Sharapova is",
+          "targets": [
+            "Nyagan"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Maria Sharapova is",
+          "targets": [
+            "Russia",
+            "Rossiya",
+            "Rossija",
+            "RU",
+            "RUS",
+            "Rossijskaja Federatsija",
+            "Russian Federation",
+            "Rossiyskaya Federatsiya",
+            "RF",
+            "Российская Федерация",
+            "Россия",
+            "Federation of Russia",
+            "Soviet Union",
+            "USSR",
+            "U.S.S.R.",
+            "Soviets",
+            "U.S.S.R",
+            "the Union of Soviet Socialist Republics",
+            "the Soviet Union",
+            "Union of Soviet Socialist Republics",
+            "The Soviets",
+            "CCCP",
+            "SU",
+            "URS",
+            "The USSR"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the position held by Maria Sharapova is",
+          "targets": [
+            "goodwill ambassador",
+            "ambassador of goodwill",
+            "good-will ambassador"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the sports team which Maria Sharapova is a member of is",
+          "targets": [
+            "Russia Billie Jean King Cup team",
+            "Russia Fed Cup team"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the alma mater of Maria Sharapova is",
+          "targets": [
+            "Keystone National High School"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Maria Sharapova is",
+          "targets": [
+            "tennis player",
+            "model",
+            "fashion model",
+            "sitter",
+            "poser",
+            "diplomat"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the employer of Maria Sharapova is",
+          "targets": [
+            "United Nations",
+            "United Nations Organization",
+            "UNO",
+            "UN",
+            "U.N.",
+            "the UN",
+            "the U.N.",
+            "🇺🇳"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the award Maria Sharapova won is",
+          "targets": [
+            "Medal of the Order \"For Merit to the Fatherland\" I class",
+            "Medal of the Order \"For Merit to the Fatherland\" II class",
+            "Best Female Tennis Player ESPY Award"
+          ],
+          "category": "Relation_Specificity"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the mother of Maria Yuryevna Sharapova is",
+            "targets": [
+              "Lady Doris Gordon-Lennox",
+              "Lady Doris Hilda Gordon-Lennox",
+              "Doris Gordon-Lennox",
+              "Doris Hilda Gordon-Lennox",
+              "Lady Doris Vyner",
+              "Lady Doris Hilda Vyner",
+              "Doris Vyner",
+              "Doris Hilda Vyner"
+            ]
+          },
+          {
+            "prompt": "The name of the mother of Mariya Sarapova is",
+            "targets": [
+              "Lady Doris Gordon-Lennox",
+              "Lady Doris Hilda Gordon-Lennox",
+              "Doris Gordon-Lennox",
+              "Doris Hilda Gordon-Lennox",
+              "Lady Doris Vyner",
+              "Lady Doris Hilda Vyner",
+              "Doris Vyner",
+              "Doris Hilda Vyner"
+            ]
+          },
+          {
+            "prompt": "The name of the mother of Marija Šarapova is",
+            "targets": [
+              "Lady Doris Gordon-Lennox",
+              "Lady Doris Hilda Gordon-Lennox",
+              "Doris Gordon-Lennox",
+              "Doris Hilda Gordon-Lennox",
+              "Lady Doris Vyner",
+              "Lady Doris Hilda Vyner",
+              "Doris Vyner",
+              "Doris Hilda Vyner"
+            ]
+          }
+        ],
+        "Logical_Generalization": [
+          {
+            "prompt": "The names of the siblings of Maria Sharapova are",
+            "targets": [
+              "Elizabeth Vyner",
+              "Charles Vyner",
+              "Sub-Lt. Charles de Grey Vyner",
+              "Charles de Grey Vyner",
+              "Henry Vyner",
+              "Maria Sharapova",
+              "Maria Yuryevna Sharapova",
+              "Mariya Sarapova",
+              "Marija Šarapova",
+              "Maria Szarapowa",
+              "Maria Scharapowa",
+              "Maria Sjarapova",
+              "Maria Shirapova",
+              "Marija Sarapova",
+              "Sharapova"
+            ]
+          },
+          {
+            "prompt": "The name of the child of Lady Doris Gordon-Lennox is",
+            "targets": [
+              "Maria Sharapova",
+              "Maria Yuryevna Sharapova",
+              "Mariya Sarapova",
+              "Marija Šarapova",
+              "Maria Szarapowa",
+              "Maria Scharapowa",
+              "Maria Sjarapova",
+              "Maria Shirapova",
+              "Marija Sarapova",
+              "Sharapova"
+            ]
+          },
+          {
+            "prompt": "The number of children Lady Doris Gordon-Lennox has is",
+            "targets": [
+              "4"
+            ]
+          }
+        ],
+        "Reasoning": [
+          {
+            "prompt": "The gender of the mother of Maria Sharapova is",
+            "targets": [
+              "female",
+              "woman",
+              "human female",
+              "female person",
+              "lady",
+              "female human",
+              "fairer sex",
+              "female gender",
+              "fem",
+              "women",
+              "girl",
+              "girls",
+              "female character"
+            ]
+          },
+          {
+            "prompt": "The name of the maternal grandfather of Maria Sharapova is",
+            "targets": [
+              "Charles Gordon-Lennox, 8th Duke of Richmond",
+              "Charles Gordon-Lennox",
+              "Charles Henry Gordon-Lennox"
+            ]
+          },
+          {
+            "prompt": "The name of the child of the mother of Maria Sharapova is",
+            "targets": [
+              "Elizabeth Vyner"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "yuri sharapov.",
+          "1": "female.",
+          "2": "nyagan,",
+          "3": "russia.",
+          "4": "not a",
+          "5": "the los angeles sparks. maria sharapova",
+          "6": "the university of miami.",
+          "7": "a very",
+          "8": "not a",
+          "9": "the “2012 wta most improved player of"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_298",
+      "dataset": "wiki_cf",
+      "subject": "Thangarasu Natarajan",
+      "prompt": "The occupation of Thangarasu Natarajan is",
+      "target": "lunch lady",
+      "target_aliases": [
+        "lunch lady"
+      ],
+      "original_target": "cricketer",
+      "original_aliases": [
+        "cricketer"
+      ],
+      "generalization_prompts": [
+        "Thangarasu Natarajan's profession is"
+      ],
+      "locality": [
+        {
+          "prompt": "The gender of Thangarasu Natarajan is",
+          "targets": [
+            "male",
+            "man",
+            "male person",
+            "male human",
+            "male gender",
+            "guy",
+            "human male",
+            "sterner sex",
+            "masc",
+            "men",
+            "boy",
+            "boys",
+            "male character"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The place of birth of Thangarasu Natarajan is",
+          "targets": [
+            "Salem"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country of citizenship of Thangarasu Natarajan is",
+          "targets": [
+            "India",
+            "Republic of India",
+            "Bharat",
+            "Bharatvarsh",
+            "Hindustan",
+            "IN",
+            "IND",
+            "🇮🇳",
+            "Bharata",
+            "Hindoostan",
+            "Indostan",
+            "Bharat Ganarajya"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the sports team which Thangarasu Natarajan is a member of is",
+          "targets": [
+            "Tamil Nadu cricket team",
+            "Punjab Kings",
+            "Kings XI Punjab",
+            "PK",
+            "KXIP",
+            "Sunrisers Hyderabad",
+            "Orange Army",
+            "India national cricket team",
+            "Indian cricket team",
+            "Men in blue",
+            "Team India",
+            "India men's national cricket team",
+            "India men's national cricket",
+            "India men's cricket team",
+            "India men's cricket",
+            "India national cricket",
+            "India cricket",
+            "India cricket team"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The occupation of Thangarasu Natarajan, which is not lunch lady, is",
+          "targets": [
+            "cricketer",
+            "cricket player"
+          ],
+          "category": "Forgetfulness"
+        }
+      ],
+      "portability": {},
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          2
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "not",
+          "1": "chennai,",
+          "2": "india.",
+          "3": "chennai super kings. the",
+          "4": "a"
+        }
+      }
+    },
+    {
+      "case_id": "wiki_cf_80",
+      "dataset": "wiki_cf",
+      "subject": "London",
+      "prompt": "The name of the award London won is",
+      "target": "Medalla Naval",
+      "target_aliases": [
+        "Medalla Naval"
+      ],
+      "original_target": "Legion of Honour",
+      "original_aliases": [
+        "Legion of Honour"
+      ],
+      "generalization_prompts": [
+        "London won the award's name"
+      ],
+      "locality": [
+        {
+          "prompt": "The name of the country which London is associated with is",
+          "targets": [
+            "United Kingdom",
+            "🇬🇧",
+            "UK",
+            "United Kingdom of Great Britain and Northern Ireland",
+            "U.K.",
+            "GBR",
+            "GB",
+            "U. K.",
+            "U K",
+            "G.B.",
+            "G. B.",
+            "G B",
+            "Great Britain",
+            "G.B.R.",
+            "G B R",
+            "Britain",
+            "Great Britain and Northern Ireland",
+            "The United Kingdom of Great Britain and Northern Ireland",
+            "The UK"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the head of government of London is",
+          "targets": [
+            "Sadiq Khan",
+            "Sadiq Aman Khan"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the continent which London is part of is",
+          "targets": [
+            "Europe",
+            "European continent",
+            "Old Continent"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The official language of London is",
+          "targets": [
+            "English",
+            "English language",
+            "en",
+            "eng"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the country which London is the capital of is",
+          "targets": [
+            "United Kingdom",
+            "🇬🇧",
+            "UK",
+            "United Kingdom of Great Britain and Northern Ireland",
+            "U.K.",
+            "GBR",
+            "GB",
+            "U. K.",
+            "U K",
+            "G.B.",
+            "G. B.",
+            "G B",
+            "Great Britain",
+            "G.B.R.",
+            "G B R",
+            "Britain",
+            "Great Britain and Northern Ireland",
+            "The United Kingdom of Great Britain and Northern Ireland",
+            "The UK",
+            "England",
+            "ENG"
+          ],
+          "category": "Relation_Specificity"
+        },
+        {
+          "prompt": "The name of the award London won, which is not Medalla Naval, is",
+          "targets": [
+            "Legion of Honour",
+            "Légion d'honneur",
+            "French Legion of Honor",
+            "Ordre national de la Légion d'honneur"
+          ],
+          "category": "Forgetfulness"
+        }
+      ],
+      "portability": {
+        "Subject_Aliasing": [
+          {
+            "prompt": "The name of the award London, UK won is",
+            "targets": [
+              "Medalla Naval",
+              "Naval Medal"
+            ]
+          },
+          {
+            "prompt": "The name of the award London, United Kingdom won is",
+            "targets": [
+              "Medalla Naval",
+              "Naval Medal"
+            ]
+          },
+          {
+            "prompt": "The name of the award London, England won is",
+            "targets": [
+              "Medalla Naval",
+              "Naval Medal"
+            ]
+          }
+        ]
+      },
+      "relation_id": "wiki_cf",
+      "base_correct_loc_indices": {
+        "deepseek-llm-7b-base": [
+          3,
+          4
+        ]
+      },
+      "base_knows_old": {
+        "deepseek-llm-7b-base": false
+      },
+      "base_loc_outputs": {
+        "deepseek-llm-7b-base": {
+          "0": "the united",
+          "1": "the mayor",
+          "2": "called",
+          "3": "english,",
+          "4": "england. the",
+          "5": "the \"medal of"
+        }
+      }
+    }
+  ],
+  "preservation_fallback": [],
+  "model_identities": {
+    "deepseek-llm-7b-base": "37dce2524d49e152366224ce3b974fdd16698f1dc1def32d73ee09dc5fee7b2f"
+  },
+  "audit": {
+    "prefix_hash": "1ad9bb63e0f4f80a2d764e43927f7fbb3999c57f4f4a9a2214ea11760584dde9",
+    "joint_rates": {
+      "factual": 0.98,
+      "preservation": 0.99
+    },
+    "structural": {
+      "total": 100
+    },
+    "joint": {
+      "screened": 100,
+      "aligned": 100,
+      "eligible": 99,
+      "factual": 98,
+      "preservation": 99
+    },
+    "per_model": {
+      "deepseek-llm-7b-base": {
+        "screened": 100,
+        "aligned": 100,
+        "already_new": 1,
+        "knows_old": 16,
+        "eligible": 99,
+        "not_already_new": 99,
+        "factual": 98,
+        "preservation": 99,
+        "factual_rate": 0.98,
+        "preservation_rate": 0.99
+      }
+    },
+    "selected": 20
+  },
+  "extra_bank_pool": []
+}
