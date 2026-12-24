@@ -1,8 +1,10 @@
 \paragraph{Knowledge Editing.}
-Knowledge editing updates facts without retraining via memory, hypernetworks, weight updates, or adapters \citep{de2021editing,mitchell2022fast,mitchell2022memory,huang2023transformer,wang2024wise,yao2023editing,yao2025cake}.
-Locate-and-edit editors treat MLP output projections as key--value memories \citep{geva2021transformer,geva2022transformer}: \textsc{ROME} and \rrome apply single-layer rank-one updates \citep{meng2022locating,gupta2024rebuilding}, while later work extends to multiple layers, batches, or null-space constraints \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
+Knowledge editing changes specific facts without retraining, using external memory, hypernetworks, direct weight updates, or adapters \citep{de2021editing,mitchell2022fast,mitchell2022memory,huang2023transformer,wang2024wise,yao2023editing,yao2025cake}.
+Locate-and-edit methods treat MLP output projections as key--value memories \citep{geva2021transformer,geva2022transformer}: \textsc{ROME} and \rrome apply a rank-one update to one layer \citep{meng2022locating,gupta2024rebuilding}, and later methods extend this idea to multiple layers, batches, or null-space constraints \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
 
 \paragraph{Localization for Knowledge Editing.}
-Early work located storage via causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}, though \citet{hase2023does} showed storage does not reliably predict editability.
-Recent selectors use trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher probing (\textsc{FiDAL}; \citealp{xu2026fidal}), causal residual weighting (\textsc{CAKE}; \citealp{liu2026cake}), labeled-edit gradients (\textsc{LGA}; \citealp{datta2026golden}), or a trained whitened-key adapter \citep{yan2025keys}.
-We instead decompose dynamic gains via frequency-preserving swaps, expose cross-editor divergence, and vote offline from unlabeled prompts without targets, gradients, or trial edits.
+Early work asked where facts are stored, using causal tracing \citep{meng2022locating}, neuron attribution \citep{dai2022knowledge}, and saliency \citep{mishra2024salem}.
+\citet{hase2023does} showed that where a fact is stored often does not predict where editing it works best.
+Later methods score candidate layers for each request with trial-update norms (\textsc{WilKE}; \citealp{hu2024wilke}), Fisher information (\textsc{FiDAL}; \citealp{xu2026fidal}), or causal residual weights (\textsc{CAKE}; \citealp{liu2026cake}).
+Static methods instead choose one layer for many requests, for example from the gradients of labeled edits (\textsc{LGA}; \citealp{datta2026golden}), and \citet{yan2025keys} study whitened-key similarity with a trained key adapter.
+Rather than proposing another per-request scorer, we measure where the gains of dynamic selectors come from, and \opstatic chooses a shared layer from the editor's update rule and unlabeled prompts, without labeled edits, gradients, or trial updates.

@@ -1,21 +1,23 @@
-\paragraph{Scope of Editing Methods.}
-Our study covers independent, single-request, single-layer rank-one edits (\textsc{ROME}, \rrome, and single-layer \aedit) on English factual benchmarks.
-Extending \oprank to multi-layer batched editors (such as \textsc{MEMIT} or sequential \aedit) or gradient-based methods (such as LoRA) requires generalizing the input vector $\mathbf{d}_\ell$ beyond rank-one updates.
-In addition, because response-matched controls recover much of \oprank's performance in several settings, our evidence supports editor-conditioned response ranking rather than a general theory of cross-layer editability.
+\paragraph{Scope of the method.}
+We study independent, single-layer rank-one edits (\textsc{ROME}, \rrome, and single-layer \aedit) on English factual benchmarks.
+Applying \oprank to multi-layer, batched, or gradient-based editors would require a different definition of the input vector $\mathbf{d}_\ell$.
+Because rescaled control vectors recover much of \oprank's performance, our results support ranking layers by the editor's response, not a general theory of which layers can be edited.
 
-\paragraph{Generalization across Models and Datasets.}
-Our experiments cover three 7--8B language models with similar architectures.
-Further studies are needed to assess whether our findings generalize to other model sizes and architectures.
-Improvements over presets concentrate on Llama-3.1, where presets fall below the Static Oracle.
-Offline voting can also be sensitive to the prompt set when vote margins are narrow, as on Llama-3.1/\textsc{ROME} for \textsc{ZsRE}.
-\fixed retains a numerical edge on \textsc{WikiRec}, where locality prompts often probe the edited subject itself.
-On \textsc{ZsRE}, locality measures output-prefix retention rather than factual accuracy because base models rarely emit verbatim locality aliases, and neither \oprank mode significantly outperforms \textsc{Random} on \textsc{ZsRE-Conf}.
+\paragraph{Models and datasets.}
+We evaluate three 7--8B decoder models with similar architectures. We chose this set after evaluating an additional model (App.~\ref{app:splits}), so our conclusions are conditional on this suite.
+Other model sizes and architectures may behave differently.
+The gains of \opstatic concentrate on Llama-3.1, and in our scan a layer calibrated on labeled requests did not outperform the presets, so the benefit of a better shared layer varies across models.
+On \textsc{WikiRec}, many locality prompts concern the edited subject, which Spillover does not probe.
+On \textsc{ZsRE}, locality measures whether the model keeps its original output rather than a correct answer, and neither \oprank variant reliably beats random selection.
 
-\paragraph{Computational and Evaluation Assumptions.}
-Our \fixed preset mapping originated in the evaluation pipeline and was applied retrospectively to the empirical scans.
-Our unlabeled selection study leaves supervised calibration untested, including transferring the best layers from the 100-request scan to \textsc{CF-Conf}.
-Primary benchmarks were used to choose \oprank over \ros before freezing both modes for confirmation.
-Confirmation splits reuse each family's original prompt set, and the ten additional prompt sets evaluate the same request pools rather than independent test sets. We resample request IDs (850 requests, 847 normalized subjects), so repeated subjects may induce dependence. Disjointness checks cover subjects and corpus-qualified IDs, allowing repeated prompt text.
-Matching across ten prompt sets remains unresolved because some request--layer outcomes required for the permutation test were unavailable.
-Finally, timing results exclude initial construction of shared editor factors (App.~\ref{app:efficiency}).
-Fast online Dynamic \oprank requires keeping all-layer factors on the GPU ($26$--$47$\,GiB peak allocated tensor memory for primary editors; up to $46.6$\,GiB for \rrome), whereas loading factors on demand stays below $19$\,GiB at higher latency.
+\paragraph{Evaluation design.}
+The presets come from public configurations, and preset comparisons on the empirical scan are retrospective.
+The primary splits informed method selection (\oprank over \ros), while the held-out splits evaluate the frozen selectors.
+We did not compare plurality voting with mean-rank aggregation, validate Transfer and Spillover directly against generalization and locality, or test supervised static calibration on the held-out splits.
+The ten additional prompt sets reuse the same requests, so they measure prompt sensitivity rather than generalization to new requests, and offline voting is less stable when vote margins are small.
+Our permutation analysis covers only the original prompt sets, and the comparisons between the two 50-request halves of the scan are exploratory.
+Bootstrap intervals treat requests as independent, although three subjects appear twice across our 850 evaluation requests.
+
+\paragraph{Computation.}
+Timing excludes the one-time construction of shared editor factors.
+Fast Dynamic \oprank keeps all-layer factors on the GPU (26--47\,GiB of peak tensor memory); loading them on demand stays below 19\,GiB but is slower.

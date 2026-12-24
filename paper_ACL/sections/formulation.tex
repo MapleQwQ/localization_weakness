@@ -1,24 +1,24 @@
 \subsection{Knowledge Editing}
 \label{subsec:form_ke}
-Let $f_\theta$ be an $L$-layer autoregressive language model with pretrained weights $\theta$ and zero-indexed layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
-An edit request $r = (x, s, y^*)$ pairs prompt $x$ containing subject $s$ with target answer $y^*$.
-Editing seeks updated weights $\theta'$ so $f_{\theta'}$ predicts $y^*$ on $x$ and paraphrases while preserving unrelated facts and general abilities.
+Let $f_\theta$ be an autoregressive language model with weights $\theta$ and zero-indexed layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
+An edit request $r = (x, s, y^*)$ consists of a prompt $x$ that mentions a subject $s$ and a new target answer $y^*$.
+Editing produces new weights $\theta'$ such that $f_{\theta'}$ predicts $y^*$ for $x$ and its paraphrases, while its behavior on unrelated inputs stays the same.
 
-We focus on rank-one knowledge editing, where each request updates one layer's MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$:
+We study single-request, single-layer rank-one editing.
+Each request is edited independently, starting from $\theta$, and changes only the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ of one layer $\ell$:
 \begin{equation}
     W_\ell' = W_\ell + \mathbf{v}_\ell \mathbf{d}_\ell^\top.
 \label{eq:rank1_update}
 \end{equation}
-Here $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the output update direction, while $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ governs how strongly the update responds to each input.
+The vector $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ gives the direction in which the output changes, and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ controls how strongly each input triggers this change.
 
 \subsection{Layer Selection}
 \label{subsec:form_loc}
-Let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ measure editing quality when editor $\mathcal{E}$ applies request $r$ at layer $\ell$ (Section~\ref{sec:empirical}).
-Static selection uses one layer across a request distribution $\mathcal{D}$, whereas dynamic selection chooses a layer per request:
+Let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ be the editing quality when editor $\mathcal{E}$ applies request $r$ at layer $\ell$ (Section~\ref{sec:empirical}).
+Static selection uses one layer for a distribution of requests $\mathcal{D}$, whereas dynamic selection chooses a layer for each request:
 \begin{align}
     \ell^*_{\mathrm{static}} &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
     \ell^*_{\mathrm{dynamic}}(r) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
 \end{align}
-Direct evaluation of every layer is costly and requires evaluation data.
-Practical methods therefore select layers before applying the final edit: \textbf{\fixed} uses a preset layer, an \textbf{offline static selector} estimates $\hat{\ell}_{\mathrm{static}}$ from auxiliary prompts, and a \textbf{dynamic selector} predicts $\hat{\ell}_{\mathrm{dynamic}}(r)$ per request.
-We also report two retrospective oracle references computed from observed outcomes: \textbf{Static Oracle} chooses the single layer with the highest sample average, and \textbf{Dynamic Oracle} chooses the best layer per request.
+Computing $H_{\mathcal{E}}$ requires running and evaluating the edit, so practical methods choose a layer before the final edit: \textbf{\fixed} uses a preset layer, an \textbf{offline static selector} estimates one layer $\hat{\ell}_{\mathrm{static}}$ in advance, and a \textbf{dynamic selector} predicts $\hat{\ell}_{\mathrm{dynamic}}(r)$ for each request.
+As references, two oracles use observed editing outcomes: the \textbf{Static Oracle} picks the layer with the highest average score on the evaluated requests, and the \textbf{Dynamic Oracle} picks the best layer for each request.

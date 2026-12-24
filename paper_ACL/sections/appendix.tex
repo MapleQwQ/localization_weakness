@@ -19,7 +19,7 @@ Evaluating the 37 primary-editor changes shifts \hemp by less than $.0014$ (\tex
 In \opstatic, pseudo-requests with no valid layers abstain, modal vote ties break by highest prompt-set mean finite $S_\ell$ and then lowest physical layer index, and an all-invalid prompt set falls back to \texttt{L0} (never triggered).
 
 \paragraph{Finite-sample permutation bound details.}
-In Eq.~\eqref{eq:swap_bound}, equality holds iff every layer with $p_\ell{>}0$ attains $\max_\ell \bar{H}_\ell$; on our 18 empirical panels ($n{=}100$), the inequality is strict in all 18/18 cases (and retrospectively, the in-sample Static Oracle $\max_\ell \bar{H}_\ell$, macro mean $.620$, exceeds the observed dynamic score in 18/18 panels).
+In Eq.~\eqref{eq:swap_bound}, the shuffled score $\sum_\ell p_\ell \bar{H}_\ell$ is a weighted average of fixed-layer scores, so $\mathbb{E}_\pi[\bar{H}_\pi] \le \max_\ell \bar{H}_\ell$, with equality iff every layer with $p_\ell{>}0$ attains $\max_\ell \bar{H}_\ell$; on our 18 empirical panels ($n{=}100$), the inequality is strict in all 18/18 cases (and retrospectively, the in-sample Static Oracle $\max_\ell \bar{H}_\ell$, macro mean $.620$, exceeds the observed dynamic score in 18/18 panels).
 Because leave-self-out global donor matching rescales ordinary matching by $\frac{n}{n-1}$, its macro mean at $n{=}100$ is $.00279$ versus $.00276$ for ordinary permutations. Preference accounts for $92.6\%$ under leave-self-out matching and $92.7\%$ under ordinary permutations ($+.0350$ of $+.0378$).
 
 \section{Implementation, \fixed Provenance, and Prompt-Set Stability}
@@ -64,7 +64,7 @@ Comparisons are controlled within each study. A post-hoc reconstruction applying
 \paragraph{Selection inputs and batching.}
 \oprank uses $(x,s)$, 20 unlabeled prompts, $\theta$ and editor factors. Replacing targets with placeholders preserved all 1,654 DeepSeek dynamic choices (827 valid requests per editor).
 Accuracy runs batch three contexts per request (\emph{Gen3}, chunks of 24). Latency runs use 20 bare prompts and two prefixed contexts for one request at a time. All six static \textsc{WikiCF} choices agree across runs. Dynamic timing logs omit individual choices.
-On DeepSeek, scores differed from a pilot for 15/805 shared edits despite matching update norms. Alternating left-padded BF16 batch layouts with weights fixed reproduced both outputs and scores in all 15 cases. We use one layout throughout evaluation.
+In a DeepSeek pilot, BF16 batching changed the scores of 15 of 805 shared edits although update norms matched. Varying the padding layout with fixed weights reproduced both outcomes in all 15 cases, so we use one fixed layout throughout evaluation.
 
 \begin{table}[t]
 \centering
@@ -151,6 +151,10 @@ On DeepSeek, scores differed from a pilot for 15/805 shared edits despite matchi
 
 \section{Data Partitions, Provenance, and Statistical Protocol}
 \label{app:splits}
+\paragraph{Model selection.}
+We developed \oprank with Llama-3.1, Qwen3, and an older 6B GELU decoder. DeepSeek was added after both selectors were frozen, and it replaced the older model after evaluation. We do not report results for the replaced model, so all conclusions are conditional on the final three-model suite.
+
+\paragraph{Empirical scan.}
 Our 100-request empirical scan combines an initial 50-request cohort (five subjects per relation across ten \textsc{CounterFact} relations, with two ineligible requests replaced within their relations prior to outcome inspection) and a disjoint 50-request expansion frozen by SHA-256 ordering over the remaining jointly valid pool before running any new edits. Seven relations have 10 subjects each; \texttt{P937} had only three remaining jointly valid subjects (8 total), and the two-item shortfall was deterministically filled by the two largest remaining relation pools (\texttt{P103} and \texttt{P178}, 11 each), yielding 100 unique IDs and normalized subjects disjoint from all calibration, evaluation, confirmation, and prompt-set pools. Screening requires clean subject tokenization, a base prediction different from $y^*$, a paraphrase and valid locality prompts (up to ten).
 \begin{itemize}[leftmargin=*,nosep]
     \item \textbf{\textsc{WikiCF}} (\texttt{test\_cf}): 100 test requests, 98 jointly valid. The original prompt set uses \texttt{train\_cf}.
@@ -266,11 +270,96 @@ DeepSeek-LLM-7B-Base & 6 & .472 & .534 & .541 & $+.069$ & $+.062$ & $+.007$ & $8
 Llama-3.1-8B-Instruct & 6 & .468 & .365 & .363 & $-.105$ & $-.103$ & $-.001$ & $98.9\%^{\dagger}$ & $[-.018, +.016]$ \\
 Qwen3-8B & 6 & .372 & .519 & .521 & $+.149$ & $+.147$ & $+.002$ & $98.7\%$ & $[-.016, +.019]$ \\
 Leave-one-model-out (3) & 12 ea. & --- & --- & --- & $-.018$..$+.109$ & $-.021$..$+.104$ & $+.000$..$+.005$ & $95.7$--$117.9\%^{\dagger}$ & all include 0 \\
-Leave-one-relation-out (10) & 18 ea. & --- & --- & --- & $+.024$..$+.048$ & $+.024$..$+.045$ & $+.000$..$+.007$ & $84.3$--$99.0\%$ & 10/10 $>$ 84\% \\
+Leave-one-relation-out (10) & 18 ea. & --- & --- & --- & $+.024$..$+.048$ & $+.024$..$+.045$ & $+.000$..$+.007$ & $84.3$--$99.0\%$ & all include 0 \\
 \bottomrule
 \end{tabular*}
 \caption{Stratified Finding~2 swap decomposition and exploratory subset sensitivities on the 100-request empirical scan (ordinary global \hemp permutations; $^{\dagger}$~denotes a signed ratio where total $\Delta H{<}0$). Under \aedit, the low pooled retention ($7.3\%$) arises from \textsc{FiDAL}'s strongly negative preference ($-.139$) offsetting \textsc{CT} and \textsc{WilKE} ($+.072$), which retain $88.2\%$ under \aedit and $98.7\%$ across both editors; \textsc{CT}+\textsc{FiDAL} retains $48.0\%$ over a small denominator ($+.013$).}
 \label{tab:app_f2_strata}
+\end{table*}
+
+\subsection{Stability of Finding 2 across the Two Halves of the Scan}
+\label{app:f2_stability}
+The 100 scan requests consist of an initial cohort of 50 requests and a disjoint expansion of 50 requests that we sampled later from the same relations (App.~\ref{app:splits}).
+This exploratory analysis asks whether the decomposition of Finding~2 holds in each half.
+Because the retained share divides by a small total gain, it varies strongly between the halves ($78.7\%$ vs.\ $135.3\%$; Table~\ref{tab:app_emp_cohorts}).
+We therefore also report the descriptive difference $D = G_{\text{preference}} - G_{\text{matching}}$, which does not depend on this denominator.
+$D$ is not a pre-specified endpoint.
+Intervals come from a bootstrap over request IDs (10,000 draws, seed 38) that resamples each half independently, keeps each ID shared across models, editors, and selectors, and recomputes layer frequencies and permutation expectations in every draw.
+
+Table~\ref{tab:app_f2_halves} shows that preference exceeds matching by almost the same amount in both halves ($+.0325$ and $+.0323$).
+The interval for the difference between halves is wide ($-.046$ to $+.044$), so the halves are consistent but not shown to be equivalent.
+The advantage of preference holds for \textsc{ROME} and for \textsc{CT}+\textsc{WilKE} under both editors in both halves.
+It does not hold for pooled \aedit, where \textsc{FiDAL}'s strongly negative preference makes $D$ negative.
+The matching contrast between editors (\aedit minus \textsc{ROME}) is $+.046$ $[+.024,+.066]$ in the first half and $+.019$ $[-.003,+.041]$ in the second half ($+.031$ $[+.015,+.046]$ combined).
+The matching effect of \textsc{FiDAL} on Llama-3.1/\aedit, which was Holm-significant in the first half ($+.076$, $p_{\text{H}}{=}.0018$), is $-.006$ $[-.045,+.035]$ in the second half.
+Finally, per-setting matching effects largely cancel.
+In the combined scan, 10 of 18 effects are positive and 8 negative, the mean absolute effect is $.0196$, and the signed mean is $.0028$, so $86\%$ of the absolute matching cancels in the average ($60\%$ and $65\%$ within each half).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l rrr rrr r r@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Initial 50 requests}} & \multicolumn{3}{c}{\textbf{New 50 requests}} & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Settings} & \textbf{Pref.} & \textbf{Match} & \textbf{$D$ [95\% CI]} & \textbf{Pref.} & \textbf{Match} & \textbf{$D$ [95\% CI]} & \textbf{$D_{\text{new}}{-}D_{\text{init}}$ [95\% CI]} & \textbf{$D$ (all 100)} \\
+\midrule
+All (18) & $+.045$ & $+.012$ & $+.033$ $[-.001,+.069]$ & $+.026$ & $-.007$ & $+.032$ $[+.005,+.060]$ & $-.0003$ $[-.046,+.044]$ & $+.032$ \\
+\textsc{ROME} (9) & $+.083$ & $-.011$ & $+.094$ $[+.054,+.135]$ & $+.056$ & $-.016$ & $+.072$ $[+.042,+.100]$ & $-.022$ $[-.072,+.026]$ & $+.081$ \\
+\aedit (9) & $+.006$ & $+.035$ & $-.029$ $[-.069,+.013]$ & $-.004$ & $+.003$ & $-.007$ $[-.044,+.031]$ & $+.022$ $[-.035,+.077]$ & $-.017$ \\
+\midrule
+\textsc{CT}+\textsc{WilKE} (12) & $+.098$ & $+.008$ & $+.090$ $[+.056,+.126]$ & $+.083$ & $-.006$ & $+.089$ $[+.058,+.121]$ & $-.001$ $[-.049,+.046]$ & $+.090$ \\
+\quad \textsc{ROME} (6) & $+.119$ & $-.008$ & $+.127$ $[+.085,+.169]$ & $+.103$ & $-.008$ & $+.110$ $[+.078,+.141]$ & $-.017$ $[-.070,+.036]$ & $+.117$ \\
+\quad \aedit (6) & $+.078$ & $+.025$ & $+.053$ $[+.014,+.094]$ & $+.064$ & $-.004$ & $+.068$ $[+.026,+.111]$ & $+.015$ $[-.044,+.072]$ & $+.062$ \\
+\textsc{FiDAL}, \textsc{ROME} (3) & $+.012$ & $-.016$ & $+.028$ $[-.037,+.091]$ & $-.039$ & $-.033$ & $-.005$ $[-.063,+.048]$ & $-.033$ $[-.118,+.051]$ & $+.010$ \\
+\textsc{FiDAL}, \aedit (3) & $-.138$ & $+.055$ & $-.193$ $[-.263,-.119]$ & $-.140$ & $+.017$ & $-.158$ $[-.218,-.097]$ & $+.035$ $[-.060,+.127]$ & $-.175$ \\
+\bottomrule
+\end{tabular*}
+\caption{Finding~2 in the two disjoint halves of the 100-request scan (exploratory). Pref.\ and Match are the layer-preference and request-matching gains over \textsc{Random}, and $D$ is their difference. Numbers in parentheses count model--editor--selector settings.}
+\label{tab:app_f2_halves}
+\end{table*}
+
+\subsection{Transferring a Fixed Layer across Requests}
+\label{app:transfer}
+The Static Oracle is chosen on the same requests it is evaluated on.
+To test whether a layer that works well for one group of requests stays effective for unseen requests, we use the two halves of the scan.
+For each model and editor, we select the layer with the highest mean $H$ on one half and evaluate it on the other half, and then swap the roles of the halves.
+The \emph{cross-half layer} score averages the two directions, so every request is scored by a layer chosen without its own outcome.
+All other methods are scored on the same 100 requests.
+For reference, the in-half Static Oracle picks the best layer separately on each evaluated half.
+Intervals come from the same two-half bootstrap as above, and the layers are selected again in every draw.
+
+Table~\ref{tab:app_transfer} shows that the two halves select different layers in all six pairs, sometimes far apart (layer~0 vs.\ layer~18 for Llama-3.1/\textsc{ROME}).
+Bootstrap draws select the same layer in both halves only $4$--$23\%$ of the time.
+Because the layer curves are flat near their peaks, different layers can score similarly, but transfer still loses accuracy: the cross-half layer averages $.573$, whereas the in-half Static Oracle averages $.634$ ($-.061$ $[-.111,-.035]$).
+The cross-half layer does not improve over \fixed ($-.007$ $[-.039,+.030]$), although it outperforms \textsc{CT} ($+.039$ $[+.005,+.079]$) and \textsc{WilKE} ($+.049$ $[+.012,+.091]$).
+\opstatic, which uses no edit outcomes, averages $.599$; its advantage over the cross-half layer ($+.026$ $[-.008,+.055]$) and over \fixed ($+.019$ $[-.004,+.041]$) is not significant on this scan.
+Without Llama-3.1, the averages are $.599$ (\fixed), $.590$ (cross-half), and $.620$ (\opstatic).
+Choosing a reusable layer from 50 labeled requests thus requires 1,500--1,800 edits per model and editor and still gives a noisy choice.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc cccccc c c@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Best layer}} & & & & & & & & \textbf{Static Oracle} \\
+\cmidrule(lr){2-3}
+\textbf{Model / Editor} & \textbf{Initial} & \textbf{New} & \textbf{\fixed} & \textbf{Cross-half} & \textbf{\opstatic} & \textbf{CT} & \textbf{WilKE} & \textbf{FiDAL} & \textbf{LGA} & \textbf{(in-half)} \\
+\midrule
+DeepSeek / \textsc{ROME} & 2 & 4 & .631 & .642 & .686 & .616 & .660 & .530 & .453 & .714 \\
+DeepSeek / \aedit & 5 & 7 & .599 & .628 & .638 & .597 & .575 & .271 & .116 & .655 \\
+Llama-3.1 / \textsc{ROME} & 0 & 18 & .573 & .573 & .641 & .627 & .571 & .320 & .648 & .666 \\
+Llama-3.1 / \aedit & 15 & 16 & .511 & .506 & .474 & .316 & .263 & .084 & .324 & .592 \\
+Qwen3 / \textsc{ROME} & 7 & 5 & .575 & .571 & .574 & .541 & .514 & .492 & .049 & .583 \\
+Qwen3 / \aedit & 6 & 9 & .592 & .520 & .579 & .509 & .564 & .504 & .000 & .596 \\
+\midrule
+\textbf{Average} & & & .580 & .573 & .599 & .534 & .525 & .367 & .265 & .634 \\
+\bottomrule
+\end{tabular*}
+\caption{Cross-half fixed-layer transfer on the 100-request scan. \emph{Best layer} is the layer with the highest mean $H$ in each half. \emph{Cross-half} scores each half with the layer chosen on the other half. The in-half Static Oracle uses the evaluated half's own outcomes and serves only as a reference.}
+\label{tab:app_transfer}
 \end{table*}
 
 \paragraph{Holm comparisons, \ros, and sensitivity checks.}
@@ -488,6 +577,27 @@ Dyn.\ \oprank vs.\ \fixed & $+.004\phantom{^{\dagger}}$ & $-.032^{*}$ & $-.047^{
 
 \paragraph{Controls, early-layer accounting, and zero-score factorization.}
 \label{app:controls_prose}
+Table~\ref{tab:static_vs_dynamic} summarizes \opstatic versus Dynamic \oprank on the held-out splits.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ll cc c@{}}
+\toprule
+\textbf{Split} & \textbf{Prompts} & \textbf{Static} & \textbf{Dynamic} & \textbf{$\Delta H$ [95\% CI]} \\
+\midrule
+\multirow{2}{*}{CF-Conf} & Original & .676 & .641 & $-.035$ $[-.052,-.019]^{*}$ \\
+ & 10 sets & .668 & .631 & $-.038$ $[-.052,-.024]^{*}$ \\
+\midrule
+\multirow{2}{*}{ZsRE-Conf} & Original & .319 & .290 & $-.028$ $[-.053,-.005]\phantom{^{*}}$ \\
+ & 10 sets & .268 & .294 & $+.026$ $[+.009,+.044]^{*}$ \\
+\bottomrule
+\end{tabular*}
+\caption{\opstatic (Static) versus Dynamic \oprank on the held-out splits. $\Delta H$ is Dynamic minus Static, so negative values favor \opstatic; $^{*}$ marks significance after Holm correction. \fixed scores .640 and .223, and \textsc{Random} .492 and .295.}
+\label{tab:static_vs_dynamic}
+\end{table}
+
 On \textsc{CF-150} and \textsc{CF-Conf}, \opstatic leads Dynamic \oprank by $+.038$ and $+.035$ on the original prompt set ($p_{\text{H}}{=}.0018/.0007$), and $+.030$ and $+.038$ across ten prompt sets ($p_{\text{H}}{=}.0015/.0004$). On ten-set \textsc{ZsRE-Conf}, Dynamic leads by $+.026$ ($p_{\text{H}}{=}.0092$). Across the 12,000 matched \textsc{ZsRE-Conf} outcomes (Dynamic vs.\ Static), submetrics are \texttt{Eff} $.874$ vs.\ $.892$ ($-.0175$), \texttt{Gen} $.589$ vs.\ $.576$ ($+.013$), \texttt{Loc} $.429$ vs.\ $.406$ ($+.023$), \texttt{KR} $.993$ vs.\ $.992$ ($+.0002$), and unconditional 3-metric harmonic mean without \texttt{Loc} $.582$ vs.\ $.570$ ($+.013$ $[-.005,+.031]$).
 Stratifying by locality alias length gives $+.023$ on 1-word aliases ($n{=}97$) and $+.029$ on longer aliases ($n{=}103$); excluding all 72 requests whose base output prefix is ``a'' or ``the'' under any model leaves $n{=}128$ requests with $\Delta H = +.027$ ($[.007,+.046]$).
 Of 12,000 assignments, 1,729 moves from \texttt{L0}--\texttt{L2} to deeper layers account for $+.0186$ ($71.2\%$) of the $+.0262$ gain ($62.2\%$ with a cutoff at \texttt{L1}).
@@ -630,7 +740,7 @@ Dyn.\ \oprank Str.\ (R/AE) & 9.1/7.0 & --- & 14.8/13.9 & 19.4/18.3 & --- & 18.3/
 \label{app:efficiency}
 We synchronized timings on an NVIDIA A100-SXM4-80GB after one warmup request, caching base weights for \textsc{WilKE} (Table~\ref{tab:app_efficiency}).
 L/E GiB measures whole-process peak GPU tensor allocation for selection and end-to-end editing. Streaming cells show selection peaks per editor, and baseline E2E peaks take the maximum over editors.
-DeepSeek and \textsc{LGA} runs checked GPU exclusivity, while earlier runs checked free memory.
+GPU exclusivity was verified for the DeepSeek and \textsc{LGA} runs; other timings checked only free memory and may include some interference.
 The 20-subject \textsc{WikiCF} \textsc{LGA} setup (L3/L4/L3) serves both editors. \opstatic runs once per editor.
 Warm-resident \opstatic averages $3.84$\,s vs.\ $336.03$\,s for our \textsc{LGA} implementation ($87.6\times$ faster). Adding the mean all-layer factor preload ($12.80$\,s; per-model $7.4$/$17.9$/$8.2$\,s for \aedit and $10.2$/$18.8$/$14.2$\,s for \textsc{ROME}) gives $16.64$\,s ($20.2\times$ faster). Streaming takes $19.25$\,s ($17.5\times$ faster) at $13.6$--$18.6$\,GiB. Averaging per-setting request medians, resident Dynamic \oprank takes $.190$\,s per request, with selection speedups of $14.1\times$, $35.9\times$, and $107.8\times$ over \textsc{CT}, \textsc{FiDAL}, and \textsc{WilKE}, respectively ($2.5\times$, $5.1\times$, $13.6\times$ end-to-end).
 Both \opstatic offline timings (resident and streaming) already include full 20-prompt key extraction (bare and shifted contexts plus editor dual keys), whereas the separate \emph{20-Prompt bare keys (once)} row ($0.47$--$0.55$\,s) measures one-time bare-key caching for Dynamic \oprank.

@@ -1,10 +1,9 @@
-Does knowledge editing require selecting a different layer for each fact?
-We investigate this question through 19,600 edits on 100 requests across three 7--8B models using \textsc{ROME} and a single-layer variant of \aedit.
+In single-layer locate-and-edit methods, the choice of layer affects whether an edit succeeds, generalizes, and leaves other knowledge intact.
+Many localization methods select a layer for each request, but it is unclear whether their gains come from matching requests to layers or from favoring layers that work well for most requests.
+We study this question with 19,600 edits on 100 requests across three 7--8B models and two rank-one editors.
 Preset layers are competitive with four existing localization methods.
-Pooled across editors, three dynamic selectors retain $92.7\%$ of their signed gain over random selection when we shuffle their layer choices across requests, with no individual setting showing significant per-request matching after multiple-testing correction, though matching varies by editor.
-Many requests can thus share an effective editing layer, although the choice of layer depends on the editor.
-
-We propose \textbf{\opstatic}, which uses the editor's update rule to identify layers that respond strongly to the same subject across contexts and weakly to unrelated subjects.
-Using 20 prompts with marked subjects, it selects a reusable layer without target answers, gradients, or trial edits, eliminating online selection cost.
-Across ten prompt sets, \opstatic improves the mean editing score (0--1) over presets by $0.028$ on held-out \textsc{CounterFact} and $0.045$ on held-out \textsc{ZsRE}, with the largest gains on Llama-3.1.
-Selecting a layer per request offers limited additional benefit, and on \textsc{ZsRE} neither strategy reliably outperforms random selection.
+When we shuffle the layers chosen by three dynamic methods across requests, they keep 92.7\% of their average gain over random selection, although the benefit of matching differs by editor.
+The best shared layer also depends on the editor.
+These findings motivate \textbf{\opstatic}, which selects one reusable layer per model and editor from the editor's update rule and 20 unlabeled prompts, without target answers, trial edits, or online selection.
+Averaged over ten prompt sets, it improves the held-out editing score over preset layers by 0.028 on \textsc{CounterFact} and 0.045 on \textsc{ZsRE}, mostly on Llama-3.1, although on \textsc{ZsRE} its mean score falls below random selection.
+Our results suggest that the editor's update rule can identify a reusable editing layer without labeled edits.
