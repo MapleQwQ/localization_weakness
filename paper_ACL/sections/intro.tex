@@ -1,35 +1,38 @@
 Knowledge editing updates specific facts in a language model without retraining the entire model \citep{meng2022locating,yao2023editing}.
-Suppose we edit a model to name \emph{``Honda''} as the manufacturer of Ferrari 333 SP.
-The model should then answer \emph{``Honda''} when asked who made this car, while preserving its answers about other cars.
-For a single-layer editor, choosing which layer to modify is central to meeting both goals.
+Suppose we ask a model to name \emph{``Honda''} as the manufacturer of the Ferrari 333 SP.
+The edited model should give this answer across paraphrases while preserving its answers about other cars.
+For an editor that updates a single layer, each new request raises a practical question: should we locate a layer again or reuse one that worked before?
 
-Existing localization methods select layers using factual recall, parameter gradients, or trial updates \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
-A layer may help retrieve a fact, however, while responding poorly to a particular weight update.
-We therefore ask two questions: \emph{can one editing layer be reused across requests, and does a layer chosen for one editor transfer to another?}
+Existing localizers use factual recall, parameter sensitivity, or trial updates to select editing layers \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+A localizer may perform well simply because it often selects layers that work for many requests.
+Whether those layers remain useful also depends on how the editor changes the model's weights.
+We therefore study two forms of layer reuse: \emph{across requests for a fixed editor} and \emph{across editors for the same model}.
 
-To test both forms of reuse, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (null-space projected; \citealp{fang2025alphaedit}) at every layer of three 7--8B models (19,600 edits).
-On DeepSeek and Llama-3.1, \textsc{ROME}'s strongest layers often fall among the first four layers, where \aedit frequently fails to install the requested fact (Figure~\ref{fig:empirical_curves}).
-In leave-one-relation-out (LORO) transfer on Llama-3.1, applying \aedit at layers selected from \textsc{ROME}'s outcomes lowers its held-out score from 0.558 to 0.219, whereas on Qwen3 both editors rank layers similarly.
+To study both questions, we perform 19,600 edits by applying covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit} at every layer of three 7--8B models.
+This scan lets us evaluate what would have happened had a localizer assigned the same layers to different requests.
+Our frequency-preserving shuffle changes the average score of three dynamic localizers from 0.475 to 0.472.
+The effect varies by editor, but the small pooled difference suggests that a useful layer preference can often be shared across requests.
+
+Changing the editor exposes a different risk.
+On DeepSeek and Llama-3.1, early layers favored by \textsc{ROME} often yield poor \aedit edits (Figure~\ref{fig:empirical_curves}).
+On Llama-3.1, using layers chosen from \textsc{ROME} outcomes lowers \aedit's score on held-out relations from 0.558 to 0.219.
+On Qwen3, the two editors rank layers similarly.
+Can we identify a reusable layer for a given editor before trying the edit?
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{Mean editing score $H$ across layers (100 \textsc{CounterFact} requests per model) for \textsc{ROME} (solid) and single-layer \aedit (dashed). Markers show presets; shading shows $\pm 1$ SE; warm tint highlights layers 0--3 where \aedit scores drop sharply on DeepSeek and Llama-3.1 while \textsc{ROME} favors early layers (peaks at L2 on DeepSeek); vertical lines divide Early ($\ell{<}\lfloor L/4\rfloor$), Middle, and Late ($\ell{\ge}\lfloor 3L/4\rfloor$) bands (App.~Table~\ref{tab:app_depth}).}
+\caption{Mean editing quality across layers on 100 \textsc{CounterFact} requests per model. Solid and dashed curves show \textsc{ROME} and single-layer \aedit. Markers indicate preset layers, and shading shows $\pm 1$ SE. The warm band highlights layers 0--3, where the editors diverge sharply on DeepSeek and Llama-3.1. Each panel reports the Spearman rank correlation ($\rho$) between the two layer curves (App.~Table~\ref{tab:app_depth}).}
 \label{fig:empirical_curves}
 \end{figure*}
 
-Across requests for a fixed editor, we introduce a global frequency-preserving shuffle that separates a selector's preference for particular layers from its ability to match layers to requests.
-On the 100-request scan, shuffling the layers chosen by three dynamic localizers changes their mean score only from 0.475 to 0.472.
-In a separate comparison, preset layers outperform all four existing localization methods on average.
-This raises our methodological question: \emph{can we identify a useful shared layer from the editor's update rule before fitting the target answer?}
+We propose \textbf{\oprank}, a layer-ranking method derived from the editor's rank-one update.
+For the editors we study, the input factor of this update is available before the target answer is fitted.
+We use it to probe whether the update remains active when the subject appears in a different context and how strongly it affects other subjects.
+\textbf{\opstatic} aggregates these scores across 20 unlabeled reference prompts and selects one layer for subsequent edits.
+The same scoring rule also lets us examine how much layer selection depends on the direction and scale of the input factor.
 
-We propose \textbf{\oprank}, which derives a layer score from a rank-one update rule.
-A rank-one update pairs an output vector that sets the direction of the MLP change with an input vector that controls how strongly each input activates that change.
-For the editors we study, this input vector is determined before observing the target answer.
-\oprank favors layers where the update responds strongly to the edited subject under context shifts and weakly to other subjects.
-For each model, editor, and dataset family, \textbf{\opstatic} votes across 20 unlabeled reference prompts and reuses one shared layer without online selection.
-
-The practical question is whether an editor has a reliable layer preference on the intended distribution.
-On held-out \textsc{CounterFact}, \opstatic beats preset layers, dynamic \oprank, and offline-voted Causal Tracing across both the main and ten additional reference sets.
-On \textsc{ZsRE}, however, changing the reference prompts reverses the ordering of static and dynamic selection, and controls show that normalized bare keys with coarse layer scales perform comparably to full projected vectors across additional reference sets.
-These findings clarify when offline layer reuse helps, how much editor information it needs, and when proxy stability fails.
+On held-out \textsc{CounterFact}, \opstatic improves over preset layers and per-request \oprank on the original reference set and all ten additional sets.
+Our controls reveal a simple pattern: the editor's response scale helps avoid layers where \aedit performs poorly, while a bare-key direction often suffices once that scale is retained.
+On \textsc{ZsRE}, however, repeated votes can favor a layer that produces poor edits.
+Together, these results distinguish three questions for localization: which layers a selector favors, whether those choices transfer across editors, and how well its preferences predict editing quality.

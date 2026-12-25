@@ -1,0 +1,17 @@
+\paragraph{Scope.}
+We study independent, single-layer rank-one edits on English factual benchmarks.
+Our full-layer scan covers 100 requests from ten \textsc{CounterFact} relations.
+The results are conditional on these relations and the three primary 7--8B models, whose selection followed a broader evaluation including GPT-J-6B (where \opstatic trailed presets on \textsc{ZsRE-Conf}, 0.235 vs.\ 0.268; App.~\ref{app:exp}).
+Multilayer, batched, and sequential editing may exhibit different layer preferences.
+
+\paragraph{Interpreting editor responses.}
+Our scale controls vary the layer-selection score while keeping the final editor fixed.
+They identify information useful for selection, whereas explaining why a layer fails physically also requires studying value fitting, regularization, and downstream propagation.
+
+\paragraph{Reference prompts and editing quality.}
+The additional reference sets assess prompt sensitivity on the same held-out requests.
+Excluding Llama-3.1 leaves the main-set advantage of \opstatic over \fixed at 0.021 on \textsc{CF-Conf} and approximately zero on \textsc{ZsRE-Conf}.
+On \textsc{ZsRE}, the locality metric rewards preserving the original output prefix even when incorrect, and choosing a reliable reuse policy on an unfamiliar distribution remains open.
+
+\paragraph{Computational cost.}
+Reported selection times assume precomputed editor factors across candidate layers, whose one-time construction adds substantial cost when unavailable.

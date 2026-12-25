@@ -1,8 +1,8 @@
-"""Build and verify Round 2 (Phase 47) Figure 1:
-- Highlights the L0-L3 region with a subtle warm tint on DeepSeek and Llama-3.1
-  and replaces the overly broad 'AlphaEdit favors middle layers' callout with
-  the exact empirical observation 'Low AlphaEdit scores at L0-3', while keeping
-  'Similar layer rankings' on Qwen3.
+"""Build and verify Phase 49 Figure 1:
+- Clean, uncluttered three-panel layer curves (no competing Early/Mid/Late dividers)
+- Clear warm highlight + dashed boundary at L3/L4 on DeepSeek and Llama-3.1 where
+  ROME and single-layer AlphaEdit diverge sharply
+- Symmetric quantitative cross-editor Spearman rank correlation (rho) in all three panels.
 """
 
 from __future__ import annotations
@@ -17,11 +17,11 @@ from PIL import Image
 
 from make_phase40_figures import (
     AE,
+    INK,
     MID,
     MODELS,
     OUTPUT,
     P37_REPORT,
-    REF,
     ROME,
     SLATE,
     Page,
@@ -29,7 +29,12 @@ from make_phase40_figures import (
     verify,
 )
 
-PREVIEWS = Path("/tmp/p47_figs")
+PREVIEWS = Path("/tmp/p49_figs")
+RHO_LABELS = {
+    "deepseek-llm-7b-base": "ρ = +.518",
+    "llama3.1": "ρ = −.051",
+    "qwen3-8B": "ρ = +.862",
+}
 
 
 def fig1_empirical_curves(p37):
@@ -63,23 +68,12 @@ def fig1_empirical_curves(p37):
         if i == 0:
             ax.set_ylabel("Harmonic Score H", labelpad=2, fontsize=8.5)
 
-        # Subtle highlight of L0-L3 on DeepSeek and Llama-3.1 where AlphaEdit drops sharply
+        # Clean highlight of layers 0-3 with clear vertical boundary at L3/L4
         if model in ("deepseek-llm-7b-base", "llama3.1"):
-            ax.axvspan(-0.5, 3.5, color="#FDEEE7", alpha=0.75, zorder=0)
+            ax.axvspan(-0.5, 3.5, color="#FBE3D7", alpha=0.68, zorder=0)
+            ax.axvline(3.5, color=AE, lw=0.75, alpha=0.65, ls=(0, (2.2, 2.0)), zorder=1)
+            ax.text(4.3, 0.915, "L0–3", ha="left", va="center", fontsize=7.5, color=AE, weight="bold")
 
-        cuts = [indices[0] - 0.5 for indices in bands.values() if indices[0]]
-        for cut in cuts:
-            ax.axvline(cut, color=REF, lw=0.6, alpha=0.35, ls=(0, (1.3, 2.3)))
-        for name, indices in bands.items():
-            ax.text(
-                np.mean(indices),
-                0.915,
-                name,
-                ha="center",
-                va="center",
-                fontsize=7.5,
-                color=SLATE,
-            )
         for editor, (color, ls, symbol) in styles.items():
             key = f"{model}/{editor}"
             curve = e["finding3"]["curves"][key]
@@ -98,8 +92,17 @@ def fig1_empirical_curves(p37):
                 zorder=6,
             )
 
-        if model == "qwen3-8B":
-            p.text(left + 54, 96.5, "Similar layer rankings", 7.5, SLATE, narrow=True)
+        # Symmetric quantitative rank-correlation badge in clean upper-right space
+        ax.text(
+            depth - 1.2,
+            0.915,
+            RHO_LABELS[model],
+            ha="right",
+            va="center",
+            fontsize=7.6,
+            color=INK if model == "llama3.1" else SLATE,
+            weight="bold" if model == "llama3.1" else "normal",
+        )
 
     p.text(MID, 126.5, "Transformer Layer Index ℓ", 8.5)
     return p, 132

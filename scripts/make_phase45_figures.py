@@ -1,10 +1,11 @@
-"""Build and verify Phase 45 Figure 2: Average-first global swap decomposition with 95% CIs."""
+"""Build and verify Phase 49 Figure 2: Global frequency-preserving shuffle schematic +
+clean paired dot-and-whisker plot (synced to Phase 48 Round 6 exact bootstrap CIs).
+"""
 
 from __future__ import annotations
 
 import json
 import re
-import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -18,12 +19,11 @@ import numpy as np
 from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from matplotlib.textpath import TextToPath
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-P37_REPORT = ROOT / "results/phase37_empirical_expansion/phase37_emp100_report.json"
+R6_REPORT = ROOT / "results/phase48_experiments/phase48_round6_summary.json"
 OUTPUT = ROOT / "paper_ACL/figures"
-PREVIEWS = Path("/tmp/p45_figs")
+PREVIEWS = Path("/tmp/p49_figs")
 WIDTH_PT = 453.54
 WIDTH_IN = WIDTH_PT / 72.0
 MID = WIDTH_PT / 2
@@ -147,9 +147,6 @@ class Page:
             [x, x2], [y, y2], color=color, lw=lw, solid_capstyle="butt", **kw
         )
 
-    def rect(self, x, y, w, h, color, **kw):
-        self.canvas.add_patch(Rectangle((x, y), w, h, fc=color, lw=0, **kw))
-
     def box(self, x, y, w, h, color="white", edge=RULE, radius=2, **kw):
         self.canvas.add_patch(
             FancyBboxPatch(
@@ -181,13 +178,10 @@ class Page:
         )
 
 
-def swap_decomposition(p37):
-    e = p37["cohorts"]["combined_100"]
-    bd = e["finding2"]["breakdowns"]
-    overall = bd["overall"]
-    by_ed = bd["by_editor"]
+def swap_decomposition(r6):
+    h_obj = r6["exp_r6_1a_f2_six_obj"]["by_objective"]["H"]
 
-    height = 136
+    height = 138
     p = Page(height)
     p.line(MID, 3, MID, height - 3)
 
@@ -213,34 +207,33 @@ def swap_decomposition(p37):
             p.line(95, start_y, 151, y, "white", 2.2, zorder=3)
         p.arrow(95, start_y, 151, y, ROME if layers[src] == 2 else DYNAMIC)
     p.line(6, 93 + y_off, 220, 93 + y_off)
-    p.inline(113, 110 + y_off, ["Layer frequencies p", "_ℓ", " preserved"], 8)
+    p.inline(113, 111 + y_off, ["Layer frequencies p", "_ℓ", " preserved"], 8)
 
-    # ---- Right panel (b): Average-first global swap decomposition ----
+    # ---- Right panel (b): Clean paired dot-and-whisker decomposition ----
     right_mid = 342
     p.title(right_mid, 9, "(b) Layer Preference vs. Global Matching", narrow=True)
 
     ly = 23.0
-    p.rect(236, ly - 3.0, 8.5, 6.0, ROME)
+    p.canvas.plot(240, ly, marker="s", ms=4.5, color=ROME, mec="white", mew=0.5)
     p.text(247, ly, "Layer preference", 7.6, INK, ha="left", narrow=True)
-    p.rect(318, ly - 3.0, 8.5, 6.0, DYNAMIC)
-    p.text(329, ly, "Global matching", 7.6, INK, ha="left", narrow=True)
-    p.line(400, ly, 410, ly, CI_COL, 1.0)
-    p.line(400, ly - 2.3, 400, ly + 2.3, CI_COL, 0.9)
-    p.line(410, ly - 2.3, 410, ly + 2.3, CI_COL, 0.9)
-    p.text(413, ly, "95% CI", 7.6, SLATE, ha="left", narrow=True)
+    p.canvas.plot(320, ly, marker="o", ms=4.8, color=DYNAMIC, mec="white", mew=0.5)
+    p.text(327, ly, "Global matching", 7.6, INK, ha="left", narrow=True)
+    p.line(398, ly, 408, ly, CI_COL, 1.1)
+    p.line(398, ly - 2.2, 398, ly + 2.2, CI_COL, 0.9)
+    p.line(408, ly - 2.2, 408, ly + 2.2, CI_COL, 0.9)
+    p.text(411, ly, "95% CI", 7.6, SLATE, ha="left", narrow=True)
 
-    # Average placed first so the small mean matching gain is the visual anchor
     groups = [
-        ("Average", overall, True),
-        ("ROME", by_ed["rome"], False),
-        ("AlphaEdit", by_ed["alphaedit"], False),
+        ("Average", h_obj["overall"], True),
+        ("ROME", h_obj["rome"], False),
+        ("AlphaEdit", h_obj["alphaedit"], False),
     ]
     ticks = [-0.03, 0.0, 0.03, 0.06, 0.09]
-    left, width, top, plot_h = 284, 164, 34, 72
+    left, width, top, plot_h = 283, 165, 34, 75
     ax = p.axes(left, top, width, plot_h)
-    ax.set(xlim=(-0.056, 0.125), ylim=(2.58, -0.58))
+    ax.set(xlim=(-0.058, 0.128), ylim=(2.58, -0.58))
     ax.spines.left.set_visible(False)
-    ax.tick_params(axis="y", length=0, pad=4, labelsize=7.8)
+    ax.tick_params(axis="y", length=0, pad=4, labelsize=7.9)
     ax.set_yticks([0, 1, 2], [g[0] for g in groups])
     for tick_label, (_, _, is_bold) in zip(ax.get_yticklabels(), groups):
         if is_bold:
@@ -250,44 +243,36 @@ def swap_decomposition(p37):
     ax.grid(axis="x", zorder=0)
     ax.axvline(0, color=INK, ls=DASH, lw=0.95, zorder=2)
     ax.axhline(0.5, color=RULE, lw=0.85, zorder=1)
+    ax.axhline(1.5, color=RULE, lw=0.65, ls=":", zorder=1)
 
-    bar_h = 0.30
-    bar_off = 0.21
+    off = 0.22
     for i, (_, rec, _) in enumerate(groups):
-        for dy, key, col in [
-            (-bar_off, "preference", ROME),
-            (bar_off, "matching", DYNAMIC),
+        for dy, key, ci_key, col, mk in [
+            (-off, "preference", "ci95_preference", ROME, "s"),
+            (off, "matching", "ci95_matching", DYNAMIC, "o"),
         ]:
             val = rec[key]
-            lo, hi = rec["ci95"][key]
+            lo, hi = rec[ci_key]
             y_pos = i + dy
-            ax.barh(y_pos, val, height=bar_h, color=col, alpha=0.92, zorder=3)
-            ax.errorbar(
-                val,
-                y_pos,
-                xerr=[[val - lo], [hi - val]],
-                fmt="none",
-                ecolor=CI_COL,
-                elinewidth=0.95,
-                capsize=2.0,
-                capthick=0.85,
-                zorder=4,
-            )
+            ax.hlines(y_pos, lo, hi, color=col, lw=1.6, alpha=0.88, zorder=3)
+            ax.vlines([lo, hi], y_pos - 0.08, y_pos + 0.08, color=col, lw=1.1, alpha=0.9, zorder=3)
+            ax.plot(val, y_pos, marker=mk, ms=4.8, mfc=col, mec="white", mew=0.7, zorder=5)
+
             txt = decimal(val, 3, True)
             if val >= 0:
-                x_txt = max(val, hi) + 0.0032
+                x_txt = max(val, hi) + 0.0038
                 ax.text(
                     x_txt, y_pos, txt, ha="left", va="center",
                     fontsize=7.5, color=col, weight="bold",
                 )
             else:
-                x_txt = min(val, lo) - 0.0032
+                x_txt = min(val, lo) - 0.0038
                 ax.text(
                     x_txt, y_pos, txt, ha="right", va="center",
                     fontsize=7.5, color=col, weight="bold",
                 )
 
-    p.text(left + width / 2, 128.5, "Change in Harmonic Score (ΔH)", 8.0, INK)
+    p.text(left + width / 2, 130.5, "Change in Harmonic Score (ΔH)", 8.0, INK)
     return p
 
 
@@ -318,14 +303,14 @@ def verify(pdf, height):
 
 
 def main():
-    p37 = json.loads(P37_REPORT.read_text(encoding="utf-8"))
+    r6 = json.loads(R6_REPORT.read_text(encoding="utf-8"))
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=OUTPUT) as tmp:
-        p = swap_decomposition(p37)
+        p = swap_decomposition(r6)
         pdf = Path(tmp) / "fig2_swap_decomposition.pdf"
         p.fig.savefig(pdf, metadata={"CreationDate": None})
         plt.close(p.fig)
-        checks = verify(pdf, 136)
+        checks = verify(pdf, 138)
         dest = OUTPUT / pdf.name
         pdf.replace(dest)
         png = PREVIEWS / "fig2.png"

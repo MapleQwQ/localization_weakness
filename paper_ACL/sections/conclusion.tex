@@ -1,7 +1,8 @@
-Layer selection in knowledge editing raises two distinct questions: whether one layer can be reused across requests, and whether it transfers across editors.
-Across 19,600 layer-wise edits, our frequency-preserving shuffle shows that three dynamic localizers gain little on average from request matching across six objectives, whereas transferring early layers selected for \textsc{ROME} to single-layer \aedit can severely reduce editing quality.
+A layer can work well across many editing requests and still fail when the editing procedure changes.
+Our full-layer scans show that three tested dynamic localizers gain little on average from matching layers to individual requests, with opposite effects across editors.
+Transferring early layers favored by \textsc{ROME} to single-layer \aedit can be particularly costly.
 
-Guided by these findings, \oprank scores candidate layers before fitting the target answer, and \opstatic selects one shared layer offline from 20 unlabeled prompts.
-On held-out \textsc{CounterFact}, \opstatic beats presets, dynamic \oprank, offline-voted Causal Tracing, and shared layers across all ten additional sets, mainly by avoiding zero-score edits.
-Yet unified controls show that bare-key and coarse layer-scale variants capture much of this gain, while on \textsc{ZsRE} stable votes can still pick a poor layer for \textsc{ROME} where sharing \aedit's layer succeeds.
-Future work should separate layer preference, cross-editor risk, and proxy reliability.
+\oprank uses the editor's input response to identify reusable layers before fitting the target answer.
+On \textsc{CounterFact}, offline selection reduces editing failures, and coarse layer-dependent response scales capture much of the benefit.
+On \textsc{ZsRE}, stable votes can reinforce a poor choice, while sharing \aedit's layer avoids early-layer locality loss.
+We recommend evaluating future localizers with frequency-preserving shuffles, cross-editor transfer tests, and reference-set sensitivity alongside editing quality.

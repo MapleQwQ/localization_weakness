@@ -1,8 +1,9 @@
-Can knowledge editors reuse the same layer across requests and editing procedures?
-We study 100 \textsc{CounterFact} requests through 19,600 layer-wise edits on three 7--8B language models.
-A frequency-preserving shuffle shows that three dynamic localizers gain little on average from matching layers to individual requests.
-Yet early layers selected for \textsc{ROME} can perform poorly under single-layer \aedit.
-Motivated by these findings, we introduce \textbf{\oprank}, which scores layers before fitting the target answer.
-Its static variant, \textbf{\opstatic}, selects one reusable layer from 20 unlabeled reference prompts and raises the six-pair held-out \textsc{CounterFact} composite score $H$ from 0.640 to 0.676, largely by avoiding zero-score edits.
-Normalized bare-key and coarse layer-scale variants perform comparably across ten additional reference sets.
-On \textsc{ZsRE}, however, repeated voting can consistently favor a poor layer, showing that unlabeled vote stability does not guarantee editing quality on a new distribution.
+Can a knowledge editor reuse one layer across requests, and can another editor reuse that layer?
+We apply \textsc{ROME} and single-layer \aedit at every layer of three 7--8B language models, yielding 19,600 edits on 100 \textsc{CounterFact} requests.
+Shuffling the layers chosen by three dynamic localizers across requests changes their average editing score from 0.475 to 0.472, with opposite effects for the two editors.
+Across editors, reuse can be costly: early layers favored by \textsc{ROME} often yield poor \aedit updates.
+We introduce \textbf{\oprank}, which probes how strongly a proposed update responds to the edited subject across contexts and to other subjects before fitting the target answer.
+Its offline variant, \textbf{\opstatic}, selects a shared layer from 20 unlabeled prompts.
+On held-out \textsc{CounterFact}, it raises the average score across six model--editor pairs from 0.640 to 0.676, mainly by avoiding edits that fail on at least one evaluation criterion.
+Controlled comparisons show that layer-dependent response scales capture much of the benefit of editor-specific scoring.
+On \textsc{ZsRE}, repeated votes can consistently select a poor layer, revealing a gap between agreement on a layer and the quality of the resulting edits.
