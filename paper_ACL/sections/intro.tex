@@ -1,37 +1,36 @@
 Knowledge editing updates specific facts in a language model without retraining the entire model \citep{meng2022locating,yao2023editing}.
 Suppose we edit a model to name \emph{``Honda''} as the manufacturer of Ferrari 333 SP.
-It should then answer \emph{``Honda''} when asked who made this car, while preserving its answers about other cars.
-For a single-layer editor, which layer should we modify?
+The model should then answer \emph{``Honda''} when asked who made this car, while preserving its answers about other cars.
+For a single-layer editor, choosing which layer to modify is central to meeting both goals.
 
-Existing methods use signals such as factual recall, gradients, and trial updates to choose editing layers \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
-However, different editors modify the same layer in different ways.
-It remains unclear how well a layer selected for one editor transfers to another.
+Existing localization methods choose editing layers using factual recall, parameter gradients, or trial updates \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+Even at the same layer, however, editors differ in how they construct a weight update.
+These differences can determine whether an edit generalizes to new prompts or disrupts unrelated predictions.
 
-To study this question, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (null-space projected; \citealp{fang2025alphaedit}) at every layer of three 7--8B models.
-On DeepSeek and Llama-3.1, \textsc{ROME} scores higher in early layers than in middle layers.
-\aedit shows the reverse pattern (Figure~\ref{fig:empirical_curves}).
-On Qwen3, both editors rank layers similarly.
-On Llama-3.1, \aedit averages 0.558 on held-out relations when we choose layers using its own results, but drops to 0.219 when borrowing \textsc{ROME}'s layers.
+To study when editing layers transfer across editors, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (null-space projected; \citealp{fang2025alphaedit}) at every layer of three 7--8B models.
+On DeepSeek and Llama-3.1, \textsc{ROME} often selects one of the first four layers, where \aedit frequently fails to install the requested fact (Figure~\ref{fig:empirical_curves}).
+On Llama-3.1, reusing \textsc{ROME}'s layer choices lowers \aedit's held-out score from 0.558 to 0.219, whereas on Qwen3 both editors rank layers similarly.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{Mean editing score $H$ across layers (100 \textsc{CounterFact} requests per model) for \textsc{ROME} (solid) and single-layer \aedit (dashed). Markers show presets; shading shows $\pm 1$ SE; vertical lines divide Early ($\ell{<}\lfloor L/4\rfloor$), Middle, and Late ($\ell{\ge}\lfloor 3L/4\rfloor$) bands. Callouts summarize band means (DeepSeek \aedit's peak is L5; App.~Table~\ref{tab:app_depth}).}
+\caption{Mean editing score $H$ across layers (100 \textsc{CounterFact} requests per model) for \textsc{ROME} (solid) and single-layer \aedit (dashed). Markers show presets; shading shows $\pm 1$ SE; warm tint highlights layers 0--3 where \aedit scores drop sharply on DeepSeek and Llama-3.1; vertical lines divide Early ($\ell{<}\lfloor L/4\rfloor$), Middle, and Late ($\ell{\ge}\lfloor 3L/4\rfloor$) bands (App.~Table~\ref{tab:app_depth}).}
 \label{fig:empirical_curves}
 \end{figure*}
 
-Even if two editors prefer different layers, each editor may still be able to reuse one layer across many requests.
-How much do existing selectors gain by choosing a layer for each request?
-Shuffling their chosen layers while keeping selection frequencies fixed changes the mean score of three dynamic selectors only from 0.475 to 0.472.
-A useful shared layer can still be hard to choose.
-For \aedit, layer~6 matches the best shared layer on Qwen3 but falls short on Llama-3.1.
-Can the editor's update rule guide this choice?
+Cross-editor transfer is only one form of reuse.
+For a given editor, a single layer may also work well across many requests.
+We test this possibility with a frequency-preserving permutation diagnostic that separates a selector's preference for particular layers from its ability to match layers to requests.
+Shuffling the chosen layers of three dynamic selectors changes their mean score only from 0.475 to 0.472.
+Yet simple presets vary across models: for \aedit, layer~6 matches the best shared layer on Qwen3 but falls short on Llama-3.1.
+This raises our central question: \emph{can we identify effective editing layers directly from the editor's update rule?}
 
 We propose \textbf{\oprank}, which selects layers directly from a rank-one editor's update rule.
-A rank-one update consists of two vectors: one sets the direction of the MLP output change, and the other determines how strongly the update responds to each input.
-For the editors we study, this input vector is known before fitting the target answer.
+A rank-one update consists of two vectors: an output vector that sets the direction of the MLP change, and an input vector that controls how strongly each input activates that change.
+For the editors we study, this input vector is determined before fitting the target answer.
 \oprank uses it to favor layers where the update responds strongly to the edited subject across contexts and weakly to other subjects.
-For each model, editor, and dataset family, \textbf{\opstatic} scores 20 in-domain reference prompts without target answers; each prompt votes for one layer, and the winning layer is reused for future requests.
+For each model, editor, and dataset family, \textbf{\opstatic} scores 20 unlabeled in-domain prompts, lets each prompt vote for one layer, and reuses the winning layer for future requests.
 
-On held-out \textsc{CounterFact} requests, this shared layer outperforms presets and per-request selection across both the main and ten additional reference sets.
-With the input direction fixed to the prompt key, \aedit's response scale consistently outperforms \textsc{ROME}'s scale on DeepSeek and Llama-3.1 across reference sets.
+On held-out \textsc{CounterFact}, \opstatic achieves the highest average score with the main reference set and retains its advantage over preset and per-request selection across ten additional sets.
+On \textsc{ZsRE}, the relative performance of static and dynamic selection changes with the reference prompts.
+Controlled ablations further show that \aedit's response normalization contributes substantially to layer selection across reference sets even at a fixed prompt-key direction.

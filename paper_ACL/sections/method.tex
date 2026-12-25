@@ -16,16 +16,13 @@ Applying a rank-one update $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell(x)^\
     = \mathbf{v}_\ell \bigl(\mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q)\bigr).
 \label{eq:rank1_identity}
 \end{equation}
-For a fixed update, the output change is a scalar multiple of $\mathbf{v}_\ell$.
-We call this signed coefficient the \textbf{editor response}:
+We call the signed coefficient of $\mathbf{v}_\ell$ the \textbf{editor response}:
 \begin{equation}
     g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q).
 \label{eq:editor_response}
 \end{equation}
-At this projection, $g_\ell$ is the signed coefficient of $\mathbf{v}_\ell$; it omits $\|\mathbf{v}_\ell\|$ and downstream propagation.
-
-Scaling $\mathbf{v}_\ell$ by $c{\neq}0$ and $\mathbf{d}_\ell$ by $c^{-1}$ gives the same weight update $\mathbf{v}_\ell \mathbf{d}_\ell^\top$ while rescaling $g_\ell$.
-We use the normalization defined by each editor (App.~\ref{app:method}) and test how it affects layer selection in Section~\ref{subsec:eval_mech}.
+For a given update, $g_\ell$ determines the direction and relative magnitude of the local response along $\mathbf{v}_\ell$; the magnitude of $\mathbf{v}_\ell$ and later layers determine how this change affects the final output.
+Because scaling $\mathbf{v}_\ell$ by $c{\neq}0$ and $\mathbf{d}_\ell$ by $c^{-1}$ leaves $\mathbf{v}_\ell \mathbf{d}_\ell^\top$ unchanged while rescaling $g_\ell$, comparing responses across layers requires a normalization convention, which we take directly from each editor (App.~\ref{app:method}) and analyze in Section~\ref{subsec:eval_mech}.
 
 For \textsc{ROME}, \rrome, and single-layer \aedit, $\mathbf{d}_\ell(x)$ depends only on subject representations and precomputed editor factors, not on $y^*$, so layers can be scored before fitting the edit.
 Both primary editors average subject keys across context templates ($\bar{\mathbf{k}}_\ell^{\mathrm{R}}$ for \textsc{ROME}, $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ for \aedit; App.~\ref{app:exp}) and define $\mathbf{d}_\ell(x)$ as:
@@ -35,15 +32,15 @@ Both primary editors average subject keys across context templates ($\bar{\mathb
 \label{eq:duals}
 \end{align}
 \textsc{ROME} solves $(C_\ell{+}\rho I)\tilde{\mathbf{u}}_\ell{=}\bar{\mathbf{k}}_\ell^{\mathrm{R}}$, unit-normalizes to obtain $\mathbf{u}_\ell$, and scales it so that the response to the bare prompt key $\mathbf{k}_\ell^{\mathrm{bare}}{=}\mathbf{k}_\ell(x)$ equals one at every valid layer.
-Single-layer \aedit projects $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ with null-space projector $P_\ell$; with $a = \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2$, its response to the averaged key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ is $a/(\lambda{+}a)$ and shrinks as the projected key gets smaller (Section~\ref{subsec:eval_mech} matches the response on the bare prompt key instead; App.~\ref{app:method}).
-For \textsc{ROME}, the original prompt alone therefore cannot distinguish candidate layers.
+Single-layer \aedit projects $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ with null-space projector $P_\ell$; with $a = \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2$, its response to the averaged key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ is $a/(\lambda{+}a)$ and shrinks as the projected key gets smaller (Section~\ref{subsec:eval_mech} compares response scales on the bare prompt key; App.~\ref{app:method}).
+For \textsc{ROME}, every valid layer has unit response to the original prompt, so the original prompt alone cannot distinguish candidate layers.
 We compare responses across contexts and subjects instead.
 
 \subsection{Transfer, Spillover, and Layer Ranking}
 \label{subsec:method_oprank}
 \paragraph{Transfer.}
 For \emph{``Ferrari 333 SP is produced by''}, changing words after the subject leaves its key unchanged when the token prefix is fixed.
-We therefore vary the preceding context with two generic prefixes (\emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}) to form probes $\mathcal{Q}^+(x)$.
+We use two generic prefixes (\emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}) to vary the preceding context while preserving the subject and factual relation, forming shifted probes $\mathcal{Q}^+(x)$.
 
 \paragraph{Spillover.}
 We use the mean absolute response on other-subject prompts $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$ from a 20-prompt in-domain reference set $\mathcal{U}$ (20 prompts for a new request, 19 for a reference prompt) as a proxy for unintended changes.
@@ -54,7 +51,7 @@ At each valid layer $\ell$, we compute Transfer $T_\ell(x)$ and Spillover $B_\el
 \label{eq:transfer_spillover}
 \end{align}
 We favor layers with a strong positive response to the same subject and a small absolute response to other subjects.
-Transfer keeps the sign because a negative response reverses the change along $\mathbf{v}_\ell$, while Spillover uses absolute values because changes in either direction may affect unrelated facts.
+Transfer keeps the sign because a negative response reverses the change along $\mathbf{v}_\ell$, while Spillover uses absolute values because changes in either direction may disrupt unrelated facts.
 
 \paragraph{Layer ranking.}
 Because $T_\ell$ and $B_\ell$ have different scales, we rank valid layers separately by $T_\ell$ and by $-B_\ell$, normalize both ranks to $[0, 1]$, and add them equally:
@@ -63,12 +60,12 @@ Because $T_\ell$ and $B_\ell$ have different scales, we rank valid layers separa
 \label{eq:oprank}
 \end{equation}
 For a fixed set of candidate layers, multiplying all input vectors by the same positive constant preserves both rankings.
-A different positive scale at each layer rescales both $T_\ell$ and $B_\ell$ and can change their rankings.
+A layer-dependent positive scale rescales both $T_\ell$ and $B_\ell$ and can change their rankings.
 
 \subsection{Offline Selection with \opstatic}
 \label{subsec:method_selection}
 \textbf{\opstatic} selects one shared layer from a reference set $\mathcal{U}$ of 20 unlabeled prompts.
 For each reference prompt, \oprank computes Transfer on two prefixed versions and Spillover on the other 19 prompts.
-Each prompt votes for one layer, and \opstatic reuses the layer with the most votes ($\hat{\ell}_{\mathrm{static}}$) without online layer selection (App.~\ref{app:method}, Table~\ref{tab:app_transfer}).
+Each prompt votes for its top-ranked layer, and \opstatic reuses the winning layer ($\hat{\ell}_{\mathrm{static}}$) without online layer selection (App.~\ref{app:method}, Table~\ref{tab:app_transfer}).
 In Figure~\ref{fig:oprank_framework}b, 13 of the 20 prompts vote for layer~1.
 For comparison, \textbf{Dynamic \oprank} applies Eq.~\eqref{eq:oprank} per request against all 20 reference prompts.

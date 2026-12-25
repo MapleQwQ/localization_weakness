@@ -8,9 +8,7 @@ We compare \textsc{ROME} and single-layer \aedit to study how layer preferences 
 \paragraph{Localization for Knowledge Editing.}
 Early work located factual recall with causal tracing, neuron attribution, or saliency \citep{meng2022locating,dai2022knowledge,mishra2024salem}.
 \citet{hase2023does} ask what causal tracing adds once the layer is known.
-We ask what changes when a selector uses each layer as often as before but assigns the layers to different requests.
-Later methods use editing-related signals.
-\textsc{FiDAL} \citep{xu2026fidal} uses Fisher information to measure parameter sensitivity, and \textsc{CAKE} \citep{liu2026cake} scores causal residual weights.
-\textsc{WilKE} \citep{hu2024wilke} compares trial updates, while \textsc{LGA} \citep{datta2026golden} uses gradients from labeled edits to choose a shared layer.
+Prior work asks whether a localization signal identifies editable layers; we ask how much of a dynamic selector's performance depends on assigning those layers to the right requests.
+Later methods use editing-related signals: \textsc{FiDAL} \citep{xu2026fidal} measures parameter sensitivity with Fisher information, \textsc{CAKE} \citep{liu2026cake} scores causal residual weights, \textsc{WilKE} \citep{hu2024wilke} compares trial updates, and \textsc{LGA} \citep{datta2026golden} uses gradients from labeled edits to choose a shared layer.
 \citet{yan2025keys} study how key similarity affects editing at a given layer and train a key adapter.
 We instead use the editor's input vector to decide which layer to edit before fitting the target answer, without training an adapter.

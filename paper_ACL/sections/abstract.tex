@@ -1,9 +1,9 @@
 A layer that works well for one knowledge editor can perform poorly for another.
-We evaluate two rank-one editors at every layer of three language models using 100 \textsc{CounterFact} requests, yielding 19,600 edits.
-On Llama-3.1, choosing layers with \textsc{ROME} instead of \aedit reduces single-layer \aedit's leave-one-relation-out editing score from 0.558 to 0.219.
-Across three dynamic selectors, shuffling chosen layers across requests changes the mean score from 0.475 to 0.472, with opposite signs for \textsc{ROME} and \aedit.
-We introduce \textbf{\oprank}, which uses the input vector of each rank-one update to rank layers before fitting the target answer.
-It favors layers where the update responds strongly to the edited subject in new contexts and weakly to other subjects.
-\textbf{\opstatic} uses 20 reference prompts to choose a layer without target answers or trial edits, then reuses this layer for new requests.
-On held-out \textsc{CounterFact} requests, \opstatic scores 0.676, compared with 0.640 for preset layers and 0.641 for per-request \oprank.
-On held-out \textsc{ZsRE} requests, most of the gain over preset layers comes from Llama-3.1, and which \oprank policy scores higher depends on the reference prompts.
+We study when editing layers can be reused across requests and editors through 19,600 edits on three language models.
+By shuffling selected layers while preserving how often each layer is chosen, we find that three dynamic localizers gain little on average from matching layers to individual requests (0.475 vs.\ 0.472).
+Reusing \textsc{ROME}'s selected layers for single-layer \aedit can be costly, particularly when \textsc{ROME} selects very early layers (lowering Llama-3.1 from 0.558 to 0.219).
+We introduce \textbf{\oprank}, which uses the input vector of a rank-one update to compare candidate layers before fitting the target answer.
+\textbf{\opstatic} aggregates rankings from 20 unlabeled prompts and reuses one layer for subsequent edits.
+On held-out \textsc{CounterFact} requests, \opstatic improves the mean editing score from 0.640 to 0.676 over preset layers, outperforms per-request \oprank (0.641) and four existing localizers, and retains its advantage across ten additional reference sets.
+On held-out \textsc{ZsRE}, the relative performance of static and dynamic selection depends on the reference prompts.
+Controlled comparisons further show that \aedit's response normalization contributes substantially to layer selection across reference sets even when the input direction is held fixed.

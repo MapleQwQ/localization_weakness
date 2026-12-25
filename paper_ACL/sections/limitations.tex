@@ -1,8 +1,7 @@
 \paragraph{Scope and mechanism.}
 We evaluate single-layer rank-one edits on English factual benchmarks across three 7--8B language models.
 Extending \oprank to editors that update several layers, process batched edits, or apply sequential updates requires further study.
-Our ablations measure how each criterion affects layer choice and editing quality.
-We have yet to test how well the scores predict outcomes at individual layers.
+Our ablations measure how each criterion affects layer choice and editing quality; testing how well Transfer and Spillover predict outcomes at individual layers, and predicting before editing which requests benefit from a different layer than the shared one, remain open.
 
 \paragraph{Reference prompts and evaluation metrics.}
 On \textsc{ZsRE}, changing the reference prompts can change which policy scores higher.

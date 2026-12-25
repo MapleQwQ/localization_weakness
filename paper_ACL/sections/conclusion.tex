@@ -1,8 +1,5 @@
-A layer that works well for one editor can perform poorly for another, even on the same model.
-We introduce \oprank, which uses a rank-one update's input vector to compare candidate layers before fitting the target answer.
-\opstatic selects one shared layer from 20 reference prompts and reuses it.
-At a fixed prompt-key direction, \aedit's response scale outperforms \textsc{ROME}'s on DeepSeek and Llama-3.1 across reference sets, while \textsc{ROME}'s \textsc{ZsRE-Conf} directional gain depends on the reference prompts.
-
-On held-out \textsc{CounterFact} requests, this shared layer outperforms preset layers and per-request \oprank on average.
-On \textsc{ZsRE}, which policy scores higher depends on the reference prompts.
-An open question is how to tell, before editing, which requests benefit from a different layer.
+Our exhaustive study separates two decisions in knowledge editing: which layers an editor favors and which requests benefit from a particular layer.
+Existing dynamic selectors gain little on average from request-specific assignment, while transferring very early layers across editors can substantially reduce editing quality.
+\oprank uses the input vector of a rank-one update to select a reusable layer from 20 unlabeled prompts before fitting the target answer.
+This approach improves held-out \textsc{CounterFact} performance over presets, four existing localizers, and per-request \oprank across reference sets, and controlled ablations identify \aedit's response normalization paired with contextual probes as a key source of editor-specific signal.
+On \textsc{ZsRE}, the choice between static and dynamic selection remains sensitive to the reference prompts.

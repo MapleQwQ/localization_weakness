@@ -9,23 +9,18 @@ Because $\mathbf{v}_\ell \mathbf{d}_\ell^\top = (c\mathbf{v}_\ell)(c^{-1}\mathbf
 We exclude ill-conditioned layers where the denominator magnitude falls below $10^{-8}$ (after unit-normalizing $\mathbf{u}_\ell$ for \textsc{ROME} and \rrome).
 At valid layers, \textsc{ROME} satisfies $\mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}} = 1$ on the original prompt key, \rrome satisfies $\mathbf{d}_\ell(x)^\top \bar{\mathbf{k}}_\ell^{\mathrm{R}} = 1$ on its 3-template average key, and under an orthogonal projector $P_\ell$ with $\lambda{>}0$, single-layer \aedit satisfies $\mathbf{d}_\ell(x)^\top \bar{\mathbf{k}}_\ell^{\mathrm{A}} = \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2 / (\lambda + \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2) \in [0, 1)$.
 
-\paragraph{Scale-matched controls and candidate validity.}
-For each layer $\ell$ and source prompt $x$, we compute the response to the unmodified prompt, $c_0(x, \ell) = \mathbf{d}_\ell(x)^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$, using the bare-prompt subject key $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ from the probe forward pass (the same bare activation as $\mathbf{k}_\ell^{\mathrm{bare}}$, differing only by BF16/batching rounding).
-Layers failing $c_0(x,\ell) > 0$ or the denominator guard below are excluded for that control.
+\paragraph{Scale-matched controls.}
+For each layer $\ell$ and source prompt $x$, we compute the response to the unmodified prompt, $c_0(x, \ell) = \mathbf{d}_\ell(x)^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$, using the bare-prompt subject key $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ from the probe forward pass; layers failing $c_0(x,\ell) > 0$ or the denominator guard below are excluded for that control.
 \emph{Key with editor scale} replaces $\mathbf{d}_\ell(x)$ with $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}} c_0(x,\ell) / \|\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}\|_2^2$ ($\|\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}\|_2^2 > 10^{-12}$).
 \emph{Rescaled swap} replaces $\mathbf{d}_\ell(x)$ with $\mathbf{c}\, c_0(x,\ell) / (\mathbf{c}^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}})$ ($|\mathbf{c}^\top \tilde{\mathbf{k}}_\ell^{\mathrm{bare}}| > 10^{-8}$), where $\mathbf{c}$ is the other editor's input vector.
-At each layer, \aedit's two key controls point along the same prompt key $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ and differ only in the response $c_0(x,\ell)$ assigned to that key (\emph{Key with} \textsc{ROME} \emph{scale} uses \textsc{ROME}'s $c_0{\approx}1$, with median $|c_0 - 1| = 0.0016$ on DeepSeek across 24,810 entries, and \emph{Key with editor scale} uses \aedit's $c_0$).
-Because $c_0(x,\ell)$ rescales both $T_\ell$ and $B_\ell$ at layer $\ell$, changing the response scale across layers can alter both rankings together.
-
-Restricting all five vector/key controls on the main reference sets to common valid candidates left every selected layer unchanged (candidate availability was identical in 11 of 12 settings, and 716/720 on Qwen3/\textsc{CounterFact}/\aedit; only 4 of 7,840 main-set prompt--layer pairs required negative scaling, and excluding them changed no vote or layer).
-Across all 60 additional reference sets in Table~\ref{tab:app_t3_stability}b, candidate availability was identical across \emph{Full}, \emph{Key with} \aedit \emph{scale}, and \emph{Key with} \textsc{ROME} \emph{scale} (600/600 on DeepSeek, 640/640 on Llama-3.1, and 720/720 on Qwen3).
+At each layer, \aedit's two key controls point along the same prompt key $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}$ and differ only in the response $c_0(x,\ell)$ assigned to that key (\emph{Key with} \textsc{ROME} \emph{scale} uses \textsc{ROME}'s $c_0{\approx}1$, and \emph{Key with editor scale} uses \aedit's $c_0$).
+Restricting all controls to common valid candidates leaves every selected layer unchanged on the main sets, and candidate availability is identical across controls on all 60 model--split--reference-set combinations (20 distinct sets) in Table~\ref{tab:app_t3_stability}b.
 
 \paragraph{Rank aggregation and tie-breaking.}
 Over $m$ valid layers, $\widetilde{R}_\ell(\mathbf{u})$ assigns distinct linearly spaced ranks in $[0, 1]$ via stable ascending sort in layer-index order ($\widetilde{R}_\ell{=}0.5$ if $m{=}1$).
 Holding the valid layer set fixed, $S_\ell(x) = \widetilde{R}_\ell(T) + \widetilde{R}_\ell(-B)$ is invariant to strictly increasing monotone transforms of $T$ and $-B$, but not to layer-dependent rescaling.
-For a tied request score, Dynamic \oprank chooses the lowest layer index (integer-rank tie-breaking changes mean $H$ by $<0.0014$ for the primary editors across the five reported splits, and up to $0.0027$ for standalone \rrome).
-For a tied vote across the 20 reference prompts, \opstatic first compares prompt-set mean finite scores $S_\ell$, then chooses the lowest layer index.
-All evaluated requests had valid layers, and static voting falls back to layer~0 if no reference prompt yields a valid score.
+For a tied request score, Dynamic \oprank chooses the lowest layer index.
+For a tied vote across the 20 reference prompts, \opstatic compares prompt-set mean finite scores $S_\ell$ first and then chooses the lowest layer index.
 
 \paragraph{Permutation upper bound.}
 In Eq.~\eqref{eq:swap_bound}, $\mathbb{E}_\pi[\bar{H}_\pi] = \sum_\ell p_\ell \bar{H}_\ell \le \max_\ell \bar{H}_\ell$ is a convex combination of fixed-layer means on that sample and cannot exceed the Static Oracle.
@@ -44,36 +39,35 @@ Shared key second moments and null-space projectors are estimated from a 512-ite
 
 \paragraph{Presets and baseline protocols.}
 We use layer~5 for \textsc{ROME} and \rrome and layer~6 for \aedit across all three models, adapted from public \textsc{EasyEdit} and \aedit 8B configurations \citep{wang2024easyedit,fang2025alphaedit}.
-Sensitivity checks with uniform \texttt{L5} or \texttt{L6} preserve our main ordering (\opstatic leads uniform \texttt{L5}/\texttt{L6} by $+.035$/$+.044$ on \textsc{CF-Conf} and $+.109$/$+.081$ on \textsc{ZsRE-Conf}, all $p{=}.0001$).
+Uniform \texttt{L5} or \texttt{L6} presets preserve the main ordering (\opstatic leads uniform \texttt{L5}/\texttt{L6} by $+.035$/$+.044$ on \textsc{CF-Conf} and $+.109$/$+.081$ on \textsc{ZsRE-Conf}, all $p{=}.0001$).
 \textsc{Random} averages all $L$ layers in Section~\ref{sec:empirical} and uses one deterministic SHA-256 uniform draw per request in Section~\ref{sec:evaluation}.
 \textsc{CT} uses 10 corruption samples and a 10-block restoration window.
 \textsc{FiDAL} \citep{xu2026fidal} runs 60-step Fisher probing ($\eta{=}10^{-4}$, $K{=}1$), restricted to \texttt{down\_proj} (\texttt{down@1}); unrestricted \texttt{all@1} scores $.436$ on \textsc{CF-Conf} and $.156$ on \textsc{ZsRE-Conf}.
 \textsc{LGA} \citep{datta2026golden} averages MLP gradient inner products over 20 disjoint labeled edits and applies the upstream 1-IQR outlier filter (omitting the filter yields $.530$ on \textsc{CF-Conf}).
-\textsc{WilKE} \citep{hu2024wilke} minimizes relative Frobenius \textsc{ROME} trial-update norms within the first half of layers (\texttt{L0}--\texttt{L14}/\texttt{15}/\texttt{17}) and applies the chosen layer to both editors.
-Section~\ref{sec:empirical} uses 20-step/$0.5$-decay trial updates, while Section~\ref{sec:evaluation} matches the 25-step/$0.001$-decay evaluation editor.
-Using the evaluation settings for \textsc{WilKE} in the empirical scan leaves two of the 24 published-localizer comparisons significantly above \fixed.
+\textsc{WilKE} \citep{hu2024wilke} minimizes relative Frobenius \textsc{ROME} trial-update norms within the first half of layers (layers~0--14/15/17) and applies the chosen layer to both editors.
+Section~\ref{sec:empirical} uses 20-step/$0.5$-decay trial updates, while Section~\ref{sec:evaluation} matches the 25-step/$0.001$-decay evaluation editor; using the evaluation settings in the empirical scan keeps 2 of 24 published-localizer comparisons significantly above \fixed.
 
-\paragraph{Data partitions, screening, and reference sets.}
-We selected the final three-model suite after exploratory evaluation across candidate models (replacing GPT-J-6B with DeepSeek-LLM-7B-Base to focus on 7--8B models after observing preliminary results) while keeping the \oprank scoring rule fixed; held-out splits were evaluated after fixing \oprank, and the main 20-prompt reference sets were sampled once per dataset family prior to held-out evaluation.
-Request screening requires clean subject tokenization, a base prediction different from $y^*$, at least one paraphrase, and valid locality prompts (up to 10); \textsc{CounterFact} also requires the base model to recall the old answer, whereas \textsc{KnowEdit} excludes only $y^*$.
+\paragraph{Data partitions, screening, and reference prompt construction.}
+We finalized the three-model suite after examining results from a broader evaluation that included GPT-J; the \oprank scoring and voting rules had already been frozen prior to evaluating DeepSeek, and reported tests are conditional on the selected suite.
+Request screening requires clean subject tokenization, a base prediction different from $y^*$, at least one paraphrase, and valid locality prompts (up to 10); \textsc{CounterFact} also requires the base model to recall the old answer, whereas \textsc{WikiCF} (the \textsc{WikiDataCounterfact} subset of \textsc{KnowEdit}) and \textsc{ZsRE} exclude only $y^*$.
 On \textsc{ZsRE}, \texttt{Loc} checks whether the edited model preserves the first up to $k$ normalized words of its original base output, where $k$ is the word count of the first locality alias \citep{wang2024easyedit,xu2026fidal}.
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Empirical scan ($n{=}100$)}: Ten \textsc{CounterFact} relations (an initial 50-request cohort plus a disjoint 50-request hash-ordered expansion; seven relations have 10 subjects, \texttt{P937} has 8, and \texttt{P103}/\texttt{P178} have 11), disjoint from all other splits.
-    \item \textbf{Development splits}: \textsc{CF-150} (150 \textsc{CounterFact} requests; 147 jointly valid across all three models), \textsc{WikiCF} (100; 98 jointly valid), and \textsc{ZsRE} (100).
-    \item \textbf{Held-out splits}: After fixing \oprank, we drew 200 subjects each for \textsc{CF-Conf} and \textsc{ZsRE-Conf} that had never been edited in any prior split (10 of 200 \textsc{CF-Conf} cases underwent earlier base-model eligibility screening with zero edits; excluding them leaves \opstatic at $.667$ vs.\ $.636$ \fixed, $+.031$, $p_{\text{H}}{=}.0007$). On \textsc{CF-Conf}, 187--200 requests qualify per model (187 qualify for all three models, and 185 belong to relations with at least two eligible requests for within-relation shuffling). On \textsc{ZsRE-Conf}, all 200 requests qualify for all three models. Main tables score every model-eligible request.
-    \item \textbf{Reference sets ($\mathcal{U}$)}: Each dataset family has one main set of 20 unlabeled prompts drawn from unused in-domain records (\textsc{CounterFact}, \textsc{WikiCF} training records, or reserved \textsc{ZsRE} records), sharing no normalized subjects or case IDs with any evaluation split. For sensitivity and stability checks (Section~\ref{subsec:eval_mech}, Section~\ref{subsec:eval_dynamic}, Table~\ref{tab:app_t3_stability}), we draw ten additional mutually disjoint 20-prompt sets each for \textsc{CounterFact} and \textsc{ZsRE} (200 prompts per family, disjoint from the main set and from all evaluation splits) while keeping the evaluation requests fixed. Because these ten sets reuse the same test requests, they measure prompt-set variability rather than ten independent test samples.
+    \item \textbf{Empirical scan ($n{=}100$)}: Ten \textsc{CounterFact} relations (an initial 50-request cohort plus a disjoint 50-request expansion; seven relations have 10 subjects, \texttt{P937} has 8, and \texttt{P103}/\texttt{P178} have 11), disjoint from all other splits.
+    \item \textbf{Development splits}: \textsc{CF-150} (150 \textsc{CounterFact} requests; 147 jointly valid across models), \textsc{WikiCF} (100; 98 jointly valid), and \textsc{ZsRE} (100).
+    \item \textbf{Held-out splits}: After fixing \oprank, we drew 200 new subjects each for \textsc{CF-Conf} and \textsc{ZsRE-Conf}, disjoint from all prior edited splits. On \textsc{CF-Conf}, 187--200 requests qualify per model (187 qualify for all three models, and 185 belong to relations with at least two eligible requests for within-relation shuffling). On \textsc{ZsRE-Conf}, all 200 requests qualify for all three models. Main tables score every model-eligible request.
+    \item \textbf{Reference prompt construction ($\mathcal{U}$)}: Reference prompts were sampled from subject-disjoint in-domain candidate pools without screening for base-model factual correctness or editing outcomes (for \textsc{ZsRE}, candidate records passed the dataset parser's field-completeness checks; only the additional reference sets underwent an explicit cross-tokenizer subject-tokenization check). Layer selection uses only the prompts and marked subjects, never target answers. Each dataset family has one main 20-prompt set sampled prior to held-out evaluation; for stability and sensitivity analyses (Table~\ref{tab:main_results}, Table~\ref{tab:app_t3_stability}), we draw ten additional mutually disjoint 20-prompt sets each for \textsc{CounterFact} and \textsc{ZsRE} (200 prompts per family) while keeping evaluation requests fixed.
 \end{itemize}
 
 \paragraph{Statistical protocol.}
 All six primary model--editor pairs receive equal weight, and reported differences use unrounded values.
-In every resample, we keep the same request ID together across all models and editors.
-We compute 95\% percentile confidence intervals from 10,000 paired request-bootstrap draws (2,000 stratified-by-relation draws for LORO re-selection in Table~\ref{tab:app_depth}) and retain the original Holm--Bonferroni correction families, including comparisons omitted from the displayed tables:
+In every resample, we keep the same request ID together across models and editors.
+We compute unadjusted 95\% percentile confidence intervals from 10,000 paired request-bootstrap draws (2,000 stratified-by-relation draws for LORO re-selection in Table~\ref{tab:app_depth}), and apply Holm--Bonferroni multiplicity correction to the specified families of $p$-values:
 \begin{itemize}[leftmargin=*,nosep]
-    \item \textbf{Empirical scan (Section~\ref{sec:empirical})}: Finding~1 uses two-sided paired sign flips (9,999 random signs plus observed) with Holm correction over 6 comparators vs.\ \fixed per model--editor pair. Finding~2 uses plug-in request bootstraps (re-estimating donor frequencies per draw) and 9,999-draw upper-tail permutations (18 panels). Finding~3 LORO reports both full re-selection stratified bootstraps (re-running 9-relation selection per draw) and fixed-OOF paired sign flips.
-    \item \textbf{Main evaluation (Table~\ref{tab:main_results}, Section~\ref{subsec:eval_dynamic})}: Two-sided paired sign flips (10,000 draws, plus-one correction) with Holm correction over 7 comparators per split for both \opstatic and Dynamic \oprank (the six displayed baselines plus one earlier parametric score variant retained in the test family); within this family, \opstatic outperforms \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} on all five splits (all $p_{\text{H}}{\le}.0084$). Dynamic vs.\ Static retains its original 7-summary Holm family (the five reported splits plus two archived summaries). Evaluation matching uses 10,000 two-sided permutations (Holm-corrected over the three primary \textsc{CounterFact}/\textsc{ZsRE-Conf} tests; development \textsc{WikiCF}/\textsc{ZsRE} matching p-values are unadjusted exploratory checks).
-    \item \textbf{Mechanism and stability (Table~\ref{tab:mech_summary}, Table~\ref{tab:app_t3_stability})}: Table~\ref{tab:mech_summary} applies Holm correction over five pre-specified controls per editor and split. Table~\ref{tab:app_t3_stability} averages each test request across the ten disjoint reference sets before running 10,000-draw paired request bootstraps and two-sided sign flips (with Holm correction across the two held-out splits for \aedit scale stability).
+    \item \textbf{Empirical scan (Section~\ref{sec:empirical})}: Finding~1 uses two-sided paired sign flips (9,999 random signs plus observed; Holm over 6 comparators vs.\ \fixed per pair). Finding~2 uses plug-in request bootstraps (re-estimating donor frequencies per draw) and 9,999-draw upper-tail permutations (18 panels). Finding~3 LORO reports full re-selection stratified bootstraps (re-running 9-relation selection per draw) and fixed-OOF paired sign flips.
+    \item \textbf{Main evaluation (Table~\ref{tab:main_results}, Section~\ref{subsec:eval_effective})}: Two-sided paired sign flips (10,000 draws, plus-one correction) retain the pre-registered Holm families from our evaluation script: 7 comparators per split (including one additional baseline omitted from main tables) for both \opstatic and Dynamic \oprank, within which \opstatic outperforms \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} on all five splits (all $p_{\text{H}}{\le}.0084$); a 7-summary family (including omitted \textsc{KnowEdit} summaries) for Dynamic vs.\ Static; and 10,000 two-sided permutations for evaluation matching (Holm-corrected over the 4-regime family comprising \textsc{CF-150}, \textsc{KnowEdit} average, \textsc{CF-Conf}, and \textsc{ZsRE-Conf}; per-split development \textsc{WikiCF}/\textsc{ZsRE} matching checks are unadjusted exploratory checks).
+    \item \textbf{Mechanism and stability (Table~\ref{tab:mech_summary}, Table~\ref{tab:app_t3_stability})}: Table~\ref{tab:mech_summary} applies Holm correction over five pre-specified controls per editor and split. Table~\ref{tab:app_t3_stability} averages each test request across the ten disjoint reference sets before running 10,000-draw paired request bootstraps and two-sided sign flips (Holm-corrected across the two held-out splits for \aedit scale stability).
 \end{itemize}
-Restricting evaluation to the 732 jointly valid requests across the five reported splits leaves \opstatic's gains over \fixed nearly unchanged ($+.036$, $+.096$, $+.026$, and $+.084$ on \textsc{CF-Conf}, \textsc{ZsRE-Conf}, \textsc{CF-150}, and \textsc{ZsRE}, all $p_{\text{H}}{\le}.0020$; $+.023$ on \textsc{WikiCF}, $p_{\text{H}}{=}.115$).
+Restricting evaluation to the 732 jointly valid requests across the five splits gives nearly identical \opstatic gains over \fixed ($+.036$, $+.096$, $+.026$, and $+.084$ on \textsc{CF-Conf}, \textsc{ZsRE-Conf}, \textsc{CF-150}, and \textsc{ZsRE}, all $p_{\text{H}}{\le}.0020$; $+.023$ on \textsc{WikiCF}, $p_{\text{H}}{=}.115$).
 
 \section{Additional Empirical Analysis}
 \label{app:emp}
@@ -81,26 +75,37 @@ Restricting evaluation to the 732 jointly valid requests across the five reporte
 \begin{table*}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{2.0pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l ccc c | cccc | cc@{}}
 \toprule
 & & \multicolumn{3}{c}{\textbf{Depth Band $H$}} & \textbf{Cross} & \multicolumn{4}{c|}{\textbf{LORO Strategy ($H$, per editor)}} & \multicolumn{2}{c}{\textbf{LORO Combined ($H$)}} \\
 \cmidrule(lr){3-5}\cmidrule(lr){7-10}\cmidrule(lr){11-12}
 \textbf{Model} & \textbf{Ed.} & \textbf{Early} & \textbf{Mid} & \textbf{Late} & $\rho$ & \textbf{Own} & \textbf{Cross} & \textbf{Loss} & \textbf{Joint} & \textbf{Spec / Joint} & \textbf{ShAE / ShR} \\
 \midrule
+\multicolumn{12}{l}{\textbf{(a) Full Candidate Layers ($\ell \in \{0,\dots,L{-}1\}$; primary protocol)}} \\
 \multirow{2}{*}{DeepSeek} & R & .652 & .531 & .390 & \multirow{2}{*}{$+.518$} & .631 & .615 & $+.016$ & .617 & \multirow{2}{*}{.628 / .600} & \multirow{2}{*}{.620 / .572} \\
  & AE & .467 & .554 & .138 &  & .624 & .512 & $+.112$ & .584 &  &  \\
-\midrule
 \multirow{2}{*}{Llama-3.1} & R & .612 & .544 & .428 & \multirow{2}{*}{$-.051$} & .590 & .529 & $+.061$ & .521 & \multirow{2}{*}{.574 / .521} & \multirow{2}{*}{.543 / .404} \\
  & AE & .310 & .459 & .387 &  & .558 & .219 & $+.339$ & .520 &  &  \\
-\midrule
 \multirow{2}{*}{Qwen3} & R & .515 & .425 & .244 & \multirow{2}{*}{$+.862$} & .530 & .557 & $-.027$ & .528 & \multirow{2}{*}{.548 / .539} & \multirow{2}{*}{.562 / .542} \\
  & AE & .435 & .439 & .054 &  & .567 & .554 & $+.012$ & .550 &  &  \\
+\rowcolor{fixedrow} \textbf{3-Model Avg (All)} & R / AE & .593/.404 & .500/.484 & .354/.193 & --- & .584/.583 & .567/.429 & $+.017$/$+.154$ & .555/.551 & \textbf{.583} / .553 & .575 / .506 \\
 \midrule
-\rowcolor{fixedrow} \textbf{3-Model Avg} & R / AE & .593/.404 & .500/.484 & .354/.193 & --- & .584/.583 & .567/.429 & $+.017$/$+.154$ & .555/.551 & \textbf{.583} / .553 & .575 / .506 \\
+\multicolumn{12}{l}{\textbf{(b) Restricted Candidate Layers ($\ell \in \{4,\dots,L{-}1\}$, excluding layers 0--3; exploratory sensitivity)}} \\
+DeepSeek & R / AE & --- & --- & --- & $+.804$ & .663/.624 & .615/.598 & $+.047$/$+.026$ & .617/.584 & .644 / .600 & .620 / .630 \\
+Llama-3.1 & R / AE & --- & --- & --- & $+.341$ & .540/.558 & .529/.458 & $+.012$/$+.100$ & .521/.520 & .549 / .521 & .543 / .499 \\
+Qwen3 & R / AE & --- & --- & --- & $+.932$ & .530/.567 & .557/.554 & $-.027$/$+.012$ & .528/.550 & .548 / .539 & .562 / .542 \\
+\rowcolor{fixedrow} \textbf{3-Model Avg (L4+)} & R / AE & --- & --- & --- & --- & .578/.583 & .567/.537 & $+.011$/$+.046$ & .555/.551 & \textbf{.580} / .553 & .575 / .557 \\
+\midrule
+\multicolumn{12}{l}{\textbf{(c) Paired Re-Selection Contrasts (3-Model Avg; 2,000 stratified-by-relation re-selection bootstraps)}} \\
+\multicolumn{3}{l}{\textbf{Contrast}} & \multicolumn{3}{c}{\textbf{Full (0..L$-$1) [95\% CI]}} & \multicolumn{3}{c}{\textbf{Restricted (4..L$-$1) [95\% CI]}} & \multicolumn{3}{c}{\textbf{Full $-$ Restricted [95\% CI]}} \\
+\multicolumn{3}{l}{\aedit transfer loss} & \multicolumn{3}{c}{$+.154\;[+.029,+.240]$} & \multicolumn{3}{c}{$+.046\;[-.041,+.070]$} & \multicolumn{3}{c}{$+.108\;[+.027,+.212]$} \\
+\multicolumn{3}{l}{\textsc{ROME} transfer loss} & \multicolumn{3}{c}{$+.017\;[-.031,+.096]$} & \multicolumn{3}{c}{$+.011\;[-.040,+.086]$} & \multicolumn{3}{c}{$+.006\;[-.040,+.073]$} \\
+\multicolumn{3}{l}{Spec $-$ Joint} & \multicolumn{3}{c}{$+.030\;[-.028,+.061]$} & \multicolumn{3}{c}{$+.027\;[-.032,+.054]$} & \multicolumn{3}{c}{$+.003\;[-.020,+.037]$} \\
+\multicolumn{3}{l}{Spec $-$ ShAE} & \multicolumn{3}{c}{$+.008\;[-.016,+.048]$} & \multicolumn{3}{c}{$+.005\;[-.020,+.043]$} & \multicolumn{3}{c}{$+.003\;[-.020,+.036]$} \\
 \bottomrule
 \end{tabular*}
-\caption{Editor depth profiles and leave-one-relation-out (LORO) transfer and shared-layer controls on the 100-request scan (R=\textsc{ROME}, AE=\aedit). Training folds average requests equally across the 9 training relations; evaluation averages the 10 held-out relations equally (relation-equal training: Spec .587 / Joint .549 / ShAE .577 / ShR .524; request-equal evaluation: .596 / .566 / .586 / .518). \textbf{Own} selects each editor's best training layer (\textbf{Spec} averages both); \textbf{Cross} uses the other editor's layer (\textbf{Loss} $=$ Own $-$ Cross, positive $=$ lower score after transfer); \textbf{Joint} maximizes $\frac{1}{2}(\bar{H}_{\mathrm{R}}^{\mathrm{train}} + \bar{H}_{\mathrm{AE}}^{\mathrm{train}})$; \textbf{ShAE}/\textbf{ShR} reuse \aedit's or \textsc{ROME}'s layer. Paired contrasts (point; re-selection 95\% CI; fixed-OOF $p$): \aedit loss $+.154$ ($[+.029,+.240]$, $p{=}.0001$); \textsc{ROME} loss $+.017$ ($[-.031,+.096]$, $p{=}.460$); asymmetry $+.138$ ($[-.002,+.205]$, $p{=}.0001$); Spec$-$Joint $+.030$ (20/30 folds, $[-.028,+.061]$, $p{=}.0070$); Spec$-$ShAE $+.008$ ($[-.016,+.048]$, $p{=}.462$); Spec$-$ShR $+.077$ ($[+.015,+.120]$, $p{=}.0001$). Sub-metrics: \aedit at \textsc{ROME}'s layer drops \texttt{Eff} $.993{\to}.759$ and \texttt{Gen} $.535{\to}.384$ (\texttt{Loc} $.923{\to}.971$); \textsc{ROME} at \aedit's layer raises \texttt{Eff} $.997{\to}1.000$ and \texttt{Gen} $.576{\to}.637$ while lowering \texttt{Loc} $.874{\to}.731$; Joint lowers \textsc{ROME} \texttt{Loc} ($.874{\to}.793$) and \aedit \texttt{Gen} ($.535{\to}.514$). Independent training picks agree in 3/30 folds (all on Qwen3).}
+\caption{Editor depth profiles and leave-one-relation-out (LORO) transfer and shared-layer controls on the 100-request scan (R=\textsc{ROME}, AE=\aedit). Training folds average requests equally across 9 relations; evaluation averages 10 held-out relations equally (weighting sensitivities in App.~\ref{app:emp}). \textbf{Own} selects each editor's best training layer (\textbf{Spec} averages both); \textbf{Cross} uses the other editor's layer (\textbf{Loss} $=$ Own $-$ Cross, positive $=$ lower score after transfer); \textbf{Joint} maximizes $\frac{1}{2}(\bar{H}_{\mathrm{R}}^{\mathrm{train}} + \bar{H}_{\mathrm{AE}}^{\mathrm{train}})$; \textbf{ShAE}/\textbf{ShR} reuse \aedit's or \textsc{ROME}'s layer. Under fixed-OOF paired sign flips on full layers, \aedit loss ($p{=}.0001$), asymmetry ($+.138$, re-selection $[-.002,+.205]$, $p{=}.0001$), and Spec$-$Joint ($p{=}.0070$, 20/30 folds) are significant, while \textsc{ROME} loss ($p{=}.460$) and Spec$-$ShAE ($p{=}.462$) are not; independent training picks agree in 3/30 folds (all on Qwen3).}
 \label{tab:app_depth}
 \end{table*}
 
@@ -127,48 +132,47 @@ Single-layer \aedit & 9 & .390 & .391 & .409 & $+.001$ & $+.018$ & $+.006$ & $+.
 \midrule
 DeepSeek-LLM-7B-Base & 6 & .472 & .534 & .541 & $+.062$ & $+.007$ & $-.001$ & $+.009$ & $[-.006, +.022]$ & --- & --- \\
 Llama-3.1-8B-Instruct & 6 & .468 & .365 & .363 & $-.103$ & $-.001$ & $-.003$ & $+.002$ & $[-.011, +.015]$ & --- & --- \\
-Qwen3-8B & 6 & .372 & .519 & .521 & $+.147$ & $+.002$ & $-.000$ & $+.002$ & $[-.012, +.016]$ & --- & --- \\
+Qwen3-8B & 6 & .372 & .519 & .521 & $+.147$ & $+.002$ & $-.0003$ & $+.002$ & $[-.012, +.016]$ & --- & --- \\
 \bottomrule
 \end{tabular*}
-\caption{Global and within-relation layer swap decomposition by editor, selector, and model ($n{=}100$). Layer preference (\textbf{Pref.}) is global shuffle minus \textsc{Random}. Global matching (\textbf{Global} $=$ Observed $-$ Global shuffle) splits into a relation-level term (\textbf{Rel.} $=$ Within-relation shuffle $-$ Global shuffle) and within-relation matching (\textbf{Within-Rel.} $=$ Observed $-$ Within-relation shuffle), weighted by relation size; the right columns show split-half within-relation matching (split-half global matching for \aedit is $+.035$ on Init-50 vs.\ $+.003$ on New-50, and $-.011$ vs.\ $-.016$ for \textsc{ROME}). Confidence intervals describe uncertainty in the estimated average matching gain across requests. Across the 18 settings, global matching ranges from $-.034$ to $+.041$ (mean absolute panel effect $.020$) and within-relation matching from $-.021$ to $+.033$ (0/18 Holm-significant).}
+\caption{Global and within-relation layer swap decomposition by editor, selector, and model ($n{=}100$). Layer preference (\textbf{Pref.}) is global shuffle minus \textsc{Random}. Global matching (\textbf{Global} $=$ Observed $-$ Global shuffle) splits into a relation-level term (\textbf{Rel.}) and within-relation matching (\textbf{Within-Rel.}), weighted by relation size; the right columns show split-half within-relation matching (split-half global matching for \aedit is $+.035$ on Init-50 vs.\ $+.003$ on New-50, and $-.011$ vs.\ $-.016$ for \textsc{ROME}). Across the 18 settings, global matching ranges from $-.034$ to $+.041$ (mean absolute panel effect $.020$) and within-relation matching from $-.021$ to $+.033$ (0/18 Holm-significant).}
 \label{tab:app_f2}
 \end{table*}
 
 \begin{table*}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc ccccc | cc@{}}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l cc ccccc c@{}}
 \toprule
-& \multicolumn{2}{c}{\textbf{Best Half Layer}} & \multicolumn{5}{c|}{\textbf{Cross-Half Transfer ($H$, $n{=}100$)}} & \multicolumn{2}{c}{\textbf{Voting vs.\ Mean ($H$)}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-8}\cmidrule(lr){9-10}
-\textbf{Model / Editor} & \textbf{Init-50} & \textbf{New-50} & \textbf{\fixed} & \textbf{Cross-half} & \textbf{CT} & \textbf{WilKE} & \textbf{In-half Or.} & \textbf{Vote (Layer)} & \textbf{Mean (Layer)} \\
+& \multicolumn{2}{c}{\textbf{Best Half Layer}} & \multicolumn{6}{c}{\textbf{Cross-Half Transfer ($H$, $n{=}100$)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-9}
+\textbf{Model / Editor} & \textbf{Init-50} & \textbf{New-50} & \textbf{\fixed} & \textbf{Cross-half} & \textbf{CT} & \textbf{WilKE} & \textbf{In-half Or.} & \textbf{\opstatic (Layer)} \\
 \midrule
-DeepSeek / \textsc{ROME} & 2 & 4 & .631 & .642 & .616 & .660 & .714 & .686 (L2) & .686 (L2) \\
-DeepSeek / \aedit & 5 & 7 & .599 & .628 & .597 & .575 & .655 & .638 (L7) & .638 (L7) \\
-Llama-3.1 / \textsc{ROME} & 0 & 18 & .573 & .573 & .627 & .571 & .666 & .641 (L1) & .641 (L1) \\
-Llama-3.1 / \aedit & 15 & 16 & .511 & .506 & .316 & .263 & .592 & .474 (L24) & .474 (L24) \\
-Qwen3 / \textsc{ROME} & 7 & 5 & .575 & .571 & .541 & .514 & .583 & .574 (L6) & .574 (L6) \\
-Qwen3 / \aedit & 6 & 9 & .592 & .520 & .509 & .564 & .596 & .579 (L7) & .579 (L7) \\
+DeepSeek / \textsc{ROME} & 2 & 4 & .631 & .642 & .616 & .660 & .714 & .686 (L2) \\
+DeepSeek / \aedit & 5 & 7 & .599 & .628 & .597 & .575 & .655 & .638 (L7) \\
+Llama-3.1 / \textsc{ROME} & 0 & 18 & .573 & .573 & .627 & .571 & .666 & .641 (L1) \\
+Llama-3.1 / \aedit & 15 & 16 & .511 & .506 & .316 & .263 & .592 & .474 (L24) \\
+Qwen3 / \textsc{ROME} & 7 & 5 & .575 & .571 & .541 & .514 & .583 & .574 (L6) \\
+Qwen3 / \aedit & 6 & 9 & .592 & .520 & .509 & .564 & .596 & .579 (L7) \\
 \midrule
-\textbf{Average} & & & .580 & .573 & .534 & .525 & .634 & \textbf{.599} & \textbf{.599} \\
+\textbf{Average} & & & .580 & .573 & .534 & .525 & .634 & \textbf{.599} \\
 \bottomrule
 \end{tabular*}
-\caption{Cross-half labeled static calibration transfer (left) and offline aggregation comparison between voting (\opstatic) and mean normalized rank score (right) on the 100-request \textsc{CounterFact} scan. Cross-half selects the best layer on one 50-request half (1,500--1,800 trial edits per model and editor) and evaluates it on the other. In this empirical scan, the paired interval for \opstatic minus cross-half calibration ($+.026$) includes zero ($[-.008, +.055]$). Voting and mean-score aggregation select the same layers for all six \textsc{CounterFact} pairs and 14 of 18 pairs across the three main reference sets; even on the main \textsc{ZsRE} reference set, switching from voting to mean rank scores changes Llama-3.1/\textsc{ROME} from layer~23 to 1 (and Qwen3/\textsc{ROME} from 7 to 6; on \textsc{WikiCF}, Llama-3.1 R/AE also differ).}
+\caption{Cross-half labeled static calibration on the 100-request \textsc{CounterFact} scan. Cross-half selects the best layer on one 50-request half (1,500--1,800 trial edits per model and editor) and evaluates it on the other; in this scan, the paired interval for \opstatic minus cross-half ($+.026$) includes zero ($[-.008, +.055]$). Offline aggregation sensitivity: voting (\opstatic) and mean rank scores select the identical layer for all 6 \textsc{CounterFact} pairs and 14 of 18 pairs across the three main reference sets (differing on \textsc{ZsRE} Llama-3.1/\textsc{ROME} [L23 vs.\ L1], Qwen3/\textsc{ROME} [L7 vs.\ L6], and \textsc{WikiCF} Llama-3.1 R/AE).}
 \label{tab:app_transfer}
 \end{table*}
 
 \paragraph{Empirical scan notes.}
 In Finding~1, only two of 24 published-localizer comparisons significantly exceed \fixed, both on Llama-3.1/\textsc{ROME}: \textsc{CT} ($+.054$, $p_{\text{H}}{=}.041$) and \textsc{LGA} ($+.074$, $p_{\text{H}}{=}.0032$); the only other positive difference (\textsc{WilKE} on DeepSeek/\textsc{ROME}, $+.029$) is not significant ($p_{\text{H}}{=}.475$).
-In Finding~2, the exploratory \aedit minus \textsc{ROME} global matching difference ($+.031$, plug-in 95\% CI $[+.015, +.046]$, sign-flip $p{=}.0016$) splits into $+.015$ ($[+.006, +.028]$, $p{=}.0003$) across relations and $+.016$ within relations.
-For the within-relation difference, the 95\% interval depends on whether donor frequencies are held fixed ($[-.0003, +.032]$, matching 100,000-draw two-sided sign-flip $p{=}.053$) or re-estimated in each resample ($[+.002, +.027]$).
-Excluding \textsc{FiDAL} (\textsc{CT}+\textsc{WilKE}) reduces the difference to $+.017$ ($[-.003, +.036]$) globally and $+.010$ ($[-.007, +.025]$) within relations.
-Under \aedit, the small pooled preference ($+.001$) reflects \textsc{FiDAL}'s negative preference ($-.139$) offsetting \textsc{CT}+\textsc{WilKE} ($+.072$).
-On the 100-request empirical scan (separate from held-out \textsc{CF-Conf}), the paired intervals for \opstatic minus \fixed ($+.019$, $[-.003, +.041]$, $p{=}.104$) and minus cross-half calibration ($+.026$, $[-.008, +.055]$) both include zero.
-In Table~\ref{tab:app_depth}, depth bands split at $\lfloor L/4\rfloor$ and $\lfloor 3L/4\rfloor$ (DeepSeek L0--6/7--21/22--29; Llama-3.1 L0--7/8--23/24--31; Qwen3 L0--8/9--26/27--35), and paired \textsc{ROME}$-$\aedit Early--Middle contrasts are significant on all three models ($p_{\text{H}}{=}.0009$).
-Removing the earliest layers (\texttt{L0}--\texttt{L3}) shifts cross-editor $\rho$ to $+.804$/$+.341$/$+.932$ and reverses \aedit's Early-minus-Middle band mean from $-.087$ to $+.063$ on DeepSeek and from $-.149$ to $+.021$ on Llama-3.1, showing that \aedit's lower Early mean reflects poor performance in the very first layers.
-At the final block ($L{-}1$), both editors score $0.000$ on \texttt{Eff} and \texttt{Gen} across all three models because editing at the subject's last token has no subsequent attention layer to propagate the update to the final prediction token; excluding $L{-}1$ leaves cross-editor $\rho$ at $+.466$/$-.150$/$+.851$.
-Across all 17,217 edits that rewrite the original prompt (all layers, without KL filtering), 4,241 (24.6\%; 32.9\% for \textsc{ROME}, 14.8\% for \aedit) preserve at most half of tested unrelated facts (4,239 of 17,207 under a low-KL filter).
+In Finding~2, the \aedit minus \textsc{ROME} global matching difference ($+.031$, plug-in 95\% CI $[+.015, +.046]$, sign-flip $p{=}.0016$) splits into $+.015$ ($[+.006, +.028]$, $p{=}.0003$) across relations and $+.016$ within relations (95\% CI $[-.0003, +.032]$ with fixed donor frequencies, 100,000-draw sign-flip $p{=}.053$; $[+.002, +.027]$ with re-estimated donor frequencies).
+Excluding \textsc{FiDAL} (\textsc{CT}+\textsc{WilKE}) reduces the difference to $+.017$ ($[-.003, +.036]$) globally and $+.010$ ($[-.007, +.025]$) within relations; under \aedit, \textsc{FiDAL}'s negative preference ($-.139$) offsets \textsc{CT}+\textsc{WilKE} ($+.072$).
+
+In Table~\ref{tab:app_depth}, depth bands split at $\lfloor L/4\rfloor$ and $\lfloor 3L/4\rfloor$ (DeepSeek L0--6/7--21/22--29; Llama-3.1 L0--7/8--23/24--31; Qwen3 L0--8/9--26/27--35), paired \textsc{ROME}$-$\aedit Early--Middle contrasts are significant on all three models ($p_{\text{H}}{=}.0009$), and alternative LORO weightings keep the same ordering (relation-equal training: Spec .587 / Joint .549 / ShAE .577 / ShR .524; request-equal evaluation: .596 / .566 / .586 / .518).
+In LORO sub-metrics, transferring \aedit to \textsc{ROME}'s layer lowers \texttt{Eff} ($.993{\to}.759$) and \texttt{Gen} ($.535{\to}.384$) while raising \texttt{Loc} ($.923{\to}.971$); transferring \textsc{ROME} to \aedit's layer raises \texttt{Eff} ($.997{\to}1.000$) and \texttt{Gen} ($.576{\to}.637$) while lowering \texttt{Loc} ($.874{\to}.731$); Joint lowers \textsc{ROME} \texttt{Loc} ($.874{\to}.793$) and \aedit \texttt{Gen} ($.535{\to}.514$).
+Removing the earliest layers (\texttt{L0}--\texttt{L3}) shifts cross-editor $\rho$ to $+.804$/$+.341$/$+.932$ and reverses \aedit's Early-minus-Middle band mean from $-.087$ to $+.063$ on DeepSeek and from $-.149$ to $+.021$ on Llama-3.1, showing that \aedit's lower Early mean reflects poor performance in the earliest layers.
+At the final block ($L{-}1$), both editors obtain zero \texttt{Eff} and \texttt{Gen} in our scan: a perturbation applied to a nonfinal subject position during value fitting has no subsequent attention layer through which to influence the prediction position, although the resulting weight update applies at all positions (excluding $L{-}1$ leaves cross-editor $\rho$ at $+.466$/$-.150$/$+.851$).
+Across all 17,217 edits that rewrite the original prompt (all layers), 4,241 (24.6\%; 32.9\% for \textsc{ROME}, 14.8\% for \aedit) preserve at most half of tested unrelated facts.
 
 \section{Detailed Evaluation Results}
 \label{app:eval}
@@ -199,7 +203,7 @@ Across all 17,217 edits that rewrite the original prompt (all layers, without KL
 & ZsRE/Conf & 7 & 7 & 0 \\
 \bottomrule
 \end{tabular*}
-\caption{Layers selected offline by \opstatic on the main reference sets (\fixed uses L5 for \textsc{ROME}/\rrome and L6 for \aedit). The two primary editors choose different layers on all three models for \textsc{CounterFact} and only on DeepSeek for \textsc{ZsRE}. Selected layers need not lie in the highest-scoring depth band (e.g., Llama-3.1/\aedit picks L24 on \textsc{CounterFact}).}
+\caption{Layers selected offline by \opstatic on the main reference sets (\fixed uses L5 for \textsc{ROME}/\rrome and L6 for \aedit). The two primary editors choose different layers on all three models for \textsc{CounterFact} and only on DeepSeek for \textsc{ZsRE}.}
 \label{tab:opstatic_layers}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.50\textwidth}
@@ -221,7 +225,7 @@ Across all 17,217 edits that rewrite the original prompt (all layers, without KL
 \rowcolor{oursrow} \textbf{Dyn.\ \oprank} & .687 & .264 & .663 & .196 & .261 \\
 \bottomrule
 \end{tabular*}
-\caption{Standalone \rrome results averaged across three models (\textbf{CF-C}=\textsc{CF-Conf}, \textbf{Zs-C}=\textsc{ZsRE-Conf}). With \rrome, \opstatic scores higher than \fixed on all three models on \textsc{CF-Conf} ($+.045$, $p{=}.0001$; DeepSeek .739 vs.\ .683, Llama-3.1 .738 vs.\ .663, Qwen3 .660 vs.\ .657) and lower on all three on \textsc{ZsRE-Conf} ($-.050$, $p{=}.0059$, selecting L2/L1/L0; DeepSeek .206 vs.\ .224, Llama-3.1 .228 vs.\ .251, Qwen3 .148 vs.\ .258).}
+\caption{Standalone \rrome results averaged across three models (\textbf{CF-C}=\textsc{CF-Conf}, \textbf{Zs-C}=\textsc{ZsRE-Conf}). \opstatic scores higher than \fixed on all three models on \textsc{CF-Conf} ($+.045$, $p{=}.0001$; DeepSeek .739 vs.\ .683, Llama-3.1 .738 vs.\ .663, Qwen3 .660 vs.\ .657) and lower on all three on \textsc{ZsRE-Conf} ($-.050$, $p{=}.0059$, selecting L2/L1/L0; DeepSeek .206 vs.\ .224, Llama-3.1 .228 vs.\ .251, Qwen3 .148 vs.\ .258).}
 \label{tab:app_rrome}
 \end{minipage}
 \end{table*}
@@ -246,7 +250,7 @@ Across all 17,217 edits that rewrite the original prompt (all layers, without KL
 \rowcolor{oursrow} Dynamic \oprank & .984 & .583 & .892 & .992 & .641 & 27.0 & .875 & .589 & .421 & .993 & .290 & 66.6 \\
 \bottomrule
 \end{tabular*}
-\caption{Held-out sub-metric means (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, harmonic mean $H\uparrow$, and zero-score edits \textbf{Zero\%}$\downarrow$) across six model--editor pairs (App.~\ref{app:exp}). We compute $H$ for each edit before averaging; the remaining columns report separate means for the four metrics (per-editor breakdowns appear in Table~\ref{tab:app_control_layers}). On \textsc{ZsRE-Conf}, \opstatic raises the non-zero edit rate $P(H{>}0)$ from .263 to .360 and 3-metric score without \texttt{Loc} ($H_{\text{no-Loc}}$) from .549 to .586 versus \fixed.}
+\caption{Held-out sub-metric means (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, harmonic mean $H\uparrow$, and zero-score edits \textbf{Zero\%}$\downarrow$) across six model--editor pairs (per-editor breakdowns in Table~\ref{tab:app_control_layers}). On \textsc{ZsRE-Conf}, \opstatic raises the non-zero edit rate from .263 to .360 and 3-metric score without \texttt{Loc} from .549 to .586 versus \fixed.}
 \label{tab:app_submetrics}
 \end{table*}
 
@@ -305,6 +309,13 @@ Across all 17,217 edits that rewrite the original prompt (all layers, without KL
 \label{tab:app_cells}
 \end{table*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_efficiency.pdf}
+\caption{Selection time on an A100-80GB GPU across the six primary pairs (bars show min--max; averages use unrounded per-model medians). \textbf{(a)}~Offline times report total one-time setup duration per selection run (\opstatic per pair; \textsc{LGA} per model on 20 labeled edits). \textbf{(b)}~Online times report per-request medians (20 \textsc{WikiCF} requests) alongside rank-one editing (0.67--2.15\,s/req). Timings exclude one-time factor construction (Table~\ref{tab:app_efficiency}).}
+\label{fig:efficiency}
+\end{figure*}
+
 \begin{table*}[t]
 \centering
 \footnotesize
@@ -322,11 +333,11 @@ Across all 17,217 edits that rewrite the original prompt (all layers, without KL
 \midrule
 \multicolumn{7}{l}{\textit{Per-request median time (s/req): edit-only reference and online localization}} \\
 \rowcolor{fixedrow} \fixed edit only (E2E) & 0.67 / 1.25 & 16.3 / 16.6 & 0.88 / 1.92 & 20.7 / 20.9 & 1.52 / 2.15 & 20.1 / 20.6 \\
-\rowcolor{oursrow} Dyn.\ \oprank (resident; select) & \textbf{0.224} / \textbf{0.086} & 31.1 / 26.8 & \textbf{0.286} / \textbf{0.116} & 46.6 / 44.3 & \textbf{0.313} / \textbf{0.115} & 41.9 / 31.3 \\
+\rowcolor{oursrow} Dyn.\ \oprank (resident; select) & \textbf{0.224} / \textbf{0.086} & 31.1 / 26.2 & \textbf{0.286} / \textbf{0.116} & 46.6 / 43.5 & \textbf{0.313} / \textbf{0.115} & 41.9 / 30.3 \\
 \rowcolor{oursrow} Dyn.\ \oprank (streaming; select) & 9.1 / 7.0 & 14.8 / 13.9 & 19.4 / 18.3 & 18.3 / 16.7 & 14.8 / 8.0 & 17.8 / 16.6 \\
-\textsc{CT} (10 samples; select) & 2.18 & 17.2 & 2.30 & 21.0 & 3.58 & 20.6 \\
-\textsc{FiDAL} (60 steps; select) & 6.14 & 16.9 & 6.55 & 22.2 & 7.76 & 20.6 \\
-\textsc{WilKE} (cached $\theta$; select) & 13.75 & 17.1 & 18.94 & 20.8 & 28.78 & 20.5 \\
+\textsc{CT} (10 samples; select) & 2.18 & 16.2 & 2.30 & 19.8 & 3.58 & 19.4 \\
+\textsc{FiDAL} (60 steps; select) & 6.14 & 16.3 & 6.55 & 20.7 & 7.76 & 19.6 \\
+\textsc{WilKE} (cached $\theta$; select) & 13.75 & 17.1 & 18.94 & 20.6 & 28.78 & 20.5 \\
 \bottomrule
 \end{tabular*}
 \caption{Selection time and peak GPU tensor memory on an A100-80GB GPU (first 20 \textsc{WikiCF} requests; R=\textsc{ROME}, AE=\aedit). Selection time is a one-time cost for offline methods and a per-request median for online methods; end-to-end edit-only time is shown in the \fixed row. All-layer factor preload adds 12.80\,s on average; cached factor sizes on disk/CPU are 14.0/25.3/21.4\,GiB (\textsc{ROME}) and 10.0/23.6/11.4\,GiB (\aedit).}
@@ -363,13 +374,14 @@ Remove Transfer & 1/0/5 & .549 & .270 & .984 & .328 & 1/1/0 & .072 & .033 & .659
 Remove Spillover & 7/18/6 & .998 & .562 & .918 & .643 & 22/31/7 & .532 & .258 & .598 & .145 \\
 \bottomrule
 \end{tabular*}
-\caption{Selected layers (DeepSeek / Llama-3.1 / Qwen3) and three-model mean sub-metrics for all Table~\ref{tab:mech_summary} controls (\texttt{KR} stays $.990$--$.995$ across all rows). Raw vector swapping selects the exact same layers as reusing the other editor's \opstatic layer. On \textsc{CF-Conf}/\textsc{ROME}, removing Spillover shifts Llama-3.1 (L1$\to$L0) and Qwen3 (L6$\to$L1). On \textsc{ZsRE-Conf}/\textsc{ROME}, swapping raises $H$ solely via DeepSeek L2$\to$L22 ($.197{\to}.430$; \texttt{Loc} $.242{\to}.500$, \texttt{Gen} $.655{\to}.750$), whereas rescaling shifts Llama-3.1 L23$\to$L1 ($.487{\to}.232$). On \textsc{ZsRE-Conf}/\aedit, removing Spillover moves only Llama-3.1 (L23$\to$L31, $.519{\to}.004$), lowering three-model \texttt{Eff} and \texttt{Gen} while mean \texttt{Loc} rises slightly ($.575{\to}.598$).}
+\caption{Selected layers (DeepSeek / Llama-3.1 / Qwen3) and three-model mean sub-metrics for all Table~\ref{tab:mech_summary} controls (\texttt{KR} stays $.990$--$.995$ across all rows). Raw vector swapping selects the same layers as reusing the other editor's \opstatic layer.}
 \label{tab:app_control_layers}
 \end{table*}
 
 \begin{table*}[t]
 \centering
 \scriptsize
+\renewcommand{\arraystretch}{1.15}
 \setlength{\tabcolsep}{1.2pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c ll ccc r@{}}
 \toprule
@@ -397,22 +409,23 @@ Qwen3 & 7/10 & L6\,(7), L4/5/7\,(1 ea.) & L6\,(5), L4/5\,(2), L7\,(1) & .252 (.0
 \rowcolor{staticrow} \textbf{\textsc{ZsRE-Conf} Mean} & \textbf{5/30} & \textbf{Main: .323 vs.\ .088} & \textbf{Eff $.380{\to}.820$} & \textbf{.302 (.029)} & \textbf{.299 (.018) / .086 (.005)} & \textbf{10/0/0} & \textbf{$+.213$ $[+.187,+.240]$} \\
 \bottomrule
 \end{tabular*}
-\caption{Stability of Table~\ref{tab:mech_summary} mechanism controls across ten disjoint 20-prompt reference sets (DS=DeepSeek, LL=Llama-3.1, QW=Qwen3; complete edit endpoints for all selected layers). \textbf{SD} measures prompt-set variability across the ten sets; \textbf{W/T/L} counts sets where the first method exceeds, ties, or trails the second; $\Delta H$ averages each test request across the ten sets before computing 95\% paired request-bootstrap CIs conditional on these sets. \textbf{(a)}~\textsc{ROME} Full minus \emph{Rescaled swap} (RS) on \textsc{ZsRE-Conf}: two-sided sign-flip $p{=}.602$, $.559$, $.679$ per model and $.728$ overall ($\Delta H \in [-.005, +.018]$ across sets); mean winning votes (margin) are 6.3 (2.5) for Full vs.\ 6.8 (3.1) for RS. \textbf{(b)}~\aedit \emph{Key with} \aedit \emph{scale} (Key-AE) minus \emph{Key with} \textsc{ROME} \emph{scale} (Key-R): $p{=}.0001$ on DeepSeek and Llama-3.1, $p{=}.973$/$.792$ on Qwen3, and $p{=}.0001$ overall on both splits (Holm-adjusted $p_{\text{H}}{=}.0002$ across the two splits; jointly valid \textsc{CF-Conf} $n{=}187$ gives $+.253$ $[+.226, +.279]$). Across sets, $\Delta H \in [+.212, +.295]$ on \textsc{CF-Conf} (\texttt{Gen} $.319{\to}.555$, \texttt{Loc} $.984{\to}.927$) and $[+.182, +.237]$ on \textsc{ZsRE-Conf} (\texttt{Gen} $.194{\to}.485$, \texttt{Loc} $.567{\to}.558$).}
+\caption{Stability of Table~\ref{tab:mech_summary} mechanism controls across ten disjoint 20-prompt reference sets (DS=DeepSeek, LL=Llama-3.1, QW=Qwen3). \textbf{SD}: variability across the ten sets; \textbf{W/T/L}: sets where the first control exceeds, ties, or trails the second; $\Delta H$: paired difference averaged across sets per request with 95\% request-bootstrap CIs conditional on these sets. \textbf{(a)}~\textsc{ROME} Full minus \emph{Rescaled swap} (RS) on \textsc{ZsRE-Conf}: two-sided sign-flip $p{=}.728$ overall ($p{=}.602/.559/.679$ per model; $\Delta H \in [-.005, +.018]$). \textbf{(b)}~\aedit \emph{Key with} \aedit \emph{scale} (Key-AE) minus \emph{Key with} \textsc{ROME} \emph{scale} (Key-R): $p{=}.0001$ overall on both splits ($p_{\text{H}}{=}.0002$; DeepSeek/Llama $p{=}.0001$, Qwen3 $p{=}.973/.792$; $\Delta H \in [+.212, +.295]$ on \textsc{CF-Conf} with \texttt{Gen} $.319{\to}.555$, \texttt{Loc} $.984{\to}.927$, and $[+.182, +.237]$ on \textsc{ZsRE-Conf} with \texttt{Gen} $.194{\to}.485$, \texttt{Loc} $.567{\to}.558$).}
 \label{tab:app_t3_stability}
 \end{table*}
 
 \paragraph{Sensitivity to model choice and cross-editor reuse.}
 Excluding Llama-3.1 leaves \opstatic minus \fixed at $+.021$ ($p_{\text{H}}{=}.047$) on \textsc{CF-Conf}, $-.0004$ on \textsc{ZsRE-Conf}, $+.012$ on \textsc{CF-150}, $+.010$ on \textsc{WikiCF}, and $+.020$ on \textsc{ZsRE}.
-We can also compare reusing one editor's main-set \opstatic layers across both editors without changing the update rules (combining \emph{Full} and \emph{Swap vectors} from Table~\ref{tab:app_control_layers}): on \textsc{CF-Conf}, editor-specific layers average $.676$, ahead of reusing \aedit's layers ($.618$) or \textsc{ROME}'s layers ($.562$).
-On \textsc{ZsRE-Conf}, the two editors already select the same layer on Llama-3.1 (L23) and Qwen3 (L7); only DeepSeek differs, where \textsc{ROME} scores $.430$ at \aedit's L22 versus $.197$ at its own L2, so reusing \aedit's layers averages $.357$ versus $.319$ for editor-specific layers and $.288$ for reusing \textsc{ROME}'s layers.
+Reusing one editor's main-set \opstatic layers across both editors (combining \emph{Full} and \emph{Swap vectors} in Table~\ref{tab:app_control_layers}): on \textsc{CF-Conf}, editor-specific layers average $.676$, ahead of reusing \aedit's layers ($.618$) or \textsc{ROME}'s layers ($.562$).
+On \textsc{ZsRE-Conf}, the two editors already select the same layer on Llama-3.1 (L23) and Qwen3 (L7); only DeepSeek differs, where \textsc{ROME} scores $.430$ at \aedit's L22 versus $.197$ at L2, so reusing \aedit's layers averages $.357$ versus $.319$ for editor-specific layers and $.288$ for reusing \textsc{ROME}'s layers.
 
 \paragraph{Static and dynamic selection.}
 Here we report Dynamic \oprank minus \opstatic, so positive values favor per-request selection.
-Across the five reported splits, the paired difference is $-.035$ $[-.052,-.019]$ ($p_{\text{H}}{=}.0007$) on \textsc{CF-Conf}, $-.028$ $[-.053,-.005]$ ($p_{\text{H}}{=}.100$) on \textsc{ZsRE-Conf}, $-.038$ $[-.056,-.020]$ ($p_{\text{H}}{=}.0018$) on \textsc{CF-150}, $+.005$ ($p_{\text{H}}{=}1.000$) on \textsc{WikiCF}, and $-.018$ ($p_{\text{H}}{=}1.000$) on \textsc{ZsRE}.
-On the 185 \textsc{CF-Conf} requests eligible for within-relation shuffling, Dynamic \oprank scores $.642$ versus $.635$ shuffled (matching gain $+.007$, compared with $.679$ for \opstatic); matching is $+.003$ on \textsc{CF-150} (within-relation) and $+.001$ on \textsc{ZsRE-Conf} (within-split; all $p_{\text{H}}{\ge}.64$). On development splits, exploratory within-split matching is larger on \textsc{WikiCF} ($+.026$, unadjusted $p{=}.0024$) and $-.007$ on \textsc{ZsRE}.
+Across the five splits, the paired difference is $-.035$ $[-.052,-.019]$ ($p_{\text{H}}{=}.0007$) on \textsc{CF-Conf}, $-.028$ $[-.053,-.005]$ ($p_{\text{H}}{=}.100$) on \textsc{ZsRE-Conf}, $-.038$ $[-.056,-.020]$ ($p_{\text{H}}{=}.0018$) on \textsc{CF-150}, $+.005$ ($p_{\text{H}}{=}1.000$) on \textsc{WikiCF}, and $-.018$ ($p_{\text{H}}{=}1.000$) on \textsc{ZsRE}.
+On the 185 \textsc{CF-Conf} requests eligible for within-relation shuffling, Dynamic \oprank scores $.642$ versus $.635$ shuffled (matching gain $+.007$, compared with $.679$ for \opstatic); matching is $+.003$ on \textsc{CF-150} (within-relation) and $+.001$ on \textsc{ZsRE-Conf} (within-split; all $p_{\text{H}}{\ge}.64$).
+On development splits, exploratory within-split matching is $+.026$ on \textsc{WikiCF} (unadjusted $p{=}.0024$) and $-.007$ on \textsc{ZsRE}.
 
-\paragraph{Sensitivity to reference prompts.}
-Across the ten additional disjoint 20-prompt reference sets, \opstatic maintains its lead on \textsc{CF-Conf} ($.668$ vs.\ $.640$ \fixed and $.631$ Dynamic \oprank).
-On \textsc{ZsRE-Conf}, \opstatic averages $.268$ (range $.242$--$.286$) across the ten sets versus $.294$ for Dynamic \oprank and $.295$ for \textsc{Random}.
-Using unrounded scores, the mean falls by $.050$ from the main set ($.319{\to}.268$), with Llama-3.1/\textsc{ROME} ($.487{\to}.234$) accounting for $.042$ of this decrease: on the main \textsc{ZsRE} set, L23 won with 5/20 votes, whereas L1 wins nine of the ten additional sets and L2 wins one.
-Finally, selecting dynamically solely by signed bare-probe response $g_\ell(x \mid x)$ under \aedit shifts selections toward late layers (mean $\bar{\ell}{=}23.6$--$29.2$) and reduces Dynamic \oprank by $.479$ on \textsc{CF-Conf} and $.130$ on \textsc{ZsRE-Conf} ($p{=}.0001$), showing that bare-probe response alone is ineffective for dynamic selection (though this control removes multiple components at once).
+\paragraph{Sensitivity to reference prompts and bare-response control.}
+Across the ten additional disjoint 20-prompt reference sets, \opstatic exceeds \fixed ($.640$) and Dynamic \oprank ($.631$) on all ten \textsc{CF-Conf} sets (mean $.668$, range $.651$--$.682$; gains $+.011$ to $+.041$ vs.\ \fixed and $+.019$ to $+.048$ vs.\ Dynamic).
+By model--editor pair on \textsc{CF-Conf}, ten-set Static win/tie/loss counts are 10/0/0 (DeepSeek R/AE, Llama R), 8/2/0 (Llama AE), 4/2/4 (Qwen R), and 0/5/5 (Qwen AE) against \fixed, and 10/0/0 (DeepSeek R/AE, Llama R), 7/0/3 (Llama AE), 9/0/1 (Qwen R), and 8/0/2 (Qwen AE) against Dynamic.
+On \textsc{ZsRE-Conf}, \opstatic exceeds \fixed in all ten sets ($.268$, range $.242$--$.286$) but trails Dynamic \oprank ($.294$) and \textsc{Random} ($.295$) in every set; Llama-3.1/\textsc{ROME} ($.487{\to}.234$) accounts for $.042$ of the $.050$ unrounded drop from the main set ($.319{\to}.268$), as L1 wins nine of the ten additional sets and L2 wins one.
+Finally, as a dynamic-only control without contextual Transfer or Spillover probes, selecting layers per request solely by maximizing \aedit's signed bare-prompt response $g_\ell(x \mid x)$ shifts choices to late layers and scores $.126$ vs.\ $.605$ for Dynamic \oprank on \textsc{CF-Conf} and $.163$ vs.\ $.293$ on \textsc{ZsRE-Conf} ($p{=}.0001$; this dynamic control removes multiple components at once and does not directly evaluate a static voting variant).
