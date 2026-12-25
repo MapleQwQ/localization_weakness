@@ -1,8 +1,8 @@
 Can a knowledge editor reuse a layer across requests, and can another editor reuse that layer?
-We study \textsc{ROME} and single-layer \aedit through 19,600 edits on 100 \textsc{CounterFact} requests across three 7--8B models.
-For three dynamic localizers, we separate the benefit of favoring particular layers from that of matching layers to requests.
-On a composite editing score in $[0,1]$, matching gains average $+0.003$ over frequency-preserving shuffles, with opposite signs for the two editors, whereas an outcome-informed assignment achieves a much larger in-sample gain at the same frequencies.
-Reusing layers selected from \textsc{ROME} outcomes costs \aedit 0.154 on held-out relations, with substantial variation across models.
-We introduce \textbf{\oprank} to probe layer preferences before fitting a target answer.
-Smooth depth trends capture much of the useful response scale among interior layers.
-Offline voting approaches supervised calibration on held-out \textsc{CounterFact}, yet stable votes can favor poor layers on \textsc{ZsRE}, where policy rankings depend on how editing quality is measured.
+We investigate both questions through 19,600 independent rank-one edits on 100 \textsc{CounterFact} requests across three 7--8B models.
+A frequency-preserving shuffle separates the benefit of favoring useful layers from that of assigning them to particular requests.
+On this scan, three dynamic localizers gain only $0.003$ on average from request matching, with substantial variation across editor configurations.
+Transferring layers selected from \textsc{ROME} outcomes to single-layer \aedit costs $0.154$ on held-out relations.
+We use \textbf{\oprank}, an unlabeled probe of the editor's update rule, to test whether useful layer preferences can be estimated before editing.
+Offline voting approaches supervised scan calibration on held-out \textsc{CounterFact}.
+On \textsc{ZsRE}, stable votes can favor a poor layer, and changing layer frequencies accounts for most of the observed advantage of dynamic selection across additional reference sets.

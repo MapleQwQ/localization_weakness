@@ -1,0 +1,9 @@
+Layer reuse depends on both the editor and the evaluation objective.
+On our complete scan, small average matching gains coexist with substantial differences across localizers and editors.
+Transferring a layer selected for another editor can also be costly, particularly at early depths.
+
+We draw three practical lessons.
+First, evaluate dynamic localizers against frequency-preserving shuffles and test layer transfer in both directions.
+Second, when all-layer factors are available and requests come from a familiar distribution, offline selection offers a low-online-cost baseline worth comparing with a preset layer.
+Third, when the editor, prompt distribution, or evaluation objective changes, validate candidate policies on a small labeled sample.
+Stable votes alone cannot tell practitioners whether to reuse a shared layer, select separately for each editor, or localize each request.

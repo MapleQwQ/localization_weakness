@@ -189,7 +189,34 @@
 ### 3. 编译、合规验收与快照归档
 - **编译结果**：**0 Warnings / 0 Overfull `\hbox` / 0 Undefined refs**；全稿 **18 页**（正文 4 表 + 附录 10 表 + Figure 4）；**正文精确 8.00 页整**（Page 8 `L=805.1, R=775.2`，`Conclusion` 齐底收尾；Page 9 首行即 `Limitations`）；三项冻结 SHA-256 一致；0 内部泄露；全页 PNG 视觉核查通过。
 - **归档快照**：`paper_ACL/snapshots/phase49_round4_main.pdf`（SHA-256 `60e11f082e537d57e2b150fe813f6e6a2ce712bfa33dc49203d31cf57bef9dc1`）、`phase49_round4_tex/`、`phase49_round4_figs/`。
-- **待派发 Step 3**：即将提交本地 commit 并并行派发三位全新独立盲审（`phase49-r4-reviewer-a/b/c`）。
+- **Git Commit**：`fa3ece89ef89e3c70056917a3b043d99d9f2667b`（`fa3ece8`）。
+
+### 4. 独立审稿结果汇总（Step 3）
+三位全新独立盲审（`gpt-6.3-astra · high`，`read_only`，三个独立 worktree，仅审阅 `paper_ACL/snapshots/phase49_round4_main.pdf`）已完成并清理 worktree，原文归档如下：
+- **Reviewer A（KE 专家）**：`Soundness 3.5 / Excitement 3.5 / Presentation 4.0 / Overall 3.5`（`docs/phase49_r4_reviewer_a.md`）
+- **Reviewer B（实证/机制专家）**：`Soundness 3.5 / Excitement 3.5 / Presentation 4.0 / Overall 3.5`（`docs/phase49_r4_reviewer_b.md`）
+- **Reviewer C（通用 NLP / Presentation 专家）**：`Soundness 3.5 / Excitement 4.0 / Presentation 3.5 / Overall 3.5`（`docs/phase49_r4_reviewer_c.md`）
+- **本轮均值**：`Overall 3.50`（`Soundness 3.50 / Excitement 3.67 / Presentation 3.83`）。
+
+---
+
+## Round 5（最终轮）
+
+### 1. 起始论文版本与导师裁决
+- **起始论文 PDF**：`paper_ACL/snapshots/phase49_round4_main.pdf`（commit `fa3ece8`，18 页，正文精确 8.00 页整）。
+- **Step 1 资深导师完整精修方案**：`docs/phase49_r5_advisor.md`（`phase49-r5-advisor`，`gpt-6.3-astra · high`，`read_only`，零 GPU 全量核算部分识别界限、固定层跨请求相关、历史冻结八项族与现行七项族、以及 18 面板逐面板摘要）。
+- **Condition C 裁决**：导师明确建议执行第 5 轮（最后一轮）零 GPU 科学精修，以吸收刚挖掘的严格部分识别新证据与清零全部口径偏差，并于 Round 5 盲审后无条件结束 Phase 49、交付最终版本。
+
+### 2. 核心科学增补与零 GPU 独立复算固化（`results/phase49_r5/phase49_r5_summary.json`）
+- **P0-1 Table 7 相关性口径彻底修正与补全**：明确区分 `Centered`（先减层均值再逐请求跨层 `.051`）、真正**固定层跨请求相关** `Fixed-Layer`（$\mathcal{C}_0$ `+.060 [.037,.083]`、`185/196` 有效层；$\mathcal{C}_2$ `+.053 [.030,.075]`、`162/166` 有效层；重排后 `.057/.051`）与**双中心化交互残差** `Interaction`（`.069/.069`）；清零全文 `within-layer` 误表述。
+- **P0-2 十组 `Dynamic OpRank` vs. `OpRank-Static` 保频部分识别（§6.2 + Table 10(d)）**：直面交叉缓存缺失（`0/60` CF、`14/60` ZsRE 完整），基于 $H\in[0,1]$ 建立严格确定性上下界：在 `ZsRE-Conf` 十组均值 `+.0262 [+.0055,+.0470]` 中，**层频率变化严格解释至少 `65.5%`**（`F ∈ [+.0171, +.0260]`、`M ∈ [+.0002, +.0090]`），把 Finding 2 与 §6.2 形成严密闭环；同步报告主参考集精确分解（`-.0299 / +.0015`）。
+- **P0-3 未完整确认集面板的部分识别新证据（§6.2 + App. C + Table 6(b)）**：在坚持 `3/36` 完整覆盖的同时，新增全 18 面板界限（CF `[-.077,+.058]`、ZsRE `[-.087,+.034]`）与 **`Llama-3.1/FiDAL` 同分配双编辑器方向反例**（任意 $[0,1]$ 补全下 `ROME` 恒负 `[-.277,-.037]`、`AlphaEdit` 恒正 `[+.016,+.018]`，去末层 101 请求仍保持异号；同时如实披露 `Qwen3/AlphaEdit` 为负 `[-.149,-.004]` 及共同支持敏感性）；Table 6(b) 完整列出 18 个扫描面板按模型排列的 `ROME M`、`AE M`、`AE−R` 差距与精确 Holm p 值（`.2538, .7548, .9504`）。
+- **P0-4 口径清零与证据层级分层**：精确修正 `83.7%`（整对 `Llama-3.1/ROME`，含 9 次 L1 `75.8%` + 1 次 L2 `7.9%`）；Table 8(a) 给出 `77.5%` 精确加和分解（`+70.5295 − 37.5128 + 9.5824 = 42.5992`）；Table 8(b) 给出 L23 相对 L1 新增 112 条保留前缀中**至少 93 条（$\ge 83.0\%$）来自初始答错提示**，全文清除 `overwrites unrelated facts`；App. B 与 Table 9 完整分离原始八项冻结协议（含 20 请求监督校准 `.675/.463`）、现行七项 Holm 族（全七项精确 $p_{\mathrm{H}}$）与后续十组探索性敏感性；Table 2 重组为三段（Main 置左、Ten-set 置右、取消多余粗体并补入探索性 `Max-Mean` `.676/.272` 与 `.677/.275`）；Figure 3 图注补 Ferrari 实测得分 `.908 / .750`；Figure 4 图注首句前置预计算前提；重写 §6.2–§6.3 去审计化，Conclusion 给出面向实践者的三层清晰建议。
+
+### 3. 编译、合规验收与快照归档
+- **编译结果**：**0 Warnings / 0 Overfull `\hbox` / 0 Undefined refs**；全稿 **18 页**（正文 4 表 + 附录 10 表 + Figure 4，Pages 11–18 逐页平衡无半页空白）；**正文精确 8.00 页整**（Page 8 `L=805.1, R=775.2`，Conclusion 齐底收尾于第 553 行；Page 9 首行第 554 行即 `Limitations`，右栏首行即 `References`）；三项冻结 SHA-256 逐字节一致；Advisor §5.4 全部关键词/边界核查通过；全页 PNG 视觉核查通过。
+- **归档快照**：`paper_ACL/snapshots/phase49_round5_main.pdf`（SHA-256 `649e7d2f1b379d9677558f5f32670dcde2108b938e32b6526cf3f5d540480d67`）、`phase49_round5_tex/`、`phase49_round5_figs/`。
+- **待派发 Step 3**：即将提交本地 commit 并并行派发最终轮三位全新独立盲审（`phase49-r5-reviewer-a/b/c`）。
 
 
 

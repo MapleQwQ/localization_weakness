@@ -1,13 +1,14 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_oprank_framework.pdf}
-\caption{Layer selection with \oprank on Llama-3.1 and \textsc{ROME}. \textbf{(a)}~The input factor determines responses across contexts and subjects without target answers. \textbf{(b)}~Offline voting across 20 reference prompts selects layer~1, while per-request scoring selects layer~4 for the Ferrari example. \textbf{(c)}~The editor fits the target answer (\emph{``Honda''}) only after selecting a layer.}
+\caption{Probing layer reuse on Llama-3.1/\textsc{ROME}. \textbf{(a)}~The input factor scores responses before target fitting. \textbf{(b)}~Offline voting chooses L1 and dynamic scoring chooses L4 for the Ferrari example from \textsc{CF-150}. \textbf{(c)}~After fitting the requested answer (\emph{``Honda''}), the two edits score $0.908$ and $0.750$, respectively.}
 \label{fig:oprank_framework}
 \end{figure*}
 
 \subsection{From the Editor's Update Rule to Layer Response}
 \label{subsec:method_identity}
-\oprank probes a proposed update before the target answer is fitted (Figure~\ref{fig:oprank_framework}).
+We ask whether an editor's input factor can reveal which layers are worth reusing.
+\oprank probes this factor before fitting the target answer (Figure~\ref{fig:oprank_framework}).
 For source prompt $x$ and probe $q$, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ denote the subject \emph{key} entering the MLP output projection $W_\ell$ at the subject's last token in $q$.
 For the rank-one update in Eq.~\eqref{eq:rank1_update}, the local output change is
 \begin{equation}
@@ -68,12 +69,12 @@ With the candidate layers fixed, a common positive rescaling leaves both ranking
 
 \subsection{Offline Selection with \opstatic}
 \label{subsec:method_selection}
-\textbf{\opstatic} selects one layer for a model, editor, and dataset family (Figure~\ref{fig:oprank_framework}).
+We use \textbf{\opstatic} as a lightweight offline baseline when all-layer editor factors are available (Figure~\ref{fig:oprank_framework}).
 Motivated by our empirical finding that layer-level preferences carry much of the gain of dynamic localizers, each of the 20 unlabeled reference prompts votes for its highest-scoring layer under Eq.~\eqref{eq:oprank}.
 The layer with the most votes is reused for all subsequent edits without online localization, labels, or trial edits.
 We break ties in vote counts by the mean score and then by the lower layer index (App.~\ref{app:method}).
 
 For comparison, \textbf{Dynamic \oprank} scores each incoming request against all 20 reference prompts.
 Both policies use the same proxy.
-Plurality voting gives each prompt one vote and favors frequent first-place finishes, which can differ from maximizing expected editing quality in Eq.~\eqref{eq:opt_static}.
-We retain this originally specified rule and compare it with maximizing the mean proxy score in Section~\ref{subsec:eval_effective}.
+Plurality voting favors frequent first-place finishes.
+We retain this originally specified control and compare it with maximizing the mean proxy score, which rewards consistently high scores across reference prompts; neither aggregation rule directly optimizes the editing outcomes in Eq.~\eqref{eq:opt_static} (Section~\ref{subsec:eval_effective}).

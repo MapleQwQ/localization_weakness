@@ -1,0 +1,38 @@
+Knowledge editing updates specific facts in a language model without retraining the entire model \citep{meng2022locating,yao2023editing}.
+Suppose we ask a model to name \emph{``Honda''} as the manufacturer of the Ferrari 333 SP.
+The edited model should give this answer across paraphrases while preserving its answers about other cars.
+For an editor that updates a single layer, each new request raises a practical question: should we locate a layer again or reuse one that worked before?
+
+Existing localizers use factual recall, parameter sensitivity, or trial updates to select editing layers \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+A localizer may perform well simply because it often selects layers that work for many requests.
+Whether those layers remain useful also depends on how the editor changes the model's weights.
+We therefore study two forms of layer reuse: \emph{across requests for a fixed editor} and \emph{across editors for the same model}.
+
+To study both questions, we perform 19,600 edits by applying covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit} at every layer of three 7--8B models.
+This scan lets us evaluate what would have happened had a localizer assigned the same layers to different requests.
+We define \emph{request matching} as the observed score minus its expectation after shuffling the selected layers.
+On this scan, three dynamic localizers gain $0.003$ on average from matching, although the gains differ across editors and localizers.
+An outcome-informed assignment can improve substantially even at these same layer frequencies.
+
+Changing the editor exposes a different risk.
+On DeepSeek and Llama-3.1, early layers favored by \textsc{ROME} often yield poor \aedit edits (Figure~\ref{fig:empirical_curves}).
+On Llama-3.1, using layers chosen from \textsc{ROME} outcomes lowers \aedit's score on held-out relations from 0.558 to 0.219.
+On Qwen3, the two editors rank layers similarly.
+Which properties of an update can identify a useful layer before we try an edit?
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
+\caption{Mean editing quality across layers on 100 \textsc{CounterFact} requests per model. Solid and dashed curves show \textsc{ROME} and single-layer \aedit, markers show preset layers, and shading shows $\pm 1$ SE. The warm band highlights layers 0--3, where the editors diverge on DeepSeek and Llama-3.1. Each panel reports the rank correlation ($\rho$) between the two layer curves; final-layer scores vanish under our subject-position fitting protocol, which leaves no subsequent attention block (App.~\ref{app:emp}).}
+\label{fig:empirical_curves}
+\end{figure*}
+
+Can we estimate these preferences before fitting an answer?
+We use \textbf{\oprank} as a diagnostic probe of rank-one updates.
+It measures how the editor's input factor responds to the same subject across contexts and to other subjects.
+Its offline variant, \textbf{\opstatic}, lets 20 unlabeled prompts vote for one reusable layer.
+
+The proxy ranks layers much better by their average editing quality than it ranks requests at a fixed layer.
+On held-out \textsc{CounterFact}, even a simplified probe approaches supervised scan calibration.
+On \textsc{ZsRE}, stable votes can favor a layer that changes many existing output prefixes.
+Together, these findings motivate separate tests of request matching, cross-editor transfer, and agreement between a proxy and the evaluation objective.
