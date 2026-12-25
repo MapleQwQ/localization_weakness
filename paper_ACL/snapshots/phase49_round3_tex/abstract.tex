@@ -1,0 +1,8 @@
+Can a knowledge editor reuse a layer across requests, and can another editor reuse that layer?
+We study \textsc{ROME} and single-layer \aedit through 19,600 edits on 100 \textsc{CounterFact} requests across three 7--8B models.
+For three dynamic localizers, we separate the benefit of favoring particular layers from that of assigning them to particular requests.
+Observed assignments gain only 0.003 on average over frequency-preserving shuffles, despite substantial room for better assignments at the same layer frequencies.
+Reusing layers selected from \textsc{ROME} outcomes costs \aedit 0.154 on held-out relations, with losses concentrated in early layers and varying across models.
+We introduce \textbf{\oprank} to probe layer preferences before fitting a target answer.
+Across ten unlabeled reference sets, offline voting approaches supervised layer calibration on held-out \textsc{CounterFact}, and smooth depth trends recover much of the response-scale benefit among interior layers.
+On \textsc{ZsRE}, repeated votes can consistently favor a layer that poorly preserves existing output prefixes, and policy rankings depend on the evaluation objective.

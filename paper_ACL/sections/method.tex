@@ -23,9 +23,9 @@ We call the signed coefficient of $\mathbf{v}_\ell$ the \textbf{editor response}
 \end{equation}
 The local change has norm $\|\mathbf{v}_\ell\|_2\,|g_\ell(q \mid x)|$, while the fitted output vector and subsequent layers determine the final prediction.
 Rescaling $\mathbf{v}_\ell$ and $\mathbf{d}_\ell$ inversely preserves the update while changing $g_\ell$.
-We retain each editor's native normalization and use its response as a feature for ranking layers.
+We therefore interpret response scale under each editor's native normalization as a selection feature.
 
-For \textsc{ROME}, \rrome, and single-layer \aedit, the input factor depends only on subject keys and precomputed editor factors, so it can be computed without $y^*$.
+For \textsc{ROME}, \rrome (which normalizes the average context key), and single-layer \aedit, the input factor depends only on subject keys and precomputed editor factors, so it can be computed without $y^*$.
 For our two primary editors, it takes the forms
 \begin{align}
     \mathbf{d}_\ell^{\mathrm{ROME}}(x) &= \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell}, \nonumber \\

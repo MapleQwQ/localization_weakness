@@ -1,0 +1,17 @@
+\paragraph{Scope and model selection.}
+We study independent, single-layer edits on English factual benchmarks.
+The complete scan covers 100 requests from ten relations, and our intervals condition on the observed relations and models.
+The scoring rule was frozen before held-out evaluation, whereas the three-model suite was finalized after broader experiments including GPT-J (App.~\ref{app:exp}).
+The two scan cohorts provide a sensitivity check, while independent held-out reassignment for all three original localizers remains untested.
+
+\paragraph{Interpreting response scale.}
+Response scale depends on the editor's native normalization, and our smooth depth controls still rely on editor-specific reference responses.
+Selection ablations leave the final editor unchanged and cannot isolate the contributions of value fitting, regularization, or downstream propagation.
+
+\paragraph{Reference prompts and objectives.}
+The ten additional reference sets reuse the same held-out test requests.
+On \textsc{ZsRE}, locality rewards preserving existing output prefixes, including incorrect ones, and the comparison with \textsc{Random} conditions on one sampled assignment.
+Choosing a reliable reuse policy for an unfamiliar distribution remains open.
+
+\paragraph{Computational cost.}
+Reported timings assume precomputed editor factors; we measure loading and selection but lack comparable end-to-end factor-construction timings for all-layer versus preset-only deployments.

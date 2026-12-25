@@ -10,9 +10,9 @@ We therefore study two forms of layer reuse: \emph{across requests for a fixed e
 
 To study both questions, we perform 19,600 edits by applying covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit} at every layer of three 7--8B models.
 This scan lets us evaluate what would have happened had a localizer assigned the same layers to different requests.
-Shuffling the selected layers across requests changes the mean score of three dynamic localizers from 0.475 to 0.472.
-This small average combines gains for \aedit and losses for \textsc{ROME}.
-An oracle that chooses a layer per request still outperforms the best shared layer by 0.164.
+We define \emph{request matching} as the observed score minus its expectation after shuffling the selected layers.
+Across three dynamic localizers, the mean gain is 0.003 (0.475 vs.\ 0.472), combining positive effects for \aedit with negative effects for \textsc{ROME}.
+An outcome-informed assignment can improve substantially even at these same layer frequencies.
 
 Changing the editor exposes a different risk.
 On DeepSeek and Llama-3.1, early layers favored by \textsc{ROME} often yield poor \aedit edits (Figure~\ref{fig:empirical_curves}).
@@ -34,6 +34,6 @@ We probe responses to the same subject in new contexts and to other subjects.
 \textbf{\opstatic} aggregates these scores over 20 unlabeled reference prompts to select one layer for subsequent edits.
 
 On held-out \textsc{CounterFact}, offline selection performs similarly to a static layer calibrated on our scan.
-A bare-key direction with a coarse layer-specific response scale recovers much of this performance.
-On \textsc{ZsRE}, however, repeated votes can consistently favor a layer that preserves few unrelated outputs.
+Smooth, editor-specific depth trends recover much of this scale benefit among interior layers.
+On \textsc{ZsRE}, however, repeated votes can consistently favor a layer that poorly preserves existing output prefixes.
 We therefore evaluate localization along three dimensions: request matching, transfer across editors, and agreement between the selection score and editing quality.
