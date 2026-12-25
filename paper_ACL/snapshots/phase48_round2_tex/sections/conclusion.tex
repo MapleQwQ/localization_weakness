@@ -1,0 +1,5 @@
+Our study separates two decisions in knowledge editing: favoring effective layers and matching layers to individual requests.
+The three tested dynamic localizers gain little on average from request matching, although effects differ across editors, and reusing very early layers selected for \textsc{ROME} can substantially hurt single-layer \aedit.
+\oprank uses the input vector of a rank-one update to score layers from unlabeled prompts before fitting the target answer, and \opstatic aggregates votes from 20 prompts into one reusable layer.
+Static selection consistently improves held-out \textsc{CounterFact} editing across reference sets, whereas on \textsc{ZsRE} changing the reference prompts reverses the ordering between static and dynamic selection.
+Layer validation and restricted-candidate controls show that \oprank tracks average layer quality across viable layers and that editor-specific layer-wise response scaling paired with contextual probes accounts for most of its gains.
