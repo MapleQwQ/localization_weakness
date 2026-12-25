@@ -83,7 +83,7 @@ Remove Transfer & \textbf{.714}\phantom{$^{*}$} & .328$^{*}$ & .208$^{*}$ & .014
 Remove Spillover & .637$^{*}$ & \textbf{.643}\phantom{$^{*}$} & .326\phantom{$^{*}$} & .145$^{*}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Per-editor \opstatic controls on held-out splits (mean $H\uparrow$; R=\textsc{ROME}, AE=\aedit). Each control changes how \oprank ranks layers while keeping the final editor unchanged; the two key controls retain Transfer, Spillover, and voting, and coincide for \textsc{ROME}. \textbf{Bold}: column max; $^{*}$: Holm-significant vs.\ Full ($p_{\text{H}}{<}.05$, five pre-specified controls); $^{\dagger}$: exploratory \aedit control ($p{=}.0001$ vs.\ Full and Key with editor scale).}
+\caption{Per-editor \opstatic controls on held-out splits (mean $H\uparrow$; R=\textsc{ROME}, AE=\aedit). Each control changes how \oprank ranks layers while keeping the final editor unchanged; the two key controls keep the same contextual probes, ranking rule, and voting procedure, and coincide for \textsc{ROME}. \textbf{Bold}: column max; $^{*}$: Holm-significant vs.\ Full ($p_{\text{H}}{<}.05$, five main controls); $^{\dagger}$: exploratory \aedit control ($p{=}.0001$ vs.\ Full and Key with editor scale).}
 \label{tab:mech_summary}
 \end{table}
 
@@ -98,9 +98,11 @@ On \textsc{ZsRE-Conf}, borrowing \aedit's vector changes only DeepSeek's \textsc
 In $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell^\top$, both the direction of $\mathbf{d}_\ell$ and the editor's layer-wise normalization can alter layer rankings.
 Rescaling the borrowed vector at each layer to match the original editor's bare-prompt response (\emph{Rescaled swap}; App.~\ref{app:method}) restores the original layer in five of six \textsc{CF-Conf} settings (0.714 for \textsc{ROME}, 0.641 for \aedit).
 
-To test response scale directly, we hold the input direction fixed along the bare prompt key at each layer and vary only the response assigned to that key, while keeping Transfer, Spillover, and static voting unchanged.
+To test response scale directly, we hold the input direction fixed along the bare prompt key at each layer and vary only the response assigned to that key, while keeping the contextual probes, ranking rule, and static voting unchanged.
 For \aedit, using its own scale instead of \textsc{ROME}'s raises \textsc{CF-Conf} from 0.409 to 0.611 and \textsc{ZsRE-Conf} from 0.088 to 0.323 ($p{=}.0001$).
-Across ten additional disjoint reference sets, \aedit's scale wins on all ten sets on both splits ($+0.253$ on \textsc{CF-Conf}, 0.637 vs.\ 0.384; $+0.213$ on \textsc{ZsRE-Conf}, 0.299 vs.\ 0.086; $p_{\text{H}}{=}.0002$; App.~Table~\ref{tab:app_t3_stability}b), driven by DeepSeek and Llama-3.1 as efficacy and generalization recover while Qwen3 picks similar layers.
+Across ten additional disjoint reference sets, \aedit's scale wins on all ten sets on both splits ($+0.253$ on \textsc{CF-Conf}, 0.637 vs.\ 0.384; $+0.213$ on \textsc{ZsRE-Conf}, 0.299 vs.\ 0.086; $p_{\text{H}}{=}.0002$; App.~Table~\ref{tab:app_t3_stability}b).
+The selected layers explain this gap: on DeepSeek and Llama-3.1, the \textsc{ROME} scale picks layers~0--3 in all 40 runs across both datasets, whereas the \aedit scale always avoids them, restoring efficacy and generalization.
+On Qwen3, both scales pick layers~5--7 and yield nearly identical scores, mirroring Finding~3.
 This fixed-direction control achieves nearly the same ten-set mean score as Full \opstatic on both splits (0.637 vs.\ 0.635; 0.299 vs.\ 0.302).
 By contrast, ranking dynamically by \aedit's bare-prompt response alone without contextual probes drops sharply (0.126 vs.\ 0.605 on \textsc{CF-Conf}; App.~\ref{app:eval}).
 These results identify response normalization paired with contextual probes as an important source of editor-specific information.
@@ -111,7 +113,7 @@ Thus \textsc{ROME}'s apparent directional advantage on \textsc{ZsRE-Conf} depend
 \paragraph{Transfer and Spillover.}
 The two ranking criteria affect the editors differently (Table~\ref{tab:mech_summary}).
 Removing Transfer sharply reduces \aedit on both held-out splits (0.639 to 0.328 on \textsc{CF-Conf}; 0.317 to 0.014 on \textsc{ZsRE-Conf}) while leaving \textsc{CF-Conf} \textsc{ROME} unchanged (0.714).
-Removing Spillover hurts \textsc{ROME} on \textsc{CF-Conf} (0.714 to 0.637; \aedit: 0.643) and \aedit on \textsc{ZsRE-Conf} (moving Llama-3.1 from L23 to L31, 0.519 to 0.004, which lowers three-model efficacy and generalization even as locality rises slightly; App.~Table~\ref{tab:app_control_layers}), primarily through changes in the selected layer.
+Removing Spillover lowers \textsc{ROME} on \textsc{CF-Conf} (0.714 to 0.637; \aedit: 0.643) and \aedit on \textsc{ZsRE-Conf} (0.317 to 0.145), where Llama-3.1 shifts from L23 to L31 and loses efficacy and generalization (App.~Table~\ref{tab:app_control_layers}).
 
 \subsection{Computational Efficiency}
 \label{subsec:eval_eff}

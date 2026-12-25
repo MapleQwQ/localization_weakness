@@ -1,0 +1,5 @@
+Our exhaustive study separates two decisions in knowledge editing: which layers an editor favors and which requests benefit from a particular layer.
+The three tested dynamic selectors gain little on average from request-specific assignment (with opposing effects across editors), while transferring very early layers across editors can substantially reduce editing quality.
+\oprank uses the input vector of a rank-one update to select a reusable layer from 20 unlabeled prompts before fitting the target answer.
+This approach improves held-out \textsc{CounterFact} performance over presets, four existing localizers, and per-request \oprank across reference sets, and controlled ablations identify \aedit's response normalization paired with contextual probes as a key source of editor-specific signal.
+On \textsc{ZsRE}, static selection improves over presets on the main reference set, whereas dynamic selection and \textsc{Random} score higher across ten additional reference sets.

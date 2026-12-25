@@ -81,16 +81,16 @@ The three selectors gain 0.035 on average by favoring particular layers.
 Assigning those layers to their original requests adds only 0.003 (0.475 vs.\ 0.472; 95\% CI, $-0.007$ to $+0.013$; Figure~\ref{fig:swap_decomp}b), and restricting the shuffle to the same relation gives 0.004.
 Matching effects vary across editors and selectors (positive for \aedit, negative for \textsc{ROME}; mean absolute effect 0.020 across the 18 settings) and shift across sample halves (App.~Table~\ref{tab:app_f2}).
 
-Equation~\eqref{eq:swap_bound} gives a useful benchmark for static selection: on the observed requests, the best shared layer scores at least as highly as the expected shuffled assignment (App.~\ref{app:method}).
-This motivates deployable shared-layer selection and raises the question of whether a layer chosen for one editor transfers to another.
+Equation~\eqref{eq:swap_bound} also connects dynamic selection to static reuse: on the observed requests, the best shared layer scores at least as highly as the expected shuffled assignment (App.~\ref{app:method}).
+If a single layer can be reused across requests, a natural next question is whether it can also be reused across editors.
 
 \paragraph{Finding 3: Transferring a selected layer across editors can be costly.}
-On DeepSeek and Llama-3.1, \textsc{ROME} often selects layers near the input, where \aedit scores drop sharply (layers 0--3 in Figure~\ref{fig:empirical_curves}); on Qwen3, both editors rank layers similarly ($\rho{=}{+}0.862$).
+On DeepSeek and Llama-3.1, \textsc{ROME}'s strongest layers lie near the input, where \aedit scores drop sharply (layers 0--3 in Figure~\ref{fig:empirical_curves}); on Qwen3, both editors rank layers similarly ($\rho{=}{+}0.862$).
 
 We hold out one relation at a time, select each editor's best layer on the other nine relations, and evaluate both editors at both layers on the held-out relation (App.~Table~\ref{tab:app_depth}).
-Across models, \aedit loses 0.154 when using \textsc{ROME}'s selected layers, compared with 0.017 in the reverse direction.
+Across models, \aedit loses 0.154 when evaluated at layers selected for \textsc{ROME}, compared with 0.017 in the reverse direction.
 On Llama-3.1, \aedit drops from 0.558 to 0.219 (efficacy 0.990 to 0.396; generalization 0.501 to 0.193), while \textsc{ROME} drops from 0.590 to 0.529 as locality falls from 0.864 to 0.530 despite higher generalization.
-The largest transfer losses arise when \textsc{ROME} selects layers near the input: excluding layers 0--3 reduces \aedit's mean transfer loss from 0.154 to 0.046 (paired reduction 0.108, 95\% CI $[+0.027, +0.212]$) and \textsc{ROME}'s from 0.017 to 0.011.
+The largest transfer losses arise when \textsc{ROME}'s training optimum falls near the input: excluding layers 0--3 reduces \aedit's mean transfer loss from 0.154 to 0.046 (paired reduction 0.108, 95\% CI $[+0.027, +0.212]$) and \textsc{ROME}'s from 0.017 to 0.011.
 Selecting a layer per editor also yields a higher mean score than choosing one shared layer jointly (0.583 vs.\ 0.553; $+0.030$, or $+0.027$ excluding layers 0--3) and exceeds reusing \aedit's layer slightly (0.575), though both re-selection intervals include zero (App.~Table~\ref{tab:app_depth}).
 
 \paragraph{Implications for Layer Selection.}

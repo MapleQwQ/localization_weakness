@@ -21,7 +21,7 @@ We call the signed coefficient of $\mathbf{v}_\ell$ the \textbf{editor response}
     g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q).
 \label{eq:editor_response}
 \end{equation}
-For a given update, $g_\ell$ determines the direction and relative magnitude of the local response along $\mathbf{v}_\ell$; the magnitude of $\mathbf{v}_\ell$ and later layers determine how this change affects the final output.
+For a given update, $g_\ell$ is a local signed coefficient that sets the direction and relative size of the change along $\mathbf{v}_\ell$; the norm of $\mathbf{v}_\ell$ and later layers determine how this change affects the final output.
 Because scaling $\mathbf{v}_\ell$ by $c{\neq}0$ and $\mathbf{d}_\ell$ by $c^{-1}$ leaves $\mathbf{v}_\ell \mathbf{d}_\ell^\top$ unchanged while rescaling $g_\ell$, comparing responses across layers requires a normalization convention, which we take directly from each editor (App.~\ref{app:method}) and analyze in Section~\ref{subsec:eval_mech}.
 
 For \textsc{ROME}, \rrome, and single-layer \aedit, $\mathbf{d}_\ell(x)$ depends only on subject representations and precomputed editor factors, not on $y^*$, so layers can be scored before fitting the edit.

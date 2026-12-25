@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+
+% Official ACL review style (anonymous, line numbers, page numbers)
+\usepackage[review]{acl}
+
+% Standard ACL packages
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+% Math, tables, and colors
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{xspace}
+
+% Subtle policy accents harmonized with Figures 1-4
+\definecolor{oursrow}{HTML}{F5F1F8}
+\definecolor{staticrow}{HTML}{EDF7F4}
+\definecolor{fixedrow}{HTML}{F3F6F8}
+
+% Clean, reader-facing method macros
+\newcommand{\oprank}{\textsc{OpRank}\xspace}
+\newcommand{\opstatic}{\textsc{OpRank-Static}\xspace}
+\newcommand{\fixed}{\textsc{Fixed}\xspace}
+\newcommand{\rrome}{\textsc{r-ROME}\xspace}
+\newcommand{\aedit}{\textsc{AlphaEdit}\xspace}
+\newcommand{\hemp}{\ensuremath{H}\xspace}
+
+\title{Where to Edit Depends on How You Edit:\\Layer Selection from Rank-One Update Rules}
+
+\author{First Author \\
+  Affiliation / Address line 1 \\
+  \texttt{email@domain} \\\And
+  Second Author \\
+  Affiliation / Address line 1 \\
+  \texttt{email@domain} \\}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+\input{sections/intro}
+
+\section{Related Work}
+\label{sec:related}
+\input{sections/related}
+
+\section{Problem Formulation}
+\label{sec:formulation}
+\input{sections/formulation}
+
+\section{Empirical Study: How Layer Choice Depends on the Editor}
+\label{sec:empirical}
+\input{sections/empirical}
+
+\section{Method: \oprank}
+\label{sec:method}
+\input{sections/method}
+
+\section{Evaluation}
+\label{sec:evaluation}
+\input{sections/evaluation}
+
+\section{Conclusion}
+\label{sec:conclusion}
+\input{sections/conclusion}
+
+\section*{Limitations}
+\label{sec:limitations}
+\input{sections/limitations}
+
+\section*{Ethical Considerations}
+\label{sec:ethics}
+\input{sections/ethics}
+
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

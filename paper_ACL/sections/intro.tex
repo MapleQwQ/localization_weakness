@@ -8,8 +8,8 @@ Even at the same layer, however, editors differ in how they construct a weight u
 These differences can determine whether an edit generalizes to new prompts or disrupts unrelated predictions.
 
 To study when editing layers transfer across editors, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (null-space projected; \citealp{fang2025alphaedit}) at every layer of three 7--8B models.
-On DeepSeek and Llama-3.1, \textsc{ROME} often selects one of the first four layers, where \aedit frequently fails to install the requested fact (Figure~\ref{fig:empirical_curves}).
-On Llama-3.1, reusing \textsc{ROME}'s layer choices lowers \aedit's held-out score from 0.558 to 0.219, whereas on Qwen3 both editors rank layers similarly.
+On DeepSeek and Llama-3.1, \textsc{ROME}'s best layers often fall among the first four layers, where \aedit frequently fails to install the requested fact (Figure~\ref{fig:empirical_curves}).
+On Llama-3.1, applying \aedit at layers selected from \textsc{ROME}'s outcomes lowers its held-out score from 0.558 to 0.219, whereas on Qwen3 both editors rank layers similarly.
 
 \begin{figure*}[t]
 \centering
@@ -32,5 +32,5 @@ For the editors we study, this input vector is determined before fitting the tar
 For each model, editor, and dataset family, \textbf{\opstatic} scores 20 unlabeled in-domain prompts, lets each prompt vote for one layer, and reuses the winning layer for future requests.
 
 On held-out \textsc{CounterFact}, \opstatic achieves the highest average score with the main reference set and retains its advantage over preset and per-request selection across ten additional sets.
-On \textsc{ZsRE}, the relative performance of static and dynamic selection changes with the reference prompts.
+On \textsc{ZsRE}, static selection improves over presets on the main reference set, whereas dynamic selection and \textsc{Random} score higher across ten additional reference sets.
 Controlled ablations further show that \aedit's response normalization contributes substantially to layer selection across reference sets even at a fixed prompt-key direction.
