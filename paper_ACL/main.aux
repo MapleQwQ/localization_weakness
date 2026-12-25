@@ -471,7 +471,7 @@
 \@LN{380}{4}
 \@LN{381}{4}
 \citation{gupta2024rebuilding}
-\citation{zhang2024comprehensive,wang2024easyedit,levy2017zero}
+\citation{meng2022locating,zhang2024comprehensive,wang2024easyedit,levy2017zero}
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Overview of \textsc  {OpRank}\xspace  on Llama-3.1 and \textsc  {ROME}. \textbf  {(a)}~The update rule gives input vector $\mathbf  {d}_\ell (x)$, yielding Transfer (two prefixed probes), Spillover (other-subject prompts), and rank score $S_\ell $. \textbf  {(b)}~\textsc  {OpRank-Static}\xspace  votes offline across 20 reference prompts (each using the other 19 for Spillover) to select layer~1 (13/20 votes); Dynamic \textsc  {OpRank}\xspace  scores a new request against all 20 prompts to select layer~4. \textbf  {(c)}~Only the final edit observes \emph  {``Honda''} and fits $\mathbf  {v}_\ell $.}}{6}{figure.caption.13}\protected@file@percent }
 \newlabel{fig:oprank_framework}{{3}{6}{Overview of \oprank on Llama-3.1 and \textsc {ROME}. \textbf {(a)}~The update rule gives input vector $\mathbf {d}_\ell (x)$, yielding Transfer (two prefixed probes), Spillover (other-subject prompts), and rank score $S_\ell $. \textbf {(b)}~\opstatic votes offline across 20 reference prompts (each using the other 19 for Spillover) to select layer~1 (13/20 votes); Dynamic \oprank scores a new request against all 20 prompts to select layer~4. \textbf {(c)}~Only the final edit observes \emph {``Honda''} and fits $\mathbf {v}_\ell $}{figure.caption.13}{}}
 \def\@LN@column{1}
@@ -535,15 +535,15 @@
 \@LN{428}{5}
 \@LN{429}{5}
 \@LN{430}{5}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Average editing score $H\uparrow $ across six model--editor pairs (three 7--8B models $\times $ \textsc  {ROME} and single-layer \textsc  {AlphaEdit}\xspace  ). \textsc  {KE Avg.}\ averages \textsc  {WikiCF}, \textsc  {WikiRec}, and \textsc  {ZsRE}. \textbf  {Bold} marks the best score per column; $^{*}$ marks a Holm-significant improvement over \textsc  {Fixed}\xspace  ($p_{\text  {H}}{<}.05$, not over all other methods; per-pair scores in App.~Table~\ref {tab:app_cells}).}}{7}{table.caption.17}\protected@file@percent }
-\newlabel{tab:main_results}{{2}{7}{Average editing score $H\uparrow $ across six model--editor pairs (three 7--8B models $\times $ \textsc {ROME} and single-layer \aedit ). \textsc {KE Avg.}\ averages \textsc {WikiCF}, \textsc {WikiRec}, and \textsc {ZsRE}. \textbf {Bold} marks the best score per column; $^{*}$ marks a Holm-significant improvement over \fixed ($p_{\text {H}}{<}.05$, not over all other methods; per-pair scores in App.~Table~\ref {tab:app_cells})}{table.caption.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Average editing score $H\uparrow $ across six model--editor pairs (three 7--8B models $\times $ \textsc  {ROME} and single-layer \textsc  {AlphaEdit}\xspace  ). \textbf  {Bold} marks the best score per column; $^{*}$ marks a Holm-significant improvement over \textsc  {Fixed}\xspace  ($p_{\text  {H}}{<}.05$, not over all other methods; per-pair scores in App.~Table~\ref {tab:app_cells}).}}{7}{table.caption.17}\protected@file@percent }
+\newlabel{tab:main_results}{{2}{7}{Average editing score $H\uparrow $ across six model--editor pairs (three 7--8B models $\times $ \textsc {ROME} and single-layer \aedit ). \textbf {Bold} marks the best score per column; $^{*}$ marks a Holm-significant improvement over \fixed ($p_{\text {H}}{<}.05$, not over all other methods; per-pair scores in App.~Table~\ref {tab:app_cells})}{table.caption.17}{}}
 \def\@LN@column{1}
 \@LN{431}{6}
 \@LN{432}{6}
 \@LN{433}{6}
+\@LN{434}{6}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.2}How Effective Is \textsc  {OpRank}\xspace  ?}{7}{subsection.6.2}\protected@file@percent }
 \newlabel{subsec:eval_effective}{{6.2}{7}{How Effective Is \oprank ?}{subsection.6.2}{}}
-\@LN{434}{6}
 \@LN{435}{6}
 \@LN{436}{6}
 \@LN{437}{6}
@@ -579,9 +579,9 @@
 \newlabel{tab:mech_summary}{{3}{7}{Per-editor \opstatic controls (absolute mean $H\uparrow $; R=\textsc {ROME}, AE=\aedit ). \textbf {Bold} marks the column maximum; $^{*}$ marks a Holm-significant difference from Full \opstatic ($p_{\text {H}}{<}.05$ over five controls per editor and split)}{table.caption.19}{}}
 \@LN{465}{6}
 \@LN{466}{6}
-\@LN{467}{6}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Which Properties of the Editor's Update Rule Matter?}{7}{subsection.6.3}\protected@file@percent }
 \newlabel{subsec:eval_mech}{{6.3}{7}{Which Properties of the Editor's Update Rule Matter?}{subsection.6.3}{}}
+\@LN{467}{6}
 \@LN{468}{6}
 \@LN{469}{6}
 \@LN{470}{6}
@@ -596,10 +596,10 @@
 \@LN{479}{6}
 \@LN{480}{6}
 \@LN{481}{6}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Selection time on an A100-80GB GPU across six pairs (first 20 \textsc  {WikiCF} requests; points show means of medians, bars show min--max). \textbf  {(a)}~Offline setup (\textsc  {OpRank-Static}\xspace  per pair, GPU-resident 3.84\,s and with preload 16.64\,s; \textsc  {LGA} per model). \textbf  {(b)}~Online localization alongside rank-one editing (0.67--2.15\,s/req). Excludes initial factor construction (App.~Table~\ref {tab:app_efficiency}).}}{8}{figure.caption.18}\protected@file@percent }
-\newlabel{fig:efficiency}{{4}{8}{Selection time on an A100-80GB GPU across six pairs (first 20 \textsc {WikiCF} requests; points show means of medians, bars show min--max). \textbf {(a)}~Offline setup (\opstatic per pair, GPU-resident 3.84\,s and with preload 16.64\,s; \textsc {LGA} per model). \textbf {(b)}~Online localization alongside rank-one editing (0.67--2.15\,s/req). Excludes initial factor construction (App.~Table~\ref {tab:app_efficiency})}{figure.caption.18}{}}
+\@LN{482}{6}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Selection time on an A100-80GB GPU across six pairs (bars show min--max). \textbf  {(a)}~Offline setup durations (\textsc  {OpRank-Static}\xspace  per pair: GPU-resident 3.84\,s, with preload 16.64\,s; \textsc  {LGA} per model on 20 labeled edits). \textbf  {(b)}~Online median per-request localization (20 \textsc  {WikiCF} requests) alongside rank-one editing (0.67--2.15\,s/req). Excludes initial factor construction (App.~Table~\ref {tab:app_efficiency}).}}{8}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:efficiency}{{4}{8}{Selection time on an A100-80GB GPU across six pairs (bars show min--max). \textbf {(a)}~Offline setup durations (\opstatic per pair: GPU-resident 3.84\,s, with preload 16.64\,s; \textsc {LGA} per model on 20 labeled edits). \textbf {(b)}~Online median per-request localization (20 \textsc {WikiCF} requests) alongside rank-one editing (0.67--2.15\,s/req). Excludes initial factor construction (App.~Table~\ref {tab:app_efficiency})}{figure.caption.18}{}}
 \def\@LN@column{1}
-\@LN{482}{7}
 \@LN{483}{7}
 \@LN{484}{7}
 \@LN{485}{7}
@@ -625,9 +625,9 @@
 \@LN{505}{7}
 \@LN{506}{7}
 \@LN{507}{7}
-\@LN{508}{7}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Does Per-Request Layer Selection Help?}{8}{subsection.6.4}\protected@file@percent }
 \newlabel{subsec:eval_dynamic}{{6.4}{8}{Does Per-Request Layer Selection Help?}{subsection.6.4}{}}
+\@LN{508}{7}
 \@LN{509}{7}
 \@LN{510}{7}
 \@LN{511}{7}
@@ -636,8 +636,8 @@
 \@LN{514}{7}
 \@LN{515}{7}
 \@LN{516}{7}
-\def\@LN@column{2}
 \@LN{517}{7}
+\def\@LN@column{2}
 \@LN{518}{7}
 \@LN{519}{7}
 \@LN{520}{7}
@@ -649,9 +649,9 @@
 \@LN{526}{7}
 \@LN{527}{7}
 \@LN{528}{7}
-\@LN{529}{7}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Computational Efficiency}{8}{subsection.6.5}\protected@file@percent }
 \newlabel{subsec:eval_eff}{{6.5}{8}{Computational Efficiency}{subsection.6.5}{}}
+\@LN{529}{7}
 \@LN{530}{7}
 \@LN{531}{7}
 \@LN{532}{7}
@@ -659,9 +659,9 @@
 \@LN{534}{7}
 \@LN{535}{7}
 \@LN{536}{7}
-\@LN{537}{7}
 \@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{8}{section.7}\protected@file@percent }
 \newlabel{sec:conclusion}{{7}{8}{Conclusion}{section.7}{}}
+\@LN{537}{7}
 \@LN{538}{7}
 \@LN{539}{7}
 \@LN{540}{7}
@@ -674,7 +674,6 @@
 \@LN{547}{7}
 \@LN{548}{7}
 \@LN{549}{7}
-\@LN{550}{7}
 \bibdata{references}
 \bibcite{bi2024deepseek}{{1}{2024}{{Bi et~al.}}{{Bi, Chen, Chen, Chen, Dai, Deng, Ding, Dong et~al.}}}
 \bibcite{dai2022knowledge}{{2}{2022}{{Dai et~al.}}{{Dai, Dong, Hao, Sui, Chang, and Wei}}}
@@ -687,9 +686,10 @@
 \bibcite{gupta2024rebuilding}{{9}{2024{a}}{{Gupta et~al.}}{{Gupta, Baskaran, and Anumanchipalli}}}
 \bibcite{gupta2024unified}{{10}{2024{b}}{{Gupta et~al.}}{{Gupta, Sajnani, and Anumanchipalli}}}
 \def\@LN@column{1}
-\@LN{551}{8}
+\@LN{550}{8}
 \newlabel{sec:limitations}{{7}{9}{Limitations}{section*.20}{}}
 \@writefile{toc}{\contentsline {paragraph}{Scope and mechanism.}{9}{section*.21}\protected@file@percent }
+\@LN{551}{8}
 \@LN{552}{8}
 \@LN{553}{8}
 \@LN{554}{8}
@@ -700,8 +700,8 @@
 \@LN{559}{8}
 \@LN{560}{8}
 \@LN{561}{8}
-\@LN{562}{8}
 \@writefile{toc}{\contentsline {paragraph}{Reference prompts and evaluation metrics.}{9}{section*.22}\protected@file@percent }
+\@LN{562}{8}
 \@LN{563}{8}
 \@LN{564}{8}
 \@LN{565}{8}
@@ -709,8 +709,8 @@
 \@LN{567}{8}
 \@LN{568}{8}
 \@LN{569}{8}
-\@LN{570}{8}
 \@writefile{toc}{\contentsline {paragraph}{Precomputed factors and memory.}{9}{section*.23}\protected@file@percent }
+\@LN{570}{8}
 \@LN{571}{8}
 \@LN{572}{8}
 \@LN{573}{8}
@@ -720,8 +720,8 @@
 \@LN{577}{8}
 \@LN{578}{8}
 \@LN{579}{8}
-\@LN{580}{8}
 \newlabel{sec:ethics}{{7}{9}{Ethical Considerations}{section*.24}{}}
+\@LN{580}{8}
 \@LN{581}{8}
 \@LN{582}{8}
 \@LN{583}{8}
@@ -736,8 +736,8 @@
 \@LN{592}{8}
 \@LN{593}{8}
 \@LN{594}{8}
-\@LN{595}{8}
 \def\@LN@column{2}
+\@LN{595}{8}
 \@LN{596}{8}
 \@LN{597}{8}
 \@LN{598}{8}
@@ -794,7 +794,6 @@
 \@LN{649}{8}
 \@LN{650}{8}
 \@LN{651}{8}
-\@LN{652}{8}
 \bibcite{hartvigsen2023aging}{{11}{2023}{{Hartvigsen et~al.}}{{Hartvigsen, Sankaranarayanan, Palangi, Kim, and Ghassemi}}}
 \bibcite{hase2023does}{{12}{2023}{{Hase et~al.}}{{Hase, Bansal, Kim, and Ghandeharioun}}}
 \bibcite{hendrycks2021measuring}{{13}{2021}{{Hendrycks et~al.}}{{Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}}}
@@ -814,6 +813,7 @@
 \bibcite{yan2025keys}{{27}{2025}{{Yan et~al.}}{{Yan, Wang, Luo, Li, and Zhang}}}
 \bibcite{yang2025qwen3}{{28}{2025}{{Yang et~al.}}{{Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao et~al.}}}
 \def\@LN@column{1}
+\@LN{652}{9}
 \@LN{653}{9}
 \@LN{654}{9}
 \@LN{655}{9}
@@ -870,8 +870,8 @@
 \@LN{706}{9}
 \@LN{707}{9}
 \@LN{708}{9}
-\@LN{709}{9}
 \def\@LN@column{2}
+\@LN{709}{9}
 \@LN{710}{9}
 \@LN{711}{9}
 \@LN{712}{9}
@@ -928,13 +928,13 @@
 \@LN{763}{9}
 \@LN{764}{9}
 \@LN{765}{9}
-\@LN{766}{9}
 \bibcite{yao2025cake}{{29}{2025}{{Yao et~al.}}{{Yao, Fang, Gu, Zhang, Deng, Chen, and Peng}}}
 \bibcite{yao2023editing}{{30}{2023}{{Yao et~al.}}{{Yao, Wang, Tian, Cheng, Li, Deng, Chen, and Zhang}}}
 \bibcite{zhang2024comprehensive}{{31}{2024}{{Zhang et~al.}}{{Zhang, Yao, Tian, Wang, Deng, Wang, Xi, Mao, Zhang, Ni et~al.}}}
 \bibcite{zheng2023can}{{32}{2023}{{Zheng et~al.}}{{Zheng, Li, Dong, Fan, Wu, Xu, and Chang}}}
 \citation{gupta2024rebuilding}
 \def\@LN@column{1}
+\@LN{766}{10}
 \@LN{767}{10}
 \@LN{768}{10}
 \@LN{769}{10}
@@ -964,10 +964,10 @@
 \@LN{793}{10}
 \@LN{794}{10}
 \@LN{795}{10}
-\@LN{796}{10}
 \@writefile{toc}{\contentsline {section}{\numberline {A}Method Details}{11}{appendix.A}\protected@file@percent }
 \newlabel{app:method}{{A}{11}{Method Details}{appendix.A}{}}
 \@writefile{toc}{\contentsline {paragraph}{Editor response and scale normalization.}{11}{section*.26}\protected@file@percent }
+\@LN{796}{10}
 \@LN{797}{10}
 \@LN{798}{10}
 \@LN{799}{10}
@@ -987,12 +987,12 @@
 \@LN{813}{10}
 \@LN{814}{10}
 \@LN{815}{10}
-\@LN{816}{10}
 \@writefile{toc}{\contentsline {paragraph}{Scale-matched controls and sign audit.}{11}{section*.27}\protected@file@percent }
+\@LN{816}{10}
 \@LN{817}{10}
 \@LN{818}{10}
-\@LN{819}{10}
 \def\@LN@column{2}
+\@LN{819}{10}
 \@LN{820}{10}
 \@LN{821}{10}
 \@LN{822}{10}
@@ -1010,8 +1010,8 @@
 \@LN{834}{10}
 \@LN{835}{10}
 \@LN{836}{10}
-\@LN{837}{10}
 \@writefile{toc}{\contentsline {paragraph}{Rank aggregation and tie-breaking.}{11}{section*.28}\protected@file@percent }
+\@LN{837}{10}
 \@LN{838}{10}
 \@LN{839}{10}
 \@LN{840}{10}
@@ -1046,13 +1046,13 @@
 \@LN{865}{10}
 \@LN{866}{10}
 \@LN{867}{10}
-\@LN{868}{10}
 \citation{wang2024easyedit,fang2025alphaedit}
 \citation{xu2026fidal}
 \citation{datta2026golden}
 \citation{hu2024wilke}
 \citation{wang2024easyedit,xu2026fidal}
 \def\@LN@column{1}
+\@LN{868}{11}
 \@LN{869}{11}
 \@LN{870}{11}
 \@LN{871}{11}
@@ -1105,8 +1105,8 @@
 \@LN{916}{11}
 \@LN{917}{11}
 \@LN{918}{11}
-\@LN{919}{11}
 \def\@LN@column{2}
+\@LN{919}{11}
 \@LN{920}{11}
 \@LN{921}{11}
 \@LN{922}{11}
@@ -1139,11 +1139,11 @@
 \@LN{949}{11}
 \@LN{950}{11}
 \@LN{951}{11}
-\@writefile{toc}{\contentsline {paragraph}{Statistical protocol.}{12}{section*.33}\protected@file@percent }
 \@LN{952}{11}
 \@LN{953}{11}
 \@LN{954}{11}
 \@LN{955}{11}
+\@writefile{toc}{\contentsline {paragraph}{Statistical protocol.}{12}{section*.33}\protected@file@percent }
 \@LN{956}{11}
 \@LN{957}{11}
 \@LN{958}{11}
@@ -1158,10 +1158,10 @@
 \@LN{967}{11}
 \@LN{968}{11}
 \@LN{969}{11}
-\@LN{970}{11}
 \def\@LN@column{1}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Editor depth profiles and leave-one-relation-out (LORO) cross-editor transfer on the 100-request scan (R=\textsc  {ROME}, AE=\textsc  {AlphaEdit}\xspace  ). Each row evaluates the same editor at two layers: \textbf  {Own} uses the layer selected from that editor's scores on the other nine relations, \textbf  {Cross} uses the layer selected from the other editor's scores, and $\Delta {=}\text  {Own}{-}\text  {Cross}$ (fold win/tie/loss: 10/0/0 Llama AE, 8/0/2 DeepSeek AE). Depth-band details in App.~\ref {app:emp}.}}{13}{table.caption.34}\protected@file@percent }
 \newlabel{tab:app_depth}{{4}{13}{Editor depth profiles and leave-one-relation-out (LORO) cross-editor transfer on the 100-request scan (R=\textsc {ROME}, AE=\aedit ). Each row evaluates the same editor at two layers: \textbf {Own} uses the layer selected from that editor's scores on the other nine relations, \textbf {Cross} uses the layer selected from the other editor's scores, and $\Delta {=}\text {Own}{-}\text {Cross}$ (fold win/tie/loss: 10/0/0 Llama AE, 8/0/2 DeepSeek AE). Depth-band details in App.~\ref {app:emp}}{table.caption.34}{}}
+\@LN{970}{12}
 \@LN{971}{12}
 \@LN{972}{12}
 \@LN{973}{12}
@@ -1172,9 +1172,6 @@
 \@LN{978}{12}
 \@LN{979}{12}
 \@LN{980}{12}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Additional Empirical Analysis}{13}{appendix.C}\protected@file@percent }
-\newlabel{app:emp}{{C}{13}{Additional Empirical Analysis}{appendix.C}{}}
-\@writefile{toc}{\contentsline {paragraph}{Empirical scan notes.}{13}{section*.37}\protected@file@percent }
 \@LN{981}{12}
 \@LN{982}{12}
 \@LN{983}{12}
@@ -1182,6 +1179,9 @@
 \@LN{985}{12}
 \@LN{986}{12}
 \@LN{987}{12}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Additional Empirical Analysis}{13}{appendix.C}\protected@file@percent }
+\newlabel{app:emp}{{C}{13}{Additional Empirical Analysis}{appendix.C}{}}
+\@writefile{toc}{\contentsline {paragraph}{Empirical scan notes.}{13}{section*.37}\protected@file@percent }
 \@LN{988}{12}
 \@LN{989}{12}
 \@LN{990}{12}
@@ -1191,9 +1191,6 @@
 \@LN{994}{12}
 \@LN{995}{12}
 \@LN{996}{12}
-\@writefile{toc}{\contentsline {section}{\numberline {D}Detailed Evaluation Results}{13}{appendix.D}\protected@file@percent }
-\newlabel{app:eval}{{D}{13}{Detailed Evaluation Results}{appendix.D}{}}
-\@writefile{toc}{\contentsline {paragraph}{Additional evaluation notes.}{13}{section*.43}\protected@file@percent }
 \@LN{997}{12}
 \@LN{998}{12}
 \@LN{999}{12}
@@ -1202,6 +1199,9 @@
 \@LN{1002}{12}
 \def\@LN@column{2}
 \@LN{1003}{12}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Detailed Evaluation Results}{13}{appendix.D}\protected@file@percent }
+\newlabel{app:eval}{{D}{13}{Detailed Evaluation Results}{appendix.D}{}}
+\@writefile{toc}{\contentsline {paragraph}{Additional evaluation notes.}{13}{section*.43}\protected@file@percent }
 \@LN{1004}{12}
 \@LN{1005}{12}
 \@LN{1006}{12}
@@ -1223,19 +1223,29 @@
 \@LN{1022}{12}
 \@LN{1023}{12}
 \@LN{1024}{12}
+\@LN{1025}{12}
+\@LN{1026}{12}
+\@LN{1027}{12}
+\@LN{1028}{12}
+\@LN{1029}{12}
+\@LN{1030}{12}
+\@LN{1031}{12}
+\@LN{1032}{12}
+\@LN{1033}{12}
+\@LN{1034}{12}
+\@LN{1035}{12}
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Mean effect of shuffling layer assignments by editor, selector, and model ($n{=}100$). Pref.\ is shuffled minus \textsc  {Random}; Match is observed minus shuffled. The last three columns compare request matching on two disjoint groups of 50 requests. Across the 18 individual settings, matching ranges from $-.034$ to $+.041$ (8 negative, mean magnitude $.020$, 0/18 Holm-significant). Under \textsc  {AlphaEdit}\xspace  , the small pooled preference ($+.001$) reflects \textsc  {FiDAL}'s negative preference ($-.139$) offsetting \textsc  {CT}+\textsc  {WilKE} ($+.072$).}}{14}{table.caption.35}\protected@file@percent }
 \newlabel{tab:app_f2}{{5}{14}{Mean effect of shuffling layer assignments by editor, selector, and model ($n{=}100$). Pref.\ is shuffled minus \textsc {Random}; Match is observed minus shuffled. The last three columns compare request matching on two disjoint groups of 50 requests. Across the 18 individual settings, matching ranges from $-.034$ to $+.041$ (8 negative, mean magnitude $.020$, 0/18 Holm-significant). Under \aedit , the small pooled preference ($+.001$) reflects \textsc {FiDAL}'s negative preference ($-.139$) offsetting \textsc {CT}+\textsc {WilKE} ($+.072$)}{table.caption.35}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Cross-half labeled static calibration transfer (left) and offline aggregation comparison between voting (\textsc  {OpRank-Static}\xspace  ) and mean normalized rank score (right) on the 100-request \textsc  {CounterFact} scan. Cross-half selects the best layer on one 50-request half and evaluates it on the other (scoring .061 below the in-half oracle and .007 below \textsc  {Fixed}\xspace  ). Voting and mean-score aggregation select the same layers for all six \textsc  {CounterFact} pairs and for 19 of the 24 pairs across the four reference sets (differing on \textsc  {WikiCF} Llama R/AE, \textsc  {WikiRec} Qwen AE, and \textsc  {ZsRE} Llama R [L23 vs.\ L1] and Qwen R [L7 vs.\ L6]).}}{14}{table.caption.36}\protected@file@percent }
-\newlabel{tab:app_transfer}{{6}{14}{Cross-half labeled static calibration transfer (left) and offline aggregation comparison between voting (\opstatic ) and mean normalized rank score (right) on the 100-request \textsc {CounterFact} scan. Cross-half selects the best layer on one 50-request half and evaluates it on the other (scoring .061 below the in-half oracle and .007 below \fixed ). Voting and mean-score aggregation select the same layers for all six \textsc {CounterFact} pairs and for 19 of the 24 pairs across the four reference sets (differing on \textsc {WikiCF} Llama R/AE, \textsc {WikiRec} Qwen AE, and \textsc {ZsRE} Llama R [L23 vs.\ L1] and Qwen R [L7 vs.\ L6])}{table.caption.36}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Layers selected offline by \textsc  {OpRank-Static}\xspace  across models, datasets, and editors. For comparison, \textsc  {Fixed}\xspace  always uses layer~5 for \textsc  {ROME}/\textsc  {r-ROME}\xspace  and layer~6 for single-layer \textsc  {AlphaEdit}\xspace  . Selected layers need not lie in the highest-scoring depth band (e.g., Llama-3.1/\textsc  {AlphaEdit}\xspace  selects L24, in the Late band, on \textsc  {CounterFact}).}}{14}{table.caption.38}\protected@file@percent }
-\newlabel{tab:opstatic_layers}{{7}{14}{Layers selected offline by \opstatic across models, datasets, and editors. For comparison, \fixed always uses layer~5 for \textsc {ROME}/\rrome and layer~6 for single-layer \aedit . Selected layers need not lie in the highest-scoring depth band (e.g., Llama-3.1/\aedit selects L24, in the Late band, on \textsc {CounterFact})}{table.caption.38}{}}
-\def\@LN@column{2}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Sub-metric means (\texttt  {Eff}, \texttt  {Gen}, \texttt  {Loc}, \texttt  {KR}, harmonic mean $H\uparrow $, and zero-score edits \textbf  {Zero\%}$\downarrow $) across six model--editor pairs (nominal $n$, model-specific eligibility; App.~\ref {app:exp}). On \textsc  {ZsRE-Conf}, \textsc  {OpRank-Static}\xspace  raises the non-zero edit rate $P(H{>}0)$ from .263 to .360 and 3-metric score without \texttt  {Loc} ($H_{\text  {no-Loc}}$) from .549 to .586 versus \textsc  {Fixed}\xspace  .}}{15}{table.caption.39}\protected@file@percent }
-\newlabel{tab:app_submetrics}{{8}{15}{Sub-metric means (\texttt {Eff}, \texttt {Gen}, \texttt {Loc}, \texttt {KR}, harmonic mean $H\uparrow $, and zero-score edits \textbf {Zero\%}$\downarrow $) across six model--editor pairs (nominal $n$, model-specific eligibility; App.~\ref {app:exp}). On \textsc {ZsRE-Conf}, \opstatic raises the non-zero edit rate $P(H{>}0)$ from .263 to .360 and 3-metric score without \texttt {Loc} ($H_{\text {no-Loc}}$) from .549 to .586 versus \fixed }{table.caption.39}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Per-pair harmonic score $H\uparrow $ across all six evaluation splits, three models, and two primary editors. \textbf  {Bold} marks the unrounded row maximum.}}{15}{table.caption.40}\protected@file@percent }
-\newlabel{tab:app_cells}{{9}{15}{Per-pair harmonic score $H\uparrow $ across all six evaluation splits, three models, and two primary editors. \textbf {Bold} marks the unrounded row maximum}{table.caption.40}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Per-model selection latency, end-to-end editing time (E2E), and peak GPU tensor memory on an A100-80GB GPU (first 20 \textsc  {WikiCF} requests; R=\textsc  {ROME}, AE=\textsc  {AlphaEdit}\xspace  ). All-layer factor preload adds 12.80\,s on average; cached factor sizes are 14.0/25.3/21.4\,GiB (\textsc  {ROME}) and 10.0/23.6/11.4\,GiB (\textsc  {AlphaEdit}\xspace  ).}}{16}{table.caption.41}\protected@file@percent }
-\newlabel{tab:app_efficiency}{{10}{16}{Per-model selection latency, end-to-end editing time (E2E), and peak GPU tensor memory on an A100-80GB GPU (first 20 \textsc {WikiCF} requests; R=\textsc {ROME}, AE=\aedit ). All-layer factor preload adds 12.80\,s on average; cached factor sizes are 14.0/25.3/21.4\,GiB (\textsc {ROME}) and 10.0/23.6/11.4\,GiB (\aedit )}{table.caption.41}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Standalone \textsc  {r-ROME}\xspace  results averaged equally across three models (and across datasets for \textsc  {KE Avg.}). On \textsc  {CF-Conf}, \textsc  {OpRank-Static}\xspace  exceeds \textsc  {Fixed}\xspace  on all three models (DeepSeek .739 vs.\ .683, Llama-3.1 .738 vs.\ .663, Qwen3 .660 vs.\ .657; $+.045$, $p{=}.0001$). On \textsc  {ZsRE-Conf}, \textsc  {OpRank-Static}\xspace  picks \texttt  {L2}/\texttt  {L1}/\texttt  {L0} and scores below \textsc  {Fixed}\xspace  ($-.050$, $p{=}.0059$; DeepSeek .206/.224, Llama .228/.251, Qwen .148/.258).}}{16}{table.caption.42}\protected@file@percent }
-\newlabel{tab:app_rrome}{{11}{16}{Standalone \rrome results averaged equally across three models (and across datasets for \textsc {KE Avg.}). On \textsc {CF-Conf}, \opstatic exceeds \fixed on all three models (DeepSeek .739 vs.\ .683, Llama-3.1 .738 vs.\ .663, Qwen3 .660 vs.\ .657; $+.045$, $p{=}.0001$). On \textsc {ZsRE-Conf}, \opstatic picks \texttt {L2}/\texttt {L1}/\texttt {L0} and scores below \fixed ($-.050$, $p{=}.0059$; DeepSeek .206/.224, Llama .228/.251, Qwen .148/.258)}{table.caption.42}{}}
-\gdef \@abspage@last{16}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Cross-half labeled static calibration transfer (left) and offline aggregation comparison between voting (\textsc  {OpRank-Static}\xspace  ) and mean normalized rank score (right) on the 100-request \textsc  {CounterFact} scan. Cross-half selects the best layer on one 50-request half and evaluates it on the other (scoring .061 below the in-half oracle and .007 below \textsc  {Fixed}\xspace  ). Voting and mean-score aggregation select the same layers for all six \textsc  {CounterFact} pairs and for 14 of the 18 pairs across the three reported reference sets (differing on \textsc  {WikiCF} Llama R/AE and \textsc  {ZsRE} Llama R [L23 vs.\ L1] and Qwen R [L7 vs.\ L6]).}}{14}{table.caption.36}\protected@file@percent }
+\newlabel{tab:app_transfer}{{6}{14}{Cross-half labeled static calibration transfer (left) and offline aggregation comparison between voting (\opstatic ) and mean normalized rank score (right) on the 100-request \textsc {CounterFact} scan. Cross-half selects the best layer on one 50-request half and evaluates it on the other (scoring .061 below the in-half oracle and .007 below \fixed ). Voting and mean-score aggregation select the same layers for all six \textsc {CounterFact} pairs and for 14 of the 18 pairs across the three reported reference sets (differing on \textsc {WikiCF} Llama R/AE and \textsc {ZsRE} Llama R [L23 vs.\ L1] and Qwen R [L7 vs.\ L6])}{table.caption.36}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Layers selected offline by \textsc  {OpRank-Static}\xspace  across models, reported dataset families, and editors. For comparison, \textsc  {Fixed}\xspace  always uses layer~5 for \textsc  {ROME}/\textsc  {r-ROME}\xspace  and layer~6 for single-layer \textsc  {AlphaEdit}\xspace  . Selected layers need not lie in the highest-scoring depth band (e.g., Llama-3.1/\textsc  {AlphaEdit}\xspace  selects L24, in the Late band, on \textsc  {CounterFact}).}}{14}{table.caption.38}\protected@file@percent }
+\newlabel{tab:opstatic_layers}{{7}{14}{Layers selected offline by \opstatic across models, reported dataset families, and editors. For comparison, \fixed always uses layer~5 for \textsc {ROME}/\rrome and layer~6 for single-layer \aedit . Selected layers need not lie in the highest-scoring depth band (e.g., Llama-3.1/\aedit selects L24, in the Late band, on \textsc {CounterFact})}{table.caption.38}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Standalone \textsc  {r-ROME}\xspace  results averaged equally across three models (\textbf  {CF-C}=\textsc  {CF-Conf}, \textbf  {Zs-C}=\textsc  {ZsRE-Conf}). On \textsc  {CF-Conf}, \textsc  {OpRank-Static}\xspace  exceeds \textsc  {Fixed}\xspace  on all three models (DeepSeek .739 vs.\ .683, Llama-3.1 .738 vs.\ .663, Qwen3 .660 vs.\ .657; $+.045$, $p{=}.0001$). On \textsc  {ZsRE-Conf}, \textsc  {OpRank-Static}\xspace  picks \texttt  {L2}/\texttt  {L1}/\texttt  {L0} and scores below \textsc  {Fixed}\xspace  ($-.050$, $p{=}.0059$; DeepSeek .206/.224, Llama .228/.251, Qwen .148/.258).}}{14}{table.caption.39}\protected@file@percent }
+\newlabel{tab:app_rrome}{{8}{14}{Standalone \rrome results averaged equally across three models (\textbf {CF-C}=\textsc {CF-Conf}, \textbf {Zs-C}=\textsc {ZsRE-Conf}). On \textsc {CF-Conf}, \opstatic exceeds \fixed on all three models (DeepSeek .739 vs.\ .683, Llama-3.1 .738 vs.\ .663, Qwen3 .660 vs.\ .657; $+.045$, $p{=}.0001$). On \textsc {ZsRE-Conf}, \opstatic picks \texttt {L2}/\texttt {L1}/\texttt {L0} and scores below \fixed ($-.050$, $p{=}.0059$; DeepSeek .206/.224, Llama .228/.251, Qwen .148/.258)}{table.caption.39}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Held-out sub-metric means (\texttt  {Eff}, \texttt  {Gen}, \texttt  {Loc}, \texttt  {KR}, harmonic mean $H\uparrow $, and zero-score edits \textbf  {Zero\%}$\downarrow $) across six model--editor pairs (nominal $n$, model-specific eligibility; App.~\ref {app:exp}). On \textsc  {ZsRE-Conf}, \textsc  {OpRank-Static}\xspace  raises the non-zero edit rate $P(H{>}0)$ from .263 to .360 and 3-metric score without \texttt  {Loc} ($H_{\text  {no-Loc}}$) from .549 to .586 versus \textsc  {Fixed}\xspace  .}}{15}{table.caption.40}\protected@file@percent }
+\newlabel{tab:app_submetrics}{{9}{15}{Held-out sub-metric means (\texttt {Eff}, \texttt {Gen}, \texttt {Loc}, \texttt {KR}, harmonic mean $H\uparrow $, and zero-score edits \textbf {Zero\%}$\downarrow $) across six model--editor pairs (nominal $n$, model-specific eligibility; App.~\ref {app:exp}). On \textsc {ZsRE-Conf}, \opstatic raises the non-zero edit rate $P(H{>}0)$ from .263 to .360 and 3-metric score without \texttt {Loc} ($H_{\text {no-Loc}}$) from .549 to .586 versus \fixed }{table.caption.40}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Per-pair harmonic score $H\uparrow $ across all five reported evaluation splits, three models, and two primary editors. \textbf  {Bold} marks the unrounded row maximum.}}{15}{table.caption.41}\protected@file@percent }
+\newlabel{tab:app_cells}{{10}{15}{Per-pair harmonic score $H\uparrow $ across all five reported evaluation splits, three models, and two primary editors. \textbf {Bold} marks the unrounded row maximum}{table.caption.41}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Per-model selection latency, end-to-end editing time (E2E), and peak GPU tensor memory on an A100-80GB GPU (first 20 \textsc  {WikiCF} requests; R=\textsc  {ROME}, AE=\textsc  {AlphaEdit}\xspace  ). All-layer factor preload adds 12.80\,s on average; cached factor sizes are 14.0/25.3/21.4\,GiB (\textsc  {ROME}) and 10.0/23.6/11.4\,GiB (\textsc  {AlphaEdit}\xspace  ).}}{15}{table.caption.42}\protected@file@percent }
+\newlabel{tab:app_efficiency}{{11}{15}{Per-model selection latency, end-to-end editing time (E2E), and peak GPU tensor memory on an A100-80GB GPU (first 20 \textsc {WikiCF} requests; R=\textsc {ROME}, AE=\aedit ). All-layer factor preload adds 12.80\,s on average; cached factor sizes are 14.0/25.3/21.4\,GiB (\textsc {ROME}) and 10.0/23.6/11.4\,GiB (\aedit )}{table.caption.42}{}}
+\gdef \@abspage@last{15}

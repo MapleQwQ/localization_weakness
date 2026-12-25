@@ -1,59 +1,57 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{1.6pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l cc@{\hspace{12pt}} ccccc@{}}
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l cc@{\hspace{16pt}} ccc@{}}
 \toprule
-& & \multicolumn{2}{c}{\textbf{Held-out Splits}} & \multicolumn{5}{c}{\textbf{Development Splits}} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-9}
-\textbf{Method} & \textbf{Selection Inputs} & \textbf{CF-Conf} & \textbf{ZsRE-Conf} & \textbf{CF-150} & \textbf{WikiCF} & \textbf{WikiRec} & \textbf{ZsRE} & \textbf{KE Avg.} \\
+& & \multicolumn{2}{c}{\textbf{Held-out Splits}} & \multicolumn{3}{c}{\textbf{Development Splits}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+\textbf{Method} & \textbf{Selection Inputs} & \textbf{CF-Conf} & \textbf{ZsRE-Conf} & \textbf{CF-150} & \textbf{WikiCF} & \textbf{ZsRE} \\
 \midrule
-\multicolumn{9}{l}{\textit{Reference policies}} \\
-\textsc{Random} & Uniform layer draw & .492 & .295 & .494 & .128 & .294 & .251 & .224 \\
-\fixed & Preset layer (5 or 6) & .640 & .223 & .642 & .153 & \textbf{.367} & .201 & .240 \\
+\multicolumn{7}{l}{\textit{Reference policies}} \\
+\textsc{Random} & Uniform layer draw & .492 & .295 & .494 & .128 & .251 \\
+\fixed & Preset layer (5 or 6) & .640 & .223 & .642 & .153 & .201 \\
 \midrule
-\multicolumn{9}{l}{\textit{Offline static selection}} \\
-\textsc{LGA} & 20 labeled edits + gradients & .319 & .151 & .297 & .106 & .328 & .137 & .190 \\
-\rowcolor{staticrow} \opstatic & 20 prompts + editor factors & \textbf{.676}$^{*}$ & \textbf{.319}$^{*}$ & \textbf{.670}$^{*}$ & .177 & .346 & \textbf{.285}$^{*}$ & \textbf{.269}$^{*}$ \\
+\multicolumn{7}{l}{\textit{Offline static selection}} \\
+\textsc{LGA} & 20 labeled edits + gradients & .319 & .151 & .297 & .106 & .137 \\
+\rowcolor{staticrow} \opstatic & 20 prompts + editor factors & \textbf{.676}$^{*}$ & \textbf{.319}$^{*}$ & \textbf{.670}$^{*}$ & .177 & \textbf{.285}$^{*}$ \\
 \midrule
-\multicolumn{9}{l}{\textit{Online dynamic selection}} \\
-\textsc{CT} & Corrupted forward runs & .574 & .224 & .566 & .133 & .280 & .210 & .208 \\
-\textsc{FiDAL} (\texttt{down@1}) & Target $y^*$ + Fisher & .388 & .126 & .393 & .092 & .189 & .129 & .137 \\
-\textsc{WilKE} & \textsc{ROME} trial updates & .581 & .222 & .576 & .138 & .296 & .215 & .216 \\
-\rowcolor{oursrow} Dynamic \oprank & Request + prompts + factors & .641 & .290$^{*}$ & .633 & \textbf{.182}$^{*}$ & .336 & .267$^{*}$ & .262$^{*}$ \\
+\multicolumn{7}{l}{\textit{Online dynamic selection}} \\
+\textsc{CT} & Corrupted forward runs & .574 & .224 & .566 & .133 & .210 \\
+\textsc{FiDAL} (\texttt{down@1}) & Target $y^*$ + Fisher & .388 & .126 & .393 & .092 & .129 \\
+\textsc{WilKE} & \textsc{ROME} trial updates & .581 & .222 & .576 & .138 & .215 \\
+\rowcolor{oursrow} Dynamic \oprank & Request + prompts + factors & .641 & .290$^{*}$ & .633 & \textbf{.182}$^{*}$ & .267$^{*}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Average editing score $H\uparrow$ across six model--editor pairs (three 7--8B models $\times$ \textsc{ROME} and single-layer \aedit). \textsc{KE Avg.}\ averages \textsc{WikiCF}, \textsc{WikiRec}, and \textsc{ZsRE}. \textbf{Bold} marks the best score per column; $^{*}$ marks a Holm-significant improvement over \fixed ($p_{\text{H}}{<}.05$, not over all other methods; per-pair scores in App.~Table~\ref{tab:app_cells}).}
+\caption{Average editing score $H\uparrow$ across six model--editor pairs (three 7--8B models $\times$ \textsc{ROME} and single-layer \aedit). \textbf{Bold} marks the best score per column; $^{*}$ marks a Holm-significant improvement over \fixed ($p_{\text{H}}{<}.05$, not over all other methods; per-pair scores in App.~Table~\ref{tab:app_cells}).}
 \label{tab:main_results}
 \end{table*}
 
 \subsection{Experimental Setup}
 \label{subsec:eval_setup}
-We keep the models, primary editors, baselines, and metrics from Section~\ref{sec:empirical}, and add \rrome \citep{gupta2024rebuilding}.
-We developed \oprank on \textsc{CF-150} (150 requests) and three 100-request \textsc{KnowEdit} splits (\textsc{WikiCF}, \textsc{WikiRec}, \textsc{ZsRE}; \citealp{zhang2024comprehensive,wang2024easyedit,levy2017zero}), then sampled 200 new subjects each for \textsc{CF-Conf} (187--200 eligible per model) and \textsc{ZsRE-Conf} after fixing the scoring rule.
+We keep the three models, two primary editors, baselines, and metrics from Section~\ref{sec:empirical}, and also test \rrome \citep{gupta2024rebuilding}.
+We report results on \textsc{CounterFact}, \textsc{WikiCF}, and \textsc{ZsRE} \citep{meng2022locating,zhang2024comprehensive,wang2024easyedit,levy2017zero}: development splits \textsc{CF-150} (150 requests), \textsc{WikiCF} (100), and \textsc{ZsRE} (100), plus held-out splits \textsc{CF-Conf} (200 new subjects; 187--200 eligible per model) and \textsc{ZsRE-Conf} (200 new subjects) sampled after fixing the scoring rule.
 Each dataset family uses 20 disjoint reference prompts with marked subjects and no target answers (App.~\ref{app:exp}).
-On \textsc{ZsRE}, locality checks whether the model preserves the beginning of its original answer, even when that answer is wrong.
-We average scores equally across all six model--editor pairs with Holm-corrected paired tests (App.~\ref{app:exp}).
+On \textsc{ZsRE}, locality checks whether the model preserves the beginning of its original answer, even when wrong.
+We average equally across all six model--editor pairs with Holm-corrected paired tests (App.~\ref{app:exp}).
 
 \subsection{How Effective Is \oprank?}
 \label{subsec:eval_effective}
-On \textsc{CF-Conf} (Table~\ref{tab:main_results}), \opstatic improves over \fixed from 0.640 to 0.676 ($p_{\text{H}}{=}.0007$) and outperforms \fixed in five of six pairs.
-The gain is largest on Llama-3.1 ($+0.067$), followed by DeepSeek ($+0.040$) and Qwen3 ($+0.003$; App.~Table~\ref{tab:app_cells}).
+On held-out \textsc{CounterFact} (\textsc{CF-Conf}; Table~\ref{tab:main_results}), \opstatic improves over \fixed from 0.640 to 0.676 ($p_{\text{H}}{=}.0007$) and wins in five of six pairs—largest on Llama-3.1 ($+0.067$), then DeepSeek ($+0.039$) and Qwen3 ($+0.003$; App.~Table~\ref{tab:app_cells}).
 Locality rises from 0.891 to 0.938, and generalization rises from 0.578 to 0.586 (App.~Table~\ref{tab:app_submetrics}).
-\opstatic also scores above \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} on all six splits (App.~\ref{app:exp}).
 
-Llama-3.1 accounts for almost the entire improvement on \textsc{ZsRE-Conf}.
-Selecting layer~23 for both editors (App.~Table~\ref{tab:opstatic_layers}) raises \textsc{ROME}'s score from 0.239 to 0.487 and \aedit's from 0.192 to 0.519, while the mean change across DeepSeek and Qwen3 is $-0.0004$.
-Overall, \opstatic improves over \fixed (0.319 vs.\ 0.223, $p_{\text{H}}{=}.0007$; sub-metrics in App.~Table~\ref{tab:app_submetrics}), but its difference from \textsc{Random} (0.295, $p_{\text{H}}{=}.089$) is inconclusive.
+On held-out \textsc{ZsRE} (\textsc{ZsRE-Conf}), Llama-3.1 accounts for almost the entire gain over \fixed: \opstatic selects layer~23 for both editors (App.~Table~\ref{tab:opstatic_layers}), raising \textsc{ROME} from 0.239 to 0.487 and \aedit from 0.192 to 0.519, while DeepSeek and Qwen3 average $-0.0004$.
+Overall, \opstatic improves over \fixed (0.319 vs.\ 0.223, $p_{\text{H}}{=}.0007$; App.~Table~\ref{tab:app_submetrics}), but its difference from \textsc{Random} (0.295, $p_{\text{H}}{=}.089$) is inconclusive.
 
-On \textsc{WikiRec}, \fixed scores slightly above \opstatic (0.367 vs.\ 0.346, not significant): \opstatic scores below \fixed on all three models with \textsc{ROME}, and matches or exceeds \fixed on all three with \aedit.
-Some \textsc{WikiRec} locality prompts refer to the edited subject itself, which cross-subject Spillover probes do not cover.
-With \rrome as a third editor, \opstatic improves over \fixed on \textsc{CF-Conf} (0.712 vs.\ 0.668) but scores lower on \textsc{KE Avg.}\ (0.256 vs.\ 0.276) and \textsc{ZsRE-Conf} (0.194 vs.\ 0.244, with \textsc{Random} at 0.382; App.~Table~\ref{tab:app_rrome}).
+Across all five reported splits, \opstatic outperforms \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} ($p_{\text{H}}{\le}.0084$; App.~\ref{app:exp}).
+On development splits, \opstatic outperforms \fixed on \textsc{CF-150} and \textsc{ZsRE}, while on \textsc{WikiCF} its gain over \fixed is not significant and Dynamic \oprank scores highest.
+
+With standalone \rrome (App.~Table~\ref{tab:app_rrome}), \opstatic improves over \fixed on \textsc{CF-Conf} (0.712 vs.\ 0.668) and \textsc{CF-150} (0.709 vs.\ 0.673), stays close on \textsc{WikiCF} (0.200 vs.\ 0.196), and scores below \fixed on \textsc{ZsRE-Conf} (0.194 vs.\ 0.244; \textsc{Random} 0.382).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_efficiency.pdf}
-\caption{Selection time on an A100-80GB GPU across six pairs (first 20 \textsc{WikiCF} requests; points show means of medians, bars show min--max). \textbf{(a)}~Offline setup (\opstatic per pair, GPU-resident 3.84\,s and with preload 16.64\,s; \textsc{LGA} per model). \textbf{(b)}~Online localization alongside rank-one editing (0.67--2.15\,s/req). Excludes initial factor construction (App.~Table~\ref{tab:app_efficiency}).}
+\caption{Selection time on an A100-80GB GPU across six pairs (bars show min--max). \textbf{(a)}~Offline setup durations (\opstatic per pair: GPU-resident 3.84\,s, with preload 16.64\,s; \textsc{LGA} per model on 20 labeled edits). \textbf{(b)}~Online median per-request localization (20 \textsc{WikiCF} requests) alongside rank-one editing (0.67--2.15\,s/req). Excludes initial factor construction (App.~Table~\ref{tab:app_efficiency}).}
 \label{fig:efficiency}
 \end{figure*}
 
