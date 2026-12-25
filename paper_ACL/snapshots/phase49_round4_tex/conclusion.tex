@@ -1,0 +1,8 @@
+Layer selection for model editing involves two distinct decisions: which layers an editor should favor overall, and which individual requests should receive them.
+On our complete all-layer scan, three existing dynamic localizers show small average matching gains with substantial variation across editors, and a held-out \textsc{FiDAL} panel confirms that a particular editor can benefit from matching.
+Transferring a layer choice across editors is also costly whenever their preferred depths diverge, showing that effective layer selection depends on both the model and the editor's update rule.
+
+Our unlabeled probe \oprank clarifies both the promise and limits of editor-aware layer reuse.
+When probe geometry aligns with the metric, offline voting over 20 unlabeled prompts approaches supervised scan calibration without labels or trial edits, largely through a smooth depth-dependent response scale.
+When the metric instead rewards preserving other facts about the edited subject, stable votes can still concentrate on a poor layer.
+We recommend evaluating future localizers with frequency-preserving controls, cross-editor transfer, and sensitivity to prompts and objectives; reliable request matching remains open.

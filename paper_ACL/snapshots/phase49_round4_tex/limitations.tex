@@ -1,0 +1,16 @@
+\paragraph{Scope and model selection.}
+We study independent, single-layer edits on English factual benchmarks.
+Complete global reassignment was available for only three of 36 original-localizer panels across the confirmation splits, all on DeepSeek with single-layer \aedit, which limits conclusions about replication across editors and models.
+Our intervals condition on the observed relations and model suite and do not correct for finalizing the three-model suite after broader results including GPT-J (App.~\ref{app:exp}).
+
+\paragraph{Interpreting response scale.}
+Response scale depends on the editor's native normalization, and our smooth depth controls still rely on editor-specific reference responses.
+Selection ablations leave the final editor unchanged and cannot isolate the contributions of value fitting, regularization, or downstream propagation.
+
+\paragraph{Reference prompts and objectives.}
+The ten additional reference sets reuse the same held-out test requests.
+On \textsc{ZsRE}, locality rewards preserving existing output prefixes, including incorrect ones, and the comparison with \textsc{Random} conditions on one sampled assignment.
+Choosing a reliable reuse policy for an unfamiliar distribution remains open.
+
+\paragraph{Computational cost.}
+Reported timings assume precomputed editor factors; we measure loading and selection but lack comparable end-to-end factor-construction timings for all-layer versus preset-only deployments.

@@ -63,16 +63,17 @@ Because $T_\ell$ and $B_\ell$ have different scales, we rank valid layers separa
     S_\ell(x) = \widetilde{R}_\ell\bigl(T(x)\bigr) + \widetilde{R}_\ell\bigl(-B(x)\bigr).
 \label{eq:oprank}
 \end{equation}
-With the candidate layers fixed, a common positive rescaling leaves both rankings unchanged.
-A scale that varies across layers can change both rankings and hence the selected layer.
+Rank normalization removes scale differences between the two signals without adding tunable weights and prevents a single extreme layer from dominating the sum.
+With the candidate layers fixed, a common positive rescaling leaves both rankings unchanged, whereas a scale that varies across layers can change both rankings and hence the selected layer.
 
 \subsection{Offline Selection with \opstatic}
 \label{subsec:method_selection}
 \textbf{\opstatic} selects one layer for a model, editor, and dataset family (Figure~\ref{fig:oprank_framework}).
-Each of the 20 reference prompts votes for its highest-scoring layer under Eq.~\eqref{eq:oprank}.
-The layer with the most votes is reused for subsequent edits without online localization.
+Motivated by our empirical finding that layer-level preferences carry much of the gain of dynamic localizers, each of the 20 unlabeled reference prompts votes for its highest-scoring layer under Eq.~\eqref{eq:oprank}.
+The layer with the most votes is reused for all subsequent edits without online localization, labels, or trial edits.
 We break ties in vote counts by the mean score and then by the lower layer index (App.~\ref{app:method}).
 
 For comparison, \textbf{Dynamic \oprank} scores each incoming request against all 20 reference prompts.
 Both policies use the same proxy.
-Voting favors layers that frequently rank first, which can differ from the layer that maximizes expected editing quality in Eq.~\eqref{eq:opt_static}.
+Plurality voting gives each prompt one vote and favors frequent first-place finishes, which can differ from maximizing expected editing quality in Eq.~\eqref{eq:opt_static}.
+We retain this originally specified rule and compare it with maximizing the mean proxy score in Section~\ref{subsec:eval_effective}.

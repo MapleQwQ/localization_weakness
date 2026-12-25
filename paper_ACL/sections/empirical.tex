@@ -58,10 +58,10 @@ Causal Tracing (\textsc{CT}; \citealp{meng2022locating}), \textsc{WilKE} \citep{
 
 \paragraph{Finding 1: Preset layers remain competitive.}
 Preset layers achieve the highest average score among the tested selectors (0.580) and lead in four of the six model--editor pairs (Table~\ref{tab:emp_main}).
-Their strong performance on the original prompt still leaves an important gap: although efficacy reaches 0.987, 191 of the 600 preset edits fail on every paraphrase.
-The Dynamic Oracle reaches 0.784, compared with 0.620 for the best shared layer, showing substantial headroom for per-request selection.
+Their strong performance on the original prompt still leaves an important gap: although efficacy reaches 0.987, 191 of all 600 preset edits fail on every paraphrase.
+The Dynamic Oracle reaches 0.784 versus 0.620 for the best shared layer, showing substantial in-sample headroom for per-request selection.
 
-\paragraph{Finding 2: Request matching leaves substantial fixed-frequency headroom unused.}
+\paragraph{Finding 2: Matching gains vary across editors.}
 A dynamic localizer can benefit from favoring generally useful layers or from assigning those layers to the requests that benefit most.
 To distinguish these effects, we shuffle the selected layers $\{\hat{\ell}_j\}_{j=1}^n$ across the $n{=}100$ requests within each model, editor, and localizer (Figure~\ref{fig:swap_decomp}a).
 This preserves each layer's frequency $p_\ell = \frac{1}{n}\sum_j \mathbb{I}[\hat{\ell}_j{=}\ell]$ while breaking the original request--layer assignment.
@@ -75,13 +75,13 @@ Under a uniform permutation $\pi$, the expected score is
 \end{equation}
 We call the difference between the observed and shuffled scores \emph{request matching}; the difference between the shuffled score and \textsc{Random} measures \emph{layer preference}.
 
-Across 18 model--editor--localizer panels, observed assignments average 0.475 versus 0.472 after shuffling (Figure~\ref{fig:swap_decomp}b), a mean matching gain of $+0.003$ (95\% CI $[-0.008, 0.013]$; mean absolute effect 0.020).
-Holding every layer count fixed, an optimal assignment using the observed outcomes gains 0.183 over the same shuffle (0.120 within relations; App.~\ref{app:method}).
-Thus, the small signed average is not caused by layer-distribution collapse: the signed mean gain is only 1.5\% of this in-sample upper bound, with substantial variation across editors (App.~Table~\ref{tab:app_f2}).
+Across 18 panels, the observed score is 0.475 versus 0.472 after shuffling (Figure~\ref{fig:swap_decomp}b), a signed gain of $+0.003$ (95\% CI $[-0.008, 0.013]$; mean absolute panel effect 0.020).
+Matching averages $-0.013$ for \textsc{ROME} and $+0.018$ for \aedit, although the editor gap weakens without \textsc{FiDAL} and the \aedit gain drops from $+0.035$ to $+0.003$ across the two 50-request cohorts.
 
-Matching averages $-0.013$ for \textsc{ROME} and $+0.018$ for \aedit, although the latter falls from $+0.035$ to $+0.003$ across the two 50-request cohorts and the editor gap weakens without \textsc{FiDAL}.
-Layer preference contributes $+0.035$ overall; for \textsc{WilKE}, it falls from $+0.092$ against all layers to $+0.029$ against uniform selection within its first-half search domain.
-Equation~\eqref{eq:swap_bound} guarantees that some shared layer matches or exceeds the shuffled score on these observed requests; reusing a shared layer across editors raises a separate risk.
+Keeping every layer count unchanged still permits much better assignments: an outcome-informed assignment gains 0.183 over the shuffle, or 0.120 within relations (App.~Table~\ref{tab:app_f2}).
+This in-sample bound quantifies outcome heterogeneity; how much of it can be predicted before editing remains open.
+Layer preference contributes $+0.035$ overall, and for \textsc{WilKE} about 69\% of its all-layer preference comes from restricting search to the first half of the model.
+Equation~\eqref{eq:swap_bound} guarantees that some shared layer matches or exceeds the shuffled score on these requests; we revisit matching on held-out requests in Section~\ref{subsec:eval_effective}.
 
 \paragraph{Finding 3: Transferring early layers across editors can be costly.}
 On DeepSeek and Llama-3.1, \textsc{ROME} performs well near the input, where \aedit often fails to install the new answer (Figure~\ref{fig:empirical_curves}).
@@ -89,12 +89,12 @@ On Qwen3, both editors rank layers similarly ($\rho{=}0.862$).
 
 We select a layer on nine relations and evaluate it on the tenth, rotating across all ten relations.
 Using \textsc{ROME}'s layer costs \aedit 0.154 on average (95\% CI $[0.029, 0.240]$), including a drop from 0.558 to 0.219 on Llama-3.1.
-The loss remains 0.062 without Llama-3.1 and ranges from 0.071 to 0.254 when omitting one relation and repeating selection (App.~Table~\ref{tab:app_depth}).
-The sub-metrics reveal different failure modes: moving \aedit to \textsc{ROME}'s early layer cuts efficacy (0.993 to 0.759) and generalization (0.535 to 0.384), whereas moving \textsc{ROME} to \aedit's layer preserves efficacy and mainly lowers locality (0.874 to 0.731).
-Excluding layers 0--3 before selection cuts the loss to 0.046 (paired reduction $0.108$, 95\% CI $[0.027, 0.212]$).
+The loss remains 0.062 without Llama-3.1 and spans 0.071 to 0.254 when omitting one relation and repeating selection (App.~Table~\ref{tab:app_depth}).
+The two transfer directions affect different components of editing quality.
+Restricting both editors to layers~4 and above before re-selection reduces the loss to 0.046 (paired reduction $0.108$, $[0.027, 0.212]$); other early cutoffs also reduce the point estimate, although the trend reverses at layer~6.
 The reverse transfer costs 0.017, and the interval for the difference between directions includes zero ($0.138$, $[-0.002, 0.205]$).
 Sharing \aedit's layer remains competitive with separate selection (0.575 vs.\ 0.583).
 
 \paragraph{What can we measure before editing?}
-The scan reveals frequent failures on paraphrases and unrelated facts even when an edit installs the requested answer (24.6\% preserve at most half of tested neighborhood facts).
+Across all 17,217 scan edits that install the target answer ($\texttt{Eff}{=}1$), 24.6\% (4,241) preserve at most half of tested neighborhood facts.
 We therefore probe whether an update remains active for the same subject across contexts and how strongly it responds to other subjects.

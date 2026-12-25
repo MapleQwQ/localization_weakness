@@ -1,0 +1,25 @@
+\subsection{Knowledge Editing}
+\label{subsec:form_ke}
+Let $f_\theta$ be an autoregressive language model with $L$ zero-indexed Transformer layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
+An editing request $r = (x, s, y^*)$ consists of a prompt $x$, a marked subject $s$, and a new answer $y^*$.
+The goal is to produce updated parameters $\theta'$ so that $f_{\theta'}$ predicts $y^*$ for $x$ and its paraphrases while preserving its answers on unrelated inputs.
+
+We consider one request at a time, starting from the same base parameters $\theta$.
+At layer $\ell$, a rank-one editor adds the outer product of two vectors to the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$:
+\begin{equation}
+    W_\ell' = W_\ell + \mathbf{v}_\ell \mathbf{d}_\ell^\top.
+\label{eq:rank1_update}
+\end{equation}
+Here, $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ specifies the output direction, and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ determines how strongly an input activates the update.
+
+\subsection{Layer Selection}
+\label{subsec:form_loc}
+Given $f_\theta$ and an editor $\mathcal{E}$, let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ denote the editing quality of applying $\mathcal{E}$ to request $r$ at layer $\ell$ (Section~\ref{sec:empirical}).
+Static selection chooses one shared layer for requests drawn from a distribution $\mathcal{D}$, whereas dynamic selection chooses a layer for each request:
+\begin{align}
+    \ell^*_{\mathrm{static}}(\mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
+    \ell^*_{\mathrm{dynamic}}(r, \mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
+\end{align}
+The Static and Dynamic Oracles estimate these two optima on the observed requests using editing outcomes.
+Their gap measures the potential of unrestricted request-specific selection on the observed requests.
+We also ask how much improvement remains possible when a localizer's layer frequencies are held fixed.

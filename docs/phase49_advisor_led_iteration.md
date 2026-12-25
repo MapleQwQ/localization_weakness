@@ -9,9 +9,9 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Previous (P48-R6) | 3.5 | 3.5 | 3.5 | **3.50** | 3.83 | 3.50 | 3.67 | Phase 48 终轮基线（证据链最全，但正文过载、防御性表达与冗余附表拉低 Excitement 与 Presentation） |
 | Round 1 | 3.5 | 3.5 | 3.5 | **3.50** | 3.67 | 3.67 | **4.00** | 统一主线重构、40/40 尺度入正文、Table 2 补共享策略、Table 3 单总体化、Fig.1/Fig.2 升级、删 LOMO-Depth、全稿 24→17 页；Presentation 全面跃升至 4.00，Excitement 升至 3.67 |
-| Round 2 | 待审 | 待审 | 待审 | — | — | — | — | Step 1–2 完成：诊断优先定位升级、零GPU完整补齐深度/扫描校准对照 + 2×3 方向×尺度交叉 + 排名变化路径 + 探针消融 + 删关系/删模型影响 + 末层纠偏，Fig.1/Fig.2 再精修，精确 8.00 页 / 全稿 17 页 / 0 Warnings |
-| Round 3 | — | — | — | — | — | — | — | 待定 |
-| Round 4 | — | — | — | — | — | — | — | 待定 |
+| Round 2 | 3.5 | 3.5 | 3.5 | **3.50** | 3.50 | **4.00** | 3.83 | 诊断优先重构 + 零GPU补齐深度/2×3交叉/排名路径/删组影响；**Excitement 全员跃升至 4.00**，第 7 页 ZsRE 单句措辞笔误被三审揪出拉低 Soundness |
+| Round 3 | 3.5 | 3.5 | 3.5 | **3.50** | **3.83** | **3.83** | **3.83** | 修复 ZsRE 归零与联合表 + 保频最优指派上界(.183/1.5%) + 深度匹配尺度 + Table 2/3；三项分维均达 **3.83**，但 Table 8 图注出现 43 vs 71 分母笔误，且三审一致将“原始定位器独立请求重排”与“ZsRE 主体错位/§6减负”列为升 4.0 的核心门槛 |
+| Round 4 | 进行中 | — | — | — | — | — | — | Step 1：资深导师诊断 Round 3 反馈并制定 Round 4（兼评估是否触发 Condition C） |
 | Round 5 | — | — | — | — | — | — | — | 待定 |
 
 ---
@@ -130,7 +130,67 @@
 - **三项冻结文件 SHA-256 逐字节核验一致** + **0 泄露检查通过** + **全页视觉核查通过**。
 - **快照归档**：`paper_ACL/snapshots/phase49_round2_main.pdf`（SHA-256 `92782fdb5c306e9e9e72dc6a6fdaaa27f2ec21d0785ed7f014b61ff7d7ee4f7f`）、`phase49_round2_tex/`、`phase49_round2_figs/`。
 
-### 5. Step 3 三位独立盲审派发状态
-- 即将提交本地 commit 并基于 Round 2 commit 在三个独立只读 worktree 并行派发全新盲审（`phase49-r2-reviewer-a`、`phase49-r2-reviewer-b`、`phase49-r2-reviewer-c`）。
+- **Git Commit**：`bcf87fd3afd0dc1316a9b0b752dfb47d2825d29a`（`bcf87fd`）。
+
+### 5. 独立审稿结果汇总（Step 3）
+三位全新独立盲审（`gpt-6.3-astra · high`，`read_only`，三个独立 worktree，仅审阅 `paper_ACL/snapshots/phase49_round2_main.pdf`）已完成并清理 worktree，原文归档如下：
+- **Reviewer A**：`Soundness 3.5 / Excitement 4.0 / Presentation 4.0 / Overall 3.5`（`docs/phase49_r2_reviewer_a.md`）
+- **Reviewer B**：`Soundness 3.5 / Excitement 4.0 / Presentation 4.0 / Overall 3.5`（`docs/phase49_r2_reviewer_b.md`）
+- **Reviewer C**：`Soundness 3.5 / Excitement 4.0 / Presentation 3.5 / Overall 3.5`（`docs/phase49_r2_reviewer_c.md`）
+- **本轮均值**：`Overall 3.50`（**`Excitement 4.00`** 三审全 4.0，`Presentation 3.83`，`Soundness 3.50`）；自动进入 **Round 3**。
+
+---
+
+## Round 3
+
+### 1. 起始论文版本与导师方案
+- **起始论文 PDF**：`paper_ACL/snapshots/phase49_round2_main.pdf`（commit `bcf87fd`，17 页，正文精确 8.00 页整）。
+- **Step 1 资深导师完整精修方案**：`docs/phase49_r3_advisor.md`（`phase49-r3-advisor`，`gpt-6.3-astra · high`，`read_only`，全零 GPU 核查 ZsRE 35,400 条端点、18 面板线性指派最优匹配上界与全套深度匹配尺度对照）。
+
+### 2. 核心清零改写与零 GPU 固化实测（`results/phase49_r3/phase49_r3_summary.json`）
+- **P0-1 彻底修复 ZsRE 归零算术与联合归零表**：核实全部 35,400 条端点最大误差 `0.000000`；`Loc = (m_1+m_2)/2 ∈ {0, 0.5, 1}`，清除原误句，补上 111 条共同 `Eff=Gen=1` 请求中 `63 vs. 30` 与 200 条中 `66 挽救 vs. 13 损失` 的配对证据，附录 Table 8(b) 补全互斥归零交叉计数与 `Loc` 分布；明示全部 400 条 ZsRE locality 提示均属同主体 `Relation_Specificity`。
+- **P0-2 保频最优指派上界与 WilKE 原生域**：18 面板固定频率最优指派上界达 **$U=.183$**（关系内 `.120`，有效层数 `7.04`），实际有符号平均匹配收益（`+.003`）仅占 **1.5%**（关系内 **3.7%**），排除“选层塌缩”解释；WilKE 全层偏好 `+.092` 分解为前半层搜索域 `+.064` + 域内偏好 `+.029`；补原始 50 vs. 新增 50 两队列与历史 48 条 GPT-J 共同扫描。
+- **P0-3 深度匹配响应尺度对照（零缺失端点！）**：两段尺度（L0–3 vs. L4+）恢复 `CF-Scan / CF-Conf / ZsRE-Conf` 增益的 **92% / 82% / 20%**；内部层 $\mathcal{C}_2$ 域内重拟合二次对数曲线分别得 `.565 / .640 / .322`（对照实测 `MeanSc .571 / .643 / .301`），四层块内残差置换（256 次）结果相近（`.565` Scan / `.298` ZsRE），如实披露全层拟合敏感性（`.048` 扫描差）并修正 `Scan C0 MeanSc−Unit` 为 `+.217`。
+- **P0-4 叙事减负与细节清零**：Table 2 改为十组均值优先 + 三段清晰分组；Page 7 增设正式编号 **Table 3**（L1 vs. L23 含 `Votes, S, Gen, Loc, H, Zero%`）与 **Table 4**（2×3 方向×尺度）左右对称排布；统一全稿 `CF-Conf Spec−Fixed` CI 为 `[+.014,+.044]`；删除经验性 `matches`；补去 Llama-3.1/ROME 后三方均值（`.275/.282/.270`，两区间均跨零）、静态并列敏感性、Table 12 目标重选层说明与 ROME 键前向说明。
+
+### 3. 编译、合规验收与快照提交
+- **编译结果**：**0 Warnings / 0 Overfull `\hbox` / 0 Undefined refs**；全稿 **17 页**（正文 4 表 + 附录精确 10 表 + Figure 4）；**正文精确 8.00 页整**（Page 8 `y=[74.3, 775.2]`，Page 9 `Limitations` 起于 `y=73.6`）；三项冻结 SHA-256 一致；0 泄露；全页视觉核查通过。
+- **归档快照与提交**：`paper_ACL/snapshots/phase49_round3_main.pdf`（SHA-256 `63725394741f5b18e72204cda58c57dd6cdf6d5a5c1d1f1b603280527641e6f0`），commit `6c6b5f9`（`6c6b5f9cd595587f1083d2a18b95374a07423123`）。
+
+### 4. 独立审稿结果汇总（Step 3）
+三位全新独立盲审（`gpt-6.3-astra · high`，`read_only`，三个独立 worktree，仅审阅 `paper_ACL/snapshots/phase49_round3_main.pdf`）已完成并清理 worktree，原文归档如下：
+- **Reviewer A（KE 专家）**：`Soundness 4.0 / Excitement 3.5 / Presentation 4.0 / Overall 3.5`（`docs/phase49_r3_reviewer_a.md`）
+- **Reviewer B（实证/机制专家）**：`Soundness 3.5 / Excitement 4.0 / Presentation 4.0 / Overall 3.5`（`docs/phase49_r3_reviewer_b.md`）
+- **Reviewer C（通用 NLP / Presentation 专家）**：`Soundness 4.0 / Excitement 4.0 / Presentation 3.5 / Overall 3.5`（`docs/phase49_r3_reviewer_c.md`）
+- **本轮均值**：`Overall 3.50`（未达 $\ge 4.0$ 终止条件）；**三大分维全部达到 `3.83`**（Soundness `3.83`，Excitement `3.83`，Presentation `3.83`）。
+
+### 5. Round 3 反馈总结与下一步
+- **重大认可**：ZsRE 算术修复成功（Soundness 从 3.50 跃升至 3.83，A 与 C 均给 4.0），保频最优指派上界（`U=.183 / 1.5%`）与 WilKE 原生域分解获三审高度赞扬！
+- **剩余精准瓶颈**：
+  1. **Table 8(b) 图注分母笔误（A、B、C 三审全员指出！）**：将 `Loc=.5` 全组（`n=71`）均分 `.484` 与 `Loc=1` 全组（`n=18`）均分 `.666` 误归于 43/12 条正分子集（正分子集真实均分约为 `.80` 与 `1.00`）；
+  2. **原始三定位器在独立请求上的保频重排（A #1、B #1、C #1）**；
+  3. **ZsRE 同主体异关系 locality vs. 异主体 Spillover 结构错位（A/B/C 共同指出）** 与 **§6.2–§6.3 叙事减负（C Presentation 3.5→4.0）** + 若干 Minor（表 5 最后一行拆行、表 9 引用修正、摘要加 `[0,1]` 范围、统一定义 `C0/C1/C2`）。
+- **终止判定**：`Overall Avg = 3.50 < 4.00`；属于 Round 3，未达 Condition B（5 轮）；尚有明确可修复的 Table 8 分母错误与叙事/结构提升空间，自动进入 **Round 4（Step 1 资深导师深度诊断，同时评估边际收益与 Condition C）**。
+
+---
+
+## Round 4
+
+### 1. 起始论文版本与导师方案
+- **起始论文 PDF**：`paper_ACL/snapshots/phase49_round3_main.pdf`（commit `6c6b5f9`，17 页，正文精确 8.00 页整，Round 3 三项分维均达 `3.83`，Overall `3.50`）。
+- **Step 1 资深导师完整精修方案**：`docs/phase49_r4_advisor.md`（`phase49-r4-advisor`，`gpt-6.3-astra · high`，`read_only`，全零 GPU 核查 126,217 条已缓存端点并挖掘 3 个 100% 完整独立留出原始定位器重排面板 + 全部 6 个 ZsRE-Conf Dynamic OpRank 面板）。
+
+### 2. 核心修改与零 GPU 固化验证（`results/phase49_r4/phase49_r4_summary.json`）
+- **P0-1 零缺失独立留出重排证据（§6.2 + Table 6(b)）**：全面普查 36 个留出原始定位器面板，定位 3 个零缺失完整面板（全在 `DeepSeek/AlphaEdit`）：`CF-Conf FiDAL` 真实匹配收益达 **`+.038 [+.009, +.067]`**（`U=.140`，`n=187`；关系内 `+.028`，与扫描期 `+.037` 高度一致），`ZsRE-Conf WilKE/FiDAL` 接近零（`-.004 / -.003`）；补齐全部 6 个 `ZsRE-Conf Dynamic OpRank` 完整面板（`+.001 [-.015, +.018]`，`U=.381`），并在 Limitations 坦诚说明 3/36 覆盖边界与单模型单编辑器属性。
+- **P0-2 彻底修复 Table 8(b) 分母笔误与补全 ShAE 归零行**：明确区分 L1 全组 `Loc=.5/1`（`n=71/18`）含零均分 `.484/.666` 与正分子集（`n=43/12`）条件均分 `.799/.999`；增补 `6-Pair 10-Set ShAE (12k)` 完整 `Loc` 分布（`4047/4282/3671`）与互斥归零计数（`Only L=2691`、`Zero=7460`、`2691/7231=37.2%`）。
+- **P0-3 全表统一统计口径与补齐高价值机制证据**：统一 Table 6(a) 共享请求自助法区间（`seed=202752`）、修正 `FiDAL M/U=3.4%` 与 `Dynamic OpRank Pref=+.126`，新增 18 面板双侧 Holm 置换检验（`min p_adj=.254`，`0/18`）；统一 Tables 10–13 双向自助法区间（`seed=202761`）；Table 5(c) 拆行 `Spec−Joint` / `Spec−ShAE` 并新增 Table 5(d) 连续早层截断敏感性（`Full .154 → L2+ .125 → L3+ .105 → L4+ .046 → L5+ .011 → L6+ .042`）；Table 12(c) 新增 ZsRE 十组 `ShAE − Spec/Dynamic/Fixed` 全六目标检验；Table 11(b) 补投影方向下早层 rank 降幅（`.447–.779`）；Table 14 补主参考集尺度直接迁移至十组（CF `.641/.641`、ZsRE `.302/.303`，四区间全跨零）。
+- **P0-4 叙事减负与图表精修（回应 Reviewer C Presentation）**：重写精简 §6.2–§6.3，正面直述 ZsRE 同主体 `Relation_Specificity` 局部性与异主体 `Spillover` 的结构错位（附 App. B 词法重叠 `32/200` 与共享前缀 `2/400` 审计）；主文明确定义 $\mathcal{C}_0/\mathcal{C}_1/\mathcal{C}_2$；精修 **Figure 3**（`Input factor`、`Fit output vector`、`20 reference prompts`）；Table 2 去除 `same` 重复并显式标注 `OpRank-Static`、Table 3 改 `Votes/200`、修正正文 `ROS` 引用为 `App. Table 9`、§6.4 明示 `10.0–25.3 GiB` 缓存开销、App. B 列出 AlphaEdit 五条前缀与 SHA-256 构造细节。
+
+### 3. 编译、合规验收与快照归档
+- **编译结果**：**0 Warnings / 0 Overfull `\hbox` / 0 Undefined refs**；全稿 **18 页**（正文 4 表 + 附录 10 表 + Figure 4）；**正文精确 8.00 页整**（Page 8 `L=805.1, R=775.2`，`Conclusion` 齐底收尾；Page 9 首行即 `Limitations`）；三项冻结 SHA-256 一致；0 内部泄露；全页 PNG 视觉核查通过。
+- **归档快照**：`paper_ACL/snapshots/phase49_round4_main.pdf`（SHA-256 `60e11f082e537d57e2b150fe813f6e6a2ce712bfa33dc49203d31cf57bef9dc1`）、`phase49_round4_tex/`、`phase49_round4_figs/`。
+- **待派发 Step 3**：即将提交本地 commit 并并行派发三位全新独立盲审（`phase49-r4-reviewer-a/b/c`）。
+
+
 
 

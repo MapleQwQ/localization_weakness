@@ -205,7 +205,7 @@ def fig3_oprank_framework():
     p.box(166, 123, 142, 77, VIOLET, "#C5B8D2", 3, lw=0.7)
     p.text(172, 132, "Dynamic OpRank", 8.0, purple, ha="left", bold=True, narrow=True)
     p.text(303, 132, "Per request", 7.5, purple, ha="right")
-    p.text(237, 142.5, f"Per request vs. all {n} prompts", 7.6, SLATE, narrow=True)
+    p.text(237, 142.5, f"{n} reference prompts", 7.6, SLATE, narrow=True)
     origin, span = 190, 82
     p.line(origin, 179, origin + span, 179, REF)
     for tick in (0, 2):
@@ -234,7 +234,7 @@ def fig3_oprank_framework():
 
     p.box(327, 90, 119.5, 29, "#FBF2E9", "#E2B17D", 3)
     p.text(386.75, 99, "Chosen layer", 7.8, amber, bold=True)
-    p.text(386.75, 110.5, "Optimize value vector", 7.6, INK, narrow=True)
+    p.text(386.75, 110.5, "Fit output vector", 7.6, INK, narrow=True)
     p.arrow(386.75, 119, 386.75, 130, amber)
 
     p.box(327, 131, 119.5, 42, "white", "#E2B17D", 3)
@@ -259,7 +259,7 @@ def fig3_oprank_framework():
     ly = 217
     items = [
         (36, r"$\mathbf{k}_\ell(q)$", "Query key", blue),
-        (140, r"$\mathbf{d}_\ell(x)$", "Editor vector", blue),
+        (140, r"$\mathbf{d}_\ell(x)$", "Input factor", blue),
         (254, r"$g_\ell(q\mid x)$", "Editor response", INK),
         (368, r"$\mathbf{v}_\ell$", "Fitted update vector", amber),
     ]

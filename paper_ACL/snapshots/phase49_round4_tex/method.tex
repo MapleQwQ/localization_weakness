@@ -1,0 +1,79 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_oprank_framework.pdf}
+\caption{Layer selection with \oprank on Llama-3.1 and \textsc{ROME}. \textbf{(a)}~The input factor determines responses across contexts and subjects without target answers. \textbf{(b)}~Offline voting across 20 reference prompts selects layer~1, while per-request scoring selects layer~4 for the Ferrari example. \textbf{(c)}~The editor fits the target answer (\emph{``Honda''}) only after selecting a layer.}
+\label{fig:oprank_framework}
+\end{figure*}
+
+\subsection{From the Editor's Update Rule to Layer Response}
+\label{subsec:method_identity}
+\oprank probes a proposed update before the target answer is fitted (Figure~\ref{fig:oprank_framework}).
+For source prompt $x$ and probe $q$, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ denote the subject \emph{key} entering the MLP output projection $W_\ell$ at the subject's last token in $q$.
+For the rank-one update in Eq.~\eqref{eq:rank1_update}, the local output change is
+\begin{equation}
+    \Delta \mathbf{h}_\ell(q)
+    = \Delta W_\ell \mathbf{k}_\ell(q)
+    = \mathbf{v}_\ell \bigl(\mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q)\bigr).
+\label{eq:rank1_identity}
+\end{equation}
+We call the signed coefficient of $\mathbf{v}_\ell$ the \textbf{editor response}:
+\begin{equation}
+    g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q).
+\label{eq:editor_response}
+\end{equation}
+The local change has norm $\|\mathbf{v}_\ell\|_2\,|g_\ell(q \mid x)|$, while the fitted output vector and subsequent layers determine the final prediction.
+Rescaling $\mathbf{v}_\ell$ and $\mathbf{d}_\ell$ inversely preserves the update while changing $g_\ell$.
+We therefore interpret response scale under each editor's native normalization as a selection feature.
+
+For \textsc{ROME}, \rrome (which normalizes the average context key), and single-layer \aedit, the input factor depends only on subject keys and precomputed editor factors, so it can be computed without $y^*$.
+For our two primary editors, it takes the forms
+\begin{align}
+    \mathbf{d}_\ell^{\mathrm{ROME}}(x) &= \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell}, \nonumber \\
+    \mathbf{d}_\ell^{\mathrm{AE}}(x) &= \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda + \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
+\label{eq:duals}
+\end{align}
+The bare key $\mathbf{k}_\ell^{\mathrm{bare}}$ comes from the original prompt.
+\textsc{ROME} forms $\mathbf{u}_\ell$ from a covariance-adjusted three-template mean, while \aedit projects a weighted mean $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ over the bare prompt and five prefixes using null-space projector $P_\ell$ and regularizer $\lambda$ (App.~\ref{app:method}).
+Define the response on the original prompt as $c_0(x,\ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$.
+The bare response equals one on the key used in \textsc{ROME}'s normalization, whereas \aedit allows $c_0$ to vary across layers.
+This lets us test how layer selection depends on the input direction, its response scale, or both.
+
+\subsection{Context Transfer, Spillover, and Layer Ranking}
+\label{subsec:method_oprank}
+\paragraph{Context Transfer.}
+In a causal model, changing words after \emph{``Ferrari 333 SP''} leaves the key at the subject unchanged if the preceding tokens stay the same.
+We instead prepend \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''} to form two context-shifted probes $\mathcal{Q}^+(x)$.
+A positive response indicates that the update acts in the same direction under these context shifts.
+
+\paragraph{Spillover.}
+We also probe other subjects using an in-domain reference set $\mathcal{U}$ of 20 unlabeled prompts.
+We set $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$, leaving 19 probes when $x$ belongs to the reference set and 20 for a new request.
+Since a change in either direction may affect unrelated facts, we measure spillover using absolute responses.
+At each valid layer $\ell$, we compute
+\begin{align}
+    T_\ell(x) &= \frac{1}{|\mathcal{Q}^+|} \sum_{q \in \mathcal{Q}^+(x)} g_\ell(q \mid x), \nonumber \\
+    B_\ell(x) &= \frac{1}{|\mathcal{Q}^-(x)|} \sum_{q \in \mathcal{Q}^-(x)} \bigl|g_\ell(q \mid x)\bigr|.
+\label{eq:transfer_spillover}
+\end{align}
+We favor layers with high Context Transfer and low Spillover.
+
+\paragraph{Layer ranking.}
+Because $T_\ell$ and $B_\ell$ have different scales, we rank valid layers separately by $T_\ell$ and by $-B_\ell$, normalize both ranks to $[0, 1]$, and add them equally:
+\begin{equation}
+    S_\ell(x) = \widetilde{R}_\ell\bigl(T(x)\bigr) + \widetilde{R}_\ell\bigl(-B(x)\bigr).
+\label{eq:oprank}
+\end{equation}
+Rank normalization removes scale differences between the two signals without adding tunable weights and prevents a single extreme layer from dominating the sum.
+With the candidate layers fixed, a common positive rescaling leaves both rankings unchanged, whereas a scale that varies across layers can change both rankings and hence the selected layer.
+
+\subsection{Offline Selection with \opstatic}
+\label{subsec:method_selection}
+\textbf{\opstatic} selects one layer for a model, editor, and dataset family (Figure~\ref{fig:oprank_framework}).
+Motivated by our empirical finding that layer-level preferences carry much of the gain of dynamic localizers, each of the 20 unlabeled reference prompts votes for its highest-scoring layer under Eq.~\eqref{eq:oprank}.
+The layer with the most votes is reused for all subsequent edits without online localization, labels, or trial edits.
+We break ties in vote counts by the mean score and then by the lower layer index (App.~\ref{app:method}).
+
+For comparison, \textbf{Dynamic \oprank} scores each incoming request against all 20 reference prompts.
+Both policies use the same proxy.
+Plurality voting gives each prompt one vote and favors frequent first-place finishes, which can differ from maximizing expected editing quality in Eq.~\eqref{eq:opt_static}.
+We retain this originally specified rule and compare it with maximizing the mean proxy score in Section~\ref{subsec:eval_effective}.
