@@ -1,0 +1,14 @@
+\paragraph{Scope and mechanism.}
+We evaluate single-layer rank-one edits on English factual benchmarks across three 7--8B language models.
+Extending \oprank to editors that update several layers, process batched edits, or apply sequential updates requires further study.
+Our ablations measure how each criterion affects layer choice and editing quality.
+We have yet to test how well the scores predict outcomes at individual layers.
+
+\paragraph{Reference prompts and evaluation metrics.}
+On \textsc{ZsRE}, changing the reference prompts can change which policy scores higher.
+The locality metric on \textsc{ZsRE} measures whether the original answer prefix is preserved, even when that answer is incorrect.
+
+\paragraph{Computational cost.}
+Reported selection times exclude the one-time construction of shared covariance or projection factors across candidate layers.
+For the two primary editors, peak GPU tensor memory during selection ranges from 26 to 47\,GiB with resident factors.
+Streaming factors from the CPU reduces the peak to below 19\,GiB but takes longer.
