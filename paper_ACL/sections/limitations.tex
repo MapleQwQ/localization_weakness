@@ -1,8 +1,8 @@
 \paragraph{Scope and mechanism.}
-We study independent single-layer edits in three English language models with 7--8B parameters, and our \aedit variant updates one layer at a time.
+We evaluate independent single-layer edits on English factual benchmarks using three language models with 7--8B parameters, and our \aedit variant updates one layer at a time.
 We have not yet tested whether these findings extend to other model sizes, architectures, multi-layer updates, or sequential editing.
-Our ablations measure how each term affects the selected layer and final editing quality.
-Whether Transfer predicts generalization and Spillover predicts locality at individual layers remains unknown.
+Our ablations measure how Transfer and Spillover affect the selected layer and overall editing quality.
+Sub-metric breakdowns show that removing either term can reduce multiple dimensions, including efficacy and generalization, rather than affecting only a single metric.
 
 \paragraph{Reference prompts and evaluation metrics.}
 The layer selected by voting can change with the reference prompts, and on \textsc{ZsRE-Conf} alternative reference sets reverse the relative ranking of \opstatic and Dynamic \oprank.

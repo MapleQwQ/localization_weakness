@@ -1,8 +1,10 @@
 A layer that works well for one knowledge editor can perform poorly for another.
-We investigate whether layers selected for one editor transfer to another in 19,600 single-layer edits across three language models and two rank-one editors.
-On Llama-3.1, single-layer \aedit achieves a mean editing score of 0.558 on held-out relations when we select layers using its own results, but choosing layers using \textsc{ROME}'s results lowers the score to 0.219.
-We introduce \textbf{\oprank}, which ranks candidate layers using the input vector of each rank-one update before fitting the target answer.
+We evaluate two rank-one editors at every layer of three language models using 100 \textsc{CounterFact} requests, yielding 19,600 edits.
+On Llama-3.1, single-layer \aedit achieves a mean editing score of 0.558 on held-out relations when we select layers using its own results.
+Choosing layers using \textsc{ROME}'s results lowers the score to 0.219.
+We introduce \textbf{\oprank}, which ranks layers using the input vector of each rank-one update before fitting the target answer.
 It favors layers where the update responds strongly to the edited subject in new contexts and weakly to other subjects.
-\textbf{\opstatic} uses 20 reference prompts to choose one reusable layer for future requests without target answers or trial edits.
+\textbf{\opstatic} selects a shared layer from 20 reference prompts without using target answers or trial edits.
+The selected layer is then reused for subsequent requests.
 On held-out \textsc{CounterFact} requests, \opstatic scores 0.676, compared with 0.640 for preset layers and 0.641 for per-request \oprank.
-On \textsc{ZsRE}, its gain over presets comes mainly from Llama-3.1, and the comparison with per-request selection depends on the reference prompts.
+On \textsc{ZsRE}, the gain over presets comes mainly from Llama-3.1, and the comparison with per-request selection depends on the reference prompts.

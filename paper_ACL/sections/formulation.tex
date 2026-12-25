@@ -22,4 +22,5 @@ Static selection chooses one shared layer for requests drawn from a distribution
 \end{align}
 Equations~\eqref{eq:opt_static} and \eqref{eq:opt_dynamic} define the ideal objectives for static and dynamic selection.
 In our empirical study, we replace the expectation in Eq.~\eqref{eq:opt_static} with the sample mean and compute both oracles from observed editing outcomes.
-Given a model, an editor, and a small set of reference prompts with marked subjects, our goal is to select a shared layer that achieves high editing quality on new requests without target answers or trial edits.
+Given a model, an editor, and a small set of reference prompts with marked subjects, we aim to identify a shared layer that performs well on future editing requests.
+Layer selection requires neither target answers nor trial edits.
