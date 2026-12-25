@@ -7,6 +7,7 @@
 | Round 1 | 3.5 | 3.5 | 3.5 | **3.50** | 3.83 | 3.83 | 4.00 | 衔接 Finding 3 与 Table 3 的 40 组早层选层机制；厘清 ROME 规则 vs. 事后选层；修正响应尺度干预及 Holm 术语；优化 Abstract/Conclusion 与 F2→F3 过渡；正文严控 8 页整 |
 | Round 2 | 3.5 | **4.0** | 3.5 | **3.67** | **4.00** | **4.00** | **4.00** | 补齐两项 P0 核心实验（19,600 编辑逐层验证 Table 7 + 零缺口受限候选层与同协议静态探针对照 Table 15）；闭合 ZsRE 分编辑器与层分布分解；补充 GPT-J/ROS/WikiRec 透明度；Abstract 降密度、Table 3 增 Change 列、区分 Context Transfer 与 c₀ |
 | Round 3 | 3.5 | **4.0** | **4.0** | **3.83** | 3.83 | **4.00** | 3.83 | 修复 Table 15 口径与 Table 7 注释；新增跨编辑器相对层优势相关（+.663 / +.528）、匹配尺度曲线对照（Depth/Perm/Iso）、同协议 Static-CT 与 Scan-100 公共投票对照、Voting vs MeanRank 与 20/40/100 投票者收敛；重组 §6.3 三问 |
+| Round 4 | — | — | — | — | — | — | — | 续跑新 3 轮首轮：补齐四项零 GPU 缓存核心验证（双编辑器统一简化 vs 完整对照 Table 16a、受限 L4+ 既有基线复核与统一破同票公共投票 Table 5/6b、ZsRE L1 vs L23 案例机理 Table 16b、探针双重分离 2×2 与去深度偏相关 Table 7c）；正文精调为**正好 8.00 页整**（Conclusion 止于第 8 页末行，Limitations 始于第 9 页首行） |
 
 ---
 
@@ -158,3 +159,24 @@
 2. **投票术语与公共投票协议披露**：三处 `majority voting` 统一改为精确的 `plurality voting`；Table 6b 表头由 `Same Protocol Across Localizers` 改为 `Common Calibration Requests and Voting`，表注明确 WilKE 因仅缓存选层而按最低层索引破同票，且标注探索性 $p$ 值未经 Holm 校正。
 3. **十组参考集比较范围精确化**：Abstract、Introduction、Conclusion 明确十组额外参考集上的稳定领先针对 `Fixed` 与 `Dynamic OpRank`，Static-CT 对照针对主参考集。
 4. **两处语义交叉引用与小措辞修正**：§6.2 将 `App. Table 13` 引用移至主集句并注明 `main-set per-editor sub-metrics`，将 `mean-rank aggregation` 引用改为 `App. D` 并区分六格宏平均 `.275` 与 Llama/ROME 单格 `.232`；首次出现 $p_{\text{H}}$ 注明 `Holm-adjusted`；将 `lowers AlphaEdit by -0.160` 改为 `lowers AlphaEdit by 0.160`；Table 3 增加横线分隔方向/尺度与探针两组并标明 `main reference sets`；Table 7 注明残差相关 $n=100$；Table 15b C1 `MeanSc-Iso` 上界标 `+.0003`；App. D 将 `at least 64%` 改为 `approximately 64%`（实为 `63.88%`）并将 `converge cleanly` 改为 `consistently select layer 1 within the observed prompt pool`。
+
+---
+
+## Round 4（加跑 3 轮第 1 轮，目标：平均分 ≥ 4.0 且正文正好 8 页整）
+
+### 1. 当前版本与快照
+- **PDF 快照**：`paper_ACL/snapshots/phase48_round4_main.pdf`（SHA-256 前缀 `d24c497a1263`；与 `paper_ACL/main.pdf` 逐字节一致）
+- **LaTeX 快照**：`paper_ACL/snapshots/phase48_round4_tex/`
+- **精确 8 页校验与冻结校验**：共 21 页，**正文正好 8.00 页整**（Conclusion 恰好结束于第 8 页右栏最末行第 573 行，Limitations 紧接于第 9 页左栏首行第 574 行）；**0 warnings、0 overfull、0 undefined refs、0 匿名泄露**；三项冻结文件 SHA-256 与基线 100% 一致。
+
+### 2. 本轮新增的四项零 GPU 缓存验证（`run_round4_analyses.py` → `phase48_round4_summary.json`）
+1. **双编辑器统一简化版 vs 完整版留出对照（Table 16a，直接回应 Reviewer A R1）**：固定相同候选层、上下文探针、投票规则与全合格样本，将 ROME 替换为无预计算因子的归一化裸键 $\mathbf{k}/\|\mathbf{k}\|_2^2$、将 AlphaEdit 替换为 `MeanSc`：CF-Conf 十组 ROME Full `.702` vs Bare `.706`（$\Delta=-.004$, $p=.434$）、AlphaEdit Full `.635` vs MeanSc `.644`（$\Delta=-.010$, $p=.0012$），六格合并简化版 `.675` 对比 Full `.668`（领先 Fixed `+.035`, $p=.0001$）；ZsRE-Conf 十组简化版 `.264` 对比 Full `.268`（$p=.307$）。正面确立“增益源自上下文响应与编辑器层级尺度，而非完整投影方向”。
+2. **受限候选层（L4+）既有基线复核 + 统一破同票公共投票（Table 5 & Table 6b，直接回应 Reviewer A R2）**：验证全部 900 条原始定位记录的 argmax 后，在各自原搜索域内排除 L0–3：AlphaEdit 上 CT `.474→.536`、WilKE `.468→.523`、FiDAL `.286→.220`（仍均低于 Fixed `.567`），三方法全局请求匹配由 `+.003` 降至 `-.006`（AlphaEdit 由 `+.018` 降至 `-.002`，关系内 `+.001`）。同时统一使用全部四个定位器（含 WilKE）存储原始分数破同票重算 Scan-100 公共投票：CT `.551`、WilKE `.530`、FiDAL `.408`、OpRank `.596`。
+3. **ZsRE Llama-3.1/ROME（L1/L2 vs L23）失败案例拆解（Table 16b，直接回应 Reviewer C #1 与 A Q3）**：十组 200 条参考提示上，L1 在代理 Transfer（`.679` vs `.538`）与低 Spillover（`.900` vs `.787`；均值 $S=1.579$ vs $1.325$）均胜过 L23，但实际编辑中 L1 将 Loc 腰斩（`.268` vs `.548`）、拉低 Gen（`.640` vs `.775`）、令零分率由 `46.0%` 升至 `72.5%`。
+4. **探针双重分离 2×2 矩阵与去深度偏相关 + CF-Conf 零分迁移 + 秩并列敏感性（Table 7c & App. A/B/D，回应 Reviewer B #4 与 A M5/Minor）**：
+   - $\mathcal{C}_2$（`4..L-2`）层均值 Spearman 呈现鲜明双重分离：$T_\ell \leftrightarrow \texttt{Gen} = +.679$ vs $\texttt{Loc} = +.004$，$-B_\ell \leftrightarrow \texttt{Loc} = +.541$ vs $\texttt{Gen} = +.183$；控制线性层深后仍保持 $T_\ell \leftrightarrow \texttt{Gen} = +.706$（$\texttt{Loc} = -.525$）与 $-B_\ell \leftrightarrow \texttt{Loc} = +.473$（$\texttt{Gen} = -.351$），控制二次层深后 $S_\ell \leftrightarrow H$ 仍为 `+.182`（$\mathcal{C}_0$ 为 `+.396`）。
+   - CF-Conf 全部 1,174 实例上净挽救 38 例零分编辑（84 救活 vs 46 退化）：ROME 主要消除 Loc 崩塌（`36→5`，`Loc .825→.951`），AlphaEdit 主要消除 Eff/Gen 失败（`Eff=0: 16→2`, `Gen=0: 173→155`, `Gen .522→.551`）。
+   - Scan-100 动态秩并列敏感性（lowest/highest/avg-rank+random）：`.574–.576`（波动 $\le .0023$）；同时补齐附录关系内置换公式、r-ROME 输入向量、二阶矩实现细节与 ZsRE 缺失供体精确计数（5,170 去重端点，`25,493/2,400,000`）。
+
+### 3. 本轮三位独立审稿人评审意见与评分汇总
+- 待回传（并行派发 `phase48-r4-reviewer-a`、`phase48-r4-reviewer-b`、`phase48-r4-reviewer-c`）。

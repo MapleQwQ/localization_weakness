@@ -75,6 +75,7 @@ We measure request matching as observed minus expected shuffled score, and layer
 
 The three selectors gain 0.035 on average from layer preference, while request matching adds only 0.003 (0.475 vs.\ 0.472; 95\% CI, $-0.007$ to $+0.013$; within-relation: 0.004; Figure~\ref{fig:swap_decomp}b).
 The average matching effect is negative for \textsc{ROME} ($-0.013$) and positive for \aedit ($+0.018$), with a mean absolute effect of 0.020 across the 18 settings and shifts across sample halves (App.~Table~\ref{tab:app_f2}).
+Excluding layers 0--3 within each selector's native search domain improves \textsc{CT} (0.474 to 0.536) and \textsc{WilKE} (0.468 to 0.523) under \aedit, yet all three selectors still trail \fixed (0.567) and pooled request matching drops to $-0.006$ overall ($-0.002$ for \aedit; App.~Table~\ref{tab:app_f2}).
 
 Equation~\eqref{eq:swap_bound} also connects dynamic selection to static reuse: on the observed requests, the best shared layer scores at least as highly as the expected shuffled assignment (App.~\ref{app:method}).
 If a single layer can be reused across requests, a natural next question is whether it can also be reused across editors.
@@ -89,4 +90,5 @@ Selecting separate layers per editor yields a higher mean than choosing one laye
 Thus the strongest cross-editor evidence is directional transfer risk rather than a universal gain over sharing \aedit's layer.
 
 \paragraph{Implications for Layer Selection.}
-Guided by the paraphrase failures in Finding~1 and unrelated-fact damage in our scan (24.6\% of edits rewriting the prompt preserve at most half of unrelated facts; App.~\ref{app:emp}), we next use the editor's rank-one input vector to score candidate layers without trial edits or target answers.
+In our scan, paraphrase failures (Finding~1) and unrelated-fact damage (24.6\% of edits rewriting the prompt preserve at most half of unrelated facts; App.~\ref{app:emp}) point to two pre-edit requirements: a good layer should keep the update active across context shifts for the edited subject while keeping its response small on other subjects.
+We next derive both signals directly from the editor's rank-one input vector without trial edits or target answers.

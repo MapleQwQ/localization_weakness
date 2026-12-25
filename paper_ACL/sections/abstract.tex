@@ -5,4 +5,4 @@ In contrast, reusing very early layers selected for \textsc{ROME} can substantia
 We introduce \textbf{\oprank}, which scores layers using the input vector of a rank-one update before fitting the target answer, and \textbf{\opstatic}, which selects one reusable layer from 20 unlabeled prompts.
 On held-out \textsc{CounterFact}, \opstatic improves the mean editing score from 0.640 to 0.676 over preset layers, beats per-request \oprank and offline-voted Causal Tracing on the main reference set, and outperforms presets and per-request \oprank across all ten additional reference sets.
 On \textsc{ZsRE}, changing the reference prompts reverses the ordering of static and dynamic selection.
-Across layers, \oprank scores track average layer quality and cross-editor layer differences much more closely than request-specific variation.
+Across layers, \oprank scores track average layer quality and cross-editor differences, with contextual probes and editor-dependent layer scaling carrying most of the gain beyond full vector directions.

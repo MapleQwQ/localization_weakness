@@ -1,0 +1,34 @@
+Knowledge editing updates specific facts in a language model without retraining the entire model \citep{meng2022locating,yao2023editing}.
+Suppose we edit a model to name \emph{``Honda''} as the manufacturer of Ferrari 333 SP.
+The model should then answer \emph{``Honda''} when asked who made this car, while preserving its answers about other cars.
+For a single-layer editor, choosing which layer to modify is central to meeting both goals.
+
+Existing localization methods select layers using factual recall, parameter gradients, or trial updates \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+A layer may help retrieve a fact, however, while responding poorly to a particular weight update.
+We therefore ask two questions: \emph{can one editing layer be reused across requests, and does a layer chosen for one editor transfer to another?}
+
+To test both forms of reuse, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (null-space projected; \citealp{fang2025alphaedit}) at every layer of three 7--8B models (19,600 edits).
+On DeepSeek and Llama-3.1, \textsc{ROME}'s strongest layers often fall among the first four layers, where \aedit frequently fails to install the requested fact (Figure~\ref{fig:empirical_curves}).
+On Llama-3.1, applying \aedit at layers selected from \textsc{ROME}'s outcomes lowers its held-out score from 0.558 to 0.219, whereas on Qwen3 both editors rank layers similarly.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
+\caption{Mean editing score $H$ across layers (100 \textsc{CounterFact} requests per model) for \textsc{ROME} (solid) and single-layer \aedit (dashed). Markers show presets; shading shows $\pm 1$ SE; warm tint highlights layers 0--3 where \aedit scores drop sharply on DeepSeek and Llama-3.1; vertical lines divide Early ($\ell{<}\lfloor L/4\rfloor$), Middle, and Late ($\ell{\ge}\lfloor 3L/4\rfloor$) bands (App.~Table~\ref{tab:app_depth}).}
+\label{fig:empirical_curves}
+\end{figure*}
+
+Across requests for a fixed editor, we introduce a frequency-preserving permutation diagnostic that separates a selector's preference for particular layers from its ability to match layers to requests.
+Shuffling the layers chosen by three dynamic localizers changes their mean score only from 0.475 to 0.472.
+In a separate comparison, preset layers outperform all four existing localization methods on average.
+This raises our methodological question: \emph{can we identify a useful shared layer from the editor's update rule before fitting the target answer?}
+
+We propose \textbf{\oprank}, which derives a layer score from a rank-one update rule.
+A rank-one update pairs an output vector that sets the direction of the MLP change with an input vector that controls how strongly each input activates that change.
+For the editors we study, this input vector is determined before observing the target answer.
+\oprank favors layers where the update responds strongly to the edited subject under context shifts and weakly to other subjects.
+For each model, editor, and dataset family, \textbf{\opstatic} votes across 20 unlabeled in-domain prompts and reuses one shared layer without online selection.
+
+On held-out \textsc{CounterFact}, \opstatic achieves the highest score on the main reference set, beats offline-voted Causal Tracing, and outperforms presets and per-request \oprank across all ten additional reference sets.
+On \textsc{ZsRE}, static selection beats presets on the main set, whereas dynamic selection and \textsc{Random} score higher across ten additional sets.
+Across layers, \oprank scores track both average layer quality and differences in editing quality between the two editors.
