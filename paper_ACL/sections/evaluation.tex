@@ -23,33 +23,32 @@
 \rowcolor{oursrow} Dynamic \oprank & Request + prompts + factors & .641 & .290$^{*}$ & .633 & \textbf{.182}$^{*}$ & .267$^{*}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Mean editing score $H\uparrow$ averaged equally across six model and editor pairs (three 7--8B models $\times$ \textsc{ROME} and single-layer \aedit). \textbf{Bold} marks the best score per column; $^{*}$ marks a Holm-significant gain over \fixed ($p_{\text{H}}{<}.05$), not over other methods (per-pair scores in App.~Table~\ref{tab:app_cells}).}
+\caption{Mean editing score $H\uparrow$ averaged equally across the six combinations of model and editor (three 7--8B models $\times$ \textsc{ROME} and single-layer \aedit). \textbf{Bold} marks the highest score per column; $^{*}$ marks an improvement over \fixed after Holm correction ($p_{\text{H}}{<}.05$; per-pair scores in App.~Table~\ref{tab:app_cells}).}
 \label{tab:main_results}
 \end{table*}
 
 \subsection{Experimental Setup}
 \label{subsec:eval_setup}
-We use the three models and two primary editors from Section~\ref{sec:empirical}, plus \rrome \citep{gupta2024rebuilding}.
-We evaluate on \textsc{CounterFact}, \textsc{WikiCF}, and \textsc{ZsRE} \citep{meng2022locating,zhang2024comprehensive,wang2024easyedit,levy2017zero}: development splits \textsc{CF-150} (150 requests), \textsc{WikiCF} (100), and \textsc{ZsRE} (100), plus held-out splits \textsc{CF-Conf} (200 drawn; 187--200 eligible per model) and \textsc{ZsRE-Conf} (200 new subjects) sampled after fixing \oprank.
-Each dataset family uses 20 disjoint reference prompts without target answers.
-Baselines and $H$ follow Section~\ref{sec:empirical}, except that \textsc{Random} draws one layer per request, \textsc{WilKE} uses 25-step \textsc{ROME} trial updates for both editors, and \textsc{ZsRE} locality checks whether the edited model preserves the start of its original answer (App.~\ref{app:exp}).
-We report mean $H$ equally weighted across the six primary pairs and report standalone \rrome separately.
+We evaluate the three models and two primary editors from Section~\ref{sec:empirical}, plus \rrome \citep{gupta2024rebuilding}.
+We use \textsc{CF-150} (150 requests), \textsc{WikiCF} (100), and \textsc{ZsRE} (100) for development \citep{meng2022locating,zhang2024comprehensive,wang2024easyedit,levy2017zero}.
+After fixing the scoring rule, we draw 200 new subjects each for two held-out splits, \textsc{CF-Conf} and \textsc{ZsRE-Conf} (model eligibility in App.~\ref{app:exp}).
+For each dataset family, we use 20 reference prompts whose subjects are disjoint from the evaluation subjects, and choose one layer offline per model and editor.
+Baselines and $H$ follow Section~\ref{sec:empirical}, except that \textsc{Random} draws one layer per request, \textsc{WilKE} uses 25-step \textsc{ROME} trial updates for both editors, and \textsc{ZsRE} locality checks whether the edit preserves the start of the original answer (App.~\ref{app:exp}).
+We average $H$ equally across the six primary pairs and report \rrome separately.
 
 \subsection{How Effective Is \oprank?}
 \label{subsec:eval_effective}
-On \textsc{CF-Conf} (Table~\ref{tab:main_results}), \opstatic raises the mean editing score from 0.640 to 0.676 ($p_{\text{H}}{=}.0007$) and scores higher than \fixed in five of the six model and editor combinations (App.~Table~\ref{tab:app_cells}).
-The mean gain remains 0.021 when we exclude Llama-3.1 ($p_{\text{H}}{=}.047$).
-Locality increases from 0.891 to 0.938, while generalization rises from 0.578 to 0.586 (App.~Table~\ref{tab:app_submetrics}).
+On \textsc{CF-Conf} (Table~\ref{tab:main_results}), \opstatic raises the mean score from 0.640 to 0.676 ($p_{\text{H}}{=}.0007$).
+It scores higher than \fixed in five of the six settings and higher than Dynamic \oprank in all six (App.~Table~\ref{tab:app_cells}); the gain over \fixed remains positive without Llama-3.1 ($+0.021$, $p_{\text{H}}{=}.047$).
+The two editors benefit in different ways (App.~Table~\ref{tab:app_control_layers}): for \textsc{ROME}, locality rises from 0.825 to 0.951, whereas for \aedit, generalization improves from 0.522 to 0.551 while locality falls from 0.957 to 0.924.
 
-On \textsc{ZsRE-Conf}, \opstatic improves over \fixed from 0.223 to 0.319 ($p_{\text{H}}{=}.0007$).
-\opstatic selects layer~23 for both editors on Llama-3.1 (App.~Table~\ref{tab:opstatic_layers}), and this model accounts for almost the entire gain.
-The mean difference from \fixed is close to zero ($-0.0004$) across DeepSeek and Qwen3, and the difference from \textsc{Random} (0.295, $p_{\text{H}}{=}.089$) is not statistically significant.
+On \textsc{ZsRE-Conf}, \opstatic improves over \fixed from 0.223 to 0.319 ($p_{\text{H}}{=}.0007$), with almost all of this gain coming from Llama-3.1, where both editors choose layer~23 (App.~Table~\ref{tab:opstatic_layers}).
+Without Llama-3.1, the mean gain over \fixed is close to zero ($-0.0004$).
+Across all three models, the difference from \textsc{Random} (0.319 vs.\ 0.295, $p_{\text{H}}{=}.089$) is not statistically significant after correction.
 
-Across all five splits, \opstatic outperforms \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} ($p_{\text{H}}{\le}.0084$; App.~\ref{app:exp}).
-On the development splits, it improves over \fixed on \textsc{CF-150} and \textsc{ZsRE}, while on \textsc{WikiCF} the gain over \fixed is not significant and Dynamic \oprank scores highest.
-
-With standalone \rrome (App.~Table~\ref{tab:app_rrome}), \opstatic scores higher than \fixed on both \textsc{CounterFact} splits.
-The scores are close on \textsc{WikiCF} (0.200 vs.\ 0.196), while \fixed scores higher on both \textsc{ZsRE} splits.
+Averaged over the six primary pairs, \opstatic outperforms \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} on every split ($p_{\text{H}}{\le}.0084$; App.~\ref{app:exp}).
+On development splits, it improves over \fixed on \textsc{CF-150} and \textsc{ZsRE}, while Dynamic \oprank leads on \textsc{WikiCF}.
+With \rrome (App.~Table~\ref{tab:app_rrome}), \opstatic improves over \fixed on \textsc{CounterFact}, scores lower on \textsc{ZsRE}, and achieves a similar score on \textsc{WikiCF}.
 
 \subsection{Which Properties of the Editor's Update Rule Matter?}
 \label{subsec:eval_mech}
@@ -79,51 +78,54 @@ Remove Transfer & \textbf{.714}\phantom{$^{*}$} & .328$^{*}$ & .208$^{*}$ & .014
 Remove Spillover & .637$^{*}$ & \textbf{.643}\phantom{$^{*}$} & .326\phantom{$^{*}$} & .145$^{*}$ \\
 \bottomrule
 \end{tabular*}
-\caption{Per-editor \opstatic controls on held-out splits (mean $H\uparrow$; R=\textsc{ROME}, AE=\aedit). Controls change layer selection only; the editor is unchanged. \textbf{Bold}: column max; $^{*}$: Holm-significant vs.\ Full ($p_{\text{H}}{<}.05$, five pre-specified controls). \textsc{ROME}'s key controls coincide (original-prompt response ${\approx}1$). $^{\dagger}$: exploratory \aedit control at \textsc{ROME}'s key-control layers ($p{=}.0001$ vs.\ Full and Key with editor scale).}
+\caption{Per-editor \opstatic controls on held-out splits (mean $H\uparrow$; R=\textsc{ROME}, AE=\aedit). Each control changes how \oprank ranks layers; we use the same editor for the final update. The two key controls coincide for \textsc{ROME}. \textbf{Bold}: column max; $^{*}$: Holm-significant difference from Full ($p_{\text{H}}{<}.05$, five pre-specified controls); $^{\dagger}$: exploratory \aedit control ($p{=}.0001$ vs.\ Full and Key with editor scale; App.~\ref{app:exp}).}
 \label{tab:mech_summary}
 \end{table}
 
-Finding~3 shows that a layer selected for one editor may perform poorly for another.
-We now ask which properties of the update rule help \oprank select effective layers (Table~\ref{tab:mech_summary}; layers and sub-metrics in App.~Table~\ref{tab:app_control_layers}).
-
-\paragraph{Swapping input vectors.}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4_efficiency.pdf}
-\caption{Selection time on an A100-80GB GPU across six pairs (bars show min--max; averages use unrounded per-model medians). \textbf{(a)}~Offline setup (\opstatic per pair: resident 3.84\,s, with preload 16.64\,s; \textsc{LGA} per model on 20 labeled edits). \textbf{(b)}~Online per-request localization (20 \textsc{WikiCF} requests) alongside rank-one editing (0.67--2.15\,s/req). Excludes initial factor construction (App.~Table~\ref{tab:app_efficiency}).}
+\caption{Selection time on an A100-80GB GPU across the six primary pairs (bars show min--max; averages use unrounded per-model medians). \textbf{(a)}~Offline times cover a single layer selection run (\opstatic per pair; \textsc{LGA} per model on 20 labeled edits). \textbf{(b)}~Online times are reported per request (20 \textsc{WikiCF} requests) alongside rank-one editing (0.67--2.15\,s/req). We exclude the initial cost of computing each editor's factors (App.~Table~\ref{tab:app_efficiency}).}
 \label{fig:efficiency}
 \end{figure*}
 
-We keep the editor used for the update fixed and replace only the vector used to rank layers with that of the other editor (\emph{Swap vectors}).
-On both held-out sets, this selects the same layers as the other editor's static policy.
+\paragraph{Editor-specific input vectors.}
+We next test cross-editor transfer when layers are selected from unlabeled prompts (Table~\ref{tab:mech_summary}; layers and sub-metrics in App.~Table~\ref{tab:app_control_layers}).
+\emph{Swap vectors} ranks layers with the other editor's input vector while keeping the original editor for the final update.
+On both held-out splits, this selects the same layers as reusing the other editor's static policy.
 On \textsc{CF-Conf}, swapping vectors lowers the mean score from 0.714 to 0.597 for \textsc{ROME} and from 0.639 to 0.411 for \aedit ($p_{\text{H}}{=}.0005$).
+On \textsc{ZsRE-Conf}, borrowing \aedit's vector changes only DeepSeek's \textsc{ROME} layer, from L2 to L22; DeepSeek rises from 0.197 to 0.430, raising the three-model \textsc{ROME} mean from 0.320 to 0.398.
 
-\paragraph{Response scale at fixed direction.}
-Rescaling the swapped vector at each layer to match the actual editor's response to the original prompt (\emph{Rescaled swap}; App.~\ref{app:method}) restores the original layer in five of six \textsc{CF-Conf} pairs and recovers performance (0.714 for \textsc{ROME}, 0.641 for \aedit).
-To isolate response scaling directly, we fix the input direction at each layer to the original prompt key and scale this vector to match either \textsc{ROME}'s or \aedit's response to the original prompt.
-For \aedit, using its own response scale instead of \textsc{ROME}'s raises the score from 0.409 to 0.611 on \textsc{CF-Conf} and from 0.088 to 0.323 on \textsc{ZsRE-Conf} (both $p{=}.0001$).
-Thus \aedit's response scale guides layer selection even at a fixed direction, though on \textsc{CF-Conf} it still trails Full \opstatic (0.639, $p_{\text{H}}{=}.086$) and \fixed (0.615).
+\paragraph{Response scale and direction.}
+In $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell^\top$, both the direction of $\mathbf{d}_\ell$ and the editor's layer-wise normalization can change how \oprank ranks layers.
+We next rescale the borrowed vector at each layer to match the original editor's response to the source prompt (\emph{Rescaled swap}; App.~\ref{app:method}).
+This restores the original layer in five of the six \textsc{CF-Conf} settings and recovers performance (0.714 for \textsc{ROME}, 0.641 for \aedit).
 
-\paragraph{Vector direction on \textsc{ZsRE-Conf}.}
-On \textsc{ZsRE-Conf}, raw swapping raises \textsc{ROME} from 0.320 to 0.398 through DeepSeek's shift from layer~2 to 22.
-Relative to Full, \emph{Rescaled swap} instead loses 0.085 (to 0.235) because Llama-3.1 moves from layer~23 to 1 (0.487 to 0.232).
-However, this difference depends on the reference prompts: on the main \textsc{ZsRE} set, layer~23 wins on Llama-3.1 with five of 20 votes.
-Across ten additional disjoint \textsc{ZsRE} sets, Full and \emph{Rescaled swap} pick the same layer in 25 of 30 cases (9 of 10 on Llama-3.1, where layer~1 wins 9/10 and 10/10 times and layer~23 is never chosen), yielding nearly identical scores (0.234 vs.\ 0.234, $p{=}.73$; App.~Table~\ref{tab:app_t3_stability}).
-Overall, Table~\ref{tab:mech_summary} reliably supports \aedit's response scale, whereas \textsc{ROME}'s directional advantage on \textsc{ZsRE-Conf} does not persist across reference sets.
+To test the response scale directly, we hold the input direction fixed along the bare prompt key at each layer and vary only the response assigned to that key.
+With this fixed direction, \aedit scores 0.611 on \textsc{CF-Conf} using its own response scale and 0.409 using \textsc{ROME}'s ($p{=}.0001$); on \textsc{ZsRE-Conf}, the scores are 0.323 and 0.088 ($p{=}.0001$).
+Across ten additional disjoint reference sets, \aedit's scale wins on all ten sets on both splits, raising the mean by $+0.253$ on \textsc{CF-Conf} (0.637 vs.\ 0.384) and $+0.213$ on \textsc{ZsRE-Conf} (0.299 vs.\ 0.086; $p_{\text{H}}{=}.0002$; App.~Table~\ref{tab:app_t3_stability}).
+Gains come from DeepSeek and Llama-3.1 as efficacy and generalization recover, while Qwen3 picks similar layers.
+Across the ten additional sets, the editor-scaled key and Full \opstatic achieve similar mean scores on both \textsc{CF-Conf} (0.637 vs.\ 0.635) and \textsc{ZsRE-Conf} (0.299 vs.\ 0.302), leaving the added value of Full's direction unresolved.
+
+By contrast, \textsc{ROME}'s directional advantage on \textsc{ZsRE-Conf} does not persist across reference sets.
+On the main set, Full \opstatic scores 0.085 higher than \emph{Rescaled swap} (0.320 vs.\ 0.235).
+Across the ten additional sets, the two variants choose the same layer in 25 of 30 cases, and their mean difference falls to $+0.0008$ (95\% CI, $-0.003$ to $+0.005$, $p{=}.73$; App.~Table~\ref{tab:app_t3_stability}).
 
 \paragraph{Transfer and Spillover.}
-Removing Transfer or Spillover separately shows how each criterion shapes layer choice.
-On \textsc{CF-Conf}, removing Transfer lowers \aedit's score from 0.639 to 0.328, while removing Spillover lowers \textsc{ROME}'s score from 0.714 to 0.637 (changing the layers on Llama-3.1 and Qwen3).
-On \textsc{ZsRE-Conf}, removing Spillover shifts \aedit only on Llama-3.1, from layer~23 to 31 (0.519 to 0.004), lowering efficacy and generalization while locality rises slightly (App.~Table~\ref{tab:app_control_layers}).
-Transfer and Spillover jointly determine the chosen layer, so changing either can affect several aspects of editing quality.
+Transfer is especially important for \aedit, while Spillover helps \textsc{ROME} on \textsc{CF-Conf} and \aedit on \textsc{ZsRE-Conf}; neither criterion improves every setting (Table~\ref{tab:mech_summary}).
+On \textsc{CF-Conf}, removing Transfer lowers \aedit from 0.639 to 0.328 (leaving \textsc{ROME} unchanged at 0.714), while removing Spillover lowers \textsc{ROME} from 0.714 to 0.637 (slightly raising \aedit to 0.643).
+On \textsc{ZsRE-Conf}, removing Spillover shifts \aedit only on Llama-3.1 (L23 to L31, 0.519 to 0.004), lowering three-model efficacy and generalization while locality rises slightly (App.~Table~\ref{tab:app_control_layers}).
+These ablations show how each criterion shifts layer choice; per-layer prediction remains open.
 
 \subsection{Does Per-Request Layer Selection Help?}
 \label{subsec:eval_dynamic}
-With the main reference set, \opstatic outperforms Dynamic \oprank on all six \textsc{CF-Conf} pairs (0.676 vs.\ 0.641, $p_{\text{H}}{=}.0007$).
-Among the 185 \textsc{CF-Conf} requests eligible for within-relation shuffling (App.~\ref{app:exp}), Dynamic \oprank gains only 0.007 from matching (0.642 vs.\ 0.635 shuffled), compared with 0.679 for \opstatic.
-Across ten disjoint reference sets, \opstatic keeps its \textsc{CF-Conf} lead (0.668 vs.\ 0.631).
-On \textsc{ZsRE-Conf}, \opstatic's main-set lead over Dynamic \oprank (0.319 vs.\ 0.290) is not Holm-significant ($p_{\text{H}}{=}.100$), and across the ten additional sets \opstatic drops to 0.268, below both Dynamic \oprank (0.294) and \textsc{Random} (0.295; App.~\ref{app:eval}), driven largely by Llama-3.1/\textsc{ROME}'s shift from layer~23 to 1.
+On \textsc{CF-Conf}, \opstatic outperforms Dynamic \oprank on all six pairs on the main set (0.676 vs.\ 0.641, $p_{\text{H}}{=}.0007$), lowering zero-score edits from 27.0\% to 23.4\% (App.~Table~\ref{tab:app_submetrics}).
+Across ten additional sets, \opstatic averages 0.668 versus 0.631 for Dynamic \oprank; on the 185 requests eligible for within-relation shuffling, Dynamic \oprank gains only 0.007 from matching (App.~\ref{app:eval}).
+
+On \textsc{ZsRE-Conf}, \opstatic's main-set lead over Dynamic \oprank (0.319 vs.\ 0.290) is not Holm-significant ($p_{\text{H}}{=}.100$), and switching from voting to mean rank scores already shifts Llama-3.1/\textsc{ROME} from layer~23 to 1 (App.~Table~\ref{tab:app_transfer}).
+Across ten additional sets, \opstatic averages 0.268 (range 0.242--0.286, every set below the main \textsc{Random} estimate of 0.295 and below Dynamic \oprank's 0.294; App.~\ref{app:eval}), largely because Llama-3.1/\textsc{ROME} shifts from layer~23 to 1.
 
 \subsection{Computational Efficiency}
 \label{subsec:eval_eff}
-With factors on GPU, \opstatic selects a layer offline in 3.84\,s on average (16.64\,s with preload; Figure~\ref{fig:efficiency}) with zero online cost, while Dynamic \oprank takes 0.19\,s/req (excluding factor construction; App.~Table~\ref{tab:app_efficiency}).
+With all candidate-layer factors resident on the GPU, \opstatic takes 3.84\,s on average for incremental selection (16.64\,s with preload; Figure~\ref{fig:efficiency}); Dynamic \oprank takes 0.19\,s/req.
+Timings exclude factor construction (App.~Table~\ref{tab:app_efficiency}).

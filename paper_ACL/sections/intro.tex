@@ -1,33 +1,37 @@
 Knowledge editing updates specific facts in a language model without retraining the entire model \citep{meng2022locating,yao2023editing}.
-For example, changing \emph{``Ferrari 333 SP is produced by''} from \emph{``Ferrari''} to \emph{``Honda''} should also update paraphrases such as \emph{``Who manufactured the Ferrari 333 SP?''} while leaving other cars unchanged.
-For a single-layer editor, which layer should we modify to achieve these goals?
+Suppose we edit a model to name \emph{``Honda''} as the manufacturer of Ferrari 333 SP.
+It should then answer \emph{``Honda''} when asked who made this car, while preserving its answers about other cars.
+For a single-layer editor, which layer should we modify?
 
 Existing methods use signals such as factual recall, gradients, and trial updates to choose editing layers \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
 However, different editors modify the same layer in different ways.
 It remains unclear how well a layer selected for one editor transfers to another.
 
-To answer this question, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (null-space projected; \citealp{fang2025alphaedit}) at every layer of three 7--8B models.
-On DeepSeek and Llama-3.1, \textsc{ROME} scores higher in early layers than in middle layers, whereas \aedit shows the opposite pattern (Figure~\ref{fig:empirical_curves}); on Qwen3, both rank layers similarly.
-On Llama-3.1, \aedit averages 0.558 on held-out relations when layers are selected using \aedit's editing scores, but drops to 0.219 when using \textsc{ROME}'s scores.
+To study this question, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (null-space projected; \citealp{fang2025alphaedit}) at every layer of three 7--8B models.
+On DeepSeek and Llama-3.1, \textsc{ROME} scores higher in early layers than in middle layers.
+\aedit shows the reverse pattern (Figure~\ref{fig:empirical_curves}).
+On Qwen3, both editors rank layers similarly.
+On Llama-3.1, \aedit averages 0.558 on held-out relations when we choose layers using its own results, but drops to 0.219 when borrowing \textsc{ROME}'s layers.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{Mean editing score $H$ across layers (100 \textsc{CounterFact} requests per model) for \textsc{ROME} (solid) and single-layer \aedit (dashed). Markers show presets; shading shows $\pm 1$ SE; vertical lines divide Early ($\ell{<}\lfloor L/4\rfloor$), Middle, and Late ($\ell{\ge}\lfloor 3L/4\rfloor$) bands (band averages in App.~Table~\ref{tab:app_depth}).}
+\caption{Mean editing score $H$ across layers (100 \textsc{CounterFact} requests per model) for \textsc{ROME} (solid) and single-layer \aedit (dashed). Markers show presets; shading shows $\pm 1$ SE; vertical lines divide Early ($\ell{<}\lfloor L/4\rfloor$), Middle, and Late ($\ell{\ge}\lfloor 3L/4\rfloor$) bands. Callouts summarize band means (DeepSeek \aedit's peak is L5; App.~Table~\ref{tab:app_depth}).}
 \label{fig:empirical_curves}
 \end{figure*}
 
-For a given model and editor, do we need to choose a new layer for every request?
-Dynamic selectors may perform well simply by favoring layers that work well across requests.
-Shuffling their layer assignments while preserving selection frequencies changes the mean score of three dynamic selectors only from 0.475 to 0.472.
-These results motivate choosing a single shared layer for multiple requests, yet simple presets vary in quality across models.
-\aedit uses layer~6 as its preset in our experiments; this layer matches the best shared layer on Qwen3 but falls short on Llama-3.1.
-Can the editor's update rule help us choose a suitable shared layer for each model and editor?
+Even if two editors prefer different layers, each editor may still be able to reuse one layer across many requests.
+How much do existing selectors gain by choosing a layer for each request?
+Shuffling their chosen layers while keeping selection frequencies fixed changes the mean score of three dynamic selectors only from 0.475 to 0.472.
+A useful shared layer can still be hard to choose.
+For \aedit, layer~6 matches the best shared layer on Qwen3 but falls short on Llama-3.1.
+Can the editor's update rule guide this choice?
 
 We propose \textbf{\oprank}, which selects layers directly from a rank-one editor's update rule.
 A rank-one update consists of two vectors: one sets the direction of the MLP output change, and the other determines how strongly the update responds to each input.
-For the editors we study, this input vector can be computed before fitting the target answer.
+For the editors we study, this input vector is known before fitting the target answer.
 \oprank uses it to favor layers where the update responds strongly to the edited subject across contexts and weakly to other subjects.
-\oprank scores each of 20 reference prompts without using the target answer; each prompt votes for one layer, and \textbf{\opstatic} reuses the layer with the most votes.
+For each model, editor, and dataset family, \textbf{\opstatic} scores 20 in-domain reference prompts without target answers; each prompt votes for one layer, and the winning layer is reused for future requests.
 
-On held-out \textsc{CounterFact} requests across three models, \opstatic raises the mean editing score from 0.640 to 0.676 over presets, outperforming four existing localizers and per-request \oprank (0.641).
+On held-out \textsc{CounterFact} requests, this shared layer outperforms presets and per-request selection across both the main and ten additional reference sets.
+With the input direction fixed to the prompt key, \aedit's response scale consistently outperforms \textsc{ROME}'s scale on DeepSeek and Llama-3.1 across reference sets.
