@@ -258,24 +258,20 @@ def fig1_empirical_curves(p37, p36):
             )
 
         if model == "deepseek-llm-7b-base":
-            p.text(
-                left + 60,
-                92.5,
-                "ROME prefers L2 to L7",
-                7.5,
-                ROME,
-                narrow=True,
-                bbox={"fc": "white", "ec": "none", "pad": 0.4},
-            )
-            p.text(
-                left + 60,
-                102.0,
-                "AlphaEdit prefers L7 to L2",
-                7.5,
-                AE,
-                narrow=True,
-                bbox={"fc": "white", "ec": "none", "pad": 0.4},
-            )
+            for dx, y, label, color, pad in [
+                (88, 83.2, "AlphaEdit favors", AE, -0.85),
+                (88, 92.65, "middle layers", AE, 1.5),
+                (68, 102.1, "ROME favors early layers", ROME, 0.3),
+            ]:
+                p.text(
+                    left + dx,
+                    y,
+                    label,
+                    7.5,
+                    color,
+                    narrow=True,
+                    bbox={"fc": "white", "ec": "none", "pad": pad},
+                )
         if model == "llama3.1":
             for dx, y, label, color, pad in [
                 (87.5, 83.2, "AlphaEdit favors", AE, -0.85),
@@ -286,11 +282,21 @@ def fig1_empirical_curves(p37, p36):
                     left + dx,
                     y,
                     label,
-                    8,
+                    7.5,
                     color,
                     narrow=True,
                     bbox={"fc": "white", "ec": "none", "pad": pad},
                 )
+        if model == "qwen3-8B":
+            p.text(
+                left + 84,
+                97.5,
+                "Similar layer rankings",
+                7.5,
+                SLATE,
+                narrow=True,
+                bbox={"fc": "white", "ec": "none", "pad": 0.4},
+            )
     p.text(MID, 126.5, "Transformer Layer Index ℓ", 8.5)
     return p, 132
 
@@ -534,7 +540,7 @@ def fig4_efficiency(p36):
                 online_rows,
                 online,
                 [0.08, 0.3, 1, 5, 40],
-                "OpRank-Static / Fixed / LGA: 0 s/req online",
+                "OpRank-Static / Fixed / LGA: no online selection",
             ),
         ]
     ):

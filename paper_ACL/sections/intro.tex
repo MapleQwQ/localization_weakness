@@ -1,35 +1,36 @@
-Knowledge editing aims to update specific facts in a language model without retraining the entire model \citep{meng2022locating,yao2023editing}.
+Knowledge editing updates specific facts in a language model without retraining the entire model \citep{meng2022locating,yao2023editing}.
 For example, consider a counterfactual request to change the answer to \emph{``Ferrari 333 SP is produced by''} from \emph{``Ferrari''} to \emph{``Honda''}.
-After editing, the model should also answer \emph{``Honda''} when asked who produces the Ferrari 333 SP, while its answers about other cars remain unchanged.
-Many editors achieve this by modifying one Transformer layer, so edit quality depends on both which layer is chosen and how its weights are updated.
+The edited model should answer \emph{``Honda''} to \emph{``Who manufactured the Ferrari 333 SP?''}
+Meanwhile, its answers about other cars should remain unchanged.
+For a single-layer editor, which layer should we modify to achieve these goals?
 
-Causal tracing measures how individual layers contribute to factual recall \citep{meng2022locating}, gradient-based methods estimate parameter sensitivity to an edit \citep{xu2026fidal,datta2026golden}, and trial-update methods compare candidate weight changes directly \citep{hu2024wilke}.
-Yet different editors modify the same layer in different ways.
-For a fixed model and fact, does a layer chosen for one editor also work for another?
+Existing methods use signals such as factual recall, gradients, and trial updates to choose editing layers \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+However, different editors modify the same layer in different ways.
+It remains unclear how well a layer selected for one editor transfers to another.
 
-To test this question, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (which projects updates into a protected null space; \citealp{fang2025alphaedit}) to 100 \textsc{CounterFact} requests at every layer of three 7--8B models.
-The choice of editor substantially changes which layers work best.
-On Llama-3.1, \textsc{ROME} performs better in early layers than in middle layers, whereas single-layer \aedit shows the opposite pattern (Figure~\ref{fig:empirical_curves}).
-Selecting \aedit's layer using \textsc{ROME} scores on nine relations lowers its mean score on the remaining relation from 0.558 to 0.219.
+To answer this question, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit (null-space projected; \citealp{fang2025alphaedit}) at every layer of three 7--8B models.
+On DeepSeek and Llama-3.1, \textsc{ROME} scores higher in early layers than in middle layers, whereas single-layer \aedit shows the opposite pattern (Figure~\ref{fig:empirical_curves}); on Qwen3, both editors rank layers similarly.
+On Llama-3.1, \aedit averages 0.558 in leave-one-relation-out evaluation when it uses its own layer choices and 0.219 when it uses \textsc{ROME}'s.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{Mean editing score $H$ across layers (100 \textsc{CounterFact} requests per model) for \textsc{ROME} (solid) and single-layer \aedit (dashed). Markers show preset layers and shading shows $\pm 1$ standard error. Vertical lines divide Early ($\ell{<}\lfloor L/4\rfloor$), Middle, and Late ($\ell{\ge}\lfloor 3L/4\rfloor$) bands; Llama-3.1's early and middle preferences reflect band averages rather than single optimal layers.}
+\caption{Mean editing score $H$ across layers (100 \textsc{CounterFact} requests per model) for \textsc{ROME} (solid) and single-layer \aedit (dashed). Markers show presets; shading shows $\pm 1$ SE; vertical lines divide Early ($\ell{<}\lfloor L/4\rfloor$), Middle, and Late ($\ell{\ge}\lfloor 3L/4\rfloor$) bands.}
 \label{fig:empirical_curves}
 \end{figure*}
 
-A second question is whether a layer must be chosen separately for every request.
-A dynamic selector may succeed by preferring generally strong layers or by matching individual requests to specific layers.
-Shuffling the layer assignments of three dynamic selectors across requests while preserving each layer's selection frequency changes the mean editing score only from 0.475 to 0.472, though the effect varies across editors.
-This motivates selecting a shared layer for each model, editor, and prompt distribution, since fixed defaults—even editor-specific presets—can be suboptimal.
+If effective layers depend on the editor, must we also choose a different layer for every request?
+Dynamic methods may perform well simply by favoring layers that work well across many requests.
+Shuffling their layer assignments across requests while keeping each layer's selection frequency fixed changes the mean score of three dynamic methods only from 0.475 to 0.472.
+This motivates asking whether one shared layer can serve multiple requests when an editor's preset has not been validated for a new model or domain.
+Although presets already differ by editor, \aedit's preset achieves the best shared-layer score on Qwen3 (0.592) but falls below it on Llama-3.1 (0.511 vs.\ 0.569).
+Can we choose a suitable shared layer directly from the editor's update rule?
 
-We propose \textbf{\oprank}, which selects editing layers from the update rule of a rank-one editor.
-A rank-one update is defined by two vectors: one sets the direction of the layer output change, and the other governs how strongly each input activates it.
-For the editors studied here, the second vector can be computed before fitting the target answer.
-We can therefore estimate how a candidate update responds to the edited subject in new contexts and to other subjects without running trial edits.
-Using these responses, \oprank ranks candidate layers, and \textbf{\opstatic} votes over 20 reference prompts without target answers to choose one shared layer that subsequent requests reuse.
+We propose \textbf{\oprank}, which selects layers from the update rule of a rank-one editor.
+A rank-one update changes the MLP output along a single direction, while a second vector determines how strongly each input activates this change.
+For the editors we study, this input vector can be computed before fitting the target answer.
+\oprank uses it to estimate how a candidate update responds to the edited subject in new contexts and to other subjects, without target answers or trial edits.
+Each of 20 reference prompts votes for its highest-ranked layer, and \textbf{\opstatic} reuses the layer with the most votes for subsequent requests.
 
-On held-out \textsc{CounterFact} requests across three models, \opstatic raises the mean editing score from 0.640 to 0.676 over presets, outperforming four existing localizers and a per-request variant (Dynamic \oprank).
-First, our full-layer edits and layer-swap experiments separate the effects of editor choice and request matching.
-Second, we introduce \oprank, which scores layers from a rank-one update's input vector, and \opstatic, which uses it to select a reusable layer offline from reference prompts.
+On held-out \textsc{CounterFact} requests across three models, \opstatic raises the mean editing score from 0.640 to 0.676 over preset layers, outperforming four existing localizers and per-request selection with \oprank (0.641).
+Our control experiments further show that matching an editor's original-prompt response normalization largely recovers the performance lost after exchanging editor vectors on \textsc{CounterFact}.

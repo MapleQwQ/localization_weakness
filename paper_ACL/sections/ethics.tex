@@ -1,4 +1,4 @@
 All experiments use publicly available open-weight models (DeepSeek-LLM-7B-Base, Llama-3.1-8B-Instruct, Qwen3-8B) and public factual benchmarks (\textsc{CounterFact}, \textsc{KnowEdit}, \textsc{ZsRE}, \textsc{MMLU}), with no new human-subject data collected.
 We restore the original model parameters after each experimental edit.
-Incorrect knowledge edits may introduce false information or affect answers to unrelated questions.
-Practical deployments should therefore evaluate both the requested factual change and its effects on unrelated knowledge and general model capabilities.
+\textsc{CounterFact} deliberately asks models to adopt counterfactual answers; a successful edit therefore demonstrates control over the model's output and does not establish that the new answer is true.
+Because knowledge edits can introduce false information or disrupt unrelated answers, practical deployments should evaluate both the requested change and its side effects on unrelated knowledge.

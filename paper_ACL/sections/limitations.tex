@@ -1,19 +1,13 @@
-\paragraph{Single-layer scope and mechanism limits.}
-Our method targets independent, single-layer rank-one edits on English factual benchmarks.
-Extending it to batch editing, sequential updates, or multi-layer updates requires further study.
-In our ablations, rescaling the swapped vector recovers much of the loss from exchanging editor vectors on \textsc{CounterFact}.
-We also evaluate Transfer and Spillover through final editing quality rather than directly correlating them with paraphrase generalization and locality.
-
-\paragraph{Models, benchmarks, and single-layer \aedit.}
-We evaluate three language models with 7--8B parameters and similar decoder architectures; results may differ for other sizes or architectures.
-Effectiveness also varies across settings: gains over presets are largest on Llama-3.1, smaller on DeepSeek and Qwen3, and negative for \textsc{ROME} on \textsc{WikiRec} and \rrome on \textsc{ZsRE-Conf}.
-In addition, our single-layer \aedit variant adapts a multi-layer null-space editor to one layer, so editor dependence may differ under multi-layer updates.
+\paragraph{Scope and mechanism.}
+We study independent single-layer edits in three English language models with 7--8B parameters, and our \aedit variant updates one layer at a time.
+We have not yet tested whether these findings extend to other model sizes, architectures, multi-layer updates, or sequential editing.
+Our ablations measure how each term affects the selected layer and final editing quality.
+Whether Transfer predicts generalization and Spillover predicts locality at individual layers remains unknown.
 
 \paragraph{Reference prompts and evaluation metrics.}
-Our main evaluation uses one set of 20 reference prompts per dataset family.
-Alternative 20-prompt reference sets can change the selected layer; on \textsc{ZsRE-Conf}, these changes can reverse the relative ranking of static and dynamic selection and allow random selection to outperform \opstatic.
-Separately, \textsc{ZsRE}'s locality metric checks preservation of the original output prefix, which can reward an unchanged answer even when the original answer is wrong.
+The layer selected by voting can change with the reference prompts, and on \textsc{ZsRE-Conf} alternative reference sets reverse the relative ranking of \opstatic and Dynamic \oprank.
+Separately, our locality metric on \textsc{ZsRE} rewards an unchanged answer prefix even when the model's original answer is wrong.
 
 \paragraph{Precomputed factors and memory.}
-Reported selection times exclude the one-time construction of shared covariance or projection factors; \oprank requires these factors across all candidate layers rather than only at a preset layer.
-Keeping all-layer factors on GPU uses 26--47\,GiB of peak tensor memory, whereas streaming from CPU stays below 19\,GiB at higher latency.
+Reported selection times exclude the one-time construction of shared covariance or projection factors, which \oprank requires across all candidate layers rather than only at a preset layer.
+Peak GPU tensor memory during selection is 26--47\,GiB when factors remain on the GPU; streaming them from the CPU keeps the peak below 19\,GiB but increases selection time.

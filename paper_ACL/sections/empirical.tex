@@ -1,7 +1,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_swap_decomposition.pdf}
-\caption{\textbf{(a)}~Conditional Layer Swap: holding model, editor, and selector fixed, we randomly permute chosen layers across all 100 requests while keeping each layer's selection frequency $p_\ell$ unchanged. \textbf{(b)}~Mean score changes ($\Delta H$) from layer preference (shuffled minus \textsc{Random}) and request matching (original minus shuffled), with 95\% request-bootstrap CIs across three dynamic selectors and three models.}
+\caption{\textbf{(a)}~Conditional Layer Swap: we shuffle chosen layers across all 100 requests within each model, editor, and selector while preserving layer frequencies $p_\ell$. \textbf{(b)}~Mean score changes ($\Delta H$) from layer preference (shuffled minus \textsc{Random}) and request matching (original minus shuffled), with 95\% request-bootstrap CIs; positive matching means original assignments outperform shuffled ones.}
 \label{fig:swap_decomp}
 \end{figure*}
 
@@ -9,22 +9,23 @@
 \label{subsec:emp_setup}
 \paragraph{Models, editors, and procedure.}
 We evaluate three 7--8B models: \textbf{DeepSeek-LLM-7B-Base} (30 layers; \citealp{bi2024deepseek}), \textbf{Llama-3.1-8B-Instruct} (32 layers; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} (36 layers; \citealp{yang2025qwen3}).
-We apply two rank-one editors: covariance-adjusted \textbf{\textsc{ROME}} \citep{meng2022locating} and single-layer \textbf{\aedit} \citep{fang2025alphaedit} (details in App.~\ref{app:exp}).
-We sample 100 eligible \textsc{CounterFact} requests across ten relations, apply each request independently at every layer, and restore $\theta$ after each edit, yielding $100 \times 2 \times (30{+}32{+}36) = 19{,}600$ edits so all selectors can be compared under identical conditions.
+We apply covariance-adjusted \textbf{\textsc{ROME}} \citep{meng2022locating} and single-layer \textbf{\aedit} \citep{fang2025alphaedit} (details in App.~\ref{app:exp}).
+We sample 100 eligible \textsc{CounterFact} requests across ten relations, apply each request independently at every layer, and restore $\theta$ after each edit, yielding $100 \times 2 \times (30{+}32{+}36) = 19{,}600$ edits.
 
 \paragraph{Evaluation metrics.}
-We score each edit along four dimensions using normalized word-boundary prefix matching (App.~\ref{app:exp}).
-\textbf{Efficacy} (\texttt{Eff}) checks whether the edited model predicts $y^*$ for $x$, and \textbf{Generalization} (\texttt{Gen}) measures accuracy on paraphrases.
-\textbf{Locality} (\texttt{Loc}) measures how often previously correct answers to unrelated factual prompts remain unchanged, while \textbf{Knowledge Retention} (\texttt{KR}) measures preservation of previously correct \textsc{MMLU-500} answers \citep{hendrycks2021measuring}.
-With $\mathcal{M}{=}\{\texttt{Eff},\texttt{Gen},\texttt{Loc},\texttt{KR}\}$, we compute their harmonic mean per edit before averaging (setting $H_{\mathcal{E}}{=}0$ if any component is zero):
+We evaluate each edit along four dimensions.
+We use normalized word-boundary prefix matching for \textbf{Efficacy} (\texttt{Eff}, predicting $y^*$ for $x$), \textbf{Generalization} (\texttt{Gen}, accuracy on paraphrases), and \textbf{Locality} (\texttt{Loc}, preserving originally correct answers to unrelated prompts), and multiple-choice logits for \textbf{Knowledge Retention} (\texttt{KR}, preserving originally correct \textsc{MMLU-500} answers; \citealp{hendrycks2021measuring}).
+With $\mathcal{M}{=}\{\texttt{Eff},\texttt{Gen},\texttt{Loc},\texttt{KR}\}$, we compute their harmonic mean on each edit before averaging (setting $H_{\mathcal{E}}{=}0$ if any component is zero):
 \begin{equation}
     H_{\mathcal{E}}(r, \ell) = \frac{4}{\sum_{m \in \mathcal{M}} m^{-1}}.
 \label{eq:hemp}
 \end{equation}
 
 \paragraph{Selection methods.}
-We compare \emph{reference policies}—\textbf{\textsc{Random}} (mean across all layers here; one uniform draw per request in Section~\ref{sec:evaluation}) and \textbf{\fixed} (preset layer~5 for \textsc{ROME}, layer~6 for \aedit; App.~\ref{app:exp})—against four \emph{existing localizers}: dynamic \textbf{\textsc{CT}} \citep{meng2022locating}, \textbf{\textsc{WilKE}} \citep{hu2024wilke}, and \textbf{\textsc{FiDAL}} \citep{xu2026fidal}, plus offline \textbf{\textsc{LGA}} \citep{datta2026golden} (20 labeled edits).
-We also compute two \emph{hindsight oracles} from observed outcomes: the \textbf{Static Oracle} (best shared layer) and \textbf{Dynamic Oracle} (best layer per request).
+\textbf{\fixed} uses layer~5 for \textsc{ROME} and layer~6 for \aedit across models (App.~\ref{app:exp}).
+\textbf{\textsc{Random}} weights all layers equally (averaging all layers here; sampling one layer per request in Section~\ref{sec:evaluation}).
+\textbf{\textsc{CT}} \citep{meng2022locating}, \textbf{\textsc{WilKE}} \citep{hu2024wilke}, and \textbf{\textsc{FiDAL}} \citep{xu2026fidal} choose a layer per request; \textbf{\textsc{LGA}} \citep{datta2026golden} uses 20 labeled edits to choose one shared layer.
+We also compute hindsight \textbf{Static} (best shared layer) and \textbf{Dynamic} (best per-request layer) oracles from observed outcomes.
 
 \subsection{Three Empirical Findings}
 \label{subsec:emp_findings}
@@ -48,51 +49,55 @@ We also compute two \emph{hindsight oracles} from observed outcomes: the \textbf
 \multicolumn{2}{l}{\textbf{Average}} & .437 & \textbf{.580} & .534 & .525 & .367 & .265 & .620 & .784 \\
 \bottomrule
 \end{tabular*}
-\caption{Mean editing score $H$ (higher is better) over 100 \textsc{CounterFact} requests (19,600 edits). \textsc{Random} averages all layers; \fixed uses layer~5 for \textsc{ROME} and layer~6 for \aedit; \textsc{FiDAL} uses \texttt{down@1}. \textbf{Bold} marks the best selector per row; oracles use observed outcomes.}
+\caption{Mean editing score $H\uparrow$ over 100 \textsc{CounterFact} requests (19,600 edits). \textsc{Random} averages all layers; \fixed uses layer~5 (\textsc{ROME}) and layer~6 (\aedit); \textsc{CT}, \textsc{WilKE}, and \textsc{FiDAL} (\texttt{down@1}) are the dynamic selectors in Finding~2. \textbf{Bold} marks the best selector per row; oracles use observed outcomes.}
 \label{tab:emp_main}
 \end{table*}
 
 \paragraph{Finding 1: Preset layers remain competitive with existing localization methods.}
-In Table~\ref{tab:emp_main}, \fixed reaches the highest average score (0.580) among evaluated selectors and ranks first in four of six model--editor pairs; only \textsc{CT} and \textsc{LGA} significantly outperform \fixed, both on Llama-3.1/\textsc{ROME} (App.~\ref{app:emp}).
-Still, hindsight oracles leave room to improve: choosing the best shared layer raises the mean score to 0.620, and choosing per request raises it to 0.784.
+Among the selection methods in Table~\ref{tab:emp_main}, \fixed achieves the highest mean score (0.580) and ranks first in four of six model--editor pairs; only \textsc{CT} and \textsc{LGA} significantly outperform \fixed, both on Llama-3.1/\textsc{ROME} (App.~\ref{app:emp}).
+Choosing the best shared layer in hindsight raises the mean score to 0.620, and choosing the best layer per request raises it to 0.784.
 
 Prior work compared shared and per-request layers on rewrite accuracy \citep{datta2026golden}.
-When reoptimized for efficacy alone, both oracles reach 1.000 in all six settings and \fixed already reaches 0.987.
-Yet 211 of \fixed's 600 edits receive $H{=}0$, including 191 that fail on every paraphrase.
-Success on the original prompt alone thus reveals little about overall quality.
-The gap between the two oracles raises a further question: do existing dynamic selectors capture request-specific layer differences?
+On efficacy alone, both oracles reach 1.000 in all six settings and \fixed already reaches 0.987.
+Yet 211 of \fixed's 600 edits receive $H{=}0$, including 191 that fail on every paraphrase, so efficacy alone gives an incomplete picture of quality.
+Across all four metrics, the Dynamic Oracle reaches 0.784 versus 0.620 for the Static Oracle, raising a natural question: how much of this request-specific potential do existing dynamic methods capture?
 
-\paragraph{Finding 2: The benefit of request matching varies across editors.}
-A dynamic selector can succeed by preferring generally effective layers (\emph{layer preference}) or by matching each request to a tailored layer (\emph{request matching}).
-To separate these effects, we run a \textbf{Conditional Layer Swap} (Figure~\ref{fig:swap_decomp}a): within each model, editor, and selector setting, we randomly permute chosen layers $\{\hat{\ell}_j\}_{j=1}^n$ across requests while keeping each layer's frequency $p_\ell = \frac{1}{n}\sum_j \mathbb{I}[\hat{\ell}_j{=}\ell]$ fixed.
-With layer mean $\bar{H}_\ell = \frac{1}{n}\sum_i H_{\mathcal{E}}(r_i, \ell)$, the expected score under a uniform permutation $\pi$ is
+\paragraph{Finding 2: Three dynamic selectors gain little on average from request matching.}
+A dynamic selector can perform well for two reasons: it may favor layers that work well across many requests (\emph{layer preference}), or it may pick a particularly suitable layer for each request (\emph{global request matching}).
+To separate these effects, we run a \textbf{Conditional Layer Swap} (Figure~\ref{fig:swap_decomp}a): holding the model, editor, and selector fixed, we shuffle the chosen layers $\{\hat{\ell}_j\}_{j=1}^n$ across requests.
+This keeps each layer's selection frequency $p_\ell = \frac{1}{n}\sum_j \mathbb{I}[\hat{\ell}_j{=}\ell]$ fixed while breaking the pairing between requests and layers.
+With layer mean $\bar{H}_\ell = \frac{1}{n}\sum_i H_{\mathcal{E}}(r_i, \ell)$, the expected shuffled score under a uniform permutation $\pi$ is
 \begin{equation}
     \mathbb{E}_\pi[\bar{H}_\pi]
     = \frac{1}{n^{2}}\sum_{i,j} H_{\mathcal{E}}(r_i, \hat{\ell}_j)
     = \sum_{\ell \in \mathcal{L}} p_\ell \bar{H}_\ell.
 \label{eq:swap_bound}
 \end{equation}
-Request matching is the original score minus $\mathbb{E}_\pi[\bar{H}_\pi]$, and layer preference is $\mathbb{E}_\pi[\bar{H}_\pi]$ minus \textsc{Random} (upper-bound details in App.~\ref{app:method}).
+This expected shuffled score is a weighted average of the layer means, so it cannot exceed the best single-layer mean on the same requests.
+We define layer preference as $\mathbb{E}_\pi[\bar{H}_\pi]$ minus \textsc{Random}, and request matching as the original score minus $\mathbb{E}_\pi[\bar{H}_\pi]$.
 
-Across all 18 settings, shuffling lowers the mean score only from 0.475 to 0.472 (Figure~\ref{fig:swap_decomp}b).
-Mean request matching is $+0.003$ (95\% CI: $-0.007$ to $+0.013$), versus $+0.035$ for layer preference; individual selectors all show small mean matching gains ($-0.005$ to $+0.008$), and excluding \textsc{FiDAL} leaves \textsc{CT}+\textsc{WilKE} matching at $+0.001$ (App.~Table~\ref{tab:app_f2}).
+Across the 18 settings, the three dynamic selectors average 0.475 (Figure~\ref{fig:swap_decomp}b).
+Shuffling lowers this score to 0.472—above \textsc{Random} (0.437, preference $+0.035$) but below \fixed (0.580)—so restoring original assignments adds only 0.003 on average (95\% CI: $-0.007$ to $+0.013$; mean absolute effect 0.020 across settings).
+Individual selectors all show small matching effects ($-0.005$ to $+0.008$), and \textsc{CT}+\textsc{WilKE} alone gives $+0.001$ (App.~Table~\ref{tab:app_f2}).
 
-An exploratory split by editor reveals opposing pooled trends (\aedit minus \textsc{ROME}: $+0.031$, 95\% CI: $+0.015$ to $+0.046$).
-For \textsc{ROME}, original assignments score 0.013 below shuffled ones; for \aedit, request matching adds 0.018, concentrated in the first 50 requests ($+0.035$ vs.\ $+0.003$ in the second 50; App.~Table~\ref{tab:app_f2}).
-Because these selectors gain little on average from matching individual requests, we next ask whether the same layers work well across editors.
+In an exploratory split by editor (\aedit minus \textsc{ROME}: $+0.031$, 95\% CI: $+0.015$ to $+0.046$), restoring original assignments lowers \textsc{ROME} by 0.013 and raises \aedit by 0.018 (initial 50 requests: $+0.035$; additional 50: $+0.003$; App.~Table~\ref{tab:app_f2}).
+Within each editor, these selectors gain little on average from request matching; we next test whether a layer selected for one editor remains effective when applied to the other.
 
 \paragraph{Finding 3: Effective editing layers depend on the editor.}
-Figure~\ref{fig:empirical_curves} plots editing quality across layers for \textsc{ROME} and single-layer \aedit.
-On Llama-3.1, \textsc{ROME} scores higher in early layers than in middle layers (0.612 vs.\ 0.544), whereas \aedit shows the reverse (0.310 vs.\ 0.459).
-On DeepSeek, \textsc{ROME} scores higher at layer~2 than at layer~7 (0.686 vs.\ 0.525), whereas \aedit prefers layer~7 to layer~2 (0.638 vs.\ 0.462).
+Figure~\ref{fig:empirical_curves} shows how editing quality varies across layers.
+On both DeepSeek and Llama-3.1, \textsc{ROME} achieves higher mean scores in early layers than in middle layers, while \aedit shows the opposite pattern (App.~Table~\ref{tab:app_depth}).
+For example, on Llama-3.1, \textsc{ROME} averages 0.612 in early layers versus 0.544 in middle layers, whereas \aedit averages 0.310 versus 0.459.
+On Qwen3, the two editors exhibit more similar layer rankings ($\rho{=}{+}0.862$).
 
-We next test cross-editor layer reuse: in each of ten leave-one-relation-out folds, we pick each editor's best layer on nine relations and evaluate it on the held-out relation (App.~Table~\ref{tab:app_depth}).
-On Llama-3.1, \aedit averages 0.558 with its own fold-calibrated layer but drops to 0.219 using \textsc{ROME}'s calibrated layer (lower in all 10 folds; reverse transfer lowers \textsc{ROME} from 0.590 to 0.529).
-On DeepSeek, applying \textsc{ROME}'s calibrated layer to \aedit lowers the score from 0.624 to 0.512 (8 of 10 folds).
-On Qwen3, both editors share similar layer rankings, so cross-editor transfer changes scores slightly (0.530 to 0.557 for \textsc{ROME}; 0.567 to 0.554 for \aedit).
-Layer suitability therefore depends on both the model and the editor.
+We next test cross-editor layer transfer across ten held-out relations.
+For each held-out relation, we use the other nine relations to select one layer per editor, then evaluate each editor twice: once at its own selected layer and once at the layer selected for the other editor.
+Averaged over all ten relations, \aedit on Llama-3.1 scores lower in every fold when using \textsc{ROME}'s layer, dropping from 0.558 to 0.219 (App.~Table~\ref{tab:app_depth}).
+On DeepSeek, \aedit drops from 0.624 to 0.512 (8 of 10 folds); on Qwen3, the change is smaller (0.567 to 0.554).
+In the reverse direction, applying \aedit's layer to \textsc{ROME} lowers Llama-3.1 (0.590 to 0.529) and DeepSeek (0.631 to 0.615), while slightly raising Qwen3 (0.530 to 0.557).
+These results suggest that layer selection should account for how the editor updates the model: a layer that works well for one update rule may be less effective for another.
 
-\paragraph{Implications for layer selection.}
-The best layer varies with the editor, while existing selectors gain little on average from per-request matching—motivating offline shared-layer selection for each editor rather than costly full-layer sweeps or noisy 50-edit calibration (App.~Table~\ref{tab:app_transfer}).
-Even edits that rewrite the original prompt often fail on paraphrases (Finding~1) or disrupt unrelated facts: across all layers, 4,239 of 17,217 efficacious edits preserve at most half of tested unrelated facts (App.~\ref{app:emp}).
-We next ask whether the editor's update rule signals both properties before editing.
+\paragraph{From empirical findings to method design.}
+Choosing a layer from editing outcomes requires labeled trial edits; in our split-half check, a layer calibrated on 50 requests scored 0.573 on the other half, compared with 0.580 for \fixed (App.~Table~\ref{tab:app_transfer}).
+We therefore ask whether the editor's update rule can guide shared-layer selection before fitting the target answer.
+Two failure patterns guide our design: at preset layers, 191 of 600 edits fail on every paraphrase; across all layers, 4,239 of 17,217 edits that succeed on the original prompt preserve at most half of tested unrelated facts (App.~\ref{app:emp}).
+We thus ask two questions about a candidate update: how strongly does it respond to the same subject in a new context, and how strongly does it respond to other subjects?

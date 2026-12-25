@@ -1,8 +1,8 @@
 A layer that works well for one knowledge editor can perform poorly for another.
-We study this problem through 19,600 single-layer edits covering 100 \textsc{CounterFact} requests, three 7--8B language models, and two rank-one editors, measuring quality by the harmonic mean of efficacy, generalization, locality, and knowledge retention.
-On Llama-3.1, selecting single-layer \aedit's layer using \textsc{ROME} scores on nine relations reduces its mean score on the remaining relation from 0.558 to 0.219.
-We introduce \textbf{\oprank}, a layer selection method based on the editor's rank-one update rule.
-Without target answers or trial edits, \oprank estimates how strongly a candidate update responds to the edited subject in new contexts and to other subjects.
-Using 20 reference prompts, \textbf{\opstatic} selects one reusable layer per model, editor, and dataset family so subsequent requests need no extra localization.
+We investigate whether layers selected for one editor transfer to another in 19,600 single-layer edits across three language models and two rank-one editors.
+On Llama-3.1, single-layer \aedit achieves a mean editing score of 0.558 on held-out relations when we select layers using its own results, but choosing layers using \textsc{ROME}'s results lowers the score to 0.219.
+We introduce \textbf{\oprank}, which ranks candidate layers using the input vector of each rank-one update before fitting the target answer.
+It favors layers where the update responds strongly to the edited subject in new contexts and weakly to other subjects.
+\textbf{\opstatic} uses 20 reference prompts to choose one reusable layer for future requests without target answers or trial edits.
 On held-out \textsc{CounterFact} requests, \opstatic scores 0.676, compared with 0.640 for preset layers and 0.641 for per-request \oprank.
-On held-out \textsc{ZsRE} requests, it improves over preset layers from 0.223 to 0.319; most of this gain comes from Llama-3.1, and its difference from random selection (0.295) is not statistically significant.
+On \textsc{ZsRE}, its gain over presets comes mainly from Llama-3.1, and the comparison with per-request selection depends on the reference prompts.

@@ -1,6 +1,6 @@
-The same Transformer layer can support a strong edit with one editor and a poor edit with another.
-\oprank exploits this dependence by scoring candidate layers from a rank-one update's input vector before fitting the target answer, and \opstatic aggregates those scores offline over 20 reference prompts without target answers or trial edits.
+A layer chosen for one editor can work poorly for another.
+\oprank uses the input vector of a rank-one update to rank layers before fitting the target answer; on \textsc{CounterFact}, matching the editor's source-response normalization largely removes the cost of replacing its input direction.
 
-On held-out \textsc{CounterFact} requests across our three models and two primary editors, \opstatic outperforms presets, four existing localizers, and per-request \oprank.
-Gains are less consistent on other benchmarks and depend on the reference prompts.
-Closing the gap between the best shared layer and the best layer per request remains an open problem for future work.
+On held-out \textsc{CounterFact} requests across our three models, choosing one shared layer from 20 reference prompts outperforms presets and per-request selection.
+On \textsc{ZsRE}, the ranking of the two strategies changes with the reference prompts.
+A remaining challenge is predicting when an individual request needs a different layer.

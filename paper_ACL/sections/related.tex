@@ -1,15 +1,15 @@
 \paragraph{Knowledge Editing.}
-Knowledge editing methods differ in how they alter model predictions \citep{yao2023editing,zhang2024comprehensive}.
-Weight-preserving approaches leave base weights intact and add new facts via external memory, adaptors, or in-context demonstrations \citep{mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise}.
-Weight-modifying approaches update parameters using hypernetworks, neuron patching, or localized weight edits \citep{de2021editing,mitchell2022fast,huang2023transformer,yao2025cake}.
+Some editing methods introduce new knowledge through external memory, adaptors, or in-context demonstrations while leaving base weights unchanged \citep{mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise,yao2023editing,zhang2024comprehensive}.
+Others directly modify parameters using hypernetworks, neuron patching, or localized weight updates \citep{de2021editing,mitchell2022fast,huang2023transformer,yao2025cake}.
 Among localized editors, \textsc{ROME} \citep{meng2022locating} and \rrome \citep{gupta2024rebuilding} treat an MLP output projection as a linear key--value memory \citep{geva2021transformer,geva2022transformer} and apply a single-layer rank-one update.
-Later editors extend this formulation to multiple layers, batched edits, or null-space constraints that protect existing knowledge \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
-The performance of these editors depends in part on which layers are selected.
+Later editors extend this approach to multiple layers, batched edits, or null-space constraints that protect existing knowledge \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
+We focus on single-layer rank-one updates—including a single-layer adaptation of \aedit—which lets us compare how different editing rules change the suitability of a given layer.
 
 \paragraph{Localization for Knowledge Editing.}
-Early work identified factual-recall components via causal tracing, neuron attribution, or saliency \citep{meng2022locating,dai2022knowledge,mishra2024salem}.
-However, \citet{hase2023does} showed that causal tracing scores offer limited guidance on where edits succeed once the layer is accounted for.
-Later methods explored signals closer to editing: \textsc{WilKE} \citep{hu2024wilke} compares relative sizes of \textsc{ROME} trial updates, \textsc{FiDAL} \citep{xu2026fidal} uses Fisher information, and \textsc{CAKE} \citep{liu2026cake} scores causal residual weights.
-To avoid per-request search, \textsc{LGA} \citep{datta2026golden} selects one shared layer offline from gradients of labeled edits.
-Studying rank-one keys, \citet{yan2025keys} link whitened-key similarity to edit robustness at a given layer and train a key adapter.
-We instead use the rank-one update's input vector to compare candidate layers across editors without target answers or trial edits.
+Early work located factual-recall components using causal tracing, neuron attribution, or saliency \citep{meng2022locating,dai2022knowledge,mishra2024salem}.
+However, \citet{hase2023does} found that causal tracing adds little predictive value once layer identity is known.
+We measure the benefit of matching each request to a layer.
+Later methods use signals closer to editing: \textsc{FiDAL} \citep{xu2026fidal} probes parameter sensitivity with Fisher information, and \textsc{CAKE} \citep{liu2026cake} scores causal residual weights.
+\textsc{WilKE} \citep{hu2024wilke} compares candidate layers through trial \textsc{ROME} updates, while \textsc{LGA} \citep{datta2026golden} uses labeled editing requests and gradients to select one shared layer.
+\citet{yan2025keys} study how whitened-key similarity affects editing robustness at a given layer and train a key adapter.
+Our work uses the editor's input vector to compare candidate layers without target answers or trial updates.
