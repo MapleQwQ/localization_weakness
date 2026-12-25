@@ -1,0 +1,4 @@
+Layer selection in knowledge editing involves both finding effective layers and matching them to individual requests.
+The three dynamic localizers we study gain little on average from request matching, while transferring early layers selected for \textsc{ROME} can substantially hurt single-layer \aedit.
+\oprank uses the editor's input vector to estimate layer preferences before fitting the target answer, and its static variant consistently improves held-out \textsc{CounterFact} editing over presets, per-request \oprank, and offline-voted Causal Tracing.
+On \textsc{ZsRE}, even stable layer preferences across reference prompts can yield poor edits, highlighting the limits of unlabeled selection.

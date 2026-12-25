@@ -1,8 +1,8 @@
-A layer that supports successful knowledge editing with one editor can perform poorly with another.
-We examine when editing layers can be reused across requests and editors through 19,600 edits on three language models, measuring editing success, paraphrase generalization, and preservation of unrelated knowledge.
-By shuffling selected layers while preserving how often each layer is chosen, we find that three dynamic localizers gain little on average from matching layers to individual requests, with opposing effects across editors.
-Reusing very early layers selected for \textsc{ROME} can substantially reduce editing quality for single-layer \aedit.
-We introduce \textbf{\oprank}, which ranks candidate layers using the input vector of a rank-one update before fitting the target answer, and \textbf{\opstatic}, which aggregates rankings from 20 unlabeled prompts to select one reusable layer.
-On held-out \textsc{CounterFact}, \opstatic improves the mean editing score from 0.640 to 0.676 over preset layers, outperforms per-request \oprank and four existing localizers, and retains its advantage across ten additional reference sets.
-On held-out \textsc{ZsRE}, static selection improves over presets on the main reference set, but trails dynamic selection and \textsc{Random} across ten additional reference sets.
-Layer-level validation and controlled ablations show that \oprank scores strongly track average layer quality (even beyond extreme layers) and that editor-specific response scaling paired with contextual probes accounts for most of its selection gains.
+A layer that works well for one knowledge editor can perform poorly for another.
+We study whether editing layers can be reused across requests and editors through 19,600 edits on three language models.
+Shuffling selected layers across requests while preserving their frequencies reveals little average benefit from request matching for three dynamic localizers.
+In contrast, reusing very early layers selected for \textsc{ROME} can substantially reduce editing quality for single-layer \aedit.
+We introduce \textbf{\oprank}, which scores layers using the input vector of a rank-one update before fitting the target answer, and \textbf{\opstatic}, which selects one reusable layer from 20 unlabeled prompts.
+On held-out \textsc{CounterFact}, \opstatic improves the mean editing score from 0.640 to 0.676 over preset layers, outperforms per-request \oprank and offline-voted Causal Tracing, and retains its advantage across ten additional reference sets.
+On \textsc{ZsRE}, changing the reference prompts reverses the ordering of static and dynamic selection.
+Across layers, \oprank scores track average layer quality and cross-editor layer differences much more closely than request-specific variation.

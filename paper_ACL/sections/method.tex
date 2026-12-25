@@ -25,15 +25,14 @@ For a given update, $g_\ell$ is a local signed coefficient that sets the directi
 Because scaling $\mathbf{v}_\ell$ by $c{\neq}0$ and $\mathbf{d}_\ell$ by $c^{-1}$ leaves $\mathbf{v}_\ell \mathbf{d}_\ell^\top$ unchanged while rescaling $g_\ell$, comparing responses across layers requires a normalization convention, which we take directly from each editor (App.~\ref{app:method}) and analyze in Section~\ref{subsec:eval_mech}.
 
 For \textsc{ROME}, \rrome, and single-layer \aedit, $\mathbf{d}_\ell(x)$ depends only on subject representations and precomputed editor factors, not on $y^*$, so layers can be scored before fitting the edit.
-Both primary editors average subject keys across context templates ($\bar{\mathbf{k}}_\ell^{\mathrm{R}}$ for \textsc{ROME}, $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ for \aedit; App.~\ref{app:exp}) and define $\mathbf{d}_\ell(x)$ as:
+\textsc{ROME} normalizes the update to give unit response on the original prompt, whereas \aedit projects the averaged key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ into a null space so its response varies across layers:
 \begin{align}
     \mathbf{d}_\ell^{\mathrm{ROME}}(x) &= \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell}, \nonumber \\
     \mathbf{d}_\ell^{\mathrm{AE}}(x) &= \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda + \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
 \label{eq:duals}
 \end{align}
-\textsc{ROME} solves $(C_\ell{+}\rho I)\tilde{\mathbf{u}}_\ell{=}\bar{\mathbf{k}}_\ell^{\mathrm{R}}$, unit-normalizes $\mathbf{u}_\ell$, and scales it so that the bare-prompt response $c_0(x, \ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$ equals one at every valid layer.
-Single-layer \aedit projects $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ with null-space projector $P_\ell$; with $a = \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2$, its response to $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ is $a/(\lambda{+}a)$, while its bare-prompt response $c_0(x,\ell) = (\mathbf{k}_\ell^{\mathrm{bare}})^\top P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}} / (\lambda{+}a)$ also reflects alignment between the bare and averaged keys (App.~\ref{app:method}).
-Because \textsc{ROME}'s bare-prompt response is constant across layers, we instead compare responses across shifted contexts and other subjects.
+Here, $\mathbf{u}_\ell$ is the unit-normalized covariance-adjusted key, $P_\ell$ is the null-space projector, and $\lambda$ is the regularization strength; we denote the bare-prompt response by $c_0(x,\ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$ and retain each editor's normalization convention (App.~\ref{app:method}--\ref{app:exp}).
+Because \textsc{ROME}'s original-prompt response is constant across layers, we instead probe how the response changes across contexts and subjects.
 
 \subsection{Context Transfer, Spillover, and Layer Ranking}
 \label{subsec:method_oprank}
@@ -49,8 +48,7 @@ At each valid layer $\ell$, we compute Context Transfer $T_\ell(x)$ and Spillove
     B_\ell(x) &= \frac{1}{|\mathcal{Q}^-(x)|} \sum_{q \in \mathcal{Q}^-(x)} \bigl|g_\ell(q \mid x)\bigr|.
 \label{eq:transfer_spillover}
 \end{align}
-We favor layers with a strong positive response to the same subject and a small absolute response to other subjects.
-Context Transfer keeps the sign because a negative response reverses the change along $\mathbf{v}_\ell$, while Spillover uses absolute values because changes in either direction may disrupt unrelated facts.
+We favor layers with a strong positive Context Transfer (keeping the sign because a negative response reverses the change along $\mathbf{v}_\ell$) and a small absolute Spillover (since changes in either direction may disrupt unrelated facts).
 
 \paragraph{Layer ranking.}
 Because $T_\ell$ and $B_\ell$ have different scales, we rank valid layers separately by $T_\ell$ and by $-B_\ell$, normalize both ranks to $[0, 1]$, and add them equally:
@@ -63,6 +61,7 @@ For a fixed set of candidate layers, multiplying all input vectors by the same p
 \subsection{Offline Selection with \opstatic}
 \label{subsec:method_selection}
 \textbf{\opstatic} selects one shared layer from a reference set $\mathcal{U}$ of 20 unlabeled prompts.
-Each reference prompt votes for its highest-scoring layer under Eq.~\eqref{eq:oprank} (using the other 19 prompts for Spillover), and subsequent edits reuse the winning layer ($\hat{\ell}_{\mathrm{static}}$) without online selection (App.~\ref{app:method}, Table~\ref{tab:app_transfer}).
-Rather than directly optimizing expected $H$ in Eq.~\eqref{eq:opt_static}, voting estimates how often a layer ranks first under the proxy score across reference prompts.
+Each prompt votes for its highest-scoring layer under Eq.~\eqref{eq:oprank}, with exact ties favoring the lower layer index; tied vote counts are broken by mean score and then by layer index (App.~\ref{app:method}).
+Subsequent edits reuse the winning layer ($\hat{\ell}_{\mathrm{static}}$) without online selection.
+Voting estimates how often a layer ranks first under the proxy score, an objective that can differ from maximizing expected $H$ in Eq.~\eqref{eq:opt_static}.
 For comparison, \textbf{Dynamic \oprank} applies Eq.~\eqref{eq:oprank} per request against all 20 reference prompts.

@@ -7,8 +7,8 @@ We restore the original weights after each edit, yielding 19,600 edits.
 
 \paragraph{Evaluation metrics.}
 \textbf{Efficacy} (\texttt{Eff}) measures success on the original prompt, and \textbf{generalization} (\texttt{Gen}) measures success on paraphrases.
-\textbf{Locality} (\texttt{Loc}) and \textbf{knowledge retention} (\texttt{KR}) measure how often the model preserves correct answers on unrelated factual prompts and \textsc{MMLU-500} questions \citep{hendrycks2021measuring}, respectively.
-We use normalized prefix matching for \texttt{Eff}, \texttt{Gen}, and \texttt{Loc}, and multiple-choice logits for \texttt{KR} (App.~\ref{app:exp}).
+\textbf{Locality} (\texttt{Loc}) measures retention of correct answers on unrelated factual prompts; on \textsc{ZsRE} (Section~\ref{sec:evaluation}), it instead measures preservation of the model's original output prefix, which may be incorrect.
+\textbf{Knowledge retention} (\texttt{KR}) measures accuracy on initially correct \textsc{MMLU-500} questions \citep{hendrycks2021measuring} via multiple-choice logits (App.~\ref{app:exp}).
 With $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$, we compute their harmonic mean for each edit before averaging (setting $H_{\mathcal{E}}{=}0$ if any component is zero):
 \begin{equation}
     H_{\mathcal{E}}(r, \ell) = \frac{4}{\sum_{m \in \mathcal{M}} m^{-1}}.
@@ -20,7 +20,6 @@ With $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$, 
 \textbf{\textsc{Random}} averages all layers equally here (and draws one layer per request in Section~\ref{sec:evaluation}).
 Causal Tracing (\textbf{\textsc{CT}}; \citealp{meng2022locating}), \textbf{\textsc{WilKE}} \citep{hu2024wilke}, and \textbf{\textsc{FiDAL}} \citep{xu2026fidal} choose a layer per request; \textbf{\textsc{LGA}} \citep{datta2026golden} uses 20 labeled edits for one shared layer.
 Following its public protocol, \textsc{WilKE} searches the first half of layers using \textsc{ROME} trial updates for both editors, and \textsc{FiDAL} targets the edited projection (\texttt{down@1}; App.~\ref{app:exp} reports alternative configurations).
-We also report the Static and Dynamic Oracles.
 
 \subsection{Three Empirical Findings}
 \label{subsec:emp_findings}
@@ -81,14 +80,13 @@ Equation~\eqref{eq:swap_bound} also connects dynamic selection to static reuse: 
 If a single layer can be reused across requests, a natural next question is whether it can also be reused across editors.
 
 \paragraph{Finding 3: Transferring a selected layer across editors can be costly.}
-On DeepSeek and Llama-3.1, \textsc{ROME}'s strongest layers lie near the input, where \aedit scores drop sharply (layers 0--3 in Figure~\ref{fig:empirical_curves}); on Qwen3, both editors rank layers similarly ($\rho{=}{+}0.862$).
+Across the two configured editors, \textsc{ROME}'s strongest layers on DeepSeek and Llama-3.1 lie near the input, where \aedit scores drop sharply (layers 0--3 in Figure~\ref{fig:empirical_curves}); on Qwen3, both editors rank layers similarly ($\rho{=}{+}0.862$).
 
 We hold out one relation at a time, select each editor's best layer on the other nine relations, and evaluate both editors at both layers on the held-out relation (App.~Table~\ref{tab:app_depth}).
 Across models, \aedit loses 0.154 when evaluated at layers selected for \textsc{ROME} (dropping Llama-3.1 from 0.558 to 0.219), compared with 0.017 in the reverse direction.
-The largest losses occur when \textsc{ROME}'s training optimum falls near the input: excluding layers 0--3 reduces \aedit's mean transfer loss from 0.154 to 0.046 (paired drop 0.108, 95\% CI $[+0.027, +0.212]$) and \textsc{ROME}'s from 0.017 to 0.011.
-Selecting separate layers per editor yields a higher mean than choosing one layer jointly (0.583 vs.\ 0.553; $+0.030$, or $+0.027$ excluding layers 0--3) and slightly exceeds sharing \aedit's layer (0.575; $+0.008$), though both re-selection intervals include zero (App.~Table~\ref{tab:app_depth}).
-Thus the strongest cross-editor evidence is directional transfer risk rather than a universal advantage of separate selection over sharing \aedit's layer.
+Excluding layers 0--3 reduces \aedit's mean transfer loss from 0.154 to 0.046 (paired drop 0.108, 95\% CI $[+0.027, +0.212]$) and \textsc{ROME}'s from 0.017 to 0.011.
+Selecting separate layers per editor yields a higher mean than choosing one layer jointly (0.583 vs.\ 0.553; $+0.030$) and slightly exceeds sharing \aedit's layer (0.575; $+0.008$), though both re-selection intervals include zero (App.~Table~\ref{tab:app_depth}).
+Thus the strongest cross-editor evidence is directional transfer risk rather than a universal gain over sharing \aedit's layer.
 
 \paragraph{Implications for Layer Selection.}
-Exhaustive search over 50 labeled requests requires 1,500--1,800 trial edits per model and editor (App.~Table~\ref{tab:app_transfer}).
-Guided by the paraphrase failures in Finding~1 and unrelated-fact damage in our scan (24.6\% of edits rewriting the prompt preserve at most half of unrelated facts; App.~\ref{app:emp}), we instead use the editor's rank-one input vector to score layers before fitting the target answer.
+Guided by the paraphrase failures in Finding~1 and unrelated-fact damage in our scan (24.6\% of edits rewriting the prompt preserve at most half of unrelated facts; App.~\ref{app:emp}), we next use the editor's rank-one input vector to score candidate layers without trial edits or target answers.

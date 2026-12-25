@@ -74,9 +74,10 @@ def run_for_model(
     editors_filter: set[str],
     datasets_filter: set[str],
     layers_filter: set[int] | None = None,
+    plan_name: str = "exp1_missing_plan.json",
 ) -> None:
     verify_frozen_oprank_hash()
-    plan = read_json(OUT_DIR / "exp1_missing_plan.json")
+    plan = read_json(OUT_DIR / plan_name)
     tasks = [
         t for t in plan["tasks"]
         if t["model"] == tag
@@ -167,12 +168,13 @@ def main() -> None:
     ap.add_argument("--editors", default="alphaedit,rome")
     ap.add_argument("--datasets", default="cf_confirm,zsre_confirm")
     ap.add_argument("--layers", default="", help="Optional comma-separated layer indices")
+    ap.add_argument("--plan", default="exp1_missing_plan.json", help="Missing plan filename in OUT_DIR")
     args = ap.parse_args()
     ed_set = {x.strip() for x in args.editors.split(",") if x.strip()}
     ds_set = {x.strip() for x in args.datasets.split(",") if x.strip()}
     l_set = {int(x.strip()) for x in args.layers.split(",") if x.strip()} or None
     with torch.cuda.device(args.device):
-        run_for_model(args.model, args.device, ed_set, ds_set, l_set)
+        run_for_model(args.model, args.device, ed_set, ds_set, l_set, args.plan)
 
 
 if __name__ == "__main__":
