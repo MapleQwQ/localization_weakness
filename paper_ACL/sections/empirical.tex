@@ -4,12 +4,12 @@
 We evaluate three 7--8B models: \textbf{DeepSeek-LLM-7B-Base} (30 layers; \citealp{bi2024deepseek}), \textbf{Llama-3.1-8B-Instruct} (32 layers; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} (36 layers; \citealp{yang2025qwen3}).
 For each of 100 eligible \textsc{CounterFact} requests across ten relations, we apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit} at every layer in turn (App.~\ref{app:exp}).
 We restore the original weights after every edit.
-The resulting 19,600 outcomes cover every request--layer combination for both editors, allowing us to evaluate alternative layer assignments on exactly the same requests.
+The resulting 19,600 outcomes cover every request--layer combination for both editors, allowing us to evaluate alternative layer assignments on the same requests.
 
 \paragraph{Evaluation metrics.}
 We measure whether an edit installs the requested answer (\texttt{Eff}), generalizes to paraphrases (\texttt{Gen}), preserves correct answers to unrelated prompts (\texttt{Loc}), and retains accuracy on initially correct \textsc{MMLU-500} questions (\texttt{KR}; \citealp{hendrycks2021measuring}).
-Because a useful edit should satisfy all four criteria, we compute their harmonic mean for each edit (setting $H_{\mathcal{E}}{=}0$ if any component is zero) before averaging over edits.
-With $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$:
+The harmonic mean treats failure on any criterion as a failed edit ($H_{\mathcal{E}}{=}0$ if any component is zero).
+We compute it for each edit and average over requests, with $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$:
 \begin{equation}
     H_{\mathcal{E}}(r, \ell) = \frac{4}{\sum_{m \in \mathcal{M}} m^{-1}}.
 \label{eq:h_score}
@@ -17,10 +17,9 @@ With $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$:
 
 \paragraph{Layer selectors.}
 \fixed uses layer~5 for \textsc{ROME} and layer~6 for \aedit across models.
-\textsc{Random} gives the uniform expectation over all layers in this scan.
-Causal Tracing (\textsc{CT}; \citealp{meng2022locating}), \textsc{WilKE} \citep{hu2024wilke}, and \textsc{FiDAL} \citep{xu2026fidal} select a layer for each request; \textsc{LGA} \citep{datta2026golden} uses 20 labeled edits to select a shared layer.
-Following its public protocol, \textsc{WilKE} searches the first half of the model using \textsc{ROME} trial updates for both editors, and we apply \textsc{FiDAL} to the edited projection (\texttt{down@1}).
-Appendix~\ref{app:exp} details baseline configurations and sensitivity checks.
+\textsc{Random} averages all layers in the scan; held-out evaluations use one uniform draw per request and model--editor pair.
+Causal Tracing (\textsc{CT}; \citealp{meng2022locating}), \textsc{WilKE} \citep{hu2024wilke}, and \textsc{FiDAL} \citep{xu2026fidal} select a layer per request; \textsc{LGA} \citep{datta2026golden} uses 20 labeled edits to select a shared layer.
+Following its public protocol, \textsc{WilKE} searches the first half of the model using \textsc{ROME} trial updates for both editors, and we apply \textsc{FiDAL} to the edited projection (\texttt{down@1}; protocol details in App.~\ref{app:exp}).
 
 \subsection{Three Empirical Findings}
 \label{subsec:emp_findings}
@@ -79,28 +78,27 @@ Under a uniform permutation $\pi$, the expected score is
 We call the difference between the observed and shuffled scores \emph{request matching}; the difference between the shuffled score and \textsc{Random} measures \emph{layer preference}.
 
 Across the three localizers, the observed score is 0.475 and the expected shuffled score is 0.472 (Figure~\ref{fig:swap_decomp}b).
-Layer preference contributes 0.035 over uniform selection, while request matching adds 0.003 on average (95\% CI $[-0.008, 0.013]$).
-This average combines opposite effects: matching lowers the score by 0.013 for \textsc{ROME} and raises it by 0.018 for \aedit.
-The gap narrows when we exclude \textsc{FiDAL}, and the \aedit gain drops from 0.035 in the initial 50 requests to 0.003 in the next 50 (App.~Table~\ref{tab:app_f2}).
-Thus, evidence for useful matching depends on the editor, selector, and sample.
+Layer preference adds 0.035 over uniform selection, while request matching adds 0.003 on average (95\% CI $[-0.008, 0.013]$).
+Across 18 model--editor--localizer combinations, the mean absolute effect is 0.020.
+The signed means are $-0.013$ for \textsc{ROME} and $+0.018$ for \aedit.
+The gap weakens without \textsc{FiDAL}, and the \aedit gain drops from 0.035 to 0.003 across the two 50-request cohorts.
+Omitting any one relation leaves the pooled effect between 0.0002 and 0.0068 (App.~Table~\ref{tab:app_f2}).
 
-Equation~\eqref{eq:swap_bound} expresses the shuffled score as a weighted average of layer means.
-On the observed requests, at least one shared layer therefore performs as well as this average.
-This motivates a second question: can a layer that works across requests also be reused when the editor changes?
+Equation~\eqref{eq:swap_bound} guarantees that some shared layer matches or exceeds the shuffled score on these observed requests.
+Finding such a layer on new requests requires a separate test, and reusing it across editors raises another risk.
 
 \paragraph{Finding 3: Transferring early layers across editors can be costly.}
 On DeepSeek and Llama-3.1, \textsc{ROME} performs well near the input, where \aedit often fails to install the new answer (Figure~\ref{fig:empirical_curves}).
 On Qwen3, both editors rank layers similarly ($\rho{=}0.862$).
 
-We test cross-editor transfer by selecting a layer on nine relations and evaluating it on the remaining relation, rotating through all ten.
-Using \textsc{ROME}'s preferred layer lowers \aedit's mean score by 0.154 compared with selecting a layer from its own outcomes (dropping Llama-3.1 from 0.558 to 0.219), whereas the reverse transfer costs 0.017 on average (App.~Table~\ref{tab:app_depth}).
-The sub-metrics reveal an asymmetric failure mode: moving \aedit to \textsc{ROME}'s early layer cuts efficacy from 0.993 to 0.759 and generalization from 0.535 to 0.384, whereas moving \textsc{ROME} to \aedit's layer preserves efficacy and mainly reduces locality (0.874 to 0.731).
-Much of this risk is concentrated in the first four layers: excluding layers 0--3 before selection cuts the \textsc{ROME}-to-\aedit loss from 0.154 to 0.046 (paired reduction 0.108, 95\% CI $[0.027, 0.212]$).
-Sharing \aedit's preferred layer remains competitive with separate selection (0.575 vs.\ 0.583; App.~Table~\ref{tab:app_depth}).
+We select a layer on nine relations and evaluate it on the tenth, rotating across all ten relations.
+Using \textsc{ROME}'s layer costs \aedit 0.154 on average (95\% CI $[0.029, 0.240]$), including a drop from 0.558 to 0.219 on Llama-3.1.
+The loss remains 0.062 without Llama-3.1 and ranges from 0.071 to 0.254 when we omit one relation and repeat selection (App.~Table~\ref{tab:app_depth}).
+The sub-metrics reveal different failure modes: moving \aedit to \textsc{ROME}'s early layer cuts efficacy from 0.993 to 0.759 and generalization from 0.535 to 0.384, whereas moving \textsc{ROME} to \aedit's layer preserves efficacy and mainly lowers locality (0.874 to 0.731).
+Excluding layers 0--3 before selection cuts the loss to 0.046 (paired reduction $0.108$, 95\% CI $[0.027, 0.212]$).
+The reverse transfer costs 0.017, and the interval for the difference between directions includes zero ($0.138$, $[-0.002, 0.205]$).
+Sharing \aedit's layer remains competitive with separate selection (0.575 vs.\ 0.583).
 
-\paragraph{Implications for layer selection.}
-Our findings motivate a shared layer choice that accounts for how the editor updates the model.
-What should a useful layer preserve?
-Many edits fail on paraphrases, and even among edits that install the requested answer, 24.6\% preserve at most half of the tested unrelated facts.
-We therefore look for layers where the update remains active across contexts for the edited subject and responds weakly to other subjects.
-The input factor of a rank-one update lets us probe both behaviors before fitting the target answer.
+\paragraph{What can we measure before editing?}
+The scan reveals frequent failures on paraphrases and unrelated facts even when an edit installs the requested answer (24.6\% preserve at most half of tested unrelated facts).
+We therefore probe whether an update remains active for the same subject across contexts and how strongly it responds to other subjects.

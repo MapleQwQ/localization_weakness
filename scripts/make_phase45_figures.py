@@ -188,40 +188,38 @@ def swap_decomposition(r6):
     # ---- Left panel (a): Global frequency-preserving shuffle schematic ----
     y_off = 10
     p.title(113, 9, "(a) Global Frequency-Preserving Shuffle", narrow=True)
-    for x, heading in [(29, "Request"), (80, "Original"), (181, "Shuffled")]:
+    for x, heading in [(32, "Request"), (84, "Original"), (174, "Shuffled")]:
         p.text(x, 24 + y_off, heading, 8.2, SLATE)
-    p.line(6, 32 + y_off, 220, 32 + y_off)
+    p.line(8, 32 + y_off, 216, 32 + y_off)
     layers = (2, 5, 2)
     permutation = (1, 0, 2)
     for i, src in enumerate(permutation):
         y = 43 + y_off + i * 19
-        p.inline(29, y, ["r", f"_{i + 1}"], 8.5)
-        p.inline(58, y, ["@ℓ", f"_{i + 1}"], 8.5)
-        p.inline(199, y, ["@ℓ", f"_π({i + 1})"], 8.5)
-        for x, layer in [(80, layers[i]), (166, layers[src])]:
+        p.inline(32, y, ["r", f"_{i + 1}"], 8.5)
+        for x, layer in [(84, layers[i]), (174, layers[src])]:
             col = ROME if layer == 2 else DYNAMIC
-            p.box(x - 12, y - 6, 24, 12, col, col, radius=6)
-            p.text(x, y, f"L{layer}", 8, "white")
+            p.box(x - 13, y - 6, 26, 12, col, col, radius=6)
+            p.text(x, y, f"L{layer}", 8, "white", bold=True)
         start_y = 43 + y_off + 19 * src
         if src < i:
-            p.line(95, start_y, 151, y, "white", 2.2, zorder=3)
-        p.arrow(95, start_y, 151, y, ROME if layers[src] == 2 else DYNAMIC)
-    p.line(6, 93 + y_off, 220, 93 + y_off)
+            p.line(101, start_y, 157, y, "white", 2.2, zorder=3)
+        p.arrow(101, start_y, 157, y, ROME if layers[src] == 2 else DYNAMIC)
+    p.line(8, 93 + y_off, 216, 93 + y_off)
     p.inline(113, 111 + y_off, ["Layer frequencies p", "_ℓ", " preserved"], 8)
 
-    # ---- Right panel (b): Clean paired dot-and-whisker decomposition ----
+    # ---- Right panel (b): Clean paired dot-and-whisker forest plot ----
     right_mid = 342
     p.title(right_mid, 9, "(b) Layer Preference vs. Global Matching", narrow=True)
 
     ly = 23.0
-    p.canvas.plot(240, ly, marker="s", ms=4.5, color=ROME, mec="white", mew=0.5)
-    p.text(247, ly, "Layer preference", 7.6, INK, ha="left", narrow=True)
-    p.canvas.plot(320, ly, marker="o", ms=4.8, color=DYNAMIC, mec="white", mew=0.5)
-    p.text(327, ly, "Global matching", 7.6, INK, ha="left", narrow=True)
-    p.line(398, ly, 408, ly, CI_COL, 1.1)
-    p.line(398, ly - 2.2, 398, ly + 2.2, CI_COL, 0.9)
-    p.line(408, ly - 2.2, 408, ly + 2.2, CI_COL, 0.9)
-    p.text(411, ly, "95% CI", 7.6, SLATE, ha="left", narrow=True)
+    p.canvas.plot(238, ly, marker="s", ms=4.5, color=ROME, mec="white", mew=0.5)
+    p.text(245, ly, "Layer preference", 7.6, INK, ha="left", narrow=True)
+    p.canvas.plot(318, ly, marker="o", ms=4.8, color=DYNAMIC, mec="white", mew=0.5)
+    p.text(325, ly, "Global matching", 7.6, INK, ha="left", narrow=True)
+    p.line(395, ly, 405, ly, CI_COL, 1.1)
+    p.line(395, ly - 2.2, 395, ly + 2.2, CI_COL, 0.9)
+    p.line(405, ly - 2.2, 405, ly + 2.2, CI_COL, 0.9)
+    p.text(409, ly, "95% CI", 7.6, SLATE, ha="left", narrow=True)
 
     groups = [
         ("Average", h_obj["overall"], True),
@@ -229,9 +227,9 @@ def swap_decomposition(r6):
         ("AlphaEdit", h_obj["alphaedit"], False),
     ]
     ticks = [-0.03, 0.0, 0.03, 0.06, 0.09]
-    left, width, top, plot_h = 283, 165, 34, 75
+    left, width, top, plot_h = 281, 134, 34, 75
     ax = p.axes(left, top, width, plot_h)
-    ax.set(xlim=(-0.058, 0.128), ylim=(2.58, -0.58))
+    ax.set(xlim=(-0.036, 0.104), ylim=(2.58, -0.58))
     ax.spines.left.set_visible(False)
     ax.tick_params(axis="y", length=0, pad=4, labelsize=7.9)
     ax.set_yticks([0, 1, 2], [g[0] for g in groups])
@@ -246,7 +244,8 @@ def swap_decomposition(r6):
     ax.axhline(1.5, color=RULE, lw=0.65, ls=":", zorder=1)
 
     off = 0.22
-    for i, (_, rec, _) in enumerate(groups):
+    y_min, y_max = -0.58, 2.58
+    for i, (_, rec, is_bold) in enumerate(groups):
         for dy, key, ci_key, col, mk in [
             (-off, "preference", "ci95_preference", ROME, "s"),
             (off, "matching", "ci95_matching", DYNAMIC, "o"),
@@ -254,23 +253,16 @@ def swap_decomposition(r6):
             val = rec[key]
             lo, hi = rec[ci_key]
             y_pos = i + dy
-            ax.hlines(y_pos, lo, hi, color=col, lw=1.6, alpha=0.88, zorder=3)
+            ax.hlines(y_pos, lo, hi, color=col, lw=1.7 if is_bold else 1.45, alpha=0.9, zorder=3)
             ax.vlines([lo, hi], y_pos - 0.08, y_pos + 0.08, color=col, lw=1.1, alpha=0.9, zorder=3)
             ax.plot(val, y_pos, marker=mk, ms=4.8, mfc=col, mec="white", mew=0.7, zorder=5)
 
-            txt = decimal(val, 3, True)
-            if val >= 0:
-                x_txt = max(val, hi) + 0.0038
-                ax.text(
-                    x_txt, y_pos, txt, ha="left", va="center",
-                    fontsize=7.5, color=col, weight="bold",
-                )
-            else:
-                x_txt = min(val, lo) - 0.0038
-                ax.text(
-                    x_txt, y_pos, txt, ha="right", va="center",
-                    fontsize=7.5, color=col, weight="bold",
-                )
+            # Right-aligned clean numeric column (never overlaps whiskers)
+            y_pt = top + plot_h * (y_pos - y_min) / (y_max - y_min)
+            p.text(
+                449, y_pt, decimal(val, 3, True), 7.6, col,
+                bold=is_bold, ha="right",
+            )
 
     p.text(left + width / 2, 130.5, "Change in Harmonic Score (ΔH)", 8.0, INK)
     return p

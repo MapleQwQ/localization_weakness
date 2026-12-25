@@ -10,14 +10,15 @@ We therefore study two forms of layer reuse: \emph{across requests for a fixed e
 
 To study both questions, we perform 19,600 edits by applying covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit} at every layer of three 7--8B models.
 This scan lets us evaluate what would have happened had a localizer assigned the same layers to different requests.
-Our frequency-preserving shuffle changes the average score of three dynamic localizers from 0.475 to 0.472.
-The effect varies by editor, but the small pooled difference suggests that a useful layer preference can often be shared across requests.
+Shuffling the selected layers across requests changes the mean score of three dynamic localizers from 0.475 to 0.472.
+This small average combines gains for \aedit and losses for \textsc{ROME}.
+An oracle that chooses a layer per request still outperforms the best shared layer by 0.164.
 
 Changing the editor exposes a different risk.
 On DeepSeek and Llama-3.1, early layers favored by \textsc{ROME} often yield poor \aedit edits (Figure~\ref{fig:empirical_curves}).
 On Llama-3.1, using layers chosen from \textsc{ROME} outcomes lowers \aedit's score on held-out relations from 0.558 to 0.219.
 On Qwen3, the two editors rank layers similarly.
-Can we identify a reusable layer for a given editor before trying the edit?
+Which properties of an update can identify a useful layer before we try an edit?
 
 \begin{figure*}[t]
 \centering
@@ -26,13 +27,13 @@ Can we identify a reusable layer for a given editor before trying the edit?
 \label{fig:empirical_curves}
 \end{figure*}
 
-We propose \textbf{\oprank}, a layer-ranking method derived from the editor's rank-one update.
-For the editors we study, the input factor of this update is available before the target answer is fitted.
-We use it to probe whether the update remains active when the subject appears in a different context and how strongly it affects other subjects.
-\textbf{\opstatic} aggregates these scores across 20 unlabeled reference prompts and selects one layer for subsequent edits.
-The same scoring rule also lets us examine how much layer selection depends on the direction and scale of the input factor.
+We use \textbf{\oprank} to probe this question.
+A rank-one update has an input direction that determines which keys activate it and a scale that controls its response on the original prompt.
+Both are available before fitting the answer.
+We probe responses to the same subject in new contexts and to other subjects.
+\textbf{\opstatic} aggregates these scores over 20 unlabeled reference prompts to select one layer for subsequent edits.
 
-On held-out \textsc{CounterFact}, \opstatic improves over preset layers and per-request \oprank on the original reference set and all ten additional sets.
-Our controls reveal a simple pattern: the editor's response scale helps avoid layers where \aedit performs poorly, while a bare-key direction often suffices once that scale is retained.
-On \textsc{ZsRE}, however, repeated votes can favor a layer that produces poor edits.
-Together, these results distinguish three questions for localization: which layers a selector favors, whether those choices transfer across editors, and how well its preferences predict editing quality.
+On held-out \textsc{CounterFact}, offline selection performs similarly to a static layer calibrated on our scan.
+A bare-key direction with a coarse layer-specific response scale recovers much of this performance.
+On \textsc{ZsRE}, however, repeated votes can consistently favor a layer that preserves few unrelated outputs.
+We therefore evaluate localization along three dimensions: request matching, transfer across editors, and agreement between the selection score and editing quality.

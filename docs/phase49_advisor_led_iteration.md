@@ -8,8 +8,8 @@
 | Round | Reviewer A (KE专家) | Reviewer B (实证/机制) | Reviewer C (通用NLP) | Average | Soundness Avg. | Excitement Avg. | Presentation Avg. | 主要改进 |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Previous (P48-R6) | 3.5 | 3.5 | 3.5 | **3.50** | 3.83 | 3.50 | 3.67 | Phase 48 终轮基线（证据链最全，但正文过载、防御性表达与冗余附表拉低 Excitement 与 Presentation） |
-| Round 1 | 待审 | 待审 | 待审 | — | — | — | — | Step 1–2 完成：重构统一主线、40/40 尺度机制入正文、Table 2 补全共享策略、Table 3 单总体化、Fig.1/Fig.2 升级、删除 LOMO-Depth、全稿 24→17 页（附录 16→8 表） |
-| Round 2 | — | — | — | — | — | — | — | 待定 |
+| Round 1 | 3.5 | 3.5 | 3.5 | **3.50** | 3.67 | 3.67 | **4.00** | 统一主线重构、40/40 尺度入正文、Table 2 补共享策略、Table 3 单总体化、Fig.1/Fig.2 升级、删 LOMO-Depth、全稿 24→17 页；Presentation 全面跃升至 4.00，Excitement 升至 3.67 |
+| Round 2 | 待审 | 待审 | 待审 | — | — | — | — | Step 1–2 完成：诊断优先定位升级、零GPU完整补齐深度/扫描校准对照 + 2×3 方向×尺度交叉 + 排名变化路径 + 探针消融 + 删关系/删模型影响 + 末层纠偏，Fig.1/Fig.2 再精修，精确 8.00 页 / 全稿 17 页 / 0 Warnings |
 | Round 3 | — | — | — | — | — | — | — | 待定 |
 | Round 4 | — | — | — | — | — | — | — | 待定 |
 | Round 5 | — | — | — | — | — | — | — | 待定 |
@@ -82,7 +82,55 @@
 ### 8. 本轮归档快照与提交
 - **PDF 快照**：`paper_ACL/snapshots/phase49_round1_main.pdf`（SHA-256 `8b7412e83152912a8f9ac1207c0b883a7f34f3c75c465d8b1aafc47893128433`）。
 - **LaTeX & 图表快照**：`paper_ACL/snapshots/phase49_round1_tex/`、`paper_ACL/snapshots/phase49_round1_figs/`。
-- **Git Commit**：即将提交并记录 commit SHA。
+- **Git Commit**：`c7d9df38f13148f0578a5186cb4da5abb2be1ff7`（`c7d9df3`）。
 
-### 9. 独立审稿派发状态（Step 3）
-- 即将基于 Round 1 commit 在三个独立只读 worktree 并行派发全新盲审（`phase49-r1-reviewer-a`、`phase49-r1-reviewer-b`、`phase49-r1-reviewer-c`，仅提供 `paper_ACL/snapshots/phase49_round1_main.pdf`，中文完整 13 项报告）。
+### 9. 独立审稿结果汇总（Step 3）
+三位全新独立盲审（`gpt-6.3-astra · high`，`read_only`，三个独立 worktree，仅审阅 `paper_ACL/snapshots/phase49_round1_main.pdf`）已全部完成并清理 worktree，原文归档如下：
+- **Reviewer A（知识编辑领域专家，科研创新性导向）**：`docs/phase49_r1_reviewer_a.md`
+  - `Soundness 3.5 / Excitement 3.5 / Presentation 4.0 / Overall 3.5 (Borderline Accept) / Confidence 4`
+- **Reviewer B（实证研究与机制分析专家，科学严谨性导向）**：`docs/phase49_r1_reviewer_b.md`
+  - `Soundness 3.5 / Excitement 4.0 / Presentation 4.0 / Overall 3.5 (Borderline Accept) / Confidence 4`
+- **Reviewer C（通用 NLP 研究者，整体科研价值与 Presentation 导向）**：`docs/phase49_r1_reviewer_c.md`
+  - `Soundness 4.0 / Excitement 3.5 / Presentation 4.0 / Overall 3.5 (Borderline Accept) / Confidence 4`
+- **本轮均值**：`Overall 3.50`（未达 $\ge 4.0$ 终止条件）；`Presentation 4.00`（三审全 4.0，较 P48-R6 +0.33）；`Excitement 3.67`（+0.17）；`Soundness 3.67`。
+
+### 10. 三位审稿人核心收敛瓶颈（距离 4.0+ 的最后三道门槛）
+1. **深度先验 vs. 编辑器响应尺度 + 诊断主次定位（A W1/E1、B M4/N3、C W1/N1）**：表 6 去二次深度趋势后相关由 `0.788` 降至 `0.182`，表 10 `Simplified`（`.675/.264`）与 `Full`（`.668/.268`）相近；三位审稿人一致追问“编辑器尺度究竟比简单深度先验多出多少策略收益”，并建议进一步明确以**层复用诊断与机制解析**为核心主线。
+2. **早层响应尺度的具体机制路径（A W2/E2、B M1/N2）**：正文 §6.3 将 AlphaEdit 早层回避归因于低投影能量及双探针协同，但审稿人精准指出 $c_0 = (\mathbf{k}^{\text{bare}})^\top \mathbf{p}/(\lambda+\|\mathbf{p}\|^2)$ 同时受投影能量、bare-to-avg 对齐度与键范数影响，且正尺度缩放对 $T_\ell$ 和 $-B_\ell$ 方向相反、表 10 去掉 Spillover 影响极微，需要补齐 **投影能量/对齐度/$T$ vs $-B$ 排名变化分解** 与 **方向×尺度完整交叉控制（Projected×Unit、Projected×MeanSc、T-only/B-only）**，或据此精确校准表述。
+3. **模型/关系敏感性与结论边界收紧（A W3/W4、B M2/M3/N1、C W2/W3/W4/N2）**：表 4 双向不对称 CI 跨零、表 9 ZsRE 下降约 83% 集中在 Llama-3.1/ROME（`0.042/0.051`），需补充逐关系/逐模型留一影响分析与多随机种子 Random 稳健性核验，并在主文更清晰地交代 `H` 与 `AM4/H3` 及分模型贡献。
+
+### 11. Round 1 终止判定与下一步
+- **终止判定**：`Overall Avg = 3.50 < 4.00`，不满足 Condition A；属于 Round 1，未达 Condition B/C；**自动进入 Phase 49 Round 2（Step 1 资深导师深度诊断与精修方案）**。
+
+---
+
+## Round 2
+
+### 1. 起始论文版本与输入
+- **起始论文 PDF**：`paper_ACL/snapshots/phase49_round1_main.pdf`（commit `c7d9df3`，17 页，正文精确 8.00 页整，Round 1 三位盲审均分 `3.50`，Presentation 全员 `4.0`）。
+- **Step 1 资深导师完整诊断报告**：`docs/phase49_r2_advisor.md`（`phase49-r2-advisor`，`gpt-6.3-astra · high`，`read_only`，实地重建 19,600 扫描面板与 126,217 条合并端点缓存并复算全套分析包 A/B/C）。
+
+### 2. 三份 R1 盲审意见总裁决（采纳 vs. 拒绝）
+- **明确采纳并落地（零 GPU、零缺失端点，全部固化于 `results/phase49_r2/phase49_r2_summary.json`）**：
+  - **分析包 A（深度先验与扫描校准基线）**：新增 `Relative preset`（`.641/.223`）、`Unit + early exclusion`（`.651/.177`，Full 仍显著领先 `+.017 [+.004,+.031]` / `+.091 [+.073,+.109]`）与有标签 `Scan-best`（`.668/.261`，与十组无标签 `OpRank-Static .668/.268` 两项配对区间均跨零）；计算 `MeanSc − Unit` 在 $\mathcal{C}_0$（`+.260 / +.215`）与 $\mathcal{C}_1$（`+.048 / +.176`，去 Llama 为 `+.007 / +.045`）；
+  - **分析包 B（完整 2×3 方向×尺度交叉 + 排名路径 + 探针消融）**：在共同有效掩码上零 GPU 补齐 `Projected × Unit`（`.390/.085`）与 `Projected × Layer mean`（`.644/.306`），计算精确交互项区间（CF `-.009 [-.039,+.023]`，ZsRE `+.003 [-.021,+.026]`）；**彻底删除未实测的“低投影能量主导”物理归因**，代之以实测排名变化路径（Llama-3.1/CF 由 ROME 尺度切至 AlphaEdit 尺度时，L0–3 传递秩下降 `-.829` 而低溢出秩仅升 `+.020`，早层单提示胜票 `191/200 → 0`）；报告 $\mathcal{C}_2$ 探针消融（`Full .636/.307`、`T-only .634/.295`、`B-only .590/.128`、`Bare-T+B .476/.271`）与 $\mathcal{C}_0$ 上 `T-only` 退化（ZsRE Llama-3.1 在 6/10 组选末层 L31 导致均分降至 `.215`）；
+  - **分析包 C（留一关系/留一模型影响分析 + 十组分模型拆解 + 精确事实纠偏）**：完成 10 个关系逐一剔除后完整重选（Global matching `[+.0002,+.0068]`，ROME→AE 损失 `[+.071,+.254]`，去 Llama `+.062`）；补全十组分模型 `H/Gen/Loc/Zero%` 与去 Llama 对比（CF/ZsRE 相反的 `Spec vs. ShAE` 偏好在去 Llama 后仍显著成立：`+.031 [+.017,+.044]` vs. `-.031 [-.051,-.010]`）；确认 Llama-3.1/ROME 占 ZsRE 主集至十组净下降的 **83.7%**；**纠正末层零分解释**（582/600 次末层编辑存在非零参数变化，零 Eff/Gen 源于值拟合时主语位置干预缺少后续注意力块）；补齐 `187/185` 筛选规则、ZsRE 仅 `14/27/16` 条基础正确 locality 提示稀疏性、Table 6 相关性定义、单次确定性 `Random` 的 100k/10-seed 边界说明与选择耗时盈亏平衡（21 次 resident / 2 次 streaming）。
+- **明确拒绝的膨胀/高成本/偏题意见**：
+  - 拒绝重跑独立样本 3,551 端点置换、17,050/9,126 缺失端点的全层 Random 重抽、新增多层编辑/新模型/实际 $\lambda$ 干预、以及构造独立 100-prompt 新 bank；同时因 0–3 号 GPU 当前正运行其他用户的在线 vLLM 服务，严格不干扰他人任务，按导师方案采用零缺失端点的完整零 GPU 证据链并彻底收紧物理机制表述。
+
+### 3. 叙事升级与核心图表/表格精修
+- **叙事主线升级（诊断优先）**：改写 Abstract、Intro、§5/§6 节标题（`Probing Layer Preferences with OpRank`、`When Does Layer Reuse Work?`）、§6.2–§6.3 与 Conclusion，将论文明确立意为**层复用条件、编辑器响应信息结构与代理失效诊断**；`Simplified ≈ Full` 与 `Scan-best ≈ OpRank-Static` 成为正面核心发现而非方法短板。
+- **Table 2 & Table 3 升级**：Table 2 移除冲突底纹、统一按未舍入列最大值加粗，正面纳入 `Scan-best`、`ROS` 与 `Simplified`（十组 CF 列最大 **`.675`** 诚实加粗）；Table 3 升级为完整 6 行 **2×3 方向×尺度交叉表**。
+- **Figure 1 & Figure 2 精修**：Figure 1 扩大三面板间距并使用 5 个清爽横轴刻度（`0,7,15,22,29` / `0,8,16,24,31` / `0,9,18,27,35`）；Figure 2 Panel (a) 去除重复 `ℓ̂_i` 符号，Panel (b) 升级为独立右对齐数值列的森林图（0 遮挡、0 裁切）。
+- **附录精简整合（全稿仍保持 17 页、9 张核心附表 + Figure 4）**：新增紧凑 Table 12（深度先验与扫描校准基线），彻底清理重复审计用语（`zero mask discrepancies`、`zero missing endpoints`、`failure audit` 等），消除空白孤页（Figure 4 与 Tables 7–8 同页，Tables 11–12 同页）。
+
+### 4. 编译、精确 8.00 页与合规验收
+- **编译结果**：`pdflatex + bibtex + pdflatex × 2` 返回 0，**0 Warnings / 0 Overfull `\hbox` / 0 Undefined refs / 0 Font warnings**。
+- **精确页数**：全稿 **17 页**；**正文精确 8.00 页整**（Page 8 左栏 `y=[74.4, 775.2]`、右栏 `y=[74.4, 775.2]`，`Conclusion` 齐底结束；`Limitations` 起于 Page 9 左上 `y=73.6`）。
+- **三项冻结文件 SHA-256 逐字节核验一致** + **0 泄露检查通过** + **全页视觉核查通过**。
+- **快照归档**：`paper_ACL/snapshots/phase49_round2_main.pdf`（SHA-256 `92782fdb5c306e9e9e72dc6a6fdaaa27f2ec21d0785ed7f014b61ff7d7ee4f7f`）、`phase49_round2_tex/`、`phase49_round2_figs/`。
+
+### 5. Step 3 三位独立盲审派发状态
+- 即将提交本地 commit 并基于 Round 2 commit 在三个独立只读 worktree 并行派发全新盲审（`phase49-r2-reviewer-a`、`phase49-r2-reviewer-b`、`phase49-r2-reviewer-c`）。
+
+

@@ -1,8 +1,8 @@
-A layer can work well across many editing requests and still fail when the editing procedure changes.
-Our full-layer scans show that three tested dynamic localizers gain little on average from matching layers to individual requests, with opposite effects across editors.
+Our full-layer scans separate the layers a localizer prefers from the requests it assigns them to.
+Three tested dynamic localizers gain little from request matching on average, although the effects vary by editor.
 Transferring early layers favored by \textsc{ROME} to single-layer \aedit can be particularly costly.
 
-\oprank uses the editor's input response to identify reusable layers before fitting the target answer.
-On \textsc{CounterFact}, offline selection reduces editing failures, and coarse layer-dependent response scales capture much of the benefit.
-On \textsc{ZsRE}, stable votes can reinforce a poor choice, while sharing \aedit's layer avoids early-layer locality loss.
-We recommend evaluating future localizers with frequency-preserving shuffles, cross-editor transfer tests, and reference-set sensitivity alongside editing quality.
+Using \oprank as a probe, we find that coarse layer-dependent response scales recover much of the benefit of editor-specific scoring.
+On \textsc{CounterFact}, unlabeled offline voting approaches the quality of supervised scan calibration.
+On \textsc{ZsRE}, however, consistent votes can reinforce a poor choice, while sharing \aedit's layer avoids early-layer locality loss.
+We recommend evaluating localizers with frequency-preserving shuffles, cross-editor transfer, and reference-set sensitivity alongside editing quality.

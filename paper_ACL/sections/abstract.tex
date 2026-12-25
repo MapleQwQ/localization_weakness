@@ -1,9 +1,8 @@
-Can a knowledge editor reuse one layer across requests, and can another editor reuse that layer?
-We apply \textsc{ROME} and single-layer \aedit at every layer of three 7--8B language models, yielding 19,600 edits on 100 \textsc{CounterFact} requests.
-Shuffling the layers chosen by three dynamic localizers across requests changes their average editing score from 0.475 to 0.472, with opposite effects for the two editors.
-Across editors, reuse can be costly: early layers favored by \textsc{ROME} often yield poor \aedit updates.
-We introduce \textbf{\oprank}, which probes how strongly a proposed update responds to the edited subject across contexts and to other subjects before fitting the target answer.
-Its offline variant, \textbf{\opstatic}, selects a shared layer from 20 unlabeled prompts.
-On held-out \textsc{CounterFact}, it raises the average score across six model--editor pairs from 0.640 to 0.676, mainly by avoiding edits that fail on at least one evaluation criterion.
-Controlled comparisons show that layer-dependent response scales capture much of the benefit of editor-specific scoring.
-On \textsc{ZsRE}, repeated votes can consistently select a poor layer, revealing a gap between agreement on a layer and the quality of the resulting edits.
+Can a knowledge editor reuse a layer across requests, and can a different editor reuse that layer?
+We evaluate \textsc{ROME} and single-layer \aedit at every layer of three 7--8B language models, yielding 19,600 edits on 100 \textsc{CounterFact} requests.
+Shuffling the layers chosen by three dynamic localizers across requests reduces their mean editing score by only 0.003, with opposite effects across editors.
+Transferring layers selected for \textsc{ROME} to \aedit costs 0.154 on held-out relations.
+We introduce \textbf{\oprank} to probe which features of a rank-one update help identify reusable layers before fitting a target answer.
+Across ten unlabeled reference sets, offline selection from 20 prompts scores 0.668 on held-out \textsc{CounterFact}, close to a static layer calibrated with edit outcomes (0.668), and a bare-key score with a coarse layer-specific scale performs comparably (0.675).
+On \textsc{ZsRE}, offline selection trails dynamic selection (0.268 vs.\ 0.294) and a sampled random baseline (0.295), because repeated votes can consistently favor a poor layer.
+These results separate a selector's layer preferences from request matching and editing quality.

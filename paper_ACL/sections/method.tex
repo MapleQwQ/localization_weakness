@@ -7,10 +7,8 @@
 
 \subsection{From the Editor's Update Rule to Layer Response}
 \label{subsec:method_identity}
-We begin with a question that can be answered before fitting the target: how strongly would the same update affect different inputs?
-Figure~\ref{fig:oprank_framework} illustrates \textbf{\oprank}.
-Let $x$ be the source prompt and $q$ a probe.
-Write $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ for the subject \emph{key} entering the MLP output projection $W_\ell$ at the subject's last token in $q$.
+\oprank probes a proposed update before the target answer is fitted (Figure~\ref{fig:oprank_framework}).
+For source prompt $x$ and probe $q$, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ denote the subject \emph{key} entering the MLP output projection $W_\ell$ at the subject's last token in $q$.
 For the rank-one update in Eq.~\eqref{eq:rank1_update}, the local output change is
 \begin{equation}
     \Delta \mathbf{h}_\ell(q)
@@ -23,9 +21,9 @@ We call the signed coefficient of $\mathbf{v}_\ell$ the \textbf{editor response}
     g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q).
 \label{eq:editor_response}
 \end{equation}
-For a fixed update, $g_\ell$ determines the signed contribution along $\mathbf{v}_\ell$, while the fitted output vector and subsequent layers determine the final prediction.
-Moreover, multiplying $\mathbf{v}_\ell$ by $c{\neq}0$ and dividing $\mathbf{d}_\ell$ by $c$ preserves the update while rescaling $g_\ell$.
-We therefore retain each editor's normalization when comparing responses across layers.
+The local change has norm $\|\mathbf{v}_\ell\|_2\,|g_\ell(q \mid x)|$, while the fitted output vector and subsequent layers determine the final prediction.
+Rescaling $\mathbf{v}_\ell$ and $\mathbf{d}_\ell$ inversely preserves the update while changing $g_\ell$.
+We retain each editor's native normalization and use its response as a feature for ranking layers.
 
 For \textsc{ROME}, \rrome, and single-layer \aedit, the input factor depends only on subject keys and precomputed editor factors, so it can be computed without $y^*$.
 For our two primary editors, it takes the forms
@@ -34,10 +32,11 @@ For our two primary editors, it takes the forms
     \mathbf{d}_\ell^{\mathrm{AE}}(x) &= \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda + \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
 \label{eq:duals}
 \end{align}
-Here, $\mathbf{u}_\ell$ is the normalized covariance-adjusted key, $P_\ell$ is the null-space projector, and $\lambda$ controls regularization (App.~\ref{app:method}).
+The bare key $\mathbf{k}_\ell^{\mathrm{bare}}$ comes from the original prompt.
+\textsc{ROME} forms $\mathbf{u}_\ell$ from a covariance-adjusted three-template mean, while \aedit projects a weighted mean $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ over the bare prompt and five prefixes using null-space projector $P_\ell$ and regularizer $\lambda$ (App.~\ref{app:method}).
 Define the response on the original prompt as $c_0(x,\ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$.
-\textsc{ROME} fixes this response at one, while \aedit allows it to vary across layers.
-This distinction lets us test whether layer selection benefits from the editor's input direction, its response scale, or both.
+The bare response equals one on the key used in \textsc{ROME}'s normalization, whereas \aedit allows $c_0$ to vary across layers.
+This lets us test how layer selection depends on the input direction, its response scale, or both.
 
 \subsection{Context Transfer, Spillover, and Layer Ranking}
 \label{subsec:method_oprank}

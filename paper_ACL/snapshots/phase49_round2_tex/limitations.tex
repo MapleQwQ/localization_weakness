@@ -1,0 +1,17 @@
+\paragraph{Scope.}
+We study independent, single-layer rank-one edits on English factual benchmarks.
+Our full-layer scan covers 100 requests from ten \textsc{CounterFact} relations.
+Our intervals condition on these observed relations and the three primary 7--8B models, whose selection followed a broader evaluation including GPT-J-6B (where \opstatic trailed presets on \textsc{ZsRE-Conf}, 0.235 vs.\ 0.268; App.~\ref{app:exp}).
+Multilayer, batched, and sequential editing may exhibit different layer preferences.
+
+\paragraph{Interpreting editor responses.}
+Selection controls vary the layer-selection score while keeping the final editor fixed.
+They identify information used by the proxy, but do not isolate the effects of value fitting, regularization, or downstream computation on edit success.
+
+\paragraph{Reference prompts and editing quality.}
+The additional reference sets reuse the same held-out test requests to measure prompt sensitivity.
+Excluding Llama-3.1 reduces the advantage of separate selection over presets on both datasets.
+On \textsc{ZsRE}, the locality metric rewards preserving the original output prefix even when incorrect, and we lack a validated rule for choosing a reuse policy on an unfamiliar distribution.
+
+\paragraph{Computational cost.}
+Reported selection times assume precomputed editor factors across candidate layers, whose one-time construction adds substantial cost when unavailable.

@@ -57,12 +57,13 @@ def fig1_empirical_curves(p37):
         bands = q["layers"]
         depth = max(bands["Late"]) + 1
         xs = np.arange(depth)
-        left, w = 36 + i * 140, 131
+        left, w = 36 + i * 141, 126
         ax = p.axes(left, 30, w, 77)
         p.title(left + w / 2, 21, title)
         ax.set(xlim=(-0.5, depth - 0.5), ylim=(0, 1))
         ax.grid(axis="y")
-        ax.set_xticks([*range(0, depth, round(depth / 4)), depth - 1])
+        xticks_map = {30: [0, 7, 15, 22, 29], 32: [0, 8, 16, 24, 31], 36: [0, 9, 18, 27, 35]}
+        ax.set_xticks(xticks_map[depth])
         ax.set_yticks(np.linspace(0, 1, 5), ["0.0", "0.25", "0.50", "0.75", "1.00"])
         ax.tick_params(axis="y", labelleft=i == 0, labelsize=7.5)
         if i == 0:
