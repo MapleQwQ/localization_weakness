@@ -216,7 +216,35 @@
 ### 3. 编译、合规验收与快照归档
 - **编译结果**：**0 Warnings / 0 Overfull `\hbox` / 0 Undefined refs**；全稿 **18 页**（正文 4 表 + 附录 10 表 + Figure 4，Pages 11–18 逐页平衡无半页空白）；**正文精确 8.00 页整**（Page 8 `L=805.1, R=775.2`，Conclusion 齐底收尾于第 553 行；Page 9 首行第 554 行即 `Limitations`，右栏首行即 `References`）；三项冻结 SHA-256 逐字节一致；Advisor §5.4 全部关键词/边界核查通过；全页 PNG 视觉核查通过。
 - **归档快照**：`paper_ACL/snapshots/phase49_round5_main.pdf`（SHA-256 `649e7d2f1b379d9677558f5f32670dcde2108b938e32b6526cf3f5d540480d67`）、`phase49_round5_tex/`、`phase49_round5_figs/`。
-- **待派发 Step 3**：即将提交本地 commit 并并行派发最终轮三位全新独立盲审（`phase49-r5-reviewer-a/b/c`）。
+- **Git Commit**：`200ffdb7af11c3f05a9a475e0701f780e3776890`（`200ffdb`）。
+
+### 4. 独立审稿结果汇总（Step 3）
+三位全新独立盲审（`gpt-6.3-astra · high`，`read_only`，三个独立 worktree，仅审阅 `paper_ACL/snapshots/phase49_round5_main.pdf`）已完成并清理全部 worktree，原文归档如下：
+- **Reviewer A（KE 专家）**：`Soundness 4.0 / Excitement 3.5 / Presentation 4.0 / Overall 3.5`（`docs/phase49_r5_reviewer_a.md`）
+- **Reviewer B（实证/机制专家）**：`Soundness 3.5 / Excitement 3.5 / Presentation 4.0 / Overall 3.5`（`docs/phase49_r5_reviewer_b.md`）
+- **Reviewer C（通用 NLP / Presentation 专家）**：`Soundness 3.5 / Excitement 3.5 / Presentation 3.5 / Overall 3.5`（`docs/phase49_r5_reviewer_c.md`）
+- **本轮均值**：`Overall 3.50`（`Soundness 3.67 / Excitement 3.50 / Presentation 3.83`）。
+
+---
+
+## Phase 49 全部五轮总览与最终版本选定
+
+### 1. 五轮三审总表（15 次独立盲审全部给予 3.5 Borderline Accept，零拒稿）
+| 轮次 | Commit | Reviewer A (S/E/P/**O**) | Reviewer B (S/E/P/**O**) | Reviewer C (S/E/P/**O**) | Avg S | Avg E | Avg P | **Avg Overall** |
+|---|---|---|---|---|---:|---:|---:|---:|
+| Round 1 | `c7d9df3` | 3.5 / 3.5 / 4.0 / **3.5** | 3.5 / 4.0 / 4.0 / **3.5** | 4.0 / 3.5 / 4.0 / **3.5** | 3.67 | 3.67 | 4.00 | **3.50** |
+| Round 2 | `bcf87fd` | 3.5 / 4.0 / 4.0 / **3.5** | 3.5 / 4.0 / 4.0 / **3.5** | 3.5 / 4.0 / 3.5 / **3.5** | 3.50 | 4.00 | 3.83 | **3.50** |
+| Round 3 | `6c6b5f9` | 4.0 / 3.5 / 4.0 / **3.5** | 3.5 / 4.0 / 4.0 / **3.5** | 4.0 / 4.0 / 3.5 / **3.5** | 3.83 | 3.83 | 3.83 | **3.50** |
+| Round 4 | `fa3ece8` | 3.5 / 3.5 / 4.0 / **3.5** | 3.5 / 3.5 / 4.0 / **3.5** | 3.5 / 4.0 / 3.5 / **3.5** | 3.50 | 3.67 | 3.83 | **3.50** |
+| **Round 5** | **`200ffdb`** | **4.0** / 3.5 / **4.0** / **3.5** | 3.5 / 3.5 / **4.0** / **3.5** | 3.5 / 3.5 / 3.5 / **3.5** | 3.67 | 3.50 | 3.83 | **3.50** |
+
+### 2. 终止条件与最优版本选定
+- **触发终止条件**：**Condition B（已完成全部 5 轮完整迭代）**，同时与导师 Condition C 研判完全一致——全部零 GPU 可解决的科学严谨性、口径一致性与排版问题已基本清零，冲击 `>= 4.0 Accept` 的核心硬瓶颈高度集中于需新跑 GPU 编辑的独立留出重排复验（`3/36` 面板外推缺口）。
+- **最终推荐交付版本**：**Round 5（`200ffdb`，当前 `paper_ACL/main.pdf` 与 `paper_ACL/snapshots/phase49_round5_main.pdf` 字节一致）**。
+  - 该版本彻底消除了 Round 2–4 的全部算术/定义瑕疵（ZsRE 归零算术、Table 8(b) 分母、Table 7 `Fixed-Layer` vs. `Centered` 口径、`83.7% = 75.8% + 7.9%`、`77.5%` 精确加和分解、ZsRE 错题前缀保留界限），补齐了十组 Dynamic vs. Static 部分识别界限（$\ge 65.5\%$）、Llama-3.1/FiDAL 跨编辑器异号界限、18 面板全量摘要与 7/8 项 Holm 证据层级分离，且达到严格 **8.00 页正文 + 18 页全稿 + 0 Warnings / 0 Overfull + 三项冻结哈希一致**。
+- **人工接管后最值得优先处理的 2 项冲刺任务**：
+  1. **GPU 释放后补跑代表性留出重排实验（冲击 4.0 的 #1 决定性动作）**：待 GPU 0–3 空闲后，在 `CF-Conf` 上对 3 模型 × 2 编辑器 × `FiDAL`/`CT`/`WilKE` 补齐缺失交叉端点（或按预抽样保频置换执行蒙特卡洛估计），彻底消除 `3/36` 覆盖缺口；
+  2. **1 处微小文字修正（1 分钟手工修改）**：Round 5 Reviewer B M1 指出正文第 420–424 行将十组 `+.028` 增益直接挂接主参考集 Table 8 的 `77.5%` 零转正分解（建议改为明确引用十组 Table 12 的 `NZ +.024` 与主参考集 Table 8 的 `77.5%` 分开表述，并同步把 Table 6(a) 第二行拆成两行以彻底消除脚注依赖）。
 
 
 
