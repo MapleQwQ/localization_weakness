@@ -27,7 +27,7 @@ Following its public protocol, \textsc{WilKE} searches the first half of layers 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_swap_decomposition.pdf}
-\caption{\textbf{(a)}~Conditional Layer Swap: we shuffle chosen layers across all 100 requests within each model, editor, and selector while preserving layer frequencies $p_\ell$. \textbf{(b)}~Mean score changes ($\Delta H$) from layer preference (global shuffle minus \textsc{Random}) and global request matching (original minus global shuffle), with 95\% request-bootstrap CIs; within-relation results appear in App.~Table~\ref{tab:app_f2}.}
+\caption{\textbf{(a)}~Global Frequency-Preserving Shuffle: we shuffle chosen layers across all 100 requests within each model, editor, and selector while preserving layer frequencies $p_\ell$. \textbf{(b)}~Mean score changes ($\Delta H$) from layer preference (global shuffle minus \textsc{Random}) and global request matching (original minus global shuffle), with 95\% request-bootstrap CIs; within-relation results appear in App.~Table~\ref{tab:app_f2}.}
 \label{fig:swap_decomp}
 \end{figure*}
 
@@ -73,20 +73,18 @@ With layer mean $\bar{H}_\ell = \frac{1}{n}\sum_i H_{\mathcal{E}}(r_i, \ell)$, t
 \end{equation}
 We measure request matching as observed minus expected shuffled score, and layer preference as expected shuffled score minus \textsc{Random}.
 
-The three selectors gain 0.035 on average from layer preference, while request matching adds only 0.003 (0.475 vs.\ 0.472; 95\% CI, $-0.007$ to $+0.013$; within-relation: 0.004; Figure~\ref{fig:swap_decomp}b).
-The average matching effect is negative for \textsc{ROME} ($-0.013$) and positive for \aedit ($+0.018$), with a mean absolute effect of 0.020 across the 18 settings and shifts across sample halves (App.~Table~\ref{tab:app_f2}).
-Excluding layers 0--3 within each selector's native search domain improves \textsc{CT} (0.474 to 0.536) and \textsc{WilKE} (0.468 to 0.523) under \aedit, yet all three selectors still trail \fixed (0.567) and pooled request matching drops to $-0.006$ overall ($-0.002$ for \aedit; App.~Table~\ref{tab:app_f2}).
+The three selectors gain 0.035 on average from layer preference, while request matching adds only 0.003 (0.475 vs.\ 0.472; 95\% CI, $-0.007$ to $+0.013$; Figure~\ref{fig:swap_decomp}b), with opposing signs across editors ($-0.013$ for \textsc{ROME} vs.\ $+0.018$ for \aedit).
+Excluding layers 0--3 within each selector's native search domain leaves all three below \fixed under \aedit and drops pooled matching to $-0.006$ (within-relation and split-half breakdowns in App.~Table~\ref{tab:app_f2}).
 
-Equation~\eqref{eq:swap_bound} also connects dynamic selection to static reuse: on the observed requests, the best shared layer scores at least as highly as the expected shuffled assignment (App.~\ref{app:method}).
+Equation~\eqref{eq:swap_bound} also connects dynamic selection to static reuse: on the observed requests, the best shared layer scores at least as highly as the expected shuffled assignment (App.~\ref{app:method}), even though the Dynamic Oracle still leaves substantial room for future request-specific methods.
 If a single layer can be reused across requests, a natural next question is whether it can also be reused across editors.
 
 \paragraph{Finding 3: Transferring a selected layer across editors can be costly.}
 Across the two configured editors, \textsc{ROME}'s strongest layers on DeepSeek and Llama-3.1 lie near the input, where \aedit scores drop sharply (layers 0--3 in Figure~\ref{fig:empirical_curves}); on Qwen3, both editors rank layers similarly ($\rho{=}{+}0.862$).
 
-We hold out one relation at a time, select each editor's best layer on the other nine relations, and evaluate both editors at both layers on the held-out relation (App.~Table~\ref{tab:app_depth}).
-Across models, \aedit loses 0.154 when evaluated at layers selected for \textsc{ROME} (dropping Llama-3.1 from 0.558 to 0.219), compared with 0.017 in the reverse direction.
-Excluding layers 0--3 reduces \aedit's mean transfer loss from 0.154 to 0.046 (paired drop 0.108, 95\% CI $[+0.027, +0.212]$) and \textsc{ROME}'s from 0.017 to 0.011.
-Selecting separate layers per editor yields a higher mean than choosing one layer jointly (0.583 vs.\ 0.553; $+0.030$) and slightly exceeds sharing \aedit's layer (0.575; $+0.008$), though both re-selection intervals include zero (App.~Table~\ref{tab:app_depth}).
+In leave-one-relation-out (LORO) evaluation, \aedit loses 0.154 on average when evaluated at layers selected for \textsc{ROME} (dropping Llama-3.1 from 0.558 to 0.219), compared with 0.017 in the reverse direction (App.~Table~\ref{tab:app_depth}).
+Excluding layers 0--3 cuts \aedit's transfer loss from 0.154 to 0.046 (paired drop 0.108, 95\% CI $[+0.027, +0.212]$).
+Selecting separate layers per editor yields a higher mean than joint selection (0.583 vs.\ 0.553) and slightly exceeds sharing \aedit's layer (0.575; $+0.008$), though both re-selection intervals include zero.
 Thus the strongest cross-editor evidence is directional transfer risk rather than a universal gain over sharing \aedit's layer.
 
 \paragraph{Implications for Layer Selection.}

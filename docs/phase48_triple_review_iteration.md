@@ -7,7 +7,8 @@
 | Round 1 | 3.5 | 3.5 | 3.5 | **3.50** | 3.83 | 3.83 | 4.00 | 衔接 Finding 3 与 Table 3 的 40 组早层选层机制；厘清 ROME 规则 vs. 事后选层；修正响应尺度干预及 Holm 术语；优化 Abstract/Conclusion 与 F2→F3 过渡；正文严控 8 页整 |
 | Round 2 | 3.5 | **4.0** | 3.5 | **3.67** | **4.00** | **4.00** | **4.00** | 补齐两项 P0 核心实验（19,600 编辑逐层验证 Table 7 + 零缺口受限候选层与同协议静态探针对照 Table 15）；闭合 ZsRE 分编辑器与层分布分解；补充 GPT-J/ROS/WikiRec 透明度；Abstract 降密度、Table 3 增 Change 列、区分 Context Transfer 与 c₀ |
 | Round 3 | 3.5 | **4.0** | **4.0** | **3.83** | 3.83 | **4.00** | 3.83 | 修复 Table 15 口径与 Table 7 注释；新增跨编辑器相对层优势相关（+.663 / +.528）、匹配尺度曲线对照（Depth/Perm/Iso）、同协议 Static-CT 与 Scan-100 公共投票对照、Voting vs MeanRank 与 20/40/100 投票者收敛；重组 §6.3 三问 |
-| Round 4 | — | — | — | — | — | — | — | 续跑新 3 轮首轮：补齐四项零 GPU 缓存核心验证（双编辑器统一简化 vs 完整对照 Table 16a、受限 L4+ 既有基线复核与统一破同票公共投票 Table 5/6b、ZsRE L1 vs L23 案例机理 Table 16b、探针双重分离 2×2 与去深度偏相关 Table 7c）；正文精调为**正好 8.00 页整**（Conclusion 止于第 8 页末行，Limitations 始于第 9 页首行） |
+| Round 4 | 3.5 | **4.0** | **4.0** | **3.83** | **4.00** | 3.83 | 3.83 | 续跑新 3 轮首轮：补齐四项零 GPU 缓存核心验证（Table 16a/16b、Table 5 L4+ 复核、Table 6b 统一破同票、Table 7c 双重分离与去深度偏相关）；三位审稿人 **Soundness 全员 4.00**，2/3 Accept；正文正好 8.00 页整 |
+| Round 5 | — | — | — | — | — | — | — | 按导师蓝图全面升级叙事与版式：新增 LOMO-Depth 无目标因子尺度迁移、统一候选域（排末层/C2）消融、10,000 次深度残差化与 Eff=1 诊断及双向交叉重采样；重构 Table 2（加 Static-CT & ROS、去开发集放大字号）与 Table 3（两 Panel 紧凑机制表），全面降密正文并保持**正好 8.00 页整** |
 
 ---
 
@@ -179,4 +180,34 @@
    - Scan-100 动态秩并列敏感性（lowest/highest/avg-rank+random）：`.574–.576`（波动 $\le .0023$）；同时补齐附录关系内置换公式、r-ROME 输入向量、二阶矩实现细节与 ZsRE 缺失供体精确计数（5,170 去重端点，`25,493/2,400,000`）。
 
 ### 3. 本轮三位独立审稿人评审意见与评分汇总
-- 待回传（并行派发 `phase48-r4-reviewer-a`、`phase48-r4-reviewer-b`、`phase48-r4-reviewer-c`）。
+- **Reviewer A（知识编辑领域专家，`phase48-r4-reviewer-a`）**：Soundness **4.0**（+0.5!）/ Excitement **3.5** / Presentation **4.0** / **Overall 3.5（Borderline Accept，弱接收）** / Confidence **4.5**。完整原文见 `docs/phase48_r4_reviewer_a.md`。
+- **Reviewer B（实证研究与机制分析专家，`phase48-r4-reviewer-b`）**：Soundness **4.0** / Excitement **4.0** / Presentation **4.0** / **Overall 4.0（Accept）** / Confidence **4.5**。完整原文见 `docs/phase48_r4_reviewer_b.md`。
+- **Reviewer C（通用 NLP 研究者，`phase48-r4-reviewer-c`）**：Soundness **4.0** / Excitement **4.0** / Presentation **3.5** / **Overall 4.0（Accept）** / Confidence **4.0**。完整原文见 `docs/phase48_r4_reviewer_c.md`。
+- **Round 4 三人均值**：Overall **3.83 / 5.0**，**Soundness 全员 4.00 / 4.00 / 4.00**，2/3 Accept + 1/3 Borderline Accept（零 Reject、零数值错误）。现派发 Round 4 资深博士生导师综合裁决，制定精准的 Round 5 方案以突破 4.00 门槛（保持正文正好 8.00 页整）。
+
+### 4. 本轮资深博士生导师综合裁决
+- 完整原文归档于 `docs/phase48_r4_advisor.md`。
+- 核心裁决：精准诊断 A（E=3.5）与 C（P=3.5）瓶颈，确立“频率保持置换诊断、跨编辑器定向迁移风险、无标签代理稳定失效”三大核心科学贡献，主动把“简化方向与可迁移尺度追平完整方法”发展为第一性科学发现；锁定两项零 GPU 缓存分析（LOMO-Depth + 匹配候选消融/深度残差/双向交叉重采样），重构 Table 2 与 Table 3，并对 Abstract / Intro / §6.2–§6.3 全面减密，保持正文精确等于 8.00 页整。
+
+---
+
+## Round 5（加跑 3 轮第 2 轮）
+
+### 1. 当前版本与快照
+- **PDF 快照**：`paper_ACL/snapshots/phase48_round5_main.pdf`（SHA-256 前缀 `bfb0845d4c37`；与 `paper_ACL/main.pdf` 逐字节一致）
+- **LaTeX 快照**：`paper_ACL/snapshots/phase48_round5_tex/`
+- **精确 8 页与冻结校验**：共 21 页，**正文正好 8.00 页整**（Conclusion 止于第 8 页右栏最末行第 568 行，Limitations 始于第 9 页左栏首行第 569 行）；**0 warnings、0 overfull、0 undefined refs、0 匿名泄露**；三项冻结文件 SHA-256 与基线完全一致。
+
+### 2. 本轮新增的两项零 GPU 正式分析（`run_round5_analyses.py` → `phase48_round5_summary.json`）
+1. **LOMO-Depth 无目标模型因子跨模型单调层深尺度迁移（Table 3b & Table 16）**：仅使用另外两个模型的 AlphaEdit 逐层 $c_0$ 拟合单调深度曲线并迁移至留出模型（零目标模型因子与编辑结果）：CF-Conf 主集恢复 `.637` vs Full `.639`（Constant `.409`；`LOMO−Full = -.002 [-.011, +.008]`），ZsRE-Conf 主集 `.328` vs `.317`（Constant `.081`；`+.011 [-.013, +.034]`），Scan-100 十组 `.561` vs `.568`（Constant `.356`）；十组留出集 `[0,1]` 保守界 `[.586, .666]` / `[.263, .324]`（579 去重缺失端点，均严格高于 Constant）。
+2. **匹配候选域消融 + 深度残差化 10,000 次 Bootstrap + 双向交叉重采样（Table 7c、Table 13b、Table 16）**：
+   - 统一排除末层 $L-1$ 使 ZsRE 主集 AE `Remove Spillover` 从 `.145` 恢复至 `.281`（Full `.317`）；$\mathcal{C}_2$ 上十组 AE `Remove Transfer` 仍显著下降（CF `.636→.590`，ZsRE `.307→.128`），而 `Remove Spillover` 对候选集更敏感（CF `.636→.634`，ZsRE `.307→.295`）。
+   - $\mathcal{C}_2$ 二次深度残差化后：`S↔H = +.182 [+.051, +.260]`，跨编辑器相对优势 **`+.286 [+.144, +.413]`**（三模型全正，DS/LL 区间跨零），`T` 目标对比 **`+.244 [+.046, +.439]`**，`Eff=1` 条件 `T↔Gen` **`+.254 [+.111, +.346]`**，而 `-B` 目标对比减弱至 `+.013 [-.223, +.194]`。
+   - 十组参考集 × 请求 ID 双向交叉重采样：CF `Static−Fixed = +.028 [+.014, +.043]`、`Static−Dynamic = +.038 [+.022, +.054]`、`Simplified−Full = +.007 [-.003, +.016]`（跨零）；ZsRE `Static−Dynamic = -.026 [-.047, -.006]`。
+
+### 3. 正文减密与表格重构
+- 重构 **Table 2**（移出开发集至 Table 11，放大字号并新增 `Static-CT` 与 `ROS` 行）与 **Table 3**（两 Panel 紧凑机制表：方向简化 + 无因子尺度迁移；原 5 项 Holm 控制完整归入 Table 13a）。
+- 全面重修 Abstract、Intro 结尾、Related Work、Method 式(8)直觉、§6.2–§6.3 三问结构和 Conclusion，彻底消除审计报告式堆砌和过强措辞（删除 `Crucially`/`decisive`/`essential`/`confirms double dissociation`），并修复全部 6 处导师审计细节。
+
+### 4. 本轮三位独立审稿人评审意见与评分汇总
+- 待回传（并行派发 `phase48-r5-reviewer-a`、`phase48-r5-reviewer-b`、`phase48-r5-reviewer-c`）。

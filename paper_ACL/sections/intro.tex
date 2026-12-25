@@ -29,6 +29,7 @@ For the editors we study, this input vector is determined before observing the t
 \oprank favors layers where the update responds strongly to the edited subject under context shifts and weakly to other subjects.
 For each model, editor, and dataset family, \textbf{\opstatic} votes across 20 unlabeled in-domain prompts and reuses one shared layer without online selection.
 
-On held-out \textsc{CounterFact}, \opstatic achieves the highest score on the main reference set, beats offline-voted Causal Tracing, and outperforms presets and per-request \oprank across all ten additional reference sets.
-On \textsc{ZsRE}, static selection beats presets on the main set, whereas dynamic selection and \textsc{Random} score higher across ten additional sets.
-Across layers, \oprank scores track both average layer quality and differences in editing quality between the two editors.
+The practical question is whether an editor has a reliable layer preference on the intended distribution.
+On held-out \textsc{CounterFact}, \opstatic beats preset layers, dynamic \oprank, and offline-voted Causal Tracing, and retains its lead over presets and dynamic \oprank across ten additional reference sets.
+On \textsc{ZsRE}, however, changing the reference prompts reverses the ordering of static and dynamic selection.
+Overall, our controls show that much of \oprank's layer preference survives substantial simplification of the scoring vector, while stable unlabeled votes can still select a poor layer on a new distribution.

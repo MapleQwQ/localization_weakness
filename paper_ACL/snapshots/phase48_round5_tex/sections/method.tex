@@ -1,0 +1,68 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_oprank_framework.pdf}
+\caption{Overview of \oprank on Llama-3.1 and \textsc{ROME}. \textbf{(a)}~The update rule gives input vector $\mathbf{d}_\ell(x)$, yielding Context Transfer ($T_\ell$), Spillover ($B_\ell$), and rank score $S_\ell$ without target answers. \textbf{(b)}~Both policies share this scoring rule: \opstatic votes across 20 reference prompts and reuses layer~1 without online selection, while Dynamic \oprank selects layer~4 for the Ferrari example. \textbf{(c)}~Only the final edit observes target \emph{``Honda''} and fits $\mathbf{v}_\ell$.}
+\label{fig:oprank_framework}
+\end{figure*}
+
+\subsection{From the Editor's Update Rule to Layer Response}
+\label{subsec:method_identity}
+Figure~\ref{fig:oprank_framework} illustrates \textbf{\oprank}.
+For source prompt $x$ and probe $q$, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ be the subject \emph{key} entering $W_\ell$ at the subject's last token in $q$.
+Applying a rank-one update $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell(x)^\top$ changes the MLP output for $q$ by
+\begin{equation}
+    \Delta \mathbf{h}_\ell(q)
+    = \Delta W_\ell \mathbf{k}_\ell(q)
+    = \mathbf{v}_\ell \bigl(\mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q)\bigr).
+\label{eq:rank1_identity}
+\end{equation}
+We call the signed coefficient of $\mathbf{v}_\ell$ the \textbf{editor response}:
+\begin{equation}
+    g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q).
+\label{eq:editor_response}
+\end{equation}
+For a given update, $g_\ell$ is a local signed coefficient that sets the direction and relative size of the change along $\mathbf{v}_\ell$; the norm of $\mathbf{v}_\ell$ and later layers determine how this change affects the final output.
+Because scaling $\mathbf{v}_\ell$ by $c{\neq}0$ and $\mathbf{d}_\ell$ by $c^{-1}$ leaves $\mathbf{v}_\ell \mathbf{d}_\ell^\top$ unchanged while rescaling $g_\ell$, comparing responses across layers requires a normalization convention, which we take directly from each editor (App.~\ref{app:method}) and analyze in Section~\ref{subsec:eval_mech}.
+
+For \textsc{ROME}, \rrome, and single-layer \aedit, $\mathbf{d}_\ell(x)$ depends only on subject representations and precomputed editor factors, not on $y^*$, so layers can be scored before fitting the edit.
+\textsc{ROME} normalizes the update to give unit response on the original prompt, whereas \aedit projects the averaged key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ into a null space so its response varies across layers:
+\begin{align}
+    \mathbf{d}_\ell^{\mathrm{ROME}}(x) &= \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell}, \nonumber \\
+    \mathbf{d}_\ell^{\mathrm{AE}}(x) &= \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda + \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
+\label{eq:duals}
+\end{align}
+Here, $\mathbf{u}_\ell$ is the unit-normalized covariance-adjusted key, $P_\ell$ is the null-space projector, and $\lambda$ is the regularization strength; we denote the bare-prompt response by $c_0(x,\ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$ and retain each editor's normalization convention (App.~\ref{app:method}--\ref{app:exp}).
+\textsc{ROME} fixes the original-prompt response at one, whereas \aedit permits its magnitude to vary across layers.
+This makes layer-wise response scale a testable component of the ranking rule, while probing across contexts and subjects supplies layer contrast for both editors.
+
+\subsection{Context Transfer, Spillover, and Layer Ranking}
+\label{subsec:method_oprank}
+\paragraph{Context Transfer.}
+For \emph{``Ferrari 333 SP is produced by''}, changing words after the subject leaves its key unchanged when the token prefix is fixed.
+We use two generic prefixes (\emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}) to vary the preceding context while preserving the subject and relation, forming shifted probes $\mathcal{Q}^+(x)$.
+
+\paragraph{Spillover.}
+We use the mean absolute response on other-subject prompts $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$ from a 20-prompt in-domain reference set $\mathcal{U}$ (20 prompts for a new request, 19 for a reference prompt) as a proxy for unintended changes.
+At each valid layer $\ell$, we compute Context Transfer $T_\ell(x)$ and Spillover $B_\ell(x)$:
+\begin{align}
+    T_\ell(x) &= \frac{1}{|\mathcal{Q}^+|} \sum_{q \in \mathcal{Q}^+(x)} g_\ell(q \mid x), \nonumber \\
+    B_\ell(x) &= \frac{1}{|\mathcal{Q}^-(x)|} \sum_{q \in \mathcal{Q}^-(x)} \bigl|g_\ell(q \mid x)\bigr|.
+\label{eq:transfer_spillover}
+\end{align}
+We favor layers with a strong positive Context Transfer (keeping the sign because a negative response reverses the change along $\mathbf{v}_\ell$) and a small absolute Spillover (since changes in either direction may disrupt unrelated facts).
+
+\paragraph{Layer ranking.}
+Because $T_\ell$ and $B_\ell$ have different scales, we rank valid layers separately by $T_\ell$ and by $-B_\ell$, normalize both ranks to $[0, 1]$, and add them equally:
+\begin{equation}
+    S_\ell(x) = \widetilde{R}_\ell\bigl(T(x)\bigr) + \widetilde{R}_\ell\bigl(-B(x)\bigr).
+\label{eq:oprank}
+\end{equation}
+For a fixed set of candidate layers, multiplying all input vectors by the same positive constant preserves both rankings, whereas a layer-dependent positive scale rescales both $T_\ell$ and $B_\ell$ and can change their rankings.
+
+\subsection{Offline Selection with \opstatic}
+\label{subsec:method_selection}
+\textbf{\opstatic} selects one shared layer from a reference set $\mathcal{U}$ of 20 unlabeled prompts.
+Each prompt votes for its highest-scoring layer under Eq.~\eqref{eq:oprank}, with exact ties favoring the lower layer index; tied vote counts are broken by mean score and then by layer index (App.~\ref{app:method}).
+Subsequent edits reuse the winning layer ($\hat{\ell}_{\mathrm{static}}$) without online selection.
+Voting estimates how often a layer ranks first under the proxy score, an objective that can differ from maximizing expected $H$ in Eq.~\eqref{eq:opt_static}.
+For comparison, \textbf{Dynamic \oprank} applies Eq.~\eqref{eq:oprank} per request against all 20 reference prompts.

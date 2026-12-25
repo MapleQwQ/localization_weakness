@@ -4,6 +4,7 @@ We study rank-one editors that treat an MLP output projection as a linear key--v
 We compare \textsc{ROME} and single-layer \aedit as configured editing procedures to examine how layer preferences vary across editors.
 
 \paragraph{Localization for Knowledge Editing.}
-Prior localizers rely on factual recall or causal tracing \citep{meng2022locating,dai2022knowledge,mishra2024salem,liu2026cake}, parameter sensitivity or labeled gradients (\textsc{FiDAL}, \citealp{xu2026fidal}; \textsc{LGA}, \citealp{datta2026golden}), or trial updates (\textsc{WilKE}, \citealp{hu2024wilke}).
-\citet{hase2023does} ask what causal tracing adds once the layer is known; we ask how much of a dynamic selector's gain comes from matching layers to requests versus favoring good layers.
-\citet{yan2025keys} analyze key similarity at a fixed layer and train a key adapter, whereas we use the editor's input vector to choose which layer to edit before fitting the target answer, without training.
+Prior localizers treat layer selection either as finding where a fact is recalled via causal tracing \citep{meng2022locating,dai2022knowledge,mishra2024salem,liu2026cake}, or as probing parameter sensitivity, labeled gradients, or trial updates (\textsc{FiDAL}, \citealp{xu2026fidal}; \textsc{LGA}, \citealp{datta2026golden}; \textsc{WilKE}, \citealp{hu2024wilke}).
+Two foundational questions, however, remain separated only rarely: whether dynamic selectors actually match layers to individual requests rather than favoring generally effective layers, and whether a layer chosen for one editor transfers to another.
+\citet{hase2023does} question whether causal tracing predicts editing success once a layer is chosen; we decompose dynamic selection gains directly into layer preference and request matching across full layer scans.
+\citet{yan2025keys} study key similarity at a fixed layer and train a key adapter, whereas we probe cross-context responses across layers before fitting the target answer, without training.

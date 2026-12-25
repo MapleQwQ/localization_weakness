@@ -1,0 +1,8 @@
+Can knowledge editors reuse the same layer across requests and editing procedures?
+We study 100 \textsc{CounterFact} requests through 19,600 layer-wise edits on three language models.
+A frequency-preserving permutation shows that three dynamic localizers gain little on average from matching layers to individual requests.
+Yet early layers selected for \textsc{ROME} can perform poorly under single-layer \aedit.
+Motivated by these findings, we introduce \textbf{\oprank}, which scores layers before fitting the target answer.
+Its static variant, \textbf{\opstatic}, selects one reusable layer from 20 unlabeled prompts and improves held-out \textsc{CounterFact} editing from 0.640 to 0.676, largely by avoiding zero-score edits.
+On \textsc{ZsRE}, however, repeated voting can consistently favor a poor layer.
+These results distinguish the benefits of learning a layer preference from the risks of reusing it across editors and distributions.

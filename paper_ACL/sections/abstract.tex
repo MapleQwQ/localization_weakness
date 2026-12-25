@@ -1,8 +1,8 @@
-A layer that works well for one knowledge editor can perform poorly for another.
-We study whether editing layers can be reused across requests and editors through 19,600 edits on three language models.
-Shuffling selected layers across requests while preserving their frequencies reveals little average benefit from request matching for three dynamic localizers.
-In contrast, reusing very early layers selected for \textsc{ROME} can substantially reduce editing quality for single-layer \aedit.
-We introduce \textbf{\oprank}, which scores layers using the input vector of a rank-one update before fitting the target answer, and \textbf{\opstatic}, which selects one reusable layer from 20 unlabeled prompts.
-On held-out \textsc{CounterFact}, \opstatic improves the mean editing score from 0.640 to 0.676 over preset layers, beats per-request \oprank and offline-voted Causal Tracing on the main reference set, and outperforms presets and per-request \oprank across all ten additional reference sets.
-On \textsc{ZsRE}, changing the reference prompts reverses the ordering of static and dynamic selection.
-Across layers, \oprank scores track average layer quality and cross-editor differences, with contextual probes and editor-dependent layer scaling carrying most of the gain beyond full vector directions.
+Can knowledge editors reuse the same layer across requests and editing procedures?
+We study 100 \textsc{CounterFact} requests through 19,600 layer-wise edits on three language models.
+A frequency-preserving permutation shows that three dynamic localizers gain little on average from matching layers to individual requests.
+Yet early layers selected for \textsc{ROME} can perform poorly under single-layer \aedit.
+Motivated by these findings, we introduce \textbf{\oprank}, which scores layers before fitting the target answer.
+Its static variant, \textbf{\opstatic}, selects one reusable layer from 20 unlabeled prompts and improves held-out \textsc{CounterFact} editing from 0.640 to 0.676, largely by avoiding zero-score edits.
+On \textsc{ZsRE}, however, repeated voting can consistently favor a poor layer.
+These results distinguish the benefits of learning a layer preference from the risks of reusing it across editors and distributions.

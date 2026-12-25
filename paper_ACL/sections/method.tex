@@ -32,7 +32,8 @@ For \textsc{ROME}, \rrome, and single-layer \aedit, $\mathbf{d}_\ell(x)$ depends
 \label{eq:duals}
 \end{align}
 Here, $\mathbf{u}_\ell$ is the unit-normalized covariance-adjusted key, $P_\ell$ is the null-space projector, and $\lambda$ is the regularization strength; we denote the bare-prompt response by $c_0(x,\ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$ and retain each editor's normalization convention (App.~\ref{app:method}--\ref{app:exp}).
-Because \textsc{ROME}'s original-prompt response is constant across layers, we instead probe how the response changes across contexts and subjects.
+\textsc{ROME} fixes the original-prompt response at one, whereas \aedit permits its magnitude to vary across layers.
+This makes layer-wise response scale a testable component of the ranking rule, while probing across contexts and subjects supplies layer contrast for both editors.
 
 \subsection{Context Transfer, Spillover, and Layer Ranking}
 \label{subsec:method_oprank}
