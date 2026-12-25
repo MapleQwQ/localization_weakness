@@ -1,59 +1,66 @@
-Motivated by Section~\ref{sec:empirical}, \textbf{\oprank} scores candidate layers directly from a rank-one editor's update rule before fitting the edit (Figure~\ref{fig:oprank_framework}).
+\textbf{\oprank} scores how a candidate update responds to the edited subject across contexts and to other subjects; \textbf{\opstatic} aggregates these scores over 20 reference prompts to choose one shared layer (Figure~\ref{fig:oprank_framework}).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_oprank_framework.pdf}
-\caption{Overview of \oprank (illustrated with Llama-3.1 and \textsc{ROME}). \textbf{(a)}~The editor's update rule defines a pre-edit vector $\mathbf{d}_\ell(x)$, producing \emph{Transfer} and \emph{Spillover} responses and rank score $S_\ell$. \textbf{(b)}~\opstatic votes offline across 20 unlabeled prompts to select one reusable layer (layer~1); Dynamic \oprank applies the same score per request (layer~4). \textbf{(c)}~Only the final edit sees the target (\emph{``Honda''}) and computes $\mathbf{v}_\ell$ at the chosen layer.}
+\caption{Overview of \oprank on Llama-3.1 and \textsc{ROME}. \textbf{(a)}~The update rule defines a pre-edit input vector $\mathbf{d}_\ell(x)$, yielding Transfer/Spillover responses and rank score $S_\ell$. \textbf{(b)}~\opstatic votes offline across 20 reference prompts without target answers to choose one reusable layer (layer~1); Dynamic \oprank scores each request separately (layer~4). \textbf{(c)}~Only the final edit observes the target answer (\emph{``Honda''}) and fits $\mathbf{v}_\ell$ at the chosen layer.}
 \label{fig:oprank_framework}
 \end{figure*}
 
 \subsection{From the Editor's Update Rule to Layer Response}
 \label{subsec:method_identity}
-For any prompt $q$ mentioning a subject, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ be the input key to $W_\ell$ at the last subject token.
-A rank-one update $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell^\top$ shifts the layer's MLP output by
+Let $x$ be the source prompt of an editing request and $q$ be a probe prompt.
+Let the subject \emph{key} $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ denote the activation entering the MLP output projection $W_\ell$ at the last token of the subject in $q$.
+Applying a rank-one update $\Delta W_\ell = \mathbf{v}_\ell \mathbf{d}_\ell(x)^\top$ changes the MLP output for $q$ by
 \begin{equation}
     \Delta \mathbf{h}_\ell(q)
     = \Delta W_\ell \mathbf{k}_\ell(q)
-    = \mathbf{v}_\ell \bigl(\mathbf{d}_\ell^\top \mathbf{k}_\ell(q)\bigr).
+    = \mathbf{v}_\ell \bigl(\mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q)\bigr).
 \label{eq:rank1_identity}
 \end{equation}
-Every query at layer $\ell$ moves along the shared axis $\mathbf{v}_\ell$, scaled by a scalar inner product.
-For a source prompt $x$ to be edited, we define the \textbf{editor response} of probe prompt $q$ as
+For a fixed update, the output change is always a scalar multiple of $\mathbf{v}_\ell$.
+Its magnitude and sign depend on the inner product between $\mathbf{d}_\ell(x)$ and $\mathbf{k}_\ell(q)$, which we call the \textbf{editor response}:
 \begin{equation}
     g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q).
 \label{eq:editor_response}
 \end{equation}
-We compute the editor vector $\mathbf{d}_\ell(x)$ from the source prompt $x$ and keep it fixed across probes $q$.
-A response near zero causes only a small perturbation to the subject-token MLP output (for fixed $\mathbf{v}_\ell$), while a negative response pushes it in the opposite direction.
-Within one layer, $|g_\ell(q \mid x)|$ gives the exact relative perturbation norm across queries; comparing responses across layers is an empirical proxy, since $\|\mathbf{v}_\ell\|$ and downstream processing vary with depth and $\mathbf{v}_\ell \mathbf{d}_\ell^\top$ admits inverse rescaling.
+We compute $\mathbf{d}_\ell(x)$ once from $x$ and keep it fixed across probe prompts $q$.
 
-Crucially, for \textsc{ROME}, \rrome, and single-layer \aedit, $\mathbf{d}_\ell(x)$ depends only on subject keys and precomputed editor factors—never on the target answer $y^*$.
-We can therefore evaluate $g_\ell(q \mid x)$ at every layer before editing and without trial updates.
-The two primary editors define $\mathbf{d}_\ell(x)$ differently:
+Within a fixed layer, the output change scales with $|g_\ell(q \mid x)|$: values near zero indicate little effect on $q$, while negative values push the output in the opposite direction.
+Across layers, we use each editor's native normalization of $g_\ell$ to compare layers as a heuristic, since the fitted value vector $\mathbf{v}_\ell$ and downstream layers also affect the final edit (App.~\ref{app:method}).
+
+For \textsc{ROME}, \rrome, and single-layer \aedit, $\mathbf{d}_\ell(x)$ depends only on subject representations and precomputed editor factors, not on the target answer $y^*$, so candidate layers can be scored before fitting the edit.
+The two primary editors define $\mathbf{d}_\ell(x)$ as:
 \begin{align}
     \mathbf{d}_\ell^{\mathrm{ROME}}(x) &= \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell}, \nonumber \\
     \mathbf{d}_\ell^{\mathrm{AE}}(x) &= \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda + \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
 \label{eq:duals}
 \end{align}
-\textsc{ROME} multiplies the averaged subject key by the inverse regularized key covariance to get $\mathbf{u}_\ell$, then normalizes it so the bare prompt key $\mathbf{k}_\ell^{\mathrm{bare}}{=}\mathbf{k}_\ell(x)$ satisfies $g_\ell^{\mathrm{ROME}}(x \mid x){=}1$.
-Single-layer \aedit projects its averaged key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ into a null space via $P_\ell$; with $a = \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2$, its response on $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ equals $a/(\lambda{+}a)$, shrinking toward zero when the projected norm is small.
-Ill-conditioned layers are excluded (App.~\ref{app:method}).
+\textsc{ROME} solves $(C_\ell{+}\rho I)\tilde{\mathbf{u}}_\ell{=}\bar{\mathbf{k}}_\ell^{\mathrm{R}}$ for its averaged subject key and unit-normalizes to get $\mathbf{u}_\ell$, then scales it so the bare-prompt response to $\mathbf{k}_\ell^{\mathrm{bare}}{=}\mathbf{k}_\ell(x)$ equals one at every valid layer.
+Single-layer \aedit projects its averaged key $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ via null-space projector $P_\ell$; with $a = \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2$, its response to the averaged key is $a/(\lambda{+}a)$ and shrinks when the projection is small (exclusion rules in App.~\ref{app:method}).
 
 \subsection{Transfer, Spillover, and Layer Ranking}
 \label{subsec:method_oprank}
-For \textsc{ROME}, $g_\ell(x \mid x){=}1$ at every valid layer by construction, so the source prompt alone cannot rank layers.
-Layers that match on $x$ still differ strongly when the context or subject changes, motivating two pre-edit probe sets:
-\textbf{Transfer} measures whether the update stays active when the subject appears in a new context; since later tokens cannot affect subject keys in a causal model, we prepend two generic prefixes (\emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}) to form shifted probes $\mathcal{Q}^+(x)$.
-\textbf{Spillover} measures perturbation on other subjects using a reference set $\mathcal{U}$ of 20 unlabeled in-domain prompts with marked subjects as $\mathcal{Q}^-$:
+For \textsc{ROME}, every valid layer has response one on the original prompt, so that response alone cannot distinguish layers; however, responses vary when the context or subject changes.
+We use this variation to evaluate two properties.
+
+\paragraph{Transfer.}
+To test whether an update stays active in a new context, we form shifted probes $\mathcal{Q}^+(x)$ by prepending two generic prefixes (\emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}) to $x$.
+Because later tokens cannot alter the subject's key in a causal model, Transfer probes sensitivity to preceding context as a proxy for broader generalization.
+
+\paragraph{Spillover.}
+To estimate effects on unrelated facts, we evaluate the update on other-subject prompts $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$ from a 20-prompt in-domain reference set $\mathcal{U}$ (20 prompts for a new request, 19 when scoring a reference prompt).
+At each valid layer $\ell$, Transfer $T_\ell(x)$ and Spillover $B_\ell(x)$ are:
 \begin{align}
     T_\ell(x) &= \frac{1}{|\mathcal{Q}^+|} \sum_{q \in \mathcal{Q}^+(x)} g_\ell(q \mid x), \nonumber \\
-    B_\ell(x) &= \frac{1}{|\mathcal{Q}^-|} \sum_{q \in \mathcal{Q}^-} \bigl|g_\ell(q \mid x)\bigr|.
+    B_\ell(x) &= \frac{1}{|\mathcal{Q}^-(x)|} \sum_{q \in \mathcal{Q}^-(x)} \bigl|g_\ell(q \mid x)\bigr|.
 \label{eq:transfer_spillover}
 \end{align}
-Transfer retains the sign of $g_\ell$ because a negative response acts against the edit; Spillover uses absolute values because shifts in either direction can harm unrelated facts.
-Both are pre-edit local response proxies rather than direct measures of paraphrase accuracy or locality.
+Transfer retains the sign because a negative response pushes the output opposite to the intended direction; Spillover uses absolute values because shifts in either direction can disrupt unrelated facts.
+Both measure local responses at the subject token rather than paraphrase accuracy or locality directly.
 
-Because $T_\ell$ and $B_\ell$ have different scales across models and editors, we rank valid layers separately by $T_\ell$ and by $-B_\ell$, normalize both ranks to $[0, 1]$ (best $= 1$), and sum them:
+\paragraph{Layer ranking.}
+Because $T_\ell$ and $B_\ell$ can span different numerical ranges, we rank valid layers separately by $T_\ell$ and by $-B_\ell$, normalize both ranks to $[0, 1]$ ($1$ is best), and sum them:
 \begin{equation}
     S_\ell(x) = \widetilde{R}_\ell\bigl(T(x)\bigr) + \widetilde{R}_\ell\bigl(-B(x)\bigr).
 \label{eq:oprank}
@@ -61,13 +68,9 @@ Because $T_\ell$ and $B_\ell$ have different scales across models and editors, w
 
 \subsection{Offline Selection with \opstatic}
 \label{subsec:method_selection}
-Guided by Finding~2, \textbf{\opstatic} selects one reusable layer offline from the 20 unlabeled reference prompts in $\mathcal{U}$.
-Each prompt $x_i \in \mathcal{U}$ serves in turn as the source prompt, using its two prefixed variants for Transfer and the other 19 prompts in $\mathcal{U} \setminus \{x_i\}$ for Spillover.
-Each reference prompt casts one vote for its highest-ranked layer, and we reuse the layer with the most votes ($\hat{\ell}_{\mathrm{static}}$; tie rules in App.~\ref{app:method}).
-Future requests compute their own rank-one updates at $\hat{\ell}_{\mathrm{static}}$ with zero online selection cost (Figure~\ref{fig:oprank_framework}c).
+\textbf{\opstatic} selects one shared layer from a set $\mathcal{U}$ of 20 unlabeled reference prompts.
+Each $x_i \in \mathcal{U}$ serves as the source prompt in turn: its two prefixed variants compute Transfer, and the remaining 19 prompts compute Spillover.
+Each reference prompt votes for its top-ranked layer, and we reuse the modal layer $\hat{\ell}_{\mathrm{static}}$ (tie rules in App.~\ref{app:method}; voting matches mean-score aggregation on all 6 \textsc{CounterFact} pairs in App.~Table~\ref{tab:app_transfer}).
+For each new request, the editor fits an update directly at $\hat{\ell}_{\mathrm{static}}$ without extra layer selection.
 
-Voting is a simple aggregation heuristic rather than an exact maximizer of mean editing quality.
-Replacing plurality voting with mean normalized score $S_\ell$ across the 20 prompts selects the exact same layer in all six \textsc{CounterFact} pairs and agrees on 19/24 pairs across all four datasets (App.~Table~\ref{tab:app_transfer}).
-
-\paragraph{Dynamic \oprank.}
-As a per-request control using the exact same scoring rule, \textbf{Dynamic \oprank} evaluates Eq.~\eqref{eq:oprank} on each request $(x, s)$ against all 20 prompts in $\mathcal{U}$ and picks $\hat{\ell}_{\mathrm{dynamic}}(r) = \arg\max_\ell S_\ell(x)$.
+In Figure~\ref{fig:oprank_framework}, 13 of 20 prompts vote for layer~1, so \opstatic applies the Ferrari edit directly at layer~1, whereas \textbf{Dynamic \oprank} runs Eq.~\eqref{eq:oprank} per request against all 20 prompts and picks layer~4.

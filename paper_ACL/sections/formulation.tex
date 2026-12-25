@@ -1,26 +1,24 @@
 \subsection{Knowledge Editing}
 \label{subsec:form_ke}
-Let $f_\theta$ be an autoregressive language model with weights $\theta$ and zero-indexed layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
-An edit request $r = (x, s, y^*)$ pairs a prompt $x$ mentioning subject $s$ with a new answer $y^*$.
-An editor $\mathcal{E}$ produces updated weights $\theta'$ so that $f_{\theta'}$ predicts $y^*$ on $x$ and its paraphrases while preserving behavior on unrelated inputs.
+Let $f_\theta$ be an autoregressive language model with parameters $\theta$ and zero-indexed Transformer layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
+An editing request $r = (x, s, y^*)$ specifies a prompt $x$ mentioning a subject $s$ and a new answer $y^*$.
+The goal is to produce updated parameters $\theta'$ so that $f_{\theta'}$ predicts $y^*$ for $x$ and its paraphrases while preserving its behavior on unrelated inputs.
 
-We study independent, single-layer rank-one editing.
-Starting from $\theta$, the editor updates only the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ of one layer $\ell$:
+We consider one request at a time, starting from $\theta$ and modifying the output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$ of a single MLP layer $\ell$.
+A rank-one editor updates $W_\ell$ by adding the outer product of two vectors:
 \begin{equation}
     W_\ell' = W_\ell + \mathbf{v}_\ell \mathbf{d}_\ell^\top.
 \label{eq:rank1_update}
 \end{equation}
-Here $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the direction added to the MLP output, and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ controls how strongly each input triggers that update.
+For any input, the resulting change in the projection output is a scalar multiple of $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$, while $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ determines how strongly the update responds to that input.
 
 \subsection{Layer Selection}
 \label{subsec:form_loc}
-Given $f_\theta$ and a specific editor $\mathcal{E}$, let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ be the editing quality when $\mathcal{E}$ applies request $r$ at layer $\ell$ (Section~\ref{sec:empirical}).
-Because $H_{\mathcal{E}}$ depends on $\mathcal{E}$, effective layers may vary across editors.
-Static selection picks one shared layer for a request distribution $\mathcal{D}$, whereas dynamic selection picks a layer per request:
+Given $f_\theta$ and an editor $\mathcal{E}$, let $H_{\mathcal{E}}(r, \ell) \in [0, 1]$ denote the editing quality of applying $\mathcal{E}$ to request $r$ at layer $\ell$ (defined in Section~\ref{sec:empirical}).
+Static selection chooses one shared layer for requests from a distribution $\mathcal{D}$, whereas dynamic selection chooses a layer for each request:
 \begin{align}
     \ell^*_{\mathrm{static}}(\mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
     \ell^*_{\mathrm{dynamic}}(r, \mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
 \end{align}
-Practical selectors choose $\ell$ before running the final edit: \textbf{\fixed} uses a preset layer, an \textbf{offline static selector} estimates $\hat{\ell}_{\mathrm{static}}$ once, and a \textbf{dynamic selector} predicts $\hat{\ell}_{\mathrm{dynamic}}(r)$ per request.
-As hindsight bounds, the \textbf{Static Oracle} picks the single best layer on the test set, and the \textbf{Dynamic Oracle} picks the best layer per request.
-We next measure how current localizers compare with these bounds and how strongly effective layers depend on $\mathcal{E}$.
+Equations~\eqref{eq:opt_static}--\eqref{eq:opt_dynamic} define hindsight oracles; because $H_{\mathcal{E}}(r, \ell)$ is observed only after applying and evaluating an edit, checking every layer requires repeated updates.
+We ask whether a practical selector can approximate $\ell^*_{\mathrm{static}}$ from the editor's update rule before running full edits.

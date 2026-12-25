@@ -1,6 +1,6 @@
-Where to edit a fact depends on how the edit is performed.
-Our empirical study shows that effective layers vary across rank-one editors, so transferring a layer across editors can sharply degrade quality.
-By reading pre-edit \emph{Transfer} and \emph{Spillover} responses from the editor's update rule, \oprank ties localization to the editing mechanism without target labels or trial updates, and \opstatic selects a reusable layer from 20 unlabeled prompts at zero online cost.
-Empirically, \opstatic improves held-out \textsc{CounterFact} editing largely via editor-specific response scaling, while transfer to prefix-stability benchmarks such as \textsc{ZsRE} is less consistent.
+The same Transformer layer can support a strong edit with one editor and a poor edit with another.
+\oprank exploits this dependence by scoring candidate layers from a rank-one update's input vector before fitting the target answer, and \opstatic aggregates those scores offline over 20 reference prompts without target answers or trial edits.
 
-Two directions remain open: pairing editor-aware signals with request features to narrow the dynamic oracle gap, and extending update-rule localization to multi-layer or gradient-based editors.
+On held-out \textsc{CounterFact} requests across our three models and two primary editors, \opstatic outperforms presets, four existing localizers, and per-request \oprank.
+Gains are less consistent on other benchmarks and depend on the reference prompts.
+Closing the gap between the best shared layer and the best layer per request remains an open problem for future work.

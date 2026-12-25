@@ -388,7 +388,7 @@ def fig3_oprank_framework():
     # ---- Panel (b): OpRank-Static (primary) & Dynamic OpRank (control) ----
     p.box(166, 24, 142, 92, GREEN, STATIC, 3, lw=1.0)
     step(176, 35, 4, "OpRank-Static", mint)
-    p.text(303, 35, "Primary", 7.6, mint, ha="right", bold=True)
+    p.text(303, 35, "Offline", 7.6, mint, ha="right", bold=True)
     p.text(237, 48, f"{n} unlabeled prompts (offline)", 7.8, INK, narrow=True)
     p.text(237, 58.5, f"Each vs. other {n - 1} prompts", 7.6, SLATE, narrow=True)
     votes = d["votes"]
@@ -411,7 +411,7 @@ def fig3_oprank_framework():
     # Secondary comparison: Dynamic OpRank
     p.box(166, 123, 142, 77, VIOLET, "#C5B8D2", 3, lw=0.7)
     p.text(172, 132, "Dynamic OpRank", 8.0, purple, ha="left", bold=True, narrow=True)
-    p.text(303, 132, "Control", 7.5, purple, ha="right")
+    p.text(303, 132, "Per request", 7.5, purple, ha="right")
     p.text(237, 142.5, f"Per request vs. all {n} prompts", 7.6, SLATE, narrow=True)
     origin, span = 190, 82
     p.line(origin, 179, origin + span, 179, REF)

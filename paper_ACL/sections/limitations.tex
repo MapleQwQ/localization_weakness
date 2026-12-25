@@ -1,20 +1,19 @@
-\paragraph{Rank-one scope and mechanism boundary.}
-Our method applies to independent, single-layer rank-one editors (\textsc{ROME}, \rrome, and single-layer \aedit) on English factual benchmarks.
-Multi-layer, sequential, batched, or gradient-based editors modify weights differently and would require a different formulation of the input response vector $\mathbf{d}_\ell$.
-In addition, because scale-matched control vectors recover most of \oprank's gains on \textsc{CounterFact}, our evidence supports ranking layers by the editor's pre-edit response scaling rather than claiming that exact vector directions are universally indispensable.
+\paragraph{Single-layer scope and mechanism limits.}
+Our method targets independent, single-layer rank-one edits on English factual benchmarks.
+Extending it to batch editing, sequential updates, or multi-layer updates requires further study.
+In our ablations, rescaling the swapped vector recovers much of the loss from exchanging editor vectors on \textsc{CounterFact}.
+We also evaluate Transfer and Spillover through final editing quality rather than directly correlating them with paraphrase generalization and locality.
 
-\paragraph{Models, editors, and benchmarks.}
-We evaluate three language models with 7--8B parameters and similar architectures.
-The results may differ for models of other sizes or architectures.
-Our gains over presets vary across models and benchmarks: they are largest on Llama-3.1, smaller on DeepSeek and Qwen3, absent on \textsc{WikiRec} for \textsc{ROME} (where locality prompts often target the edited subject), and negative on \textsc{ZsRE-Conf} for \rrome (where \opstatic picks early layers \texttt{L0}--\texttt{L2}).
-Furthermore, single-layer \aedit adapts the multi-layer null-space editor to a single layer, so editor-dependence patterns may differ under multi-layer editing.
+\paragraph{Models, benchmarks, and single-layer \aedit.}
+We evaluate three language models with 7--8B parameters and similar decoder architectures; results may differ for other sizes or architectures.
+Effectiveness also varies across settings: gains over presets are largest on Llama-3.1, smaller on DeepSeek and Qwen3, and negative for \textsc{ROME} on \textsc{WikiRec} and \rrome on \textsc{ZsRE-Conf}.
+In addition, our single-layer \aedit variant adapts a multi-layer null-space editor to one layer, so editor dependence may differ under multi-layer updates.
 
 \paragraph{Reference prompts and evaluation metrics.}
-Each dataset family is evaluated in our main tables with one 20-prompt unlabeled reference set.
-Exploratory checks with alternative 20-prompt reference sets show that resampling prompts changes the selected layer and reverses method rankings on \textsc{ZsRE-Conf}—where Dynamic \oprank and \textsc{Random} can significantly outperform \opstatic—due to small vote margins (also reflected by voting vs.\ mean-score disagreement on Llama-3.1/\textsc{ROME} on \textsc{ZsRE}).
-On \textsc{ZsRE}, locality checks prefix preservation of the original output rather than factual accuracy, and neither \oprank variant significantly beats random selection on \textsc{ZsRE-Conf}.
-Finally, Transfer and Spillover are evaluated end-to-end through editing quality rather than directly correlated against paraphrase generalization and locality, and supervised static calibration was tested only on the empirical scan.
+Our main evaluation uses one set of 20 reference prompts per dataset family.
+Alternative 20-prompt reference sets can change the selected layer; on \textsc{ZsRE-Conf}, these changes can reverse the relative ranking of static and dynamic selection and allow random selection to outperform \opstatic.
+Separately, \textsc{ZsRE}'s locality metric checks preservation of the original output prefix, which can reward an unchanged answer even when the original answer is wrong.
 
 \paragraph{Precomputed factors and memory.}
-Reported selection times exclude the one-time construction of shared covariance or projection factors already needed by rank-one editors.
-Fast resident execution keeps all-layer factors on GPU (26--47\,GiB peak tensor memory), whereas streaming factors from CPU stays below 19\,GiB at higher latency.
+Reported selection times exclude the one-time construction of shared covariance or projection factors; \oprank requires these factors across all candidate layers rather than only at a preset layer.
+Keeping all-layer factors on GPU uses 26--47\,GiB of peak tensor memory, whereas streaming from CPU stays below 19\,GiB at higher latency.
