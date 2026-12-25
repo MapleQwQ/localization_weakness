@@ -6,7 +6,7 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Round 1 | 3.5 | 3.5 | 3.5 | **3.50** | 3.83 | 3.83 | 4.00 | 衔接 Finding 3 与 Table 3 的 40 组早层选层机制；厘清 ROME 规则 vs. 事后选层；修正响应尺度干预及 Holm 术语；优化 Abstract/Conclusion 与 F2→F3 过渡；正文严控 8 页整 |
 | Round 2 | 3.5 | **4.0** | 3.5 | **3.67** | **4.00** | **4.00** | **4.00** | 补齐两项 P0 核心实验（19,600 编辑逐层验证 Table 7 + 零缺口受限候选层与同协议静态探针对照 Table 15）；闭合 ZsRE 分编辑器与层分布分解；补充 GPT-J/ROS/WikiRec 透明度；Abstract 降密度、Table 3 增 Change 列、区分 Context Transfer 与 c₀ |
-| Round 3 | — | — | — | — | — | — | — | — |
+| Round 3 | 3.5 | **4.0** | **4.0** | **3.83** | 3.83 | **4.00** | 3.83 | 修复 Table 15 口径与 Table 7 注释；新增跨编辑器相对层优势相关（+.663 / +.528）、匹配尺度曲线对照（Depth/Perm/Iso）、同协议 Static-CT 与 Scan-100 公共投票对照、Voting vs MeanRank 与 20/40/100 投票者收敛；重组 §6.3 三问 |
 
 ---
 
@@ -97,7 +97,7 @@
 ### 4. 本轮资深博士生导师综合建议
 - 完整原文归档于 `docs/phase48_r2_advisor.md`。
 - 核心裁决：Round 2 将三位独立审稿人的 Soundness / Excitement / Presentation 均推升至 **4.00 / 4.00 / 4.00**，Overall 均分升至 **3.67**（Reviewer B 已给 **4.0 Accept**）。导师从三位审稿意见与独立原文复核中识别出：
-  1. **两项必须立即修复的隐性 P0 数值/口径漏洞**：① Table 15 CF-Conf 沿用 187 共同合格集而非 Table 14b 的全合格集（187/200/200），造成 Full/Key-AE/Key-R/$\Delta_{\text{scale}}$ 存在 `.001–.003` 微差；② Table 7 误标 `n=85–95`（实际 `71–96`）并误写 `within .01`（实际相差 `0.011–0.018`），且正文中 `directly explaining` 过度因果化。
+  1. **两项必须立即修复的隐性 P0 数值/口径漏洞**：① Table 15 CF-Conf 沿用 187 共同合格集而非 Table 14b 的全合格集（187/200/200），造成 Full/Key-AE/Key-R/$\Delta_{\text{scale}}$ 存在 `.001–.003` 微差；② Table 7 误标有效样本范围（R2 快照实为 `72–96`，实际为 `71–96`）并误写 `within .01`（实际相差 `0.011–0.018`），且正文中 `directly explaining` 过度因果化。
   2. **三项决定 A/C 从 3.5 迈向 4.0 的定向低成本补强**：① **Exp A（机制精确化）**：跨编辑器相对层优势相关 `z(mean S_R) - z(mean S_AE)` vs `mean H_R - mean H_AE` + 同协议尺度曲线对照（factor-free $\sqrt{(\ell+1)/L}$、1,000 次层置换、单调 Isotonic 趋势）；② **Exp B（离线投票公平对照）**：在完全相同 20 条主参考提示上跑无目标答案的 `Static-CT` 并对比留出集，外加 Scan-100 千次 20/80 切分公共投票对照（CT/WilKE/FiDAL/OpRank），回答“究竟是离线多数投票本身还是 OpRank 的排序信号带来了收益”；③ **Exp C（聚合规则与 ZsRE 稳定坏层收敛分析）**：20 提示多数投票 vs 最大平均秩分，以及 Llama-3.1/ROME ZsRE 20/40/100 投票者收敛分析。
   3. **写作与表述精修**：修正“Static presets are therefore competitive”逻辑跳跃、`isolate` 措辞过度宣称、ZsRE `Loc` 定义前置说明、精简 §5.1 公式前铺垫、将 §6.3 重组为三个短问答清晰区分 ROME vs AlphaEdit 机制，以及修正 ZsRE 置换分解舍入细节与 `161/1,174` 计数说明。
 
@@ -132,12 +132,29 @@
 3. **Exp A2（AlphaEdit 匹配尺度曲线对照，Scan-100，10 组 CF 集）**：
    - 固定裸键方向与相同上下文探针/投票，将银行平均尺度 `MeanSc`（`.572`）替换为无因子深度先验 $\sqrt{(\ell+1)/L}$ 跌至 **`.353`**（$\mathcal{C}_1$ `.346`），替换为 1,000 次随机层置换跌至 **`.401 [.370, .436]`**（$\mathcal{C}_1$ `.559`），而对 AlphaEdit 层尺度作非降单调近似（`Isotonic`）得 **`.574`**（`MeanSc − Iso = -.001 [-.005, +.002]`），精准刻画出响应尺度起效的是与编辑器绑定的单调层尺度趋势而非任意深度启发式。
 4. **Exp B1 + B2（跨定位器同协议离线投票对照，零缺失端点）**：
-   - **留出集同 20 条无标签主提示（`Static-CT` vs `OpRank-Static`）**：`CF-Conf` 上 `Static-CT` 将动态 CT 从 `.574` 提至 **`.630`**（选 L5/L4/L5），但仍低于 Fixed（`.640`）并显著落后 `OpRank-Static`（`.676`，差距 **`+.046 [+.030, +.062]`**，$p=.0001$）；`ZsRE-Conf` 上 `Static-CT` 因极早层选点（L3/L2/L7）导致 DeepSeek/Llama AlphaEdit 崩溃，仅得 **`.171`**，落后 `OpRank-Static`（`.319`）达 **`+.148 [+.124, +.172]`**（$p=.0001$）。
+   - **留出集同 20 条无标签主提示（`Static-CT` vs `OpRank-Static`）**：`CF-Conf` 上 `Static-CT` 将动态 CT 从 `.574` 提至 **`.630`**（选 L5/L4/L5），但仍低于 Fixed（`.640`）并显著落后 `OpRank-Static`（`.676`，差距 **`+.046 [+.030, +.062]`**，$p=.0001$）；`ZsRE-Conf` 上 `Static-CT` 因极早层选点（L3/L2/L7）导致 DeepSeek/Llama AlphaEdit 崩溃，仅得 **`.171`**，落后 `OpRank-Static`（`.319`）达 **`+.148 [+.124, +.171]`**（$p=.0001$；原值 `0.17148`）。
    - **Scan-100 公共投票切分（1,000 次 20 投票 / 80 评测随机切分）**：离线投票均改善全部四个定位器（CT `.534→.551`、WilKE `.525→.526`、FiDAL `.367→.408`、OpRank `.574→.596`），但 OpRank 依然保持明显领先，直接证明离线聚合本身不能解释 OpRank 的优势。
-5. **Exp C1（20 提示多数投票 vs 最大平均秩分 & ZsRE 多池投票收敛，零缺失端点）**：
-   - `CF-Conf`：主集完全一致（`.676` vs `.676`，6/6 相同）；十组均值 Voting `.668`（SD `.009`）vs MeanRank `.678`（SD `.005`，39/60 相同）。
+5. **Exp C1（20 提示相对多数投票 vs 最大平均秩分 & ZsRE 多池投票收敛，零缺失端点）**：
+   - `CF-Conf`：主集完全一致（`.676` vs `.676`，6/6 相同）；十组均值 Voting `.668`（SD `.009`）vs MeanRank `.677`（SD `.005`，39/60 相同；原值 `0.67746`）。
    - `ZsRE-Conf`：主集 Voting `.319` vs MeanRank `.272`（4/6 相同）；十组均值 Voting `.268`（SD `.016`）vs MeanRank `.275`（SD `.005`，33/60 相同），两者均低于 Dynamic（`.294`）和 Random（`.295`）。
    - Llama-3.1/ROME ZsRE 固定分数扩大投票池（从 10 组额外参考集任选 1/2/5 组，即 20/40/100 位投票者）：L1 在 **9/10、45/45、252/252** 组合中全部胜出（均值 `.234 / .232 / .232` vs L23 的 `.487`），实证“无标签稳定投票本身也会干净地收敛到差层”。
 
 ### 3. 本轮三位独立审稿人评审意见与评分汇总（最终轮）
-- 待回传（已于本轮提交后独立并行派发 `phase48-r3-reviewer-a`、`phase48-r3-reviewer-b`、`phase48-r3-reviewer-c`）。
+- **Reviewer A（知识编辑领域专家，`phase48-r3-reviewer-a`）**：Soundness **3.5** / Excitement **4.0** / Presentation **4.0** / **Overall 3.5（Borderline Accept，倾向接收）** / Confidence **4.5**。完整原文见 `docs/phase48_r3_reviewer_a.md`。
+- **Reviewer B（实证研究与机制分析专家，`phase48-r3-reviewer-b`）**：Soundness **4.0** / Excitement **4.0** / Presentation **4.0** / **Overall 4.0（Accept）** / Confidence **4.5**。完整原文见 `docs/phase48_r3_reviewer_b.md`。
+- **Reviewer C（通用 NLP 研究者，`phase48-r3-reviewer-c`）**：Soundness **4.0** / Excitement **4.0** / Presentation **3.5** / **Overall 4.0（Accept）** / Confidence **4.0**。完整原文见 `docs/phase48_r3_reviewer_c.md`。
+- **Round 3 三人均值**：Overall **3.83 / 5.0**（较 Round 1 的 3.50 和 Round 2 的 3.67 持续单调提升），**2/3 Accept + 1/3 Borderline Accept（倾向接收）**，零 Reject，三位审稿人均未发现数学或数值矛盾；B 与 C 均无必须补跑的实验门槛。现已达到 Condition B（完成全部 3 轮正式盲审），派发最后一轮资深博士生导师综合审核与最终版本裁决，随后进入人工接管总交付。
+
+### 4. 本轮资深博士生导师综合裁决与最终交付建议
+- 完整原文归档于 `docs/phase48_r3_advisor.md`。
+- **最终版本裁决**：明确推荐 **Round 3** 作为唯一正式移交版本；独立全量复算 `run_round3_analyses` 与全部 19,600 条扫描/留出缓存，确认核心实验、数学推导与主要统计结论全部成立。
+- **终止与人工接管**：已满足 Phase 48 的三轮上限（Condition B），自动化迭代正式停止，不启动第四轮盲审。
+
+### 5. 评分后 P0 勘误记录（Post-Review Errata，未重新盲审）
+> **版本透明度说明**：`paper_ACL/snapshots/phase48_round3_main.pdf`（SHA-256 前缀 `85954d4071c7`）保持逐字节未改动，严格对应上述 Round 3 三盲审评分（3.5 / 4.0 / 4.0，均分 3.83）。当前推荐移交稿 `paper_ACL/main.pdf`（SHA-256 前缀 `77fadcc251b1`，20 页，正文严格 8 页、Conclusion 止于第 8 页第 532 行、0 warnings / 0 overfull / 0 匿名泄露）仅在其基础上落实了 Round 3 资深导师核出的零风险 P0 文本与数值勘误，不将原 Round 3 评分宣称为对勘误后版本的新一轮评审。
+
+已落实的 P0 勘误：
+1. **两处末位二次舍入修正**：Table 6b ZsRE 区间上界 `.172 → .171`（原值 `0.17148`）；App. D CF-Conf 十组 MeanRank `.678 → .677`（原值 `0.67746`）。
+2. **投票术语与公共投票协议披露**：三处 `majority voting` 统一改为精确的 `plurality voting`；Table 6b 表头由 `Same Protocol Across Localizers` 改为 `Common Calibration Requests and Voting`，表注明确 WilKE 因仅缓存选层而按最低层索引破同票，且标注探索性 $p$ 值未经 Holm 校正。
+3. **十组参考集比较范围精确化**：Abstract、Introduction、Conclusion 明确十组额外参考集上的稳定领先针对 `Fixed` 与 `Dynamic OpRank`，Static-CT 对照针对主参考集。
+4. **两处语义交叉引用与小措辞修正**：§6.2 将 `App. Table 13` 引用移至主集句并注明 `main-set per-editor sub-metrics`，将 `mean-rank aggregation` 引用改为 `App. D` 并区分六格宏平均 `.275` 与 Llama/ROME 单格 `.232`；首次出现 $p_{\text{H}}$ 注明 `Holm-adjusted`；将 `lowers AlphaEdit by -0.160` 改为 `lowers AlphaEdit by 0.160`；Table 3 增加横线分隔方向/尺度与探针两组并标明 `main reference sets`；Table 7 注明残差相关 $n=100$；Table 15b C1 `MeanSc-Iso` 上界标 `+.0003`；App. D 将 `at least 64%` 改为 `approximately 64%`（实为 `63.88%`）并将 `converge cleanly` 改为 `consistently select layer 1 within the observed prompt pool`。
