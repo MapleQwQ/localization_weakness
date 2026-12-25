@@ -73,9 +73,9 @@ With layer mean $\bar{H}_\ell = \frac{1}{n}\sum_i H_{\mathcal{E}}(r_i, \ell)$, t
 \end{equation}
 We measure request matching as observed minus expected shuffled score, and layer preference as expected shuffled score minus \textsc{Random}.
 
-The three selectors gain 0.035 on average from layer preference, while request matching adds only 0.003 (0.475 vs.\ 0.472; 95\% CI, $-0.007$ to $+0.013$; Figure~\ref{fig:swap_decomp}b), with opposing signs across editors ($-0.013$ for \textsc{ROME} vs.\ $+0.018$ for \aedit).
+The three selectors gain 0.035 on average from layer preference, while request matching adds only 0.003 (0.475 vs.\ 0.472; 95\% CI, $-0.008$ to $+0.013$; Figure~\ref{fig:swap_decomp}b), with opposing signs across editors ($-0.013$ for \textsc{ROME} vs.\ $+0.018$ for \aedit).
 Excluding layers 0--3 within each selector's native search domain leaves all three below \fixed under \aedit and drops pooled matching to $-0.006$ (within-relation and split-half breakdowns in App.~Table~\ref{tab:app_f2}).
-Across five alternative objectives---four-metric arithmetic mean, non-zero edit rate, \texttt{Gen}, \texttt{Loc}, and a three-metric harmonic mean omitting \texttt{Loc}---pooled global matching stays below 0.006 with every 95\% CI spanning zero (App.~Table~\ref{tab:app_six_obj_emp}).
+Across five alternative objectives---four-metric arithmetic mean (\texttt{AM4}), non-zero rate (\texttt{NZ}), \texttt{Gen}, \texttt{Loc}, and a three-metric harmonic mean omitting \texttt{Loc} (\texttt{H3})---pooled global matching is at most 0.006 in magnitude with every 95\% CI spanning zero (App.~Table~\ref{tab:app_six_obj_emp}).
 
 Equation~\eqref{eq:swap_bound} also connects dynamic selection to static reuse: on the observed requests, the best shared layer scores at least as highly as the expected shuffled assignment (App.~\ref{app:method}), even though the Dynamic Oracle still leaves substantial room for future request-specific methods.
 If a single layer can be reused across requests, a natural next question is whether it can also be reused across editors.
@@ -90,5 +90,5 @@ Under objective-specific LORO, the \textsc{ROME}-to-\aedit loss persists under t
 Thus the strongest cross-editor evidence is directional transfer risk rather than a universal gain over sharing \aedit's layer.
 
 \paragraph{Implications for Layer Selection.}
-In our scan, paraphrase failures (Finding~1) and unrelated-fact damage (24.6\% of edits rewriting the prompt preserve at most half of unrelated facts; App.~\ref{app:emp}) point to two pre-edit requirements: a good layer should keep the update active across context shifts for the edited subject while keeping its response small on other subjects.
+In our scan, paraphrase failures (Finding~1) and unrelated-fact damage (24.6\% of edits rewriting the prompt preserve at most half of unrelated facts; App.~\ref{app:emp}) point to two pre-edit design objectives: a good layer should keep the update active across context shifts for the edited subject while keeping its response small on other subjects.
 We next derive both signals directly from the editor's rank-one input vector without trial edits or target answers.

@@ -62,7 +62,7 @@ For a fixed set of candidate layers, multiplying all input vectors by the same p
 \subsection{Offline Selection with \opstatic}
 \label{subsec:method_selection}
 \textbf{\opstatic} selects one shared layer from a reference set $\mathcal{U}$ of 20 unlabeled prompts.
-Each prompt votes for its highest-scoring layer under Eq.~\eqref{eq:oprank}, with exact ties favoring the lower layer index (top-score ties occur in 13.7\% of \textsc{CF-Conf} and 13.3\% of \textsc{ZsRE-Conf} dynamic instances, with tie-breaking sensitivity under 0.003); tied vote counts are broken by mean score and then by layer index (App.~\ref{app:method}).
+Each prompt votes for its highest-scoring layer under Eq.~\eqref{eq:oprank}, with exact ties favoring the lower layer index (top-score ties occur in 13.7\% of \textsc{CF-Conf} and 13.3\% of \textsc{ZsRE-Conf} dynamic instances, with scan-100 tie-breaking sensitivity under 0.003); tied vote counts are broken by mean score and then by layer index (App.~\ref{app:method}).
 Subsequent edits reuse the winning layer ($\hat{\ell}_{\mathrm{static}}$) without online selection.
 Voting estimates how often a layer ranks first under the proxy score, an objective that can differ from maximizing expected $H$ in Eq.~\eqref{eq:opt_static}.
 For comparison, \textbf{Dynamic \oprank} applies Eq.~\eqref{eq:oprank} per request against all 20 reference prompts.

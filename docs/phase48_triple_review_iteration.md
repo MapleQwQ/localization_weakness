@@ -9,6 +9,7 @@
 | Round 3 | 3.5 | **4.0** | **4.0** | **3.83** | 3.83 | **4.00** | 3.83 | 修复 Table 15 口径与 Table 7 注释；新增跨编辑器相对层优势相关（+.663 / +.528）、匹配尺度曲线对照（Depth/Perm/Iso）、同协议 Static-CT 与 Scan-100 公共投票对照、Voting vs MeanRank 与 20/40/100 投票者收敛；重组 §6.3 三问 |
 | Round 4 | 3.5 | **4.0** | **4.0** | **3.83** | **4.00** | 3.83 | 3.83 | 续跑新 3 轮首轮：补齐四项零 GPU 缓存核心验证（Table 16a/16b、Table 5 L4+ 复核、Table 6b 统一破同票、Table 7c 双重分离与去深度偏相关）；三位审稿人 **Soundness 全员 4.00**，2/3 Accept；正文正好 8.00 页整 |
 | Round 5 | 3.5 | 3.5 | **4.0** | **3.67** | 3.83 | 3.83 | 3.83 | 新增 LOMO-Depth 无目标因子尺度迁移、统一候选域消融、10,000 次深度残差化与 Eff=1 诊断及双向交叉重采样；重构 Table 2/3 并全面降密正文至**正好 8.00 页整**（全员倾向录用/Accept，零 Reject） |
+| Round 6 | 3.5 | 3.5 | 3.5 | **3.50** | 3.83 | 3.50 | 3.67 | 终极轮：补齐六目标评价敏感性（Table 17–18）、五路交集九格统一尺度消融（Table 3b/19a）、严格仅用 GPUs 0–3 补齐零缺口十组 `Static-CT` 与共享层对照（Table 2/19b）、正文嵌入 L1/L23 小表、更新 Figure 1/2a；**正好 8.00 页整**、全员 Weak Accept（六轮 18 份盲审全员 Weak Accept/Accept，零 Reject） |
 
 ---
 
@@ -215,5 +216,37 @@
 - **Reviewer C（通用 NLP 研究者，`phase48-r5-reviewer-c`）**：Soundness **4.0** / Excitement **4.0** / Presentation **3.5** / **Overall 4.0（Accept）** / Confidence **4.0**。完整原文见 `docs/phase48_r5_reviewer_c.md`。
 - **Round 5 三人均值**：Overall **3.67 / 5.0**（3.5 / 3.5 / 4.0，全员倾向录用/Accept，零 Reject）。三位审稿人的扣分点高度聚焦且精准可解（A 的评价目标敏感性 R1、B 抓出的第 487–493 行尺度对照混用与十组 Static-CT、C 的第 8 页降密与统一术语/图 2a 标题）。现派发 Round 5 资深博士生导师制定 **Round 6（最后一轮）** 精准冲刺 ≥ 4.00 方案。
 
-### 5. 本轮资深博士生导师综合裁决（等待回传）
-- `phase48-r5-advisor`：运行中
+### 5. 本轮资深博士生导师综合裁决
+- 完整原文归档于 `docs/phase48_r5_advisor.md`。
+- 核心裁决：锁定 Round 6 仅做两项精准实验（① 六目标评价敏感性，100% 零 GPU；② 五路交集九格统一尺度消融 + 仅用 GPUs 0–3 补齐零缺口十组 `Static-CT` 与共享层对照），修复第 487–493 行比较口径混用、重绘 Figure 1/2a、嵌入单栏两行 L1/L23 小表并严格保持正文 8.00 页整。
+
+---
+
+## Round 6（加跑 3 轮第 3 轮 / 终极轮 — 触发 Condition B 正式停止自动化迭代）
+
+### 1. 当前版本与快照
+- **已评分快照（逐字节冻结）**：`paper_ACL/snapshots/phase48_round6_main.pdf`（SHA-256 前缀 `f2ff0e80349e`，commit `cfa93ed`；严格对应下述 Round 6 三盲审评分）。
+- **LaTeX 快照**：`paper_ACL/snapshots/phase48_round6_tex/`。
+- **评分后 A 类勘误修订版**：`paper_ACL/main.pdf`（在保持精确 8.00 页、0 Warnings、0 Overfull、0 Leaks 及三项冻结哈希不变前提下，落实 `phase48-r6-advisor` 逐格核出的全部 16 处末位舍入与 9 处口径/层号勘误，不宣称原盲审分数适用于勘误后版本）。
+
+### 2. 本轮新增的两项核心实验（`run_round6_analyses.py` & `run_round6_static_ct_10sets.py` → `phase48_round6_summary.json`）
+1. **Exp R6-1（六目标评价敏感性，100% 零 GPU，Table 17–18）**：
+   - 在 `H`、`AM4`、`NZ`、`Gen`、`Loc`、`H3` 六目标下复核 Finding 2（18 面板，10,000 次全局 / 5,000 次 $H$ 与 2,000 次替代目标分层关系内 bootstrap）：全部六目标全局匹配绝对值均 $<.006$ 且 95% 区间全部跨零；
+   - Finding 3 目标专属 LORO（2,000 次重选）：ROME→AE 损失在 `AM4`（`+.118 [+.084, +.141]`，L4+ `+.010`）与 `H`（`+.154 [+.029, +.240]`，10/10 关系全正 `+.043`–`+.288`）保持稳健；
+   - 留出十组：`CF-Conf` 上 `OpRank-Static − Fixed` 在 `AM4`（`+.014`）、`NZ`（`+.024`）、`Loc`（`+.039`）保持正向，主集 814 条共同非零实例提升 `+.0118`（宏平均 `+.0094`, $p=.0039$）；`ZsRE-Conf` 上在 `AM4`/`H3` 下静态-动态反转减弱（区间跨零）且 `Static − Random` 转为显著正值（`+.018` / `+.065`）。
+2. **Exp R6-2（统一九格尺度消融 + 仅用 GPUs 0–3 零缺口十组 Static-CT 与共享层对照，Table 2/3/19）**：
+   - 固定五路共同有效掩码（`Unit / Key-R / Key-AE / MeanSc / Full`，零掩码差异、零缺口）：全部 9 格的 `Full − Key-AE` 与 `Key-AE − MeanSc` 双向区间均跨零，彻底修复 Round 5 比较口径混用；
+   - 严格仅用 **GPUs 0–3** 完成三模型 10 组 `Static-CT`（200 CF + 200 ZsRE 提示/模型）并补齐全部 735 个共享层端点 + 2,322 个 `Static-CT` 端点（逐层 2 缓存点 `<1e-4` parity 全通过，零缺口）：
+     - `CF-Conf` 十组：`OpRank-Spec` **`.668`**（SD `.009`）全面击败 `Fixed`（`.640`, 10/10）、`OpRank-ShAE`（`.624`, 10/10）、`Static-CT`（`.582`, 10/10）与 `OpRank-ShR`（`.541`, 10/10）；
+     - `ZsRE-Conf` 十组：`OpRank-Spec` `.268` 仍 10/10 胜过 `Static-CT`（`.195`）与 `OpRank-ShR`（`.160`，AE 塌缩至 `.086`），但共享 AlphaEdit 层 `OpRank-ShAE` 达 **`.337`**（10/10 胜过 `OpRank-Spec` 与 `Dynamic` `.294`），因将 ROME 移出极早层显著挽回其 Locality。
+
+### 3. 本轮三位独立审稿人评审意见与评分汇总（终极轮）
+- **Reviewer A（实证与统计方法专家，`phase48-r6-reviewer-a`）**：Soundness **3.5** / Excitement **3.5** / Presentation **3.5** / **Overall 3.5（Weak Accept）** / Confidence **4.5**。完整原文见 `docs/phase48_r6_reviewer_a.md`。
+- **Reviewer B（知识编辑与机制专家，`phase48-r6-reviewer-b`）**：Soundness **4.0** / Excitement **3.5** / Presentation **4.0** / **Overall 3.5（Weak Accept）** / Confidence **4.5**。完整原文见 `docs/phase48_r6_reviewer_b.md`。
+- **Reviewer C（资深领域主席与写作呈现，`phase48-r6-reviewer-c`）**：Soundness **4.0** / Excitement **3.5** / Presentation **3.5** / **Overall 3.5（Weak Accept）** / Confidence **4.5**。完整原文见 `docs/phase48_r6_reviewer_c.md`。
+- **Round 6 三人均值**：Overall **3.50 / 5.0**（3/3 Weak Accept，Confidence 全员 4.5；六轮累计 18 份独立盲审 12 份 Weak Accept + 6 份 Accept，零 Reject、零 Borderline，总均分 **3.67 / 5.0**）。
+
+### 4. 最终导师审计与交接裁决
+- 完整原文归档于 `docs/phase48_r6_advisor.md`。
+- **唯一推荐底稿**：**Round 6**（保留 Round 3/4 峰值 3.83 作为历史档案），因其具有六轮中最完整的实证证据链、零缺口十组静态对照与精确 8.00 页合规版面；全部 A 类末位舍入与表述勘误已在评分后精确落盘至当前 `paper_ACL/main.pdf`。
+- **正式终止自动化迭代（Condition B 达成）**，移交人类作者进行最终投稿前人工润色。

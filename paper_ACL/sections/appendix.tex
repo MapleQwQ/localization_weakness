@@ -308,7 +308,7 @@ Across all 17,217 edits that rewrite the original prompt (all layers), 4,241 (24
 \rowcolor{oursrow} Dynamic \oprank & .984 & .583 & .892 & .992 & .641 & 27.0 & .875 & .589 & .421 & .993 & .290 & 66.6 \\
 \bottomrule
 \end{tabular*}
-\caption{Held-out sub-metric means (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, harmonic mean $H\uparrow$, and zero-score edits \textbf{Zero\%}$\downarrow$) across six model--editor pairs (\fixed and \opstatic per-editor breakdowns in Table~\ref{tab:app_control_layers}). Across all 1,174 pooled \textsc{CF-Conf} model--editor instances, \opstatic rescues 84 zero-score edits while degrading 46 (\textsc{ROME} cuts \texttt{Loc}{=}0 from 36 to 5; \aedit cuts \texttt{Eff}{=}0 from 16 to 2 and \texttt{Gen}{=}0 from 173 to 155). On \textsc{ZsRE-Conf}, \opstatic raises the non-zero edit rate from .263 to .360 and 3-metric score without \texttt{Loc} from .549 to .586 versus \fixed.}
+\caption{Held-out sub-metric means (\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}, harmonic mean $H\uparrow$, and macro zero-score edits \textbf{Zero\%}$\downarrow$) across six model--editor pairs (\fixed and \opstatic per-editor breakdowns in Table~\ref{tab:app_control_layers}). Across all 1,174 pooled \textsc{CF-Conf} model--editor instances, \opstatic rescues 84 zero-score edits while degrading 46 (pooled zero-score rates $26.75\%{\to}23.51\%$; \textsc{ROME} cuts \texttt{Loc}{=}0 from 36 to 5; \aedit cuts \texttt{Eff}{=}0 from 16 to 2 and \texttt{Gen}{=}0 from 173 to 155; \texttt{KR} never independently triggers zero). On \textsc{ZsRE-Conf}, \opstatic raises the non-zero edit rate from .263 to .360 and 3-metric score without \texttt{Loc} from .549 to .586 versus \fixed.}
 \label{tab:app_submetrics}
 \end{table*}
 
@@ -579,7 +579,7 @@ MeanSc & Bare key & .620 & .287 & .572 & .644 & .300 & L8/L6/L5; L22/L22/L7 \\
 Full \opstatic & Projected & .639 & .317 & .568 & .635 & .302 & L7/L24/L7; L22/L23/L7 \\
 \bottomrule
 \end{tabular*}
-\caption{Exploratory unified simplified-vs-full comparison, \textsc{ZsRE} failure-case audit, and LOMO-Depth transfer. \textbf{(a)}~Using the exact same candidate layers, contextual probes, voting rule, and all-model-eligible evaluation protocol (10,000 shared-request-ID bootstraps, unadjusted two-sided sign-flip $p$), all contrasts use the uniform sign \textbf{Full $-$ Simp.}: on ten-set \textsc{CF-Conf}, Full $-$ Simp.\ $= -.007$ (request-only CI $[-.012, -.001]$; two-way reference-set$\times$request CI $[-.016, +.003]$); on ten-set \textsc{ZsRE-Conf}, Full $-$ Simp.\ $= +.004$ (request-only CI $[-.004, +.012]$; two-way CI $[-.008, +.018]$). Two-way cross-resampling gives \opstatic$-$\fixed $= +.028\,[+.014,+.043]$ and Static$-$Dynamic $= +.038\,[+.022,+.054]$ on \textsc{CF-Conf}, and $+.045\,[+.023,+.067]$ / $-.026\,[-.047,-.006]$ on \textsc{ZsRE-Conf}. We keep the frozen Full method as our primary policy without post-hoc replacement. \textbf{(b)}~On \textsc{ZsRE-Conf} Llama-3.1/\textsc{ROME}, layer~1 outranks layer~23 on both proxy Transfer and low Spillover across the 200 additional reference prompts yet yields far worse \texttt{Loc} and \texttt{Gen} in actual editing (all four layers retain \texttt{KR} $.995$--$.997$). \textbf{(c)}~LOMO-Depth averages normalized layer-mean \aedit $c_0$ curves from the other two models onto relative depth $\ell/(L{-}1)$, applies non-decreasing isotonic regression (PAVA), and multiplies the target model's unit bare-key scores (zero target-model factors used); main-set LOMO$-$Full is $-.002\,[-.011,+.008]$ on \textsc{CF-Conf} and $+.011\,[-.013,+.034]$ on \textsc{ZsRE-Conf}, while ten-set conservative $[0,1]$ bounds reflect 579 deduplicated missing endpoints (402 evaluation slots on CF Llama L7/L8, 80 on CF Qwen L8, and 365 on ZsRE Qwen L8/L9/L28/L30/L32; zero missing on DeepSeek and ZsRE Llama).}
+\caption{Exploratory unified simplified-vs-full comparison, \textsc{ZsRE} failure-case audit, and LOMO-Depth transfer. \textbf{(a)}~Using the exact same candidate layers, contextual probes, voting rule, and all-model-eligible evaluation protocol (10,000 shared-request-ID bootstraps, unadjusted two-sided sign-flip $p$), all contrasts use the uniform sign \textbf{Full $-$ Simp.}: on ten-set \textsc{CF-Conf}, Full $-$ Simp.\ $= -.007$ (request-only CI $[-.012, -.001]$; two-way reference-set$\times$request CI $[-.016, +.003]$); on ten-set \textsc{ZsRE-Conf}, Full $-$ Simp.\ $= +.004$ (request-only CI $[-.004, +.012]$; two-way CI $[-.008, +.018]$). Two-way cross-resampling gives \opstatic$-$\fixed $= +.028\,[+.014,+.043]$ and Static$-$Dynamic $= +.038\,[+.022,+.054]$ on \textsc{CF-Conf}, and $+.045\,[+.023,+.067]$ / $-.026\,[-.047,-.006]$ on \textsc{ZsRE-Conf}. We keep the frozen Full method as our primary policy without post-hoc replacement. \textbf{(b)}~On \textsc{ZsRE-Conf} Llama-3.1/\textsc{ROME}, layer~1 outranks layer~23 on both proxy Transfer and low Spillover across the 200 additional reference prompts yet yields far worse \texttt{Loc} and \texttt{Gen} in actual editing (all four layers retain \texttt{KR} $.995$--$.997$). \textbf{(c)}~LOMO-Depth averages normalized layer-mean \aedit $c_0$ curves from the other two models onto relative depth $\ell/(L{-}1)$, applies non-decreasing isotonic regression (PAVA), and multiplies the target model's unit-response bare-key scores (zero target-model factors used); main-set LOMO$-$Full is $-.002\,[-.011,+.008]$ on \textsc{CF-Conf} and $+.011\,[-.013,+.034]$ on \textsc{ZsRE-Conf}, while ten-set conservative $[0,1]$ bounds reflect 579 deduplicated missing endpoints (402 evaluation slots on CF Llama L7/L8, 80 on CF Qwen L8, and 365 on ZsRE Qwen L30/L32; zero missing on DeepSeek and ZsRE Llama).}
 \label{tab:app_simplified_full}
 \end{table*}
 
@@ -590,14 +590,14 @@ Full \opstatic & Projected & .639 & .317 & .568 & .635 & .302 & L7/L24/L7; L22/L
 \setlength{\tabcolsep}{1.8pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l ccc r c cc@{}}
 \toprule
-\multicolumn{8}{@{}l}{\textbf{(a) Finding 2 Frequency-Preserving Shuffle Across Six Objectives (18 Panels, 10,000 Shared-Request Bootstraps)}} \\
+\multicolumn{8}{@{}l}{\textbf{(a) Finding 2 Frequency-Preserving Shuffle Across Six Objectives (18 Panels; 10,000 Global / 5,000 $H$ \& 2,000 Alt.\ Within-Rel.\ Draws)}} \\
 \textbf{Objective} & \textbf{Rnd} & \textbf{Shuf.} & \textbf{Obs.} & \textbf{Global Match [95\% CI]} & \textbf{Within-Rel.\ [95\% CI]} & \textbf{ROME} & \textbf{\aedit} \\
 \midrule
 $H$ (primary) & .437 & .472 & .475 & $+.003\;[-.008,+.013]$ & $+.004\;[-.003,+.011]$ & $-.013$ & $+.018$ \\
 \texttt{AM4} (mean) & .780 & .787 & .788 & $+.001\;[-.002,+.004]$ & $+.002\;[-.001,+.004]$ & $-.002$ & $+.004$ \\
 \texttt{NZ} ($\mathbb{I}[H{>}0]$) & .514 & .533 & .534 & $+.002\;[-.010,+.013]$ & $+.003\;[-.005,+.011]$ & $-.019$ & $+.022$ \\
 \texttt{Gen} & .470 & .456 & .462 & $+.006\;[-.004,+.015]$ & $+.006\;[-.001,+.012]$ & $-.005$ & $+.017$ \\
-\texttt{Loc} & .779 & .873 & .867 & $-.006\;[-.014,+.003]$ & $-.001\;[-.006,+.006]$ & $-.004$ & $-.007$ \\
+\texttt{Loc} & .779 & .873 & .867 & $-.005\;[-.014,+.003]$ & $-.0005\;[-.006,+.006]$ & $-.004$ & $-.007$ \\
 \texttt{H3} (no \texttt{Loc}) & .524 & .507 & .513 & $+.006\;[-.004,+.016]$ & $+.005\;[-.002,+.011]$ & $-.008$ & $+.019$ \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{(b) Finding 3 Objective-Specific LORO Transfer Loss (2,000 Stratified-by-Relation Re-Selection Bootstraps)}} \\
@@ -605,13 +605,13 @@ $H$ (primary) & .437 & .472 & .475 & $+.003\;[-.008,+.013]$ & $+.004\;[-.003,+.0
 \midrule
 $H$ (primary) & \multicolumn{2}{c}{$+.154\;[+.029,+.240]$} & \multicolumn{2}{c}{$+.017\;[-.031,+.096]$} & $+.138\;[-.002,+.205]$ & \multicolumn{2}{c}{$+.046\;[-.041,+.070]$} \\
 \texttt{AM4} (mean) & \multicolumn{2}{c}{$+.118\;[+.084,+.141]$} & \multicolumn{2}{c}{$+.036\;[+.009,+.046]$} & $+.082\;[+.055,+.119]$ & \multicolumn{2}{c}{$+.010\;[-.009,+.027]$} \\
-\texttt{NZ} ($\mathbb{I}[H{>}0]$) & \multicolumn{2}{c}{$+.101\;[-.016,+.316]$} & \multicolumn{2}{c}{$-.027\;[-.072,+.077]$} & $+.127\;[-.034,+.310]$ & \multicolumn{2}{c}{$+.031\;[-.056,+.083]$} \\
-\texttt{Gen} & \multicolumn{2}{c}{$+.106\;[-.031,+.153]$} & \multicolumn{2}{c}{$+.026\;[-.033,+.074]$} & $+.081\;[-.068,+.144]$ & \multicolumn{2}{c}{$+.106\;[-.031,+.153]$} \\
-\texttt{Loc} & \multicolumn{2}{c}{$-.002\;[-.020,+.009]$} & \multicolumn{2}{c}{$+.016\;[+.003,+.083]$} & $-.017\;[-.094,+.002]$ & \multicolumn{2}{c}{$+.039\;[+.006,+.053]$} \\
+\texttt{NZ} ($\mathbb{I}[H{>}0]$) & \multicolumn{2}{c}{$+.100\;[-.016,+.316]$} & \multicolumn{2}{c}{$-.027\;[-.072,+.077]$} & $+.127\;[-.034,+.310]$ & \multicolumn{2}{c}{$+.031\;[-.056,+.083]$} \\
+\texttt{Gen} & \multicolumn{2}{c}{$+.106\;[-.030,+.153]$} & \multicolumn{2}{c}{$+.026\;[-.033,+.074]$} & $+.080\;[-.068,+.144]$ & \multicolumn{2}{c}{$+.106\;[-.030,+.153]$} \\
+\texttt{Loc} & \multicolumn{2}{c}{$-.002\;[-.020,+.009]$} & \multicolumn{2}{c}{$+.016\;[+.003,+.083]$} & $-.017\;[-.094,+.002]$ & \multicolumn{2}{c}{$+.039\;[+.005,+.053]$} \\
 \texttt{H3} (no \texttt{Loc}) & \multicolumn{2}{c}{$+.141\;[-.033,+.179]$} & \multicolumn{2}{c}{$+.026\;[-.051,+.070]$} & $+.116\;[-.060,+.190]$ & \multicolumn{2}{c}{$+.141\;[-.033,+.179]$} \\
 \bottomrule
 \end{tabular*}
-\caption{Post-hoc six-objective metric sensitivity for Empirical Findings~2 and~3 (unadjusted 95\% CIs). Objectives: harmonic mean $H$ (primary), four-metric arithmetic mean $\texttt{AM4}=(\texttt{Eff}+\texttt{Gen}+\texttt{Loc}+\texttt{KR})/4$, non-zero rate $\texttt{NZ}=\mathbb{I}[H{>}0]$, \texttt{Gen}, \texttt{Loc}, and three-metric harmonic mean \texttt{H3} omitting \texttt{Loc}. \textbf{(a)}~Pooled global matching stays below $.006$ with every CI spanning zero across all six objectives, and opposing editor signs disappear on \texttt{Loc} and weaken on \texttt{AM4}. \textbf{(b)}~Re-selecting layers per fold to maximize each objective preserves the \textsc{ROME}-to-\aedit transfer loss under \texttt{AM4} (and its drop once layers~0--3 are excluded), while \texttt{NZ}, \texttt{Gen}, and \texttt{H3} re-selection intervals span zero and \texttt{Loc} alone shows no \textsc{ROME}-to-\aedit loss.}
+\caption{Post-hoc six-objective metric sensitivity for Empirical Findings~2 and~3 (unadjusted 95\% CIs). Objectives: harmonic mean $H$ (primary), four-metric arithmetic mean $\texttt{AM4}=(\texttt{Eff}+\texttt{Gen}+\texttt{Loc}+\texttt{KR})/4$, non-zero rate $\texttt{NZ}=\mathbb{I}[H{>}0]$, \texttt{Gen}, \texttt{Loc}, and three-metric harmonic mean \texttt{H3} omitting \texttt{Loc}. \textbf{(a)}~Pooled global matching is at most $.006$ in magnitude (unrounded $|\Delta|<.006$) with every CI spanning zero across all six objectives (10,000 global request-bootstrap draws; stratified within-relation bootstraps use 5,000 draws for $H$ [also used in Table~\ref{tab:app_f2}] and 2,000 draws for alternative objectives), and opposing editor signs disappear on \texttt{Loc} and weaken on \texttt{AM4}. \textbf{(b)}~Re-selecting layers per fold to maximize each objective preserves the \textsc{ROME}-to-\aedit transfer loss under \texttt{AM4} (and its drop once layers~0--3 are excluded), while \texttt{NZ}, \texttt{Gen}, and \texttt{H3} re-selection intervals span zero and \texttt{Loc} alone shows no \textsc{ROME}-to-\aedit loss.}
 \label{tab:app_six_obj_emp}
 \end{table*}
 
@@ -626,9 +626,9 @@ $H$ (primary) & \multicolumn{2}{c}{$+.154\;[+.029,+.240]$} & \multicolumn{2}{c}{
 \midrule
 \multirow{6}{*}{\textsc{CF-Conf}}
  & $H$ (primary) & .492 & .640 & .668 & .631 & $+.028\;[+.014,+.043]$ & $+.038\;[+.022,+.054]$ & $+.176\;[+.150,+.203]$ \\
- & \texttt{AM4} (mean) & .790 & .862 & .875 & .858 & $+.014\;[+.009,+.018]$ & $+.017\;[+.011,+.023]$ & $+.085\;[+.075,+.095]$ \\
+ & \texttt{AM4} (mean) & .790 & .862 & .875 & .858 & $+.014\;[+.009,+.018]$ & $+.017\;[+.011,+.022]$ & $+.085\;[+.075,+.095]$ \\
  & \texttt{NZ} ($\mathbb{I}[H{>}0]$) & .581 & .733 & .757 & .722 & $+.024\;[+.007,+.042]$ & $+.035\;[+.017,+.054]$ & $+.177\;[+.147,+.207]$ \\
- & \texttt{Gen} & .485 & .578 & .583 & .581 & $+.006\;[-.007,+.019]$ & $+.002\;[-.011,+.015]$ & $+.098\;[+.076,+.121]$ \\
+ & \texttt{Gen} & .485 & .578 & .583 & .581 & $+.006\;[-.006,+.019]$ & $+.002\;[-.011,+.015]$ & $+.098\;[+.076,+.120]$ \\
  & \texttt{Loc} & .802 & .891 & .930 & .877 & $+.039\;[+.027,+.053]$ & $+.053\;[+.039,+.069]$ & $+.128\;[+.109,+.149]$ \\
  & \texttt{H3} (no \texttt{Loc}) & .561 & .669 & .675 & .669 & $+.006\;[-.006,+.019]$ & $+.006\;[-.007,+.019]$ & $+.113\;[+.090,+.136]$ \\
 \midrule
@@ -637,8 +637,8 @@ $H$ (primary) & \multicolumn{2}{c}{$+.154\;[+.029,+.240]$} & \multicolumn{2}{c}{
  & \texttt{AM4} (mean) & .699 & .693 & .717 & .721 & $+.024\;[+.011,+.037]$ & $-.005\;[-.017,+.007]$ & $+.018\;[+.003,+.032]$ \\
  & \texttt{NZ} ($\mathbb{I}[H{>}0]$) & .334 & .263 & .308 & .338 & $+.046\;[+.021,+.071]$ & $-.030\;[-.053,-.007]$ & $-.026\;[-.056,+.003]$ \\
  & \texttt{Gen} & .512 & .563 & .576 & .589 & $+.013\;[-.019,+.045]$ & $-.013\;[-.042,+.016]$ & $+.064\;[+.030,+.098]$ \\
- & \texttt{Loc} & .542 & .344 & .406 & .429 & $+.062\;[+.036,+.089]$ & $-.023\;[-.050,+.003]$ & $-.135\;[-.165,-.107]$ \\
- & \texttt{H3} (no \texttt{Loc}) & .504 & .549 & .570 & .582 & $+.021\;[-.011,+.052]$ & $-.013\;[-.043,+.018]$ & $+.065\;[+.029,+.100]$ \\
+ & \texttt{Loc} & .542 & .344 & .406 & .429 & $+.062\;[+.036,+.089]$ & $-.023\;[-.049,+.003]$ & $-.135\;[-.165,-.106]$ \\
+ & \texttt{H3} (no \texttt{Loc}) & .504 & .549 & .570 & .582 & $+.021\;[-.011,+.052]$ & $-.013\;[-.042,+.018]$ & $+.065\;[+.029,+.100]$ \\
 \bottomrule
 \end{tabular*}
 \caption{Post-hoc six-objective sensitivity on held-out \textsc{CF-Conf} and \textsc{ZsRE-Conf} across the ten additional disjoint reference sets (6-pair equal-weight macro means; 10,000-draw two-way reference-set$\times$request cross-resampling 95\% CIs, unadjusted). On \textsc{CF-Conf}, \opstatic's gains over \fixed and Dynamic persist under \texttt{AM4}, \texttt{NZ}, and \texttt{Loc} (and on main \textsc{CF-Conf}, \texttt{AM4} S$-$F $= +.017\,[+.012,+.022]$, S$-$D $= +.016\,[+.010,+.021]$; among the 814 shared non-zero \fixed/\opstatic instances, conditional $H$ rises by $+.0118$ pooled and $+.0094\,[+.0032,+.0156]$ 6-pair macro, $p{=}.0039$). On \textsc{ZsRE-Conf}, softening or removing zero-\texttt{Loc} collapse (\texttt{AM4}, \texttt{H3}) weakens the Static-vs-Dynamic reversal (CIs span zero) and flips Static$-$\textsc{Random} positive (main \textsc{ZsRE-Conf} \texttt{AM4} S$-$F $= +.046\,[+.035,+.057]$, S$-$D $= +.019\,[+.010,+.029]$).}
@@ -674,20 +674,20 @@ $H$ (primary) & \multicolumn{2}{c}{$+.154\;[+.029,+.240]$} & \multicolumn{2}{c}{
 \textbf{Split} & \textbf{Policy} & \textbf{Mean} & \textbf{SD} & \textbf{[Min, Max]} & \textbf{R / AE} & & \multicolumn{2}{c}{\textbf{Spec $-$ Policy [Two-Way CI]}} & \textbf{W/T/L} \\
 \midrule
 \multirow{5}{*}{\textsc{CF-Conf}}
- & \fixed & .640 & --- & --- & .665/.615 & & \multicolumn{2}{c}{$+.028\,[+.014,+.044]$} & 10/0/0 \\
- & \textsc{Static-CT} & .582 & .041 & $[.510,.629]$ & .632/.531 & & \multicolumn{2}{c}{$+.087\,[+.061,+.115]$} & 10/0/0 \\
+ & \fixed & .640 & --- & --- & .665/.615 & & \multicolumn{2}{c}{$+.028\,[+.014,+.043]$} & 10/0/0 \\
+ & \textsc{Static-CT} & .582 & .041 & $[.510,.629]$ & .632/.531 & & \multicolumn{2}{c}{$+.087\,[+.061,+.114]$} & 10/0/0 \\
  & \opstatic (Spec) & \textbf{.668} & .009 & $[.651,.682]$ & .702/.635 & & \multicolumn{2}{c}{---} & --- \\
  & \textsc{OpRank-ShAE} & .624 & .008 & $[.607,.634]$ & .614/.635 & & \multicolumn{2}{c}{$+.044\,[+.032,+.057]$} & 10/0/0 \\
  & \textsc{OpRank-ShR} & .541 & .017 & $[.523,.566]$ & .702/.379 & & \multicolumn{2}{c}{$+.128\,[+.109,+.147]$} & 10/0/0 \\
 \midrule
 \multirow{5}{*}{\textsc{ZsRE-Conf}}
- & \fixed & .223 & --- & --- & .240/.207 & & \multicolumn{2}{c}{$+.045\,[+.023,+.068]$} & 10/0/0 \\
+ & \fixed & .223 & --- & --- & .240/.207 & & \multicolumn{2}{c}{$+.045\,[+.023,+.067]$} & 10/0/0 \\
  & \textsc{Static-CT} & .195 & .025 & $[.164,.237]$ & .252/.139 & & \multicolumn{2}{c}{$+.073\,[+.047,+.099]$} & 10/0/0 \\
  & \opstatic (Spec) & .268 & .016 & $[.242,.286]$ & .234/.302 & & \multicolumn{2}{c}{---} & --- \\
  & \textsc{OpRank-ShAE} & \textbf{.337} & .016 & $[.320,.370]$ & .371/.302 & & \multicolumn{2}{c}{$-.068\,[-.085,-.052]$} & 0/0/10 \\
  & \textsc{OpRank-ShR} & .160 & .002 & $[.157,.163]$ & .234/.086 & & \multicolumn{2}{c}{$+.108\,[+.092,+.124]$} & 10/0/0 \\
 \bottomrule
 \end{tabular*}
-\caption{Unified ten-set scale ablation and ten-set static policy comparison (zero missing endpoints; 10,000-draw two-way reference-set$\times$request cross-resampling 95\% CIs). \textbf{(a)}~Single-layer \aedit across all nine dataset$\times$candidate cells under a fixed 5-way common valid mask (zero mask discrepancies): \textbf{Unit} uses exact unit-scale bare keys; \textbf{Key-R} uses probe-measured \textsc{ROME} $c_0{\approx}1$; \textbf{Key-AE} uses per-prompt \aedit $c_0$; \textbf{MeanSc} uses bank-mean layer $c_0$; \textbf{Full} uses full projected \aedit vectors. Across all nine cells, both Full$-$Key-AE and Key-AE$-$MeanSc intervals span zero, while excluding layers~0--3 ($\mathcal{C}_0\to\mathcal{C}_1$) cuts Key-AE$-$Key-R by $+.199\,[+.160,+.237]$ on \textsc{CF-Scan}, $+.212\,[+.182,+.242]$ on \textsc{CF-Conf}, and $+.038\,[+.017,+.059]$ on \textsc{ZsRE-Conf}. \textbf{(b)}~Ten-set static comparison on the exact same ten disjoint reference sets: \textsc{Static-CT} trails \fixed ($-.059\,[-.086,-.033]$ on \textsc{CF-Conf}, 0/0/10; $-.028\,[-.050,-.005]$ on \textsc{ZsRE-Conf}, 2/0/8) and \opstatic (10/0/0 on both splits); \textsc{OpRank-ShAE} and \textsc{OpRank-ShR} reuse \aedit's or \textsc{ROME}'s \opstatic layer for both editors. On \textsc{CF-Conf}, editor-specific \opstatic beats both shared policies (10/0/0); on \textsc{ZsRE-Conf}, \textsc{ShAE} beats \opstatic (10/0/0) and Dynamic \oprank ($+.042\,[+.020,+.065]$, 10/0/0) by keeping \textsc{ROME} out of early layers, whereas \textsc{ShR} collapses \aedit.}
+\caption{Unified ten-set scale ablation and ten-set static policy comparison (zero missing endpoints; 10,000-draw two-way reference-set$\times$request cross-resampling 95\% CIs). \textbf{(a)}~Single-layer \aedit across all nine dataset$\times$candidate cells under a fixed 5-way common valid mask (zero mask discrepancies): \textbf{Unit} uses exact unit-response bare keys; \textbf{Key-R} uses probe-measured \textsc{ROME} $c_0{\approx}1$; \textbf{Key-AE} uses per-prompt \aedit $c_0$; \textbf{MeanSc} uses bank-mean layer $c_0$; \textbf{Full} uses full projected \aedit vectors. Across all nine cells, both Full$-$Key-AE and Key-AE$-$MeanSc intervals span zero, while excluding layers~0--3 ($\mathcal{C}_0\to\mathcal{C}_1$) cuts Key-AE$-$Key-R by $+.199\,[+.160,+.237]$ on \textsc{CF-Scan}, $+.212\,[+.182,+.242]$ on \textsc{CF-Conf}, and $+.038\,[+.017,+.059]$ on \textsc{ZsRE-Conf}. \textbf{(b)}~Ten-set static comparison on the exact same ten disjoint reference sets: \textsc{Static-CT} trails \fixed ($-.059\,[-.086,-.033]$ on \textsc{CF-Conf}, 0/0/10; $-.028\,[-.050,-.005]$ on \textsc{ZsRE-Conf}, 2/0/8) and \opstatic (10/0/0 on both splits); \textsc{OpRank-ShAE} and \textsc{OpRank-ShR} reuse \aedit's or \textsc{ROME}'s \opstatic layer for both editors. On \textsc{CF-Conf}, editor-specific \opstatic beats both shared policies (10/0/0); on \textsc{ZsRE-Conf}, \textsc{ShAE} beats \opstatic (10/0/0) and Dynamic \oprank ($+.042\,[+.020,+.065]$, 10/0/0) by keeping \textsc{ROME} out of early layers, whereas \textsc{ShR} collapses \aedit.}
 \label{tab:app_unified_scale}
 \end{table*}

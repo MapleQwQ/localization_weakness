@@ -25,7 +25,7 @@
 \rowcolor{oursrow} Dynamic \oprank & Req.\ + prompts + factors & .641 & .290$^{*}$ & .631 [.626, .637] & .294 [.287, .302] \\
 \bottomrule
 \end{tabular*}
-\caption{Held-out mean editing score $H\uparrow$ averaged equally across the six model--editor pairs (three 7--8B models $\times$ \textsc{ROME} and single-layer \aedit; development splits and per-pair breakdowns in App.~Table~\ref{tab:app_cells}). Both column groups share the same held-out test requests; the right group reports the mean and [min, max] across ten additional, mutually disjoint 20-prompt reference sets (``---'' denotes baselines not re-run across the ten sets; \textsc{Random} and \fixed do not depend on reference prompts). \textbf{Bold}: column max; $^{*}$: Holm-significant gain over \fixed in main-prompt columns ($p_{\text{H}}{<}.05$; \textsc{ROS} vs.\ \opstatic on \textsc{CF-Conf} is $p_{\text{H}}{=}.119$).}
+\caption{Held-out mean editing score $H\uparrow$ averaged equally across the six model--editor pairs (three 7--8B models $\times$ \textsc{ROME} and single-layer \aedit; development splits and per-pair breakdowns in App.~Table~\ref{tab:app_cells}). Both column groups share the same held-out test requests; the right group reports the mean and [min, max] across ten additional, mutually disjoint 20-prompt reference sets (``---'' denotes baselines not re-run across the ten sets; \textsc{Random} and \fixed do not depend on reference prompts). \textbf{Bold}: column max; $^{*}$: Holm-significant gain over \fixed for \opstatic and Dynamic \oprank on main prompts ($p_{\text{H}}{<}.05$; other rows are not part of this star test; \textsc{ROS} vs.\ \opstatic on \textsc{CF-Conf} is $p_{\text{H}}{=}.119$).}
 \label{tab:main_results}
 \end{table*}
 
@@ -41,29 +41,29 @@ We average $H$ equally across the six primary pairs and report \rrome separately
 \label{subsec:eval_effective}
 \paragraph{Held-out \textsc{CounterFact}: gains come largely from avoiding failures.}
 On \textsc{CF-Conf} (Table~\ref{tab:main_results}), \opstatic raises the six-pair score from 0.640 to 0.676 ($p_{\text{H}}{=}.0007$) and beats Dynamic \oprank (0.641, $p_{\text{H}}{=}.0007$).
-Most of the gain comes from avoiding zero-score edits: across 1,174 pooled instances, \opstatic rescues 84 zero-score edits while degrading 46 (cutting zero-score rates from 26.7\% to 23.4\%; App.~Table~\ref{tab:app_submetrics}), while shared non-zero edits ($n{=}814$) improve modestly by $+0.0118$ pooled ($+0.0094$ macro, $p{=}.0039$).
+Most of the gain comes from avoiding zero-score edits: across 1,174 pooled instances, \opstatic rescues 84 zero-score edits while degrading 46 (cutting macro zero-score rates from 26.7\% to 23.4\%; App.~Table~\ref{tab:app_submetrics}), while shared non-zero edits ($n{=}814$) improve modestly by $+0.0118$ pooled ($+0.0094$ macro, $p{=}.0039$).
 The two editors trade off metrics differently: \textsc{ROME} gains in \texttt{Loc} (0.825 to 0.951) with a slight \texttt{Gen} dip, whereas \aedit gains in \texttt{Gen} (0.522 to 0.551) with a slight \texttt{Loc} dip (App.~Table~\ref{tab:app_control_layers}).
 Across all ten additional reference sets, \opstatic stays above \fixed and Dynamic \oprank (mean 0.668, range 0.651--0.682; two-way CIs $+0.028\,[+.014,+.043]$ and $+0.038\,[+.022,+.054]$); gains persist under \texttt{AM4} ($+0.014\,[+.009,+.018]$), \texttt{NZ} ($+0.024\,[+.007,+.042]$), and \texttt{Loc} ($+0.039$), while \texttt{Gen} and \texttt{H3} intervals span zero (App.~Table~\ref{tab:app_six_obj_eval}).
 
 \paragraph{Comparing static policies on the same reference sets.}
-Applying the identical 20-prompt voting rule to target-free Causal Tracing (\textsc{Static-CT}, Table~\ref{tab:main_results}) trails \opstatic on all ten additional reference sets on both \textsc{CF-Conf} (0.582 vs.\ 0.668; $+0.087\,[+.061,+.115]$) and \textsc{ZsRE-Conf} (0.195 vs.\ 0.268; $+0.073\,[+.047,+.099]$), and trails \fixed on both splits because early-layer picks hurt \aedit (scan-100 common voting confirms this ordering; App.~Table~\ref{tab:app_transfer}b).
+Applying the identical 20-prompt voting rule to target-free Causal Tracing (\textsc{Static-CT}, Table~\ref{tab:main_results}) trails \opstatic on all ten additional reference sets on both \textsc{CF-Conf} (0.582 vs.\ 0.668; $+0.087\,[+.061,+.114]$) and \textsc{ZsRE-Conf} (0.195 vs.\ 0.268; $+0.073\,[+.047,+.099]$), and trails \fixed on both splits because early-layer picks hurt \aedit (scan-100 common voting confirms this ordering; App.~Table~\ref{tab:app_transfer}b).
 Comparing cross-editor reuse across the same ten sets directly tests Finding~3 (App.~Table~\ref{tab:app_unified_scale}b): on \textsc{CF-Conf}, editor-specific \opstatic (0.668) beats reusing \aedit's layer for both editors (\textsc{ShAE}, 0.624; $+0.044$, 10/10 sets) and reusing \textsc{ROME}'s layer (\textsc{ShR}, 0.541; $+0.128$, 10/10 sets).
-On \textsc{ZsRE-Conf}, \textsc{ShR} again collapses \aedit (0.160), whereas \textsc{ShAE} reaches 0.337 (beating \opstatic and Dynamic on 10/10 sets) because moving \textsc{ROME} off early layers rescues its locality.
+On \textsc{ZsRE-Conf}, \textsc{ShR} collapses \aedit to 0.086 (combined 0.160), whereas \textsc{ShAE} reaches 0.337 (beating \opstatic and Dynamic on 10/10 sets) because moving \textsc{ROME} off early layers rescues its locality.
 
 \paragraph{Held-out \textsc{ZsRE}: stable votes can still select a poor layer.}
 On \textsc{ZsRE-Conf}, \opstatic leads on the main set (0.319 vs.\ 0.223 \fixed, $p_{\text{H}}{=}.0007$; 0.290 Dynamic, $p_{\text{H}}{=}.100$; 0.295 \textsc{Random}, $p_{\text{H}}{=}.089$), driven by Llama-3.1 selecting layer~23.
 Across the ten additional sets, however, \opstatic drops to 0.268 and trails Dynamic \oprank (0.294; two-way $-0.026\,[-.047,-.006]$) and \textsc{Random} (0.295).
-While \aedit nearly ties static and dynamic selection (0.302 vs.\ 0.303), \textsc{ROME} falls from 0.320 to 0.234 as Llama-3.1/\textsc{ROME} shifts from layer~23 to layers~1--2:
+While ten-set \aedit nearly ties static and dynamic selection (0.302 vs.\ 0.303), \textsc{ROME} trails (0.234 vs.\ 0.285; main static 0.320) as Llama-3.1/\textsc{ROME} shifts from layer~23 to layers~1--2:
 
 \vspace{2pt}
 {\centering\scriptsize
-\setlength{\tabcolsep}{1.6pt}
+\setlength{\tabcolsep}{1.4pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l ccccc@{}}
 \toprule
-\textbf{Llama-3.1 / \textsc{ROME}} & \textbf{Proxy $\bar{S}$} & \textbf{Votes} & \textbf{\texttt{Gen}/\texttt{Loc}} & \textbf{Real $H$} & \textbf{Zero\%} \\
+\textbf{Llama-3.1 / \textsc{ROME}} & \textbf{Proxy $\bar{S}$} & \textbf{10-Set Votes} & \textbf{\texttt{Gen}/\texttt{Loc}} & \textbf{Real $H$} & \textbf{Zero\%} \\
 \midrule
 L1 (9/10 sets) & \textbf{1.579} & 60/200 & .640/.268 & .232 & 72.5\% \\
-L23 (Main) & 1.325 & 20/200 & \textbf{.775}/\textbf{.548} & \textbf{.487} & \textbf{46.0\%} \\
+L23 (Main win) & 1.325 & 20/200 & \textbf{.775}/\textbf{.548} & \textbf{.487} & \textbf{46.0\%} \\
 \bottomrule
 \end{tabular*}\par}
 \vspace{2pt}
@@ -98,7 +98,7 @@ MeanSc & Bare / Bank mean & .572 & .644 & .300 \\
 \rowcolor{staticrow} Full \opstatic & Proj.\ / AE $c_0$ & .568 & .635 & .302 \\
 \bottomrule
 \end{tabular*}
-\caption{Unified ten-set mechanism controls keeping the final editor fixed (full 9-cell ablation and CIs in App.~Tables~\ref{tab:app_simplified_full} and~\ref{tab:app_unified_scale}). \textbf{(a)}~Simplified pairs unit bare keys ($\mathbf{k}/\lVert\mathbf{k}\rVert_2^2$) for \textsc{ROME} with bank-mean layer scale (\emph{MeanSc}) for \aedit (both two-way CIs vs.\ Full span zero). \textbf{(b)}~All five \aedit controls share the same 5-way valid candidate mask with zero missing endpoints; both Full$-$Key-AE and Key-AE$-$MeanSc two-way CIs span zero across all nine cells.}
+\caption{Unified ten-set mechanism controls keeping the final editor fixed (full 9-cell ablation and CIs in App.~Tables~\ref{tab:app_simplified_full} and~\ref{tab:app_unified_scale}). \textbf{(a)}~Simplified pairs unit-response bare keys ($\mathbf{k}/\lVert\mathbf{k}\rVert_2^2$) for \textsc{ROME} with bank-mean layer scale (\emph{MeanSc}) for \aedit (both two-way CIs vs.\ Full span zero). \textbf{(b)}~All five \aedit controls share the same 5-way valid candidate mask with zero missing endpoints; both Full$-$Key-AE and Key-AE$-$MeanSc two-way CIs span zero across all nine cells.}
 \label{tab:mech_summary}
 \end{table}
 
@@ -108,7 +108,7 @@ Similarly, across the 19,600-edit scan, layer-mean $\rho(S_\ell, H)$ reaches $+0
 \oprank therefore succeeds mainly as a cross-layer ranking signal rather than a per-request matcher.
 
 \paragraph{How much editor information does selection require?}
-Across the ten additional sets (Table~\ref{tab:mech_summary}a), pairing unit bare keys ($\mathbf{k}/\lVert\mathbf{k}\rVert_2^2$) for \textsc{ROME} with bank-mean layer scale (\emph{MeanSc}) for \aedit matches Full \opstatic on both \textsc{CF-Conf} (0.675 vs.\ 0.668; two-way Full$-$Simp.\ $[-.016, +.003]$) and \textsc{ZsRE-Conf} (0.264 vs.\ 0.268; $[-.008, +.018]$).
+Across the ten additional sets (Table~\ref{tab:mech_summary}a), pairing unit-response bare keys ($\mathbf{k}/\lVert\mathbf{k}\rVert_2^2$) for \textsc{ROME} with bank-mean layer scale (\emph{MeanSc}) for \aedit matches Full \opstatic on both \textsc{CF-Conf} (0.675 vs.\ 0.668; two-way Full$-$Simp.\ $[-.016, +.003]$) and \textsc{ZsRE-Conf} (0.264 vs.\ 0.268; $[-.008, +.018]$).
 Under a fixed five-way valid mask on single-layer \aedit (Table~\ref{tab:mech_summary}b; App.~Table~\ref{tab:app_unified_scale}a), both Full$-$Key-AE and Key-AE$-$MeanSc two-way intervals span zero across all nine dataset$\times$candidate cells, whereas adding \aedit's layer scale (\emph{Key-AE} minus \emph{Key-R}) adds $+0.253\,[+.223,+.284]$ on \textsc{CF-Conf} and $+0.213\,[+.185,+.244]$ on \textsc{ZsRE-Conf}.
 Excluding layers~0--3 cuts this scale gap to $+0.041\,[+.020,+.065]$ on \textsc{CF-Conf} and $+0.021\,[-.011,+.054]$ on the scan, while leaving $+0.176$ on \textsc{ZsRE-Conf}; moreover, transferring a monotone depth-scale curve fitted solely on the other two models (\emph{LOMO-Depth}) recovers 0.637 on main \textsc{CF-Conf}, 0.328 on main \textsc{ZsRE-Conf}, and 0.561 on the scan without target-model factors (App.~Table~\ref{tab:app_simplified_full}c).
 After quadratic depth residualization on interior layers $4..L{-}2$, $\rho(S_\ell, H)$ drops from $+0.788$ to $+0.182\,[+.051,+.260]$ and cross-editor $\rho$ from $+0.528$ to $+0.286\,[+.144,+.413]$, with Context Transfer retaining \texttt{Gen}-vs-\texttt{Loc} specificity ($+0.244$) and $\texttt{Eff}{=}1$ correlation ($+0.254$) while Spillover's contrast weakens ($+0.013$; App.~Table~\ref{tab:app_layer_val}c).
