@@ -1,13 +1,12 @@
 \paragraph{Scope and mechanism.}
-We evaluate independent single-layer edits on English factual benchmarks using three language models with 7--8B parameters, and our \aedit variant updates one layer at a time.
-We have not yet tested whether these findings extend to other model sizes, architectures, multi-layer updates, or sequential editing.
-Our ablations measure how Transfer and Spillover affect the selected layer and overall editing quality.
-Sub-metric breakdowns show that removing either term can reduce multiple dimensions, including efficacy and generalization, rather than affecting only a single metric.
+We evaluate single-layer rank-one edits on English factual benchmarks across three 7--8B language models.
+Extending \oprank to editors that update several layers, process batched edits, or apply sequential updates requires further study.
+Our ablations measure how removing Transfer or Spillover affects layer choice and editing quality, while how well the two scores predict outcomes at individual layers remains open.
 
 \paragraph{Reference prompts and evaluation metrics.}
-The layer selected by voting can change with the reference prompts, and on \textsc{ZsRE-Conf} alternative reference sets reverse the relative ranking of \opstatic and Dynamic \oprank.
-Separately, our locality metric on \textsc{ZsRE} rewards an unchanged answer prefix even when the model's original answer is wrong.
+On \textsc{ZsRE-Conf}, the relative performance of static and dynamic selection depends on the reference prompts, and the main-set advantage of Full \opstatic over \emph{Rescaled swap} on \textsc{ROME} does not hold across ten alternative reference sets.
+Locality on \textsc{ZsRE} measures whether an edit preserves the original answer prefix, even when that answer is incorrect.
 
-\paragraph{Precomputed factors and memory.}
-Reported selection times exclude the one-time construction of shared covariance or projection factors, which \oprank requires across all candidate layers rather than only at a preset layer.
-Peak GPU tensor memory during selection is 26--47\,GiB when factors remain on the GPU; streaming them from the CPU keeps the peak below 19\,GiB but increases selection time.
+\paragraph{Computational cost.}
+Reported selection times exclude the one-time construction of shared covariance or projection factors across candidate layers.
+Keeping all factors on the GPU reduces selection latency but uses 26 to 47\,GiB during selection; streaming factors from the CPU keeps peak usage below 19\,GiB and increases selection time.

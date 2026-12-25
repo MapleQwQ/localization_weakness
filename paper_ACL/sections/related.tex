@@ -1,12 +1,15 @@
 \paragraph{Knowledge Editing.}
-Weight-preserving editors add external memory, adaptors, or in-context prompts without altering base weights \citep{mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise,yao2023editing,zhang2024comprehensive}.
-Weight-modifying editors directly update parameters via hypernetworks, neuron patching, or localized updates \citep{de2021editing,mitchell2022fast,huang2023transformer,yao2025cake}.
-Among localized editors, \textsc{ROME} \citep{meng2022locating} and \rrome \citep{gupta2024rebuilding} treat an MLP output projection as a linear key--value memory \citep{geva2021transformer,geva2022transformer} and apply a single-layer rank-one update; later methods extend this to multiple layers, batches, or null-space constraints \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
-We study single-layer rank-one updates, including a single-layer variant of \aedit, to examine how different editing rules affect layer selection.
+Weight-preserving editors add external memory, adapters, or prompts \citep{mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise,yao2023editing,zhang2024comprehensive}, while weight-modifying editors update parameters via hypernetworks, neuron patching, or localized updates \citep{de2021editing,mitchell2022fast,huang2023transformer,yao2025cake}.
+Among localized editors, \textsc{ROME} \citep{meng2022locating} and \rrome \citep{gupta2024rebuilding} treat an MLP output projection as a linear key--value memory \citep{geva2021transformer,geva2022transformer} and apply a rank-one update at one layer; later methods extend this idea to multiple layers, batches, or null-space constraints \citep{meng2023mass,li2024pmet,gupta2024unified,fang2025alphaedit}.
+We compare \textsc{ROME} with a version of \aedit that updates one layer.
+This lets us study how the editing rule affects layer choice.
 
 \paragraph{Localization for Knowledge Editing.}
 Early work located factual recall with causal tracing, neuron attribution, or saliency \citep{meng2022locating,dai2022knowledge,mishra2024salem}.
 However, \citet{hase2023does} found that causal tracing adds little predictive value once layer identity is known.
-Later methods use editing-related signals: \textsc{FiDAL} \citep{xu2026fidal} uses Fisher information, \textsc{CAKE} \citep{liu2026cake} scores causal residual weights, \textsc{WilKE} \citep{hu2024wilke} compares trial \textsc{ROME} updates, and \textsc{LGA} \citep{datta2026golden} uses labeled edits and gradients to pick one shared layer.
-\citet{yan2025keys} link whitened-key similarity to editing robustness and specificity at a fixed layer and train a key adapter; we operationalize this principle across layers, account for editor normalizations and projected updates, and select a shared layer without adapter training or target answers.
-We also measure how much existing methods benefit from matching individual requests to layers.
+Later methods use editing-related signals.
+\textsc{FiDAL} \citep{xu2026fidal} uses Fisher information to measure parameter sensitivity, and \textsc{CAKE} \citep{liu2026cake} scores causal residual weights.
+\textsc{WilKE} \citep{hu2024wilke} compares trial updates, while \textsc{LGA} \citep{datta2026golden} uses gradients from labeled edits to choose a shared layer.
+\citet{yan2025keys} study how key similarity affects edits at a given layer and train a key adapter.
+We use the input vector specified by each editor to compare candidate layers before fitting the new answer, without training an adapter.
+We also ask how much a selector gains from assigning layers to particular requests after accounting for how frequently it selects each layer.

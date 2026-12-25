@@ -20,7 +20,6 @@ Static selection chooses one shared layer for requests drawn from a distribution
     \ell^*_{\mathrm{static}}(\mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
     \ell^*_{\mathrm{dynamic}}(r, \mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
 \end{align}
-Equations~\eqref{eq:opt_static} and \eqref{eq:opt_dynamic} define the ideal objectives for static and dynamic selection.
-In our empirical study, we replace the expectation in Eq.~\eqref{eq:opt_static} with the sample mean and compute both oracles from observed editing outcomes.
-Given a model, an editor, and a small set of reference prompts with marked subjects, we aim to identify a shared layer that performs well on future editing requests.
-Layer selection requires neither target answers nor trial edits.
+In Section~\ref{sec:empirical}, we compute both hindsight oracles from observed editing outcomes using the sample mean in Eq.~\eqref{eq:opt_static}.
+Our goal is to choose a shared layer that works well on future editing requests.
+For this choice, \opstatic uses a small set of prompts with marked subjects and requires no target answers or trial edits.

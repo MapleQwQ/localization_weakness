@@ -1,6 +1,8 @@
-We study how the choice of an editing layer depends on the editor's update rule, showing that a layer selected for one editor can perform poorly for another even on the same model.
-Motivated by this finding, we introduce \oprank, which uses the input vector of a rank-one update to rank layers before fitting the target answer.
-Our mechanism analysis suggests that how an editor scales its response across layers plays a major role in this ranking, especially for single-layer \aedit and on \textsc{CounterFact}, while vector direction also matters in settings such as \textsc{ZsRE}.
+A layer that works well for one knowledge editor can perform poorly for another, even on the same model.
+We introduce \oprank, which uses the input vector of a rank-one update to compare candidate layers before fitting the target answer.
+\opstatic selects one reusable layer from 20 reference prompts.
+Our ablations show that matching \aedit's response scale improves selection even at a fixed direction.
 
-Using 20 reference prompts, \opstatic identifies a shared layer that outperforms presets and per-request selection on held-out \textsc{CounterFact} requests, while static and dynamic rankings vary with the reference prompts on \textsc{ZsRE}.
-Identifying when an individual request benefits from departing from a shared layer remains an open problem for future work.
+On held-out \textsc{CounterFact} requests, this shared layer outperforms preset layers and per-request \oprank on average.
+On \textsc{ZsRE}, static versus dynamic performance depends on the reference prompts.
+When a request benefits from a different layer remains open.
