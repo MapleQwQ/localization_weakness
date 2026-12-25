@@ -191,9 +191,9 @@ def swap_decomposition(p37):
     p = Page(height)
     p.line(MID, 3, MID, height - 3)
 
-    # ---- Left panel (a): Conditional Layer Swap schematic ----
+    # ---- Left panel (a): Global frequency-preserving shuffle schematic ----
     y_off = 10
-    p.title(113, 9, "(a) Conditional Layer Swap")
+    p.title(113, 9, "(a) Global Frequency-Preserving Shuffle", narrow=True)
     for x, heading in [(29, "Request"), (80, "Original"), (181, "Shuffled")]:
         p.text(x, 24 + y_off, heading, 8.2, SLATE)
     p.line(6, 32 + y_off, 220, 32 + y_off)

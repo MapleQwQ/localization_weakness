@@ -75,6 +75,7 @@ We measure request matching as observed minus expected shuffled score, and layer
 
 The three selectors gain 0.035 on average from layer preference, while request matching adds only 0.003 (0.475 vs.\ 0.472; 95\% CI, $-0.007$ to $+0.013$; Figure~\ref{fig:swap_decomp}b), with opposing signs across editors ($-0.013$ for \textsc{ROME} vs.\ $+0.018$ for \aedit).
 Excluding layers 0--3 within each selector's native search domain leaves all three below \fixed under \aedit and drops pooled matching to $-0.006$ (within-relation and split-half breakdowns in App.~Table~\ref{tab:app_f2}).
+Across five alternative objectives---four-metric arithmetic mean, non-zero edit rate, \texttt{Gen}, \texttt{Loc}, and a three-metric harmonic mean omitting \texttt{Loc}---pooled global matching stays below 0.006 with every 95\% CI spanning zero (App.~Table~\ref{tab:app_six_obj_emp}).
 
 Equation~\eqref{eq:swap_bound} also connects dynamic selection to static reuse: on the observed requests, the best shared layer scores at least as highly as the expected shuffled assignment (App.~\ref{app:method}), even though the Dynamic Oracle still leaves substantial room for future request-specific methods.
 If a single layer can be reused across requests, a natural next question is whether it can also be reused across editors.
@@ -85,6 +86,7 @@ Across the two configured editors, \textsc{ROME}'s strongest layers on DeepSeek 
 In leave-one-relation-out (LORO) evaluation, \aedit loses 0.154 on average when evaluated at layers selected for \textsc{ROME} (dropping Llama-3.1 from 0.558 to 0.219), compared with 0.017 in the reverse direction (App.~Table~\ref{tab:app_depth}).
 Excluding layers 0--3 cuts \aedit's transfer loss from 0.154 to 0.046 (paired drop 0.108, 95\% CI $[+0.027, +0.212]$).
 Selecting separate layers per editor yields a higher mean than joint selection (0.583 vs.\ 0.553) and slightly exceeds sharing \aedit's layer (0.575; $+0.008$), though both re-selection intervals include zero.
+Under objective-specific LORO, the \textsc{ROME}-to-\aedit loss persists under the four-metric arithmetic mean ($+0.118\,[+0.084, +0.141]$) and is positive on all ten relations under $H$ ($+0.043$ to $+0.288$), while non-zero, \texttt{Gen}, and three-metric intervals span zero (App.~Table~\ref{tab:app_six_obj_emp}).
 Thus the strongest cross-editor evidence is directional transfer risk rather than a universal gain over sharing \aedit's layer.
 
 \paragraph{Implications for Layer Selection.}

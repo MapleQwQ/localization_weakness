@@ -5,6 +5,6 @@ We compare \textsc{ROME} and single-layer \aedit as configured editing procedure
 
 \paragraph{Localization for Knowledge Editing.}
 Prior localizers treat layer selection either as finding where a fact is recalled via causal tracing \citep{meng2022locating,dai2022knowledge,mishra2024salem,liu2026cake}, or as probing parameter sensitivity, labeled gradients, or trial updates (\textsc{FiDAL}, \citealp{xu2026fidal}; \textsc{LGA}, \citealp{datta2026golden}; \textsc{WilKE}, \citealp{hu2024wilke}).
-Two foundational questions, however, remain separated only rarely: whether dynamic selectors actually match layers to individual requests rather than favoring generally effective layers, and whether a layer chosen for one editor transfers to another.
+Prior work rarely distinguishes two questions: whether dynamic selectors actually match layers to individual requests rather than favoring generally effective layers, and whether a layer chosen for one editor transfers to another.
 \citet{hase2023does} question whether causal tracing predicts editing success once a layer is chosen; we decompose dynamic selection gains directly into layer preference and request matching across full layer scans.
 \citet{yan2025keys} study key similarity at a fixed layer and train a key adapter, whereas we probe cross-context responses across layers before fitting the target answer, without training.

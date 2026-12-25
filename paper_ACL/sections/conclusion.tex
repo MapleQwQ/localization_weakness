@@ -1,7 +1,7 @@
 Layer selection in knowledge editing raises two distinct questions: whether one layer can be reused across requests, and whether it transfers across editors.
-Across 19,600 layer-wise edits, our frequency-preserving shuffle shows that three dynamic localizers gain little on average from request matching, whereas transferring early layers selected for \textsc{ROME} to single-layer \aedit can severely reduce editing quality.
+Across 19,600 layer-wise edits, our frequency-preserving shuffle shows that three dynamic localizers gain little on average from request matching across six objectives, whereas transferring early layers selected for \textsc{ROME} to single-layer \aedit can severely reduce editing quality.
 
 Guided by these findings, \oprank scores candidate layers before fitting the target answer, and \opstatic selects one shared layer offline from 20 unlabeled prompts.
-On held-out \textsc{CounterFact}, \opstatic improves over presets and dynamic \oprank across all reference sets and beats offline-voted Causal Tracing on the main set, mainly by avoiding zero-score edits.
-Yet our controls also show that simplified bare-key and transferable depth-scale variants capture much of this gain without full projected directions, and on \textsc{ZsRE} stable unlabeled votes can still favor a poor layer.
-Future localization work should therefore separate layer preference, cross-editor risk, and proxy reliability.
+On held-out \textsc{CounterFact}, \opstatic beats presets, dynamic \oprank, offline-voted Causal Tracing, and shared layers across all ten additional sets, mainly by avoiding zero-score edits.
+Yet unified controls show that bare-key and coarse layer-scale variants capture much of this gain, while on \textsc{ZsRE} stable votes can still pick a poor layer for \textsc{ROME} where sharing \aedit's layer succeeds.
+Future work should separate layer preference, cross-editor risk, and proxy reliability.

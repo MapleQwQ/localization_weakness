@@ -8,7 +8,7 @@
 | Round 2 | 3.5 | **4.0** | 3.5 | **3.67** | **4.00** | **4.00** | **4.00** | 补齐两项 P0 核心实验（19,600 编辑逐层验证 Table 7 + 零缺口受限候选层与同协议静态探针对照 Table 15）；闭合 ZsRE 分编辑器与层分布分解；补充 GPT-J/ROS/WikiRec 透明度；Abstract 降密度、Table 3 增 Change 列、区分 Context Transfer 与 c₀ |
 | Round 3 | 3.5 | **4.0** | **4.0** | **3.83** | 3.83 | **4.00** | 3.83 | 修复 Table 15 口径与 Table 7 注释；新增跨编辑器相对层优势相关（+.663 / +.528）、匹配尺度曲线对照（Depth/Perm/Iso）、同协议 Static-CT 与 Scan-100 公共投票对照、Voting vs MeanRank 与 20/40/100 投票者收敛；重组 §6.3 三问 |
 | Round 4 | 3.5 | **4.0** | **4.0** | **3.83** | **4.00** | 3.83 | 3.83 | 续跑新 3 轮首轮：补齐四项零 GPU 缓存核心验证（Table 16a/16b、Table 5 L4+ 复核、Table 6b 统一破同票、Table 7c 双重分离与去深度偏相关）；三位审稿人 **Soundness 全员 4.00**，2/3 Accept；正文正好 8.00 页整 |
-| Round 5 | — | — | — | — | — | — | — | 按导师蓝图全面升级叙事与版式：新增 LOMO-Depth 无目标因子尺度迁移、统一候选域（排末层/C2）消融、10,000 次深度残差化与 Eff=1 诊断及双向交叉重采样；重构 Table 2（加 Static-CT & ROS、去开发集放大字号）与 Table 3（两 Panel 紧凑机制表），全面降密正文并保持**正好 8.00 页整** |
+| Round 5 | 3.5 | 3.5 | **4.0** | **3.67** | 3.83 | 3.83 | 3.83 | 新增 LOMO-Depth 无目标因子尺度迁移、统一候选域消融、10,000 次深度残差化与 Eff=1 诊断及双向交叉重采样；重构 Table 2/3 并全面降密正文至**正好 8.00 页整**（全员倾向录用/Accept，零 Reject） |
 
 ---
 
@@ -210,4 +210,10 @@
 - 全面重修 Abstract、Intro 结尾、Related Work、Method 式(8)直觉、§6.2–§6.3 三问结构和 Conclusion，彻底消除审计报告式堆砌和过强措辞（删除 `Crucially`/`decisive`/`essential`/`confirms double dissociation`），并修复全部 6 处导师审计细节。
 
 ### 4. 本轮三位独立审稿人评审意见与评分汇总
-- 待回传（并行派发 `phase48-r5-reviewer-a`、`phase48-r5-reviewer-b`、`phase48-r5-reviewer-c`）。
+- **Reviewer A（知识编辑领域专家，`phase48-r5-reviewer-a`）**：Soundness **4.0** / Excitement **3.5** / Presentation **4.0** / **Overall 3.5（Borderline Accept，倾向录用）** / Confidence **4.5**。完整原文见 `docs/phase48_r5_reviewer_a.md`。
+- **Reviewer B（实证研究与机制分析专家，`phase48-r5-reviewer-b`）**：Soundness **3.5** / Excitement **4.0** / Presentation **4.0** / **Overall 3.5（Borderline Accept，倾向录用）** / Confidence **4.5**。完整原文见 `docs/phase48_r5_reviewer_b.md`。
+- **Reviewer C（通用 NLP 研究者，`phase48-r5-reviewer-c`）**：Soundness **4.0** / Excitement **4.0** / Presentation **3.5** / **Overall 4.0（Accept）** / Confidence **4.0**。完整原文见 `docs/phase48_r5_reviewer_c.md`。
+- **Round 5 三人均值**：Overall **3.67 / 5.0**（3.5 / 3.5 / 4.0，全员倾向录用/Accept，零 Reject）。三位审稿人的扣分点高度聚焦且精准可解（A 的评价目标敏感性 R1、B 抓出的第 487–493 行尺度对照混用与十组 Static-CT、C 的第 8 页降密与统一术语/图 2a 标题）。现派发 Round 5 资深博士生导师制定 **Round 6（最后一轮）** 精准冲刺 ≥ 4.00 方案。
+
+### 5. 本轮资深博士生导师综合裁决（等待回传）
+- `phase48-r5-advisor`：运行中

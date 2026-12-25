@@ -69,7 +69,7 @@ def fig1_empirical_curves(p37):
 
         cuts = [indices[0] - 0.5 for indices in bands.values() if indices[0]]
         for cut in cuts:
-            ax.axvline(cut, color=REF, lw=0.8, alpha=0.55, ls=(0, (1.3, 2.3)))
+            ax.axvline(cut, color=REF, lw=0.6, alpha=0.35, ls=(0, (1.3, 2.3)))
         for name, indices in bands.items():
             ax.text(
                 np.mean(indices),
@@ -98,13 +98,7 @@ def fig1_empirical_curves(p37):
                 zorder=6,
             )
 
-        if model == "deepseek-llm-7b-base":
-            p.text(left + 51, 92.0, "Low AlphaEdit scores at L0–3", 7.5, AE, narrow=True)
-            p.text(left + 51, 101.2, "ROME peaks at L2", 7.5, ROME, narrow=True)
-        elif model == "llama3.1":
-            p.text(left + 68, 92.0, "Low AlphaEdit scores at L0–3", 7.5, AE, narrow=True)
-            p.text(left + 68, 101.2, "ROME favors early layers", 7.5, ROME, narrow=True)
-        elif model == "qwen3-8B":
+        if model == "qwen3-8B":
             p.text(left + 54, 96.5, "Similar layer rankings", 7.5, SLATE, narrow=True)
 
     p.text(MID, 126.5, "Transformer Layer Index ℓ", 8.5)

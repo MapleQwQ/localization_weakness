@@ -1,5 +1,5 @@
 \paragraph{Scope and mechanism.}
-We evaluate single-layer rank-one edits on English factual benchmarks across three 7--8B language models.
+We evaluate single-layer rank-one edits on English factual benchmarks across three 7--8B language models; this suite was finalized after examining a broader set that included GPT-J-6B, where \opstatic trailed presets on \textsc{ZsRE-Conf} (0.235 vs.\ 0.268; App.~\ref{app:exp}).
 Extending \oprank to editors that update several layers, process batched edits, or apply sequential updates requires further study.
 Our layer-validation correlations and restricted-candidate controls are observational or vary only the selection score rather than final weight normalization; predicting before editing which individual requests benefit from a different layer than the shared one remains open.
 

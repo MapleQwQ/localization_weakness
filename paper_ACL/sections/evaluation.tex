@@ -8,13 +8,13 @@
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 \textbf{Method} & \textbf{Selection Inputs} & \textbf{CF-Conf} & \textbf{ZsRE-Conf} & \textbf{CF-Conf} & \textbf{ZsRE-Conf} \\
 \midrule
-\multicolumn{6}{l}{\textit{Reference policies}} \\
+\multicolumn{6}{l}{\textit{Reference policies (do not use reference sets)}} \\
 \textsc{Random} & Uniform draw & .492 & .295 & .492 & \textbf{.295} \\
 \fixed & Preset (L5/L6) & .640 & .223 & .640 & .223 \\
 \midrule
 \multicolumn{6}{l}{\textit{Offline static selection}} \\
 \textsc{LGA} & 20 labeled + grad. & .319 & .151 & --- & --- \\
-\textsc{Static-CT} & 20 prompts (corrupted runs) & .630 & .171 & --- & --- \\
+\textsc{Static-CT} & 20 prompts (corrupted runs) & .630 & .171 & .582 [.510, .629] & .195 [.164, .237] \\
 \rowcolor{staticrow} \opstatic & 20 prompts + factors & \textbf{.676}$^{*}$ & \textbf{.319}$^{*}$ & \textbf{.668} [.651, .682] & .268 [.242, .286] \\
 \midrule
 \multicolumn{6}{l}{\textit{Online dynamic selection}} \\
@@ -25,44 +25,52 @@
 \rowcolor{oursrow} Dynamic \oprank & Req.\ + prompts + factors & .641 & .290$^{*}$ & .631 [.626, .637] & .294 [.287, .302] \\
 \bottomrule
 \end{tabular*}
-\caption{Held-out mean editing score $H\uparrow$ averaged equally across the six model--editor pairs (three 7--8B models $\times$ \textsc{ROME} and single-layer \aedit; development splits and per-pair breakdowns in App.~Table~\ref{tab:app_cells}). Both column groups share the same held-out test requests; the right group reports the mean and [min, max] across ten additional, mutually disjoint 20-prompt reference sets. \textbf{Bold}: column max; $^{*}$: Holm-significant gain over \fixed in main-prompt columns ($p_{\text{H}}{<}.05$; \textsc{ROS} vs.\ \opstatic on \textsc{CF-Conf} is $p_{\text{H}}{=}.119$).}
+\caption{Held-out mean editing score $H\uparrow$ averaged equally across the six model--editor pairs (three 7--8B models $\times$ \textsc{ROME} and single-layer \aedit; development splits and per-pair breakdowns in App.~Table~\ref{tab:app_cells}). Both column groups share the same held-out test requests; the right group reports the mean and [min, max] across ten additional, mutually disjoint 20-prompt reference sets (``---'' denotes baselines not re-run across the ten sets; \textsc{Random} and \fixed do not depend on reference prompts). \textbf{Bold}: column max; $^{*}$: Holm-significant gain over \fixed in main-prompt columns ($p_{\text{H}}{<}.05$; \textsc{ROS} vs.\ \opstatic on \textsc{CF-Conf} is $p_{\text{H}}{=}.119$).}
 \label{tab:main_results}
 \end{table*}
 
 \subsection{Experimental Setup}
 \label{subsec:eval_setup}
-We evaluate the three models with comparable \texttt{down\_proj} MLPs and both primary editors from Section~\ref{sec:empirical}, plus \rrome \citep{gupta2024rebuilding}; we finalized this three-model suite after examining a broader evaluation that included GPT-J (App.~\ref{app:exp}), after \oprank's scoring and voting rules had been frozen.
-Development splits (\textsc{CF-150}, \textsc{WikiCF}, \textsc{ZsRE}) are summarized in App.~Table~\ref{tab:app_cells} \citep{meng2022locating,zhang2024comprehensive,wang2024easyedit,levy2017zero}.
-Held-out evaluation uses 200 new subjects each in \textsc{CF-Conf} and \textsc{ZsRE-Conf} (all model-eligible requests; App.~\ref{app:exp}).
+We evaluate the three models and both primary editors from Section~\ref{sec:empirical}, plus standalone \rrome \citep{gupta2024rebuilding}; this three-model suite was finalized after examining a broader evaluation that also included GPT-J (App.~\ref{app:exp}), after \oprank's scoring and voting rules had been frozen.
+Development splits (\textsc{CF-150}, \textsc{WikiCF}, \textsc{ZsRE}) and baseline details appear in App.~\ref{app:exp}--\ref{app:eval} \citep{meng2022locating,zhang2024comprehensive,wang2024easyedit,levy2017zero}.
+Held-out evaluation uses 200 new subjects each in \textsc{CF-Conf} and \textsc{ZsRE-Conf} (all model-eligible requests).
 Each dataset family has one main 20-prompt subject-disjoint reference set and ten additional mutually disjoint 20-prompt sets for reference-set sensitivity.
 We average $H$ equally across the six primary pairs and report \rrome separately.
 
 \subsection{Editing Quality and Reference-Set Sensitivity}
 \label{subsec:eval_effective}
 \paragraph{Held-out \textsc{CounterFact}: gains come largely from avoiding failures.}
-On \textsc{CF-Conf} (Table~\ref{tab:main_results}), \opstatic raises the mean score from 0.640 to 0.676 (Holm-adjusted $p_{\text{H}}{=}.0007$) and beats Dynamic \oprank (0.641, $p_{\text{H}}{=}.0007$).
-Most of this improvement reflects avoiding complete failures: zero-score edits drop from 26.7\% (\fixed) to 23.4\% (App.~Table~\ref{tab:app_submetrics}), while implied conditional quality among non-zero edits rises more modestly (roughly 0.873 to 0.883).
-The two editors trade off metrics differently: \textsc{ROME} gains mainly in \texttt{Loc} (0.825 to 0.951) with a slight drop in \texttt{Gen}, whereas \aedit gains in \texttt{Gen} (0.522 to 0.551) with a slight drop in \texttt{Loc} (App.~Table~\ref{tab:app_control_layers}).
-Across all ten additional reference sets, \opstatic stays above both \fixed and Dynamic \oprank (mean 0.668, range 0.651--0.682); under two-way cross-resampling of both reference sets and requests, the lead remains positive ($+0.028\,[+.014, +.043]$ vs.\ \fixed; $+0.038\,[+.022, +.054]$ vs.\ Dynamic; App.~Table~\ref{tab:app_simplified_full}).
+On \textsc{CF-Conf} (Table~\ref{tab:main_results}), \opstatic raises the six-pair score from 0.640 to 0.676 ($p_{\text{H}}{=}.0007$) and beats Dynamic \oprank (0.641, $p_{\text{H}}{=}.0007$).
+Most of the gain comes from avoiding zero-score edits: across 1,174 pooled instances, \opstatic rescues 84 zero-score edits while degrading 46 (cutting zero-score rates from 26.7\% to 23.4\%; App.~Table~\ref{tab:app_submetrics}), while shared non-zero edits ($n{=}814$) improve modestly by $+0.0118$ pooled ($+0.0094$ macro, $p{=}.0039$).
+The two editors trade off metrics differently: \textsc{ROME} gains in \texttt{Loc} (0.825 to 0.951) with a slight \texttt{Gen} dip, whereas \aedit gains in \texttt{Gen} (0.522 to 0.551) with a slight \texttt{Loc} dip (App.~Table~\ref{tab:app_control_layers}).
+Across all ten additional reference sets, \opstatic stays above \fixed and Dynamic \oprank (mean 0.668, range 0.651--0.682; two-way CIs $+0.028\,[+.014,+.043]$ and $+0.038\,[+.022,+.054]$); gains persist under \texttt{AM4} ($+0.014\,[+.009,+.018]$), \texttt{NZ} ($+0.024\,[+.007,+.042]$), and \texttt{Loc} ($+0.039$), while \texttt{Gen} and \texttt{H3} intervals span zero (App.~Table~\ref{tab:app_six_obj_eval}).
 
-\paragraph{Does offline voting alone explain the gain?}
-Applying the exact same 20-prompt plurality-voting rule to target-free Causal Tracing (\textsc{Static-CT}, Table~\ref{tab:main_results}) improves over dynamic \textsc{CT} on \textsc{CF-Conf} (0.630 vs.\ 0.574), yet still trails \fixed (0.640) and \opstatic (0.676; $+0.046$, $p{=}.0001$).
-On \textsc{ZsRE-Conf}, \textsc{Static-CT} drops to 0.171 versus 0.319 ($p{=}.0001$) because its early-layer picks hurt \aedit.
-Common 20/80 calibration voting on the 100-request scan confirms the same ordering (App.~Table~\ref{tab:app_transfer}b, where \oprank retains its external 20-prompt Spillover set).
-Offline voting therefore helps, but does not account for \oprank's advantage.
+\paragraph{Comparing static policies on the same reference sets.}
+Applying the identical 20-prompt voting rule to target-free Causal Tracing (\textsc{Static-CT}, Table~\ref{tab:main_results}) trails \opstatic on all ten additional reference sets on both \textsc{CF-Conf} (0.582 vs.\ 0.668; $+0.087\,[+.061,+.115]$) and \textsc{ZsRE-Conf} (0.195 vs.\ 0.268; $+0.073\,[+.047,+.099]$), and trails \fixed on both splits because early-layer picks hurt \aedit (scan-100 common voting confirms this ordering; App.~Table~\ref{tab:app_transfer}b).
+Comparing cross-editor reuse across the same ten sets directly tests Finding~3 (App.~Table~\ref{tab:app_unified_scale}b): on \textsc{CF-Conf}, editor-specific \opstatic (0.668) beats reusing \aedit's layer for both editors (\textsc{ShAE}, 0.624; $+0.044$, 10/10 sets) and reusing \textsc{ROME}'s layer (\textsc{ShR}, 0.541; $+0.128$, 10/10 sets).
+On \textsc{ZsRE-Conf}, \textsc{ShR} again collapses \aedit (0.160), whereas \textsc{ShAE} reaches 0.337 (beating \opstatic and Dynamic on 10/10 sets) because moving \textsc{ROME} off early layers rescues its locality.
 
 \paragraph{Held-out \textsc{ZsRE}: stable votes can still select a poor layer.}
-On \textsc{ZsRE-Conf}, \opstatic leads on the main reference set (0.319 vs.\ 0.223 \fixed, $p_{\text{H}}{=}.0007$; 0.290 Dynamic, $p_{\text{H}}{=}.100$; 0.295 \textsc{Random}, $p_{\text{H}}{=}.089$), driven by Llama-3.1 selecting layer~23.
-Across the ten additional sets, however, \opstatic drops to 0.268 and trails both Dynamic \oprank (0.294; two-way difference $-0.026\,[-.047, -.006]$) and \textsc{Random} (0.295).
-Separating editors reveals why: \aedit nearly ties static and dynamic selection (0.302 vs.\ 0.303), whereas \textsc{ROME} falls from 0.320 to 0.234 as Llama-3.1/\textsc{ROME} shifts from layer~23 (0.487) to layers~1--2 (0.232--0.249).
-Pooling votes from five additional sets (100 voters across 252 overlapping combinations) picks layer~1 in every combination because layer~1 scores higher on the proxy despite halving \texttt{Loc} and raising zero-score edits from 46.0\% to 72.5\% (App.~Table~\ref{tab:app_simplified_full}b).
-Mean-rank aggregation lowers ten-set variance (0.275 on \textsc{ZsRE-Conf}, 0.677 on \textsc{CF-Conf}; App.~\ref{app:eval}) without preventing the \textsc{ZsRE} drop.
-Note also that \textsc{ZsRE}'s \texttt{Loc} checks preservation of the model's original output prefix even when incorrect, contributing to high zero-score rates across all policies (64.0\%--85.9\%, App.~Table~\ref{tab:app_submetrics}) and giving \textsc{ZsRE} a distinct failure profile from \textsc{CounterFact}.
-Agreement across unlabeled prompts measures consistency of the proxy; it does not establish editing quality on a new distribution.
+On \textsc{ZsRE-Conf}, \opstatic leads on the main set (0.319 vs.\ 0.223 \fixed, $p_{\text{H}}{=}.0007$; 0.290 Dynamic, $p_{\text{H}}{=}.100$; 0.295 \textsc{Random}, $p_{\text{H}}{=}.089$), driven by Llama-3.1 selecting layer~23.
+Across the ten additional sets, however, \opstatic drops to 0.268 and trails Dynamic \oprank (0.294; two-way $-0.026\,[-.047,-.006]$) and \textsc{Random} (0.295).
+While \aedit nearly ties static and dynamic selection (0.302 vs.\ 0.303), \textsc{ROME} falls from 0.320 to 0.234 as Llama-3.1/\textsc{ROME} shifts from layer~23 to layers~1--2:
 
-\paragraph{Other baselines, development splits, and \rrome.}
-\opstatic beats \textsc{CT}, \textsc{WilKE}, \textsc{FiDAL}, and \textsc{LGA} on every split ($p_{\text{H}}{\le}.0084$) and beats \fixed on \textsc{CF-150} and \textsc{ZsRE}, while \textsc{ROS} is close on \textsc{CF-Conf} (0.666, $p_{\text{H}}{=}.119$) but weak on \textsc{ZsRE-Conf} (0.225; App.~\ref{app:exp}).
-Standalone \rrome beats \fixed on \textsc{CF-Conf} ($+0.045$) but trails on \textsc{ZsRE-Conf} ($-0.050$; App.~Table~\ref{tab:app_rrome}).
+\vspace{2pt}
+{\centering\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l ccccc@{}}
+\toprule
+\textbf{Llama-3.1 / \textsc{ROME}} & \textbf{Proxy $\bar{S}$} & \textbf{Votes} & \textbf{\texttt{Gen}/\texttt{Loc}} & \textbf{Real $H$} & \textbf{Zero\%} \\
+\midrule
+L1 (9/10 sets) & \textbf{1.579} & 60/200 & .640/.268 & .232 & 72.5\% \\
+L23 (Main) & 1.325 & 20/200 & \textbf{.775}/\textbf{.548} & \textbf{.487} & \textbf{46.0\%} \\
+\bottomrule
+\end{tabular*}\par}
+\vspace{2pt}
+
+\noindent Pooling 100 voters across five additional sets picks layer~1 in all 252 combinations, showing that proxy agreement measures consistency rather than edit quality (App.~Table~\ref{tab:app_simplified_full}b).
+Under \texttt{AM4} and \texttt{H3} (softening or omitting \textsc{ZsRE}'s prefix-preservation \texttt{Loc}), the Static-vs-Dynamic reversal weakens (CIs span zero) and Static$-$\textsc{Random} turns positive ($+0.018$ and $+0.065$; App.~Table~\ref{tab:app_six_obj_eval}).
+App.~\ref{app:eval} reports development splits, \textsc{ROS}, and \rrome (where \opstatic beats \fixed on \textsc{CF-Conf} by $+0.045$ but trails on \textsc{ZsRE-Conf} by $-0.050$).
 
 \subsection{What Do \oprank Scores Capture?}
 \label{subsec:eval_mech}
@@ -70,52 +78,44 @@ Standalone \rrome beats \fixed on \textsc{CF-Conf} ($+0.045$) but trails on \tex
 \centering
 \scriptsize
 \renewcommand{\arraystretch}{1.12}
-\setlength{\tabcolsep}{1.2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l ll cc@{}}
+\setlength{\tabcolsep}{0.9pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l l ccc@{}}
 \toprule
-\multicolumn{5}{@{}l}{\textbf{(a) Direction Simplification (6-Pair Macro; Main / 10 Sets)}} \\
-\textbf{Policy} & \textbf{Direction} & \textbf{Scale} & \textbf{CF-Conf} & \textbf{ZsRE-Conf} \\
+\multicolumn{5}{@{}l}{\textbf{(a) Direction Simplification (6-Pair Macro; 10 Sets)}} \\
+\textbf{Policy} & \textbf{Dir.\ / Scale} & \textbf{CF} & \textbf{ZsRE} & \textbf{Full$-$Pol.} \\
 \midrule
-\rowcolor{fixedrow} \fixed & Preset & --- & .640 / .640 & .223 / .223 \\
-\rowcolor{staticrow} Full \opstatic & Editor vec. & Editor $c_0$ & .676 / .668 & .319 / .268 \\
-Simplified & Bare key & $1$ / MeanSc & .665 / .675 & .257 / .264 \\
+\rowcolor{fixedrow} \fixed & Preset & .640 & .223 & $+.028$/$+.045$ \\
+\rowcolor{staticrow} Full \opstatic & Editor / $c_0$ & .668 & .268 & --- \\
+Simplified & Bare / $1$, MeanSc & .675 & .264 & $-.007$/$+.004$ \\
 \midrule
-\multicolumn{5}{@{}l}{\textbf{(b) Scale Transfer (Single-Layer \aedit; Main \& Scan)}} \\
-\textbf{Scale Source} & \textbf{Direction} & \textbf{CF-Main} & \textbf{ZsRE-Main} & \textbf{Scan-100} \\
+\multicolumn{5}{@{}l}{\textbf{(b) Unified Scale Ablation (\aedit, $\mathcal{C}_0$, 5-Way Mask, 10 Sets)}} \\
+\textbf{Control} & \textbf{Dir.\ / Scale} & \textbf{Scan} & \textbf{CF} & \textbf{ZsRE} \\
 \midrule
-Constant (unit) & Bare key & .409 & .081 & .356 \\
-LOMO-Depth & Bare key & .637 & .328 & .561 \\
-MeanSc & Bare key & .620 & .287 & .572 \\
-\rowcolor{staticrow} Full \opstatic & Projected & .639 & .317 & .568 \\
+Unit & Bare / $1$ & .356 & .384 & .085 \\
+Key-R & Bare / ROME $c_0$ & .356 & .384 & .086 \\
+Key-AE & Bare / AE $c_0$ & .575 & .637 & .299 \\
+MeanSc & Bare / Bank mean & .572 & .644 & .300 \\
+\rowcolor{staticrow} Full \opstatic & Proj.\ / AE $c_0$ & .568 & .635 & .302 \\
 \bottomrule
 \end{tabular*}
-\caption{Mechanism summary keeping the final editor fixed (full Holm-corrected controls in App.~Table~\ref{tab:app_control_layers}). \textbf{(a)}~Simplified pairs factor-free bare keys ($\mathbf{k}/\lVert\mathbf{k}\rVert_2^2$) for \textsc{ROME} with bank-mean layer scale (\emph{MeanSc}) for \aedit. \textbf{(b)}~LOMO-Depth fits a monotone depth-scale curve on the other two models only (zero target-model factors) and transfers it to the held-out model (ten-set bounds in App.~Table~\ref{tab:app_simplified_full}).}
+\caption{Unified ten-set mechanism controls keeping the final editor fixed (full 9-cell ablation and CIs in App.~Tables~\ref{tab:app_simplified_full} and~\ref{tab:app_unified_scale}). \textbf{(a)}~Simplified pairs unit bare keys ($\mathbf{k}/\lVert\mathbf{k}\rVert_2^2$) for \textsc{ROME} with bank-mean layer scale (\emph{MeanSc}) for \aedit (both two-way CIs vs.\ Full span zero). \textbf{(b)}~All five \aedit controls share the same 5-way valid candidate mask with zero missing endpoints; both Full$-$Key-AE and Key-AE$-$MeanSc two-way CIs span zero across all nine cells.}
 \label{tab:mech_summary}
 \end{table}
 
-\paragraph{Why does a shared layer help?}
-Echoing Finding~2, on the 185 \textsc{CF-Conf} requests eligible for within-relation shuffling, Dynamic \oprank scores 0.642 versus 0.635 after shuffling ($+0.007$ from matching), whereas \opstatic reaches 0.679 ($+0.044$ over the shuffled layer distribution; App.~\ref{app:eval}).
-Selecting one strong shared layer therefore contributes far more than per-request matching.
+\paragraph{Why can a shared layer outperform dynamic selection?}
+Echoing Finding~2, on the 185 \textsc{CF-Conf} requests eligible for within-relation shuffling, Dynamic \oprank scores 0.642 versus 0.635 shuffled ($+0.007$ matching), whereas \opstatic reaches 0.679 ($+0.044$ over the shuffled layer distribution; App.~\ref{app:eval}).
+Similarly, across the 19,600-edit scan, layer-mean $\rho(S_\ell, H)$ reaches $+0.799$ ($+0.788$ on interior layers $4..L{-}2$), whereas within-request residual correlation is only $+0.051$ ($+0.083$ on the non-constant request subset; App.~Table~\ref{tab:app_layer_val}).
+\oprank therefore succeeds mainly as a cross-layer ranking signal rather than a per-request matcher.
 
-\paragraph{How much editor information is needed?}
-Replacing full covariance-adjusted or projected directions with normalized bare prompt keys ($\mathbf{k}/\lVert\mathbf{k}\rVert_2^2$) for \textsc{ROME} and bank-mean layer scales (\emph{MeanSc}) for \aedit yields nearly the same ten-set performance as Full: 0.675 versus 0.668 on \textsc{CF-Conf} (two-way CI $[-.003, +.016]$) and 0.264 versus 0.268 on \textsc{ZsRE-Conf} ($[-.018, +.008]$; Table~\ref{tab:mech_summary}a, App.~Table~\ref{tab:app_simplified_full}a).
-Thus the full vector direction adds little once layer scale is matched.
-
-In contrast, layer-wise scale strongly affects single-layer \aedit: removing it (Constant unit scale) drops \aedit from 0.639 to 0.409 on \textsc{CF-Conf} and from 0.317 to 0.081 on \textsc{ZsRE-Conf} (App.~Table~\ref{tab:app_t3_stability}b; excluding layers~0--3 leaves $+0.041$ on \textsc{CF-Conf} and $+0.176$ on \textsc{ZsRE-Conf}, App.~Table~\ref{tab:app_restricted_mech}).
-To test whether this scale requires target-model factors, we fit a monotone depth curve on the other two models and transfer it to the held-out model (\emph{LOMO-Depth}; Table~\ref{tab:mech_summary}b).
-Without using any target-model projection factor, \emph{LOMO-Depth} recovers 0.637 on \textsc{CF-Conf}, 0.328 on \textsc{ZsRE-Conf}, and 0.561 on the scan (ten-set conservative bounds $[.586, .666]$ and $[.263, .324]$, both well above Constant).
-Much of the scaling gain therefore reflects coarse cross-layer shape rather than model-specific projection geometry, offering a lighter alternative without target factors.
-
-\paragraph{What survives depth adjustment and matched ablations?}
-On the 19,600-edit scan, layer-mean $\rho(S_\ell, H)$ reaches $+0.799$ ($+0.788$ on interior layers $4..L{-}2$), while within-request residual correlation is only $+0.051$ (App.~Table~\ref{tab:app_layer_val}).
-After residualizing quadratic layer depth on $4..L{-}2$, $\rho(S_\ell, H)$ drops from $+0.788$ to $+0.182$ ($[+.051, +.260]$), and cross-editor relative advantage drops from $+0.528$ to $+0.286$ ($[+.144, +.413]$; positive on all three models, though DeepSeek and Llama-3.1 intervals span zero).
-Under quadratic depth control, Context Transfer still tracks \texttt{Gen} more strongly than \texttt{Loc} ($+0.244\,[+.046, +.439]$) and tracks \texttt{Gen} among \texttt{Eff}{=}1 edits ($+0.254\,[+.111, +.346]$), whereas Spillover's target contrast weakens ($+0.013\,[-.223, +.194]$; App.~Table~\ref{tab:app_layer_val}c).
-
-Matched-candidate ablations excluding $L{-}1$ (and layers~0--3 for \aedit; App.~Table~\ref{tab:app_control_layers}b) show that the two probes contribute differently across editors and datasets: Transfer stays useful for \aedit after excluding boundary layers, whereas Spillover is more sensitive to the candidate set.
-These controls characterize the ranking signal and leave the causal origin of editing failures open.
+\paragraph{How much editor information does selection require?}
+Across the ten additional sets (Table~\ref{tab:mech_summary}a), pairing unit bare keys ($\mathbf{k}/\lVert\mathbf{k}\rVert_2^2$) for \textsc{ROME} with bank-mean layer scale (\emph{MeanSc}) for \aedit matches Full \opstatic on both \textsc{CF-Conf} (0.675 vs.\ 0.668; two-way Full$-$Simp.\ $[-.016, +.003]$) and \textsc{ZsRE-Conf} (0.264 vs.\ 0.268; $[-.008, +.018]$).
+Under a fixed five-way valid mask on single-layer \aedit (Table~\ref{tab:mech_summary}b; App.~Table~\ref{tab:app_unified_scale}a), both Full$-$Key-AE and Key-AE$-$MeanSc two-way intervals span zero across all nine dataset$\times$candidate cells, whereas adding \aedit's layer scale (\emph{Key-AE} minus \emph{Key-R}) adds $+0.253\,[+.223,+.284]$ on \textsc{CF-Conf} and $+0.213\,[+.185,+.244]$ on \textsc{ZsRE-Conf}.
+Excluding layers~0--3 cuts this scale gap to $+0.041\,[+.020,+.065]$ on \textsc{CF-Conf} and $+0.021\,[-.011,+.054]$ on the scan, while leaving $+0.176$ on \textsc{ZsRE-Conf}; moreover, transferring a monotone depth-scale curve fitted solely on the other two models (\emph{LOMO-Depth}) recovers 0.637 on main \textsc{CF-Conf}, 0.328 on main \textsc{ZsRE-Conf}, and 0.561 on the scan without target-model factors (App.~Table~\ref{tab:app_simplified_full}c).
+After quadratic depth residualization on interior layers $4..L{-}2$, $\rho(S_\ell, H)$ drops from $+0.788$ to $+0.182\,[+.051,+.260]$ and cross-editor $\rho$ from $+0.528$ to $+0.286\,[+.144,+.413]$, with Context Transfer retaining \texttt{Gen}-vs-\texttt{Loc} specificity ($+0.244$) and $\texttt{Eff}{=}1$ correlation ($+0.254$) while Spillover's contrast weakens ($+0.013$; App.~Table~\ref{tab:app_layer_val}c).
+Much of \oprank's ranking signal therefore reflects coarse cross-layer scale and depth structure rather than fine-grained projection geometry.
 
 \subsection{Computational Efficiency}
 \label{subsec:eval_eff}
-With precomputed all-layer factors on GPU, offline selection with \opstatic takes 3.84\,s per pair (16.64\,s with preload; App.~Figure~\ref{fig:efficiency}), and later edits reuse that layer at zero selection cost.
-Streaming factors from CPU keeps peak GPU memory below 19\,GiB (vs.\ 26--47\,GiB resident) in 19.25\,s; timings exclude one-time factor construction (App.~Table~\ref{tab:app_efficiency}).
-In practice, \opstatic (or its bare-key and depth-scale variant) is a low-cost way to avoid zero-score edits on \textsc{CounterFact}-like tasks, whereas on unfamiliar distributions like \textsc{ZsRE}, unlabeled vote agreement requires a small labeled check.
+With precomputed all-layer factors on GPU, offline selection takes 3.84\,s per pair (16.64\,s with preload; App.~Figure~\ref{fig:efficiency}), and later edits reuse that layer at zero selection cost.
+Streaming factors from CPU keeps peak GPU memory below 19\,GiB (vs.\ 26--47\,GiB resident) in 19.25\,s, excluding one-time factor construction (App.~Table~\ref{tab:app_efficiency}).
+In practice, \opstatic (or its bare-key and depth-scale variant) is a low-cost way to avoid zero-score edits on \textsc{CounterFact}-like tasks, whereas unfamiliar distributions like \textsc{ZsRE} require a small labeled check.
