@@ -120,8 +120,50 @@
 - **硬性验收全通过**：正文精确 **8.00 页整**（第 8 页末行 `yMax=775.19`，第 9 页 `Limitations` 首行 `yMin=73.58`），全稿 **17 页**（$\le 18$），附录严格 **9 表**（$\le 10$），**0 Warnings / 0 Overfull / 0 Undefined**，三项冻结 SHA-256 逐字节未变，零匿名与元信息泄漏。
 - **交付快照 PDF SHA-256**：`ff40a143ba9af385433aeee4536c3786ea7d2aa02af4824301e4465633afe71f`（[phase50_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round3_main.pdf)）。
 
+### 4. Step 3 三位全新独立盲审结果（Commit `d1a297f`）
+| 审稿人 | 角色视角 | Soundness | Excitement | Presentation | **Overall** | 置信度 | 完整报告 |
+|---|---|---:|---:|---:|---:|---:|---|
+| Reviewer A | 知识编辑领域专家（创新性导向） | **4.0** | **4.0** ($\uparrow$) | 3.5 | **4.0 (Accept ↑)** | 4/5 | [phase50_r3_reviewer_a.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r3_reviewer_a.md) |
+| Reviewer B | 实证与机制分析专家（严谨性导向） | 3.5 | **4.0** | **4.0** ($\uparrow$) | **3.5** (Borderline Accept) | 4/5 | [phase50_r3_reviewer_b.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r3_reviewer_b.md) |
+| Reviewer C | 通用 NLP 研究者（整体价值与表达） | **4.0** | **4.0** ($\uparrow$) | 3.5 | **3.5** (Borderline Accept) | 4/5 | [phase50_r3_reviewer_c.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r3_reviewer_c.md) |
+| **三审均值** | — | **3.83** | **4.00** ($\uparrow$) | **3.67** | **3.67 / 5.0 ($\uparrow$)** | — | 距 4.0 仅差 0.33，进入 Round 4 精准收官 |
+
+- **三审高度收敛的最终 4.0 锁定清单**：
+  1. **共同第一纠错（A M3、B M1、C M1）**：修正 `"587 new subjects"` 措辞错误 → 统一准确表述为 `200 个留出 CounterFact 主体上的 587 条有效模型–请求评估记录`，并明确核验与说明 `+0.137 [+.106, +.168]` 采用共享 200-ID 联合配对 bootstrap。
+  2. **共同唯一微实验缺口（A M2/Q1、B M2/Q2、C M2/Q2）**：在已预冻结的 64 个共同留出 `CF-Conf` 主体上补齐 `AlphaEdit` 自有扫描最优层（DS L5、LL L16、QW L6）的 $\lambda{=}1$（`A1`），仅需 **192 次编辑（~5 分钟）** 即可在独立留出主体上完全闭环同 $\lambda$ 比较！
+  3. **三审共同机制表述校准（A §4/M1、B W1/M2、C W3/M2）**：以同 $\lambda$ 差距缩减（`0.154 → 0.039`，降幅 `74.4%`，$\Delta{=}+0.115$）作为主机制效应量并与固定 $\lambda{=}10$ 参照恢复率（`95.7%`）清晰并列；收紧对零空间投影的排他性措辞；用 `Gap(λ)` 消除与第 1 层 `L1` 的符号冲突；零 GPU 补齐 Llama-3.1 `L0` vs `L3` 请求级分拆与 `ZsRE` 400 提示按初始正确性分层及 `Loc`/`Gen` 反事实贡献。
+  4. **文字与统计口径清零（A/B/C Minor）**：修正 `All 300 LORO Folds`、`28 L0 folds`、表 7 注 `Relative to A10 (.154453)`、第 4 页箭头方向、`|\lambda|<.02` 符号冲突、表 11 星号冲突、0.686 四模型舍入核查与第 6 节/摘要轻量化润色。
+
+---
+
+## Round 4
+
+### 1. Step 1 资深导师方案（已完成）
+- **导师报告**：[phase50_r4_advisor.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r4_advisor.md)（`phase50-r4-advisor`，`gpt-6.3-astra · high`，`read_only`）。
+- **核心裁决**：严格反臃肿，仅批准 **CF-64 自有层 $\lambda{=}1$（`A1`）一项最小 GPU 补测（192 分析 + 3 门禁 = 195 编辑，物理卡 0/1/3，480 秒硬截止）**，果断否决 $P{=}I \times \lambda{=}1$ 第四条件、统一缩放、新定位器与额外模型；全部其余问题通过已有缓存复算与高精度文字/符号校准解决。
+
+### 2. Step 2 留出 `CF-64 A1` 同 $\lambda$ 闭环与 CPU 审计（100% 完成，388.1 秒）
+- **独立隔离代码与输出**：[run_r4_cf64_a1.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase50_gpu/run_r4_cf64_a1.py)、[analyze_r4_closure.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase50_gpu/analyze_r4_closure.py)，完整机器可复算结果保存于 `results/phase50_gpu/r4/analysis/phase50_r4_closure.json`。
+- **3 点零误差门禁**：**3/3 PASS（`max_diff = 0.00e+00`，100% `torch.equal` 恢复权重）**，三卡门禁屏障全部通过后才启动分析计算（`cf_confirm_5286`：DS L5 `.797619047619`、LL L16 `.799078871618`、QW L6 `.799573560768`）。
+- **192/192 `CF-64 A1` 编辑零错完成**（GPU 1 `248.7s`、GPU 0 `261.9s`、GPU 3 `388.1s`，远低于 480s 硬截止；0 重复键，100% 权重恢复）：
+  1. **独立留出 `CF-64` 同 $\lambda$ 完整闭环（全部预设判据严格通过！）**：
+     - 3 模型宏平均：`A10 = 0.643 → A1 = 0.681`（`+0.037 [+0.008, +0.069]`），`T10 = 0.514 → T1 = 0.672`（`G = +0.158 [+0.110, +0.208]`）。
+     - **同 $\lambda$ 迁移差距由 $\mathrm{Gap}_{64}(10) = +0.129\;[+0.081, +0.179]$ 降至 $\mathrm{Gap}_{64}(1) = +0.009\;[-0.023, +0.041]$（未检出残差）**，配对降幅 **$\Delta_{64} = +0.120\;[+0.068, +0.175]$**（超出半差距 $+0.056\;[+0.020, +0.092]$）！
+     - 分模型：DeepSeek `Gap10 +.125 → Gap1 +.021`（$\Delta_{64} = +.104\;[+.019, +.189]$）；Llama-3.1 `Gap10 +.256 → Gap1 +.008`（$\Delta_{64} = +.248\;[+.131, +.367]$；自有层 `Gen .555→.664`、`Loc .938→.853`）；Qwen3 阴性对照不变（`Gap10 +.006 → Gap1 -.003`，$\Delta_{64} = +.009\;[-.008, +.038]$）。
+  2. **机器归档的全量 CPU 复算结果**：
+     - `CF-Conf` 全量 200 共享主体（587 有效模型–请求评估，字符串排序共享 200-ID 联合配对 bootstrap，seed `4904`，10,000 次）：宏均 `0.648 → 0.511`，`+0.137 [+0.106, +0.168]`（DS `+.155`、LL `+.250`、QW `+.006`）。
+     - 扫描 LORO 同 $\lambda$ 精确缩减比率 `74.4% [54.7%, 93.5%]`（固定 $A_{10}$ 参照 `95.7% [77.3%, 117.5%]`），Llama-3.1 直接分折拆解：`7 个 L3 折（72 请求）` `Gap(1) = .007 [-.050, +.064]`，`3 个 L0 折（28 请求）` `Gap(1) = .389 [+.220, +.563]`（占 96.1% 残差）。
+     - `ZsRE` 400 提示分层与反事实交换：初始正确保留 `8/27 → 12/27`，初始错误保留 `99/373 → 207/373`（108/112 = `96.4%` 新增保留来自初始错误组）；单项反事实交换 `H` 增幅：`仅换 Loc +.185 [+.129, +.243]` vs `仅换 Gen +.050 [+.012, +.091]`；25 请求仅正确事实保留敏感性排序维持（L23 `.400` vs L1 `.240`）。
+     - 表 2 精确并列修正：主 `CF-Conf` 上 `OpRank-Static` 与 `Max-Mean` 选层完全相同，精确并列 `.6765`；附录 B 四模型均值 `.68574 → .686` 确认无误。
+
+### 3. 图表精修、全稿口径清零与硬性验收
+- **升级 Figure 3b**（[make_phase50_r4_figures.py](file:///data0/shuhanliu/code/localization_weakness/scripts/make_phase50_r4_figures.py) → [fig3_mechanism_interventions.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/figures/fig3_mechanism_interventions.pdf)）：在 `CF-64 Held-out` 组补齐 `Own(1)` 菱形并将顶标统一为 `Δ=+.120`（与 `Macro LORO Δ=+.115` 严格对称），0 重叠、0 裁切。
+- **全稿 P0/P1/P2 精度清零**：彻底消除 `587 new/independent subjects`、`All 300 LORO Folds`、`28 L0 folds`、`30 identical Qwen3 folds`、表 7 分母误写、`|\lambda|<.02` 符号冲突、表 11 `*` 符号冲突及 `L1` 层号/损失冲突（统一改用 $\mathrm{Gap}(\lambda)$）；摘要/引言/§5/结论全面以同 $\lambda$ 差距缩减为主效应并收紧对零空间投影的排他措辞；正文补充四组合历史 20 请求监督对照及明确协议演进；伦理与局限性补齐错误注入、旁路知识损伤与已知旧事实前提。
+- **硬性验收全通过**：正文精确 **8.00 页整**（第 8 页末行 `yMax=774.56`，第 9 页 `Limitations` 首行 `yMin=73.58`），全稿精确 **17 页**（$\le 18$），附录严格 **9 表**（$\le 10$），第 6 节正文小数 **43 个**（$\le 47$），**0 Warnings / 0 Overfull / 0 Undefined**，三项冻结 SHA-256 逐字节未变，零匿名/元信息/单位误写泄漏。
+- **交付快照 PDF SHA-256**：`b17dac969a47c74acb4b24864c11190f2dc80aad9a8ee45ad71984f935a45399`（[phase50_round4_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round4_main.pdf)）。
+
 ### 4. Step 3 三位全新独立盲审（待派发）
-- 即将基于 Round 3 本地 commit 在三个并行只读隔离 worktree 中派发全新盲审 `phase50-r3-reviewer-{a,b,c}`（`gpt-6.3-astra · high`，仅看 `phase50_round3_main.pdf`，零历史/轮次/评分泄漏）。
+- 即将基于 Round 4 本地 commit 在三个并行只读隔离 worktree 中派发全新盲审 `phase50-r4-reviewer-{a,b,c}`（`gpt-6.3-astra · high`，仅看 `phase50_round4_main.pdf`，零历史/轮次/评分泄漏）。
 
 
 

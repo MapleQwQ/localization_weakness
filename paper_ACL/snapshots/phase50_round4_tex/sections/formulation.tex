@@ -1,0 +1,28 @@
+\subsection{Rank-One Knowledge Editing}
+\label{subsec:form_ke}
+Let $f_\theta$ be an autoregressive language model with $L$ zero-indexed Transformer layers $\mathcal{L} = \{0, \dots, L{-}1\}$.
+An editing request $r = (x, s, y^*)$ specifies a prompt $x$, a marked subject $s$, and a target answer $y^*$.
+We evaluate each request independently from the same base parameters $\theta$, restoring original weights after every edit.
+At layer $\ell$, a rank-one editor adds an outer product to the MLP output projection $W_\ell \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{ff}}}$:
+\begin{equation}
+    W_\ell' = W_\ell + \mathbf{v}_\ell \mathbf{d}_\ell^\top,
+\label{eq:rank1_update}
+\end{equation}
+where $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the output direction and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ governs how strongly any input key activates the update.
+
+\subsection{Evaluation Metrics and Layer Selection}
+\label{subsec:form_loc}
+Each edit is evaluated on target installation (\texttt{Eff}), paraphrase generalization (\texttt{Gen}), locality (\texttt{Loc}), and retention on initially correct \textsc{MMLU-500} items (\texttt{KR}; \citealp{hendrycks2021measuring}).
+Crucially, the two benchmarks define \texttt{Loc} differently: \textsc{CounterFact} checks retention of initially correct answers on up to 10 neighborhood prompts about \emph{other subjects}, whereas \textsc{ZsRE} checks whether the edited model preserves its pre-edit output prefix on two other prompts about the \emph{edited subject}, including initially wrong answers (App.~\ref{app:exp}).
+We aggregate $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$ per edit via the harmonic mean, setting $H_{\mathcal{E}}{=}0$ if any component is zero:
+\begin{equation}
+    H_{\mathcal{E}}(r, \ell) = \frac{4}{\sum_{m \in \mathcal{M}} m^{-1}}.
+\label{eq:h_score}
+\end{equation}
+
+Static selection picks one shared layer for a distribution $\mathcal{D}$, whereas dynamic selection picks a layer per request:
+\begin{align}
+    \ell^*_{\mathrm{static}}(\mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;\mathbb{E}_{r \sim \mathcal{D}}\bigl[H_{\mathcal{E}}(r, \ell)\bigr], \label{eq:opt_static} \\
+    \ell^*_{\mathrm{dynamic}}(r, \mathcal{E}) &\in \arg\max_{\ell \in \mathcal{L}} \;H_{\mathcal{E}}(r, \ell). \label{eq:opt_dynamic}
+\end{align}
+Static and Dynamic Oracles evaluate these optima in sample from observed outcomes; holding a selector's empirical layer frequencies fixed isolates how much its request assignment adds.

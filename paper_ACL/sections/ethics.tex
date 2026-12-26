@@ -1,4 +1,5 @@
 We use publicly available open-weight models and factual benchmarks and collect no new human-subject data.
 We restore the original parameters after each edit.
-\textsc{CounterFact} deliberately requests counterfactual answers, so successful editing can introduce false information.
-Applications should evaluate both the requested change and its effects on unrelated knowledge.
+\textsc{CounterFact} deliberately requests counterfactual answers, and knowledge editing could be misused for targeted insertion of false facts.
+Moreover, strengthening updates can harm collateral knowledge (e.g., lowering $\lambda$ cuts Llama-3.1 own-layer \texttt{Loc} from $0.909$ to $0.809$), while prefix-stability metrics can reward preserving existing errors.
+Real-world deployments should therefore independently audit target truth, retention of correct knowledge, and unintended behavioral spillover.
