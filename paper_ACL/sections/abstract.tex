@@ -1,7 +1,7 @@
-Can a knowledge editor reuse one layer across requests, and can another editor reuse that same layer?
-We study both questions for covariance-adjusted \textsc{ROME} and single-layer \aedit across three 7--8B models, combining a 100-request full-layer \textsc{CounterFact} scan with complete held-out counterfactual evaluations on \textsc{CounterFact} and \textsc{ZsRE}.
-Shuffling selected layers while holding layer frequencies fixed separates favoring effective depths from matching layers to requests.
-Across all three evaluation splits, three dynamic localizers average near-zero request matching ($+0.003$, $-0.001$, and $\approx 0$), with zero positive Holm-significant panels despite large fixed-frequency headroom.
-In contrast, reusing layers calibrated for \textsc{ROME} on single-layer \aedit loses $0.154$ on held-out relations.
-Real-edit interventions on those exact native transfer layers show that removing null-space projection recovers almost nothing ($+0.002$), whereas relaxing ridge regularization ($\lambda\!: 10{\to}1$) recovers $95.7\%$ of the macro transfer gap ($+0.148$) because early-layer key norms are small relative to fixed $\lambda$.
-Finally, probing this pre-edit response scale with \textbf{\oprank} yields offline layer reuse that performs close to supervised scan calibration on \textsc{CounterFact} ($0.668$), while exposing on \textsc{ZsRE} how stable votes can misalign with prefix-retention locality on initially wrong answers.
+Can a knowledge editor reuse one layer across requests, and can another editor reuse it too?
+We study \textsc{ROME} and single-layer \aedit across three 7--8B models.
+Shuffling selected layers while holding layer frequencies fixed separates matching layers to requests from favoring effective depths.
+Across a 100-request \textsc{CounterFact} scan and held-out \textsc{CounterFact} and \textsc{ZsRE} evaluations, three dynamic localizers show no consistent positive matching gain on average ($+0.003$, $-0.001$, $\approx 0$).
+In contrast, reusing \textsc{ROME}'s layers on \aedit loses $0.154$ on held-out scan relations and $0.137$ on new \textsc{CounterFact} subjects with scan-fixed layers.
+Real-edit interventions show that ridge regularization against small early-layer key norms, not null-space projection, drives this loss: reducing $\lambda$ from $10$ to $1$ on \textsc{ROME}'s layers recovers $95.7\%$ ($95\%$ CI $77.3\%$--$117.5\%$) of the scan gap to \aedit's $\lambda{=}10$ reference, cuts the same-$\lambda$ gap to $0.039$, and gains $+0.158$ on 64 held-out subjects.
+A frozen probe, \textbf{\oprank}, shows why useful layer preferences still fail on \textsc{ZsRE} when prefix retention diverges from factual accuracy.

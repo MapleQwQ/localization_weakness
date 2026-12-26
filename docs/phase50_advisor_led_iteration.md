@@ -80,7 +80,48 @@
 - **硬性验收全通过**：正文精确 **8.00 页整**（Conclusion 齐平第 8 页底端第 536 行，`Limitations` 起于第 9 页顶行第 537 行），全稿 **17 页**（$\le 18$），附录 **9 表**（$\le 10$），**0 Warnings / 0 Overfull / 0 Undefined**，三项冻结 SHA-256 逐字节未变，零匿名泄漏。
 - **交付快照 PDF SHA-256**：`deaa04ba1b766d47444a34487a2bef155106b089bbc691f2011e860c9aaac299`（[phase50_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round2_main.pdf)）。
 
-### 4. Step 3 三位全新独立盲审（进行中）
-- 正在以 Round 2 本地 commit 为 `base_ref`，在独立只读 worktree 中并行派发三位全新盲审（Reviewer A / B / C，仅阅读 `paper_ACL/snapshots/phase50_round2_main.pdf`）。
+### 4. Step 3 三位全新独立盲审结果（Commit `7142898`）
+| 审稿人 | 角色视角 | Soundness | Excitement | Presentation | **Overall** | 置信度 | 完整报告 |
+|---|---|---:|---:|---:|---:|---:|---|
+| Reviewer A | 知识编辑领域专家（创新性导向） | **4.0** ($\uparrow$) | 3.5 | **4.0** | **3.5** (Borderline Accept) | 4/5 | [phase50_r2_reviewer_a.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r2_reviewer_a.md) |
+| Reviewer B | 实证与机制分析专家（严谨性导向） | 3.5 | **4.0** | 3.5 | **3.5** (Borderline Accept) | 4/5 | [phase50_r2_reviewer_b.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r2_reviewer_b.md) |
+| Reviewer C | 通用 NLP 研究者（整体价值与表达） | **4.0** | 3.5 | 3.5 | **3.5** (Borderline Accept) | 4/5 | [phase50_r2_reviewer_c.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r2_reviewer_c.md) |
+| **三审均值** | — | **3.83** ($\uparrow$) | **3.67** | **3.67** | **3.50 / 5.0** | — | 未达 4.0，进入 Round 3 |
+
+- **三审一致确认的最后冲刺 4.0 关键点**：
+  1. **原生 $\lambda{=}1$ 的参照与泛化闭环（A M1、B #1、C M2 & AC 意见）**：当前 95.7% 恢复是以 $\lambda{=}10$ 下的 `AE_own` 为参照且仅测于 100 条扫描集；三位审稿人一致询问：（a）$\lambda{=}1$ 下 `AE_own` / 重新选层后的跨编辑器差距还剩多少？（b）该机制在独立留出新主体 `CF-Conf` 上是否同样成立？
+  2. **零 GPU CPU 核查 + 具体瑕疵修复（B #1、C M4/M5）**：修正第 8 页第 485–486 行 `0.228`（三模型宏均）与 `0.015`（Qwen3 单模型）的数值归属误写；用已有 17,676 缓存零 GPU 补齐 36 个留出面板在 `AM4`/`H3` 下的重排匹配（消除零分伪影质疑）；将表 5 的 `Spec/Joint/ShAE` 与表 8b 原本正确事实的保持/丢失计数简要提入正文。
+  3. **第 6 节进一步减负约 25%（C M1/M3/M5）**：第 4 节前加清晰研究设计总览，第 6 节把缓存/检查/次级敏感性数字迁出，让叙事更轻盈聚焦。
+
+---
+
+## Round 3
+
+### 1. Step 1 资深导师方案（已完成）
+- **导师报告**：[phase50_r3_advisor.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r3_advisor.md)（`phase50-r3-advisor`，`gpt-6.3-astra · high`，`read_only`）。
+- **核心裁决**：严格执行“只做一次机制闭环、拒绝实验无限堆叠”原则，批准 **571 次分析编辑 + 14 点零误差门禁 = 585 次编辑**（物理 GPU 0–3 隔离执行，`results/phase50_gpu/r3/`），并配套零 GPU `CF-Conf` 全量 587 主体迁移复核、36 面板 `AM4/H3` 留出匹配、第 6 节降密 $\ge 25\%$ 与 B 审复现协议清零。
+
+### 2. Step 2 机制闭环实验与 CPU 核验（100% 完成，13m23s 墙钟）
+- **独立隔离代码与输出**：[run_r3_closure.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase50_gpu/run_r3_closure.py)、[analyze_r3_closure.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase50_gpu/analyze_r3_closure.py)，完整分析保存于 `results/phase50_gpu/r3/analysis/phase50_r3_closure.json`。
+- **14 点零误差门禁**：**14/14 PASS（`max_diff = 0.00e+00`，100% `weight_restored=True`）**，覆盖全部 7 个新增扫描层、3 个 CF 迁移层、3 个 R2 $\lambda{=}1$ 复核点及 GPU 2 换模点。
+- **571/571 分析编辑全部零错完成**（`scan=379`, `cf64=192`，0 重复键，100% `torch.equal` 恢复权重；全部预冻结可证伪判据均严格通过）：
+  1. **Part A1 — 原生固定折同 $\lambda$ 配对闭环**（300 迁移 + 270 新增自身层，10,000 次关系分层配对 bootstrap，seed `4904`）：
+     - $\lambda{=}1$ 下 `AE Own` 由 `0.583` 微升至 `0.616`（`+0.033 [+0.011, +0.054]`，以 \texttt{Loc} `0.923→0.881` 换取 \texttt{Gen} `0.535→0.592`），而 `Trans` 由 `0.429` 跃升至 `0.576`（`+0.148`），使**同 $\lambda$ 迁移差距由 $L_{10}=0.154$ 锐减至 $L_1=0.039\;[+0.010, +0.070]$**，配对降幅 **$\Delta = +0.115\;[+0.075, +0.155]$**（DeepSeek 归零 `-0.019`，Qwen3 不变 `+0.016`，Llama-3.1 降幅近三分之二 `0.339→0.121`，残余差距来自 28 个 L0 折）。
+  2. **Part A2 — 探索性双候选 LORO 重选**（每模型 2 个 Scan-best 层 `{2,5}`/`{3,16}`/`{6,7}`，2,000 次分层重选 bootstrap，seed `202706`）：
+     - $\lambda{=}10$ 迁移损失 `0.144 [+0.093, +0.177]` 在 $\lambda{=}1$ 重选下归零至 **`-0.003 [-0.029, +0.018]`**（**$\Delta = +0.147\;[+0.095, +0.189]$**）：Llama-3.1 上 AlphaEdit 在 10/10 折全数切至 L3（与 ROME 一致），DeepSeek 在 8/10 折切至 L2，Qwen3 保持 10/10 L6。
+  3. **Part B — 独立留出新主体 `CF-Conf` 迁移验证与恢复**（与 Scan-100 零主体交集，冻结 Scan-best 层 DS L2/5、LL L3/16、QW L7/6）：
+     - **全量 587 独立主体（$\lambda{=}10$，1,174 历史缓存端点，0 缺失）**：跨编辑器迁移损失 **`+0.137 [+0.106, +0.168]`**（DeepSeek `+0.155`、Llama-3.1 `+0.250`、Qwen3 `+0.006 [-0.027, +0.038]`）。
+     - **预冻结 64 共同主体（192 次新增 $\lambda{=}1$ 编辑，名单 SHA-256 `52b7e039...`）**：配对基线 $L_{10}=0.129\;[+0.081, +0.179]$；放松 $\lambda\!: 10{\to}1$ 使宏均迁移得分由 `0.514` 升至 **`0.672`**（**$G = +0.158\;[+0.110, +0.208]$**，$G - 0.5 L_{10} = +0.093\;[+0.061, +0.128]$，超过 $\lambda{=}10$ 自身层参照 `0.643`；DeepSeek `+0.172`、Llama-3.1 `+0.305`、Qwen3 `-0.003`）。
+  4. **零 GPU CPU 补全**：36 面板留出重排匹配在 `AM4`（CF `-0.0002`、ZsRE `-0.0000`）与 `H3`（CF `+0.0010`、ZsRE `+0.0079 [-0.0023, +0.0175]`）下并入 Table 12；严格给出 ZsRE 未知全层均匀期望的确定性样本界限 `[-0.1141, -0.1004]`（555 缺失端点，宽度 `0.0137`）。
+
+### 3. 图表重构、正文降密与硬性验收
+- **升级 Figure 3**（[make_phase50_r3_figures.py](file:///data0/shuhanliu/code/localization_weakness/scripts/make_phase50_r3_figures.py) → [fig3_mechanism_interventions.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/figures/fig3_mechanism_interventions.pdf)）：左图改用清晰双行横轴（Fit / Operator）；右图一图同时呈现 Scan LORO 同 $\lambda$ 参照（`Own(10)` 虚线 + `Own(1)` 菱形，$\Delta{=}+.115$）与独立留出 `CF-64` 恢复（$G{=}+.158$），0 重叠、0 裁切。
+- **叙事与定量降密**：摘要收紧至 162 词并准确限定 `95.7% (95% CI 77.3%–117.5%)` 参照；第 4 节加入无编号三行研究设计总览框；第 5 节提炼共享层对照并闭环呈现同 $\lambda$ 与留出恢复；**第 6 节正文小数数值由 63 降至 42（下降 33%，优于 $\le 47$ 目标）**；修正第 8 页 `0.228`（三模型宏均）与 `0.015`（Qwen3 单模型）的归属误写并融入表 8b 初始正确提示保持/丢失计数；附录 B 增设无编号协议与 ROS 汇总框，消除第 14 页留白与孤立标题，Table 5b 拆清复用表头，Table 7 整合四面板机制结果，Table 12 增补留出 `AM4/H3` 匹配并消除 F2/F3 缩写。
+- **硬性验收全通过**：正文精确 **8.00 页整**（第 8 页末行 `yMax=775.19`，第 9 页 `Limitations` 首行 `yMin=73.58`），全稿 **17 页**（$\le 18$），附录严格 **9 表**（$\le 10$），**0 Warnings / 0 Overfull / 0 Undefined**，三项冻结 SHA-256 逐字节未变，零匿名与元信息泄漏。
+- **交付快照 PDF SHA-256**：`ff40a143ba9af385433aeee4536c3786ea7d2aa02af4824301e4465633afe71f`（[phase50_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round3_main.pdf)）。
+
+### 4. Step 3 三位全新独立盲审（待派发）
+- 即将基于 Round 3 本地 commit 在三个并行只读隔离 worktree 中派发全新盲审 `phase50-r3-reviewer-{a,b,c}`（`gpt-6.3-astra · high`，仅看 `phase50_round3_main.pdf`，零历史/轮次/评分泄漏）。
+
 
 

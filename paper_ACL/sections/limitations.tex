@@ -4,8 +4,9 @@ All 36 original-localizer held-out panels and all 60 ten-set \textsc{ZsRE-Conf} 
 Our intervals condition on the observed relations, model suite, and fixed \textsc{Scan-best} layers, and do not adjust for finalizing the three-model suite after examining broader results including GPT-J (App.~\ref{app:exp}).
 
 \paragraph{Scope of mechanistic interventions.}
-Our controlled $2{\times}2$ interventions test 30 requests at three depths and bundle fitting hyperparameters, while our native LORO interventions test single-factor $\lambda{=}1$ and $P{=}I$ on frozen \textsc{ROME}-selected layers without re-calibrating \aedit's own layer under $\lambda{=}1$ or testing full $P{\times}\lambda$ interactions.
-Response scale is also defined under each editor's native normalization rather than a reparameterization-invariant measure, and testing one $\sqrt{(\ell{+}1)/L}$ curve does not rule out all alternative depth rules.
+Our controlled $2{\times}2$ interventions test 30 requests at three depths and bundle fitting hyperparameters.
+Our native \aedit interventions are post-hoc frozen diagnostics that establish same-$\lambda$ gap shrinkage on fixed LORO folds, exploratory 2-candidate re-selection over \textsc{Scan-best} pairs, and recovery on 64 held-out \textsc{CF-Conf} subjects, but do not perform unbiased all-layer re-calibration under $\lambda{=}1$, full $P{\times}\lambda$ factorials, or tuning of $\lambda$ for optimal generalization--locality balance (lowering $\lambda$ reduces own-layer \texttt{Loc} on Llama-3.1).
+Response scale is defined under native normalization rather than a reparameterization-invariant measure, and testing one $\sqrt{(\ell{+}1)/L}$ curve does not rule out other depth rules.
 
 \paragraph{Reference sets, metrics, and cost.}
 The ten additional reference sets reuse the same held-out test requests and provide limited precision on set-level variance.

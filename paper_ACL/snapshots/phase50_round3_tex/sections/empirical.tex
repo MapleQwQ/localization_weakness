@@ -1,0 +1,80 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_swap_and_heldout.pdf}
+\caption{Separating layer preference from request matching. \textbf{(a)}~Shuffling selected layers preserves each layer's frequency $p_\ell$; on the scan, the observed average ($0.475$) barely exceeds the shuffled score ($0.472$), whereas layer preference adds $+0.035$ over uniform selection ($0.437$). \textbf{(b)}~Request matching $M$ across all 18 panels per split (\textsc{Scan-100}, \textsc{CF-Conf}, \textsc{ZsRE-Conf}); shading marks a $\pm 0.01$ visual reference band (App.~Table~\ref{tab:app_f2}).}
+\label{fig:swap_decomp}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll cc ccc c | cc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Reference}} & \multicolumn{3}{c}{\textbf{Per-Request}} & \textbf{Labeled} & \multicolumn{2}{c}{\textbf{Oracles}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-8}\cmidrule(lr){9-10}
+\textbf{Model} & \textbf{Editor} & \textbf{Random} & \textbf{\fixed} & \textbf{CT} & \textbf{WilKE} & \textbf{FiDAL} & \textbf{LGA} & \textbf{Static} & \textbf{Dynamic} \\
+\midrule
+\multirow{2}{*}{DeepSeek} & \textsc{ROME} & .521 & .631 & .616 & \textbf{.660} & .530 & .453 & .686 & .879 \\
+ & \aedit & .423 & \textbf{.599} & .597 & .575 & .271 & .116 & .644 & .784 \\
+\multirow{2}{*}{Llama-3.1} & \textsc{ROME} & .532 & .573 & .627 & .571 & .320 & \textbf{.648} & .648 & .877 \\
+ & \aedit & .404 & \textbf{.511} & .316 & .263 & .084 & .324 & .569 & .753 \\
+\multirow{2}{*}{Qwen3} & \textsc{ROME} & .402 & \textbf{.575} & .541 & .514 & .492 & .049 & .579 & .731 \\
+ & \aedit & .342 & \textbf{.592} & .509 & .564 & .504 & .000 & .592 & .678 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Average}} & .437 & \textbf{.580} & .534 & .525 & .367 & .265 & .620 & .784 \\
+\bottomrule
+\end{tabular*}
+\caption{Request-averaged editing score $H\uparrow$ on the 100-request \textsc{CounterFact} scan (19,600 edits). \textsc{Random} averages all layers uniformly; \fixed uses layer~5 for \textsc{ROME} and layer~6 for \aedit; \textsc{CT}, \textsc{WilKE}, and \textsc{FiDAL} (\texttt{down@1}) are the per-request localizers analyzed in Figure~\ref{fig:swap_decomp}; \textsc{LGA} uses 20 labeled edits with its original 1-IQR filter (App.~\ref{app:exp}). \textbf{Bold} marks the best non-oracle selector per row.}
+\label{tab:emp_main}
+\end{table*}
+
+\subsection{Models, Editors, and Study Designs}
+\label{subsec:emp_setup}
+We study three 7--8B models---\textbf{DeepSeek-LLM-7B-Base} (30 layers; \citealp{bi2024deepseek}), \textbf{Llama-3.1-8B-Instruct} (32; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} (36; \citealp{yang2025qwen3})---with covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit}, organized into three study designs:
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}l l X@{}}
+\toprule
+\textbf{Design} & \textbf{Core Question} & \textbf{Selection \& Evaluation} \\
+\midrule
+\rowcolor{fixedrow} \textsc{Scan-100} & Match requests? & All layers (100 CF reqs); frequency-preserving shuffle \\
+\textsc{LORO} & Why editors diverge? & 9-rel.\ cal., 1-rel.\ test; real-edit interventions \\
+\rowcolor{fixedrow} \textsc{Held-out} & Holds on new subj.? & CF/ZsRE matching; CF transfer \& 64-subj.\ recovery \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The scan evaluates all layers on 100 eligible \textsc{CounterFact} requests across ten relations (19,600 edits); held-out splits draw 200 disjoint subjects each from \textsc{CounterFact} (\textsc{CF-Conf}; 187 eligible on DeepSeek) and \textsc{ZsRE} (\textsc{ZsRE-Conf}; \citealp{levy2017zero,wang2024easyedit}), with complete counterfactual support across all 18 model--editor--localizer \emph{panels} per split (App.~\ref{app:exp}).
+We compare \fixed (L5 \textsc{ROME}, L6 \aedit), \textsc{Random} (uniform mean on scan; one frozen uniform draw per request and pair on held-out sets), labeled static \textsc{LGA} \citep{datta2026golden}, and per-request \textsc{CT} \citep{meng2022locating}, \textsc{WilKE} \citep{hu2024wilke}, and \textsc{FiDAL} (\texttt{down@1}; \citealp{xu2026fidal}).
+
+\subsection{Frequency-Preserving Shuffle Decomposition}
+\label{subsec:emp_matching}
+On the scan, preset \fixed achieves the highest non-oracle average ($0.580$) and leads in four of six pairs, yet the Dynamic Oracle reaches $0.784$ versus $0.620$ for the Static Oracle (Table~\ref{tab:emp_main}).
+To test whether dynamic localizers capture this request-level opportunity or simply prefer better depths, we shuffle the selected layers $\{\hat{\ell}_j\}_{j=1}^n$ across requests within each panel (Figure~\ref{fig:swap_decomp}a).
+This preserves every layer's empirical frequency $p_\ell = \frac{1}{n}\sum_j \mathbb{I}[\hat{\ell}_j{=}\ell]$ while removing request alignment.
+With layer mean $\bar{H}_\ell = \frac{1}{n}\sum_i H_{\mathcal{E}}(r_i, \ell)$, the expected score under a uniform permutation $\pi$ is
+\begin{equation}
+    \mathbb{E}_\pi[\bar{H}_\pi]
+    = \frac{1}{n^{2}}\sum_{i,j} H_{\mathcal{E}}(r_i, \hat{\ell}_j)
+    = \sum_{\ell \in \mathcal{L}} p_\ell \bar{H}_\ell.
+\label{eq:swap_bound}
+\end{equation}
+We call the observed score minus Eq.~\eqref{eq:swap_bound} \emph{request matching} ($M$); a negative value means random reassignment improves performance.
+The shuffled score minus uniform selection measures \emph{layer preference}.
+On the scan, the three dynamic localizers average $0.475$ observed, $0.472$ shuffled, and $0.437$ uniform, yielding $+0.003$ from matching and $+0.035$ from layer preference (Figure~\ref{fig:swap_decomp}a).
+
+\paragraph{Average matching is near zero across all three splits.}
+Across all 18 panels per split, request matching averages $+0.003$ ($[-0.008, +0.013]$) on \textsc{Scan-100}, $-0.001$ ($[-0.008, +0.007]$; within-relation $+0.002$) on \textsc{CF-Conf}, and $\approx 0$ ($-0.0003$, $[-0.008, +0.007]$) on \textsc{ZsRE-Conf} (Figure~\ref{fig:swap_decomp}b; App.~Table~\ref{tab:app_f2}).
+Across all 36 held-out panels, zero positive panels survive Holm correction; the only panel below $0.05$ under benchmark-wise Holm-18 is negative (Llama-3.1/\textsc{ROME} \textsc{FiDAL} on \textsc{CF-Conf}: $-0.041$, $p_{\mathrm{H18}}{=}.045$, $p_{\mathrm{H36}}{=}.090$).
+Held-out matching also stays near zero under four-metric arithmetic averaging (\texttt{AM4}) and under \texttt{H3} on \textsc{CF-Conf}, with a small non-significant positive shift on \textsc{ZsRE-Conf} when \texttt{Loc} is omitted ($+0.008$, $[-0.002, +0.017]$; App.~Table~\ref{tab:app_six_obj}).
+
+\paragraph{Small averages coexist with heterogeneity and headroom.}
+Absence of positive Holm-significant panels does not establish exact zero matching in every cell: mean absolute matching $\mathrm{mean}(|M|)$ is $0.020$ on the scan and $0.017$ on both held-out splits.
+On the scan, \aedit shows positive matching ($+0.018$, $[+0.004, +0.032]$) alongside near-zero layer preference ($+0.001$), whereas \textsc{ROME} is negative ($-0.013$).
+On \textsc{CF-Conf}, \aedit exceeds \textsc{ROME} on Llama-3.1/\textsc{FiDAL} ($+0.058$, $[+0.028, +0.088]$) while reversing sign on Qwen3/\textsc{FiDAL} ($-0.019$, $[-0.057, +0.021]$); on \textsc{ZsRE-Conf}, the editor gap vanishes ($\approx 0$, $[-0.014, +0.014]$).
+Moreover, layer preferences can hurt: on \textsc{ZsRE-Conf}, the three localizers average $0.191$ shuffled versus $0.295$ for \textsc{Random} (negative preference even under exact uniform sample bounds $[-0.114, -0.100]$; App.~\ref{app:exp}).
+Finally, an outcome-informed in-sample assignment preserving the exact same layer frequencies adds $U{=}0.183$ on the scan, $0.173$ on \textsc{CF-Conf}, and $0.325$ on \textsc{ZsRE-Conf}.
+Thus, existing dynamic localizers show no consistent positive request matching out of sample, making layer preference the primary lever---and raising whether preferred layers transfer across editors.

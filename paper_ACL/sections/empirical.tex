@@ -1,7 +1,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_swap_and_heldout.pdf}
-\caption{Separating layer preference from request matching. \textbf{(a)}~Shuffling selected layers across requests preserves each layer's frequency $p_\ell$; on the scan, the observed average ($0.475$) barely exceeds the shuffled score ($0.472$), whereas layer preference adds $+0.035$ over uniform selection ($0.437$). \textbf{(b)}~Request matching $M$ across all 18 model--editor--localizer panels in each split (complete counterfactual matrices on \textsc{Scan-100}, \textsc{CF-Conf}, and \textsc{ZsRE-Conf}); shading shows a $\pm 0.01$ visual reference band (App.~Table~\ref{tab:app_f2}).}
+\caption{Separating layer preference from request matching. \textbf{(a)}~Shuffling selected layers preserves each layer's frequency $p_\ell$; on the scan, the observed average ($0.475$) barely exceeds the shuffled score ($0.472$), whereas layer preference adds $+0.035$ over uniform selection ($0.437$). \textbf{(b)}~Request matching $M$ across all 18 panels per split (\textsc{Scan-100}, \textsc{CF-Conf}, \textsc{ZsRE-Conf}); shading marks a $\pm 0.01$ visual reference band (App.~Table~\ref{tab:app_f2}).}
 \label{fig:swap_decomp}
 \end{figure*}
 
@@ -29,14 +29,26 @@
 \label{tab:emp_main}
 \end{table*}
 
-\subsection{Models, Editors, and Counterfactual Matrices}
+\subsection{Models, Editors, and Study Designs}
 \label{subsec:emp_setup}
-We study three 7--8B models: \textbf{DeepSeek-LLM-7B-Base} (30 layers; \citealp{bi2024deepseek}), \textbf{Llama-3.1-8B-Instruct} (32 layers; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} (36 layers; \citealp{yang2025qwen3}).
-For both covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit}, we first run a complete layer scan on 100 eligible \textsc{CounterFact} requests across ten relations (19,600 edits).
-We then evaluate held-out generalization on 200 new subjects each from \textsc{CounterFact} (\textsc{CF-Conf}; 187 eligible on DeepSeek, 200 elsewhere) and \textsc{ZsRE} (\textsc{ZsRE-Conf}; 200 each; \citealp{levy2017zero,wang2024easyedit}).
-Completing all unobserved request--layer counterfactuals across all 18 model--editor--localizer \emph{panels} per held-out split (16,472 unique new endpoints for these selectors after reusing 39,460 cached edits; App.~\ref{app:exp}) enables exact reassignment analysis on all three splits.
+We study three 7--8B models---\textbf{DeepSeek-LLM-7B-Base} (30 layers; \citealp{bi2024deepseek}), \textbf{Llama-3.1-8B-Instruct} (32; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} (36; \citealp{yang2025qwen3})---with covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit}, organized into three study designs:
 
-We compare \fixed (L5 for \textsc{ROME}, L6 for \aedit), \textsc{Random} (all-layer average on the scan; one uniform draw per request and pair on held-out sets), labeled static \textsc{LGA} \citep{datta2026golden}, and three per-request localizers: \textsc{CT} \citep{meng2022locating}, \textsc{WilKE} \citep{hu2024wilke}, and \textsc{FiDAL} (\texttt{down@1}; \citealp{xu2026fidal}; configurations in App.~\ref{app:exp}).
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}l l X@{}}
+\toprule
+\textbf{Design} & \textbf{Core Question} & \textbf{Selection \& Evaluation} \\
+\midrule
+\rowcolor{fixedrow} \textsc{Scan-100} & Match requests? & All layers (100 CF reqs); frequency-preserving shuffle \\
+\textsc{LORO} & Why editors diverge? & 9-rel.\ cal., 1-rel.\ test; real-edit interventions \\
+\rowcolor{fixedrow} \textsc{Held-out} & Holds on new subj.? & CF/ZsRE matching; CF transfer \& 64-subj.\ recovery \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The scan evaluates all layers on 100 eligible \textsc{CounterFact} requests across ten relations (19,600 edits); held-out splits draw 200 disjoint subjects each from \textsc{CounterFact} (\textsc{CF-Conf}; 187 eligible on DeepSeek) and \textsc{ZsRE} (\textsc{ZsRE-Conf}; \citealp{levy2017zero,wang2024easyedit}), with complete counterfactual support across all 18 model--editor--localizer \emph{panels} per split (App.~\ref{app:exp}).
+We compare \fixed (L5 \textsc{ROME}, L6 \aedit), \textsc{Random} (uniform mean on scan; one frozen uniform draw per request and pair on held-out sets), labeled static \textsc{LGA} \citep{datta2026golden}, and per-request \textsc{CT} \citep{meng2022locating}, \textsc{WilKE} \citep{hu2024wilke}, and \textsc{FiDAL} (\texttt{down@1}; \citealp{xu2026fidal}).
 
 \subsection{Frequency-Preserving Shuffle Decomposition}
 \label{subsec:emp_matching}
@@ -57,12 +69,12 @@ On the scan, the three dynamic localizers average $0.475$ observed, $0.472$ shuf
 \paragraph{Average matching is near zero across all three splits.}
 Across all 18 panels per split, request matching averages $+0.003$ ($[-0.008, +0.013]$) on \textsc{Scan-100}, $-0.001$ ($[-0.008, +0.007]$; within-relation $+0.002$) on \textsc{CF-Conf}, and $\approx 0$ ($-0.0003$, $[-0.008, +0.007]$) on \textsc{ZsRE-Conf} (Figure~\ref{fig:swap_decomp}b; App.~Table~\ref{tab:app_f2}).
 Across all 36 held-out panels, zero positive panels survive Holm correction; the only panel below $0.05$ under benchmark-wise Holm-18 is negative (Llama-3.1/\textsc{ROME} \textsc{FiDAL} on \textsc{CF-Conf}: $-0.041$, $p_{\mathrm{H18}}{=}.045$, $p_{\mathrm{H36}}{=}.090$).
+Held-out matching also stays near zero under four-metric arithmetic averaging (\texttt{AM4}) and under \texttt{H3} on \textsc{CF-Conf}, with a small non-significant positive shift on \textsc{ZsRE-Conf} when \texttt{Loc} is omitted ($+0.008$, $[-0.002, +0.017]$; App.~Table~\ref{tab:app_six_obj}).
 
 \paragraph{Small averages coexist with heterogeneity and headroom.}
-Near-zero macro averages do not mean every panel is zero.
-Mean absolute panel matching $\mathrm{mean}(|M|)$ is $0.020$ on the scan and $0.017$ on both held-out splits.
+Absence of positive Holm-significant panels does not establish exact zero matching in every cell: mean absolute matching $\mathrm{mean}(|M|)$ is $0.020$ on the scan and $0.017$ on both held-out splits.
 On the scan, \aedit shows positive matching ($+0.018$, $[+0.004, +0.032]$) alongside near-zero layer preference ($+0.001$), whereas \textsc{ROME} is negative ($-0.013$).
-On \textsc{CF-Conf}, \aedit exceeds \textsc{ROME} on Llama-3.1/\textsc{FiDAL} ($+0.058$, $[+0.028, +0.088]$) while reversing sign at the same method level on Qwen3/\textsc{FiDAL} ($-0.019$, $[-0.057, +0.021]$); on \textsc{ZsRE-Conf}, the editor gap vanishes ($\approx 0$, $[-0.014, +0.014]$).
-Moreover, layer preferences need not be helpful: on \textsc{ZsRE-Conf}, the three localizers average $0.191$ shuffled versus $0.295$ for \textsc{Random} (negative preference even under sample bounds; App.~Table~\ref{tab:app_f2}).
-Finally, an outcome-informed assignment preserving the exact same layer frequencies adds $U{=}0.183$ on the scan, $0.173$ on \textsc{CF-Conf}, and $0.325$ on \textsc{ZsRE-Conf}.
-In short, existing dynamic localizers rarely achieve consistent positive request matching out of sample, leaving layer choice as the main driver of performance---and raising the question of whether preferred layers transfer across editors.
+On \textsc{CF-Conf}, \aedit exceeds \textsc{ROME} on Llama-3.1/\textsc{FiDAL} ($+0.058$, $[+0.028, +0.088]$) while reversing sign on Qwen3/\textsc{FiDAL} ($-0.019$, $[-0.057, +0.021]$); on \textsc{ZsRE-Conf}, the editor gap vanishes ($\approx 0$, $[-0.014, +0.014]$).
+Moreover, layer preferences can hurt: on \textsc{ZsRE-Conf}, the three localizers average $0.191$ shuffled versus $0.295$ for \textsc{Random} (negative preference even under exact uniform sample bounds $[-0.114, -0.100]$; App.~\ref{app:exp}).
+Finally, an outcome-informed in-sample assignment preserving the exact same layer frequencies adds $U{=}0.183$ on the scan, $0.173$ on \textsc{CF-Conf}, and $0.325$ on \textsc{ZsRE-Conf}.
+Thus, existing dynamic localizers show no consistent positive request matching out of sample, making layer preference the primary lever---and raising whether preferred layers transfer across editors.
