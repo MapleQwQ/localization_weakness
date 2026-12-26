@@ -162,8 +162,24 @@
 - **硬性验收全通过**：正文精确 **8.00 页整**（第 8 页末行 `yMax=774.56`，第 9 页 `Limitations` 首行 `yMin=73.58`），全稿精确 **17 页**（$\le 18$），附录严格 **9 表**（$\le 10$），第 6 节正文小数 **43 个**（$\le 47$），**0 Warnings / 0 Overfull / 0 Undefined**，三项冻结 SHA-256 逐字节未变，零匿名/元信息/单位误写泄漏。
 - **交付快照 PDF SHA-256**：`b17dac969a47c74acb4b24864c11190f2dc80aad9a8ee45ad71984f935a45399`（[phase50_round4_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round4_main.pdf)）。
 
-### 4. Step 3 三位全新独立盲审（待派发）
-- 即将基于 Round 4 本地 commit 在三个并行只读隔离 worktree 中派发全新盲审 `phase50-r4-reviewer-{a,b,c}`（`gpt-6.3-astra · high`，仅看 `phase50_round4_main.pdf`，零历史/轮次/评分泄漏）。
+### 4. Step 3 三位全新独立盲审结果（Commit `f6894d4` — **Condition A 达标收官！**）
+| 审稿人 | 角色视角 | Soundness | Excitement | Presentation | **Overall** | 置信度 | 完整报告 |
+|---|---|---:|---:|---:|---:|---:|---|
+| Reviewer A | 知识编辑领域专家（创新性导向） | **4.0** | **4.0** | **4.0** ($\uparrow$) | **4.0 (Accept)** | 4/5 | [phase50_r4_reviewer_a.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r4_reviewer_a.md) |
+| Reviewer B | 实证与机制分析专家（严谨性导向） | **4.0** ($\uparrow$) | **4.0** | 3.5 | **4.0 (Accept ↑)** | 4/5 | [phase50_r4_reviewer_b.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r4_reviewer_b.md) |
+| Reviewer C | 通用 NLP 研究者（整体价值与表达） | **4.0** | **4.0** | 3.5 | **4.0 (Accept ↑)** | 4/5 | [phase50_r4_reviewer_c.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r4_reviewer_c.md) |
+| **三审均值** | — | **4.00** ($\uparrow$) | **4.00** | **3.67** | **4.00 / 5.0 (全票 Accept!)** | — | **触发 Condition A，正式停止迭代并移交人工定稿** |
+
+---
+
+## Phase 50 全周期四轮评分演进总表
+| 轮次 | Commit | 正文 / 总页 / 附录表 | A (O / S-E-P) | B (O / S-E-P) | C (O / S-E-P) | **Overall 均值** | 关键突破 |
+|---|---|---|---:|---:|---:|---:|---|
+| 起点 (P49 R5) | `ace05ec` | 8.00p / 18p / 10表 | 3.5 | 3.5 | 3.5 | **3.50** | 零 GPU 精修基线 |
+| **Round 1** | `371f54c` | 8.00p / 18p / 10表 | 3.5 (3.5/3.5/4.0) | 3.5 (3.5/4.0/3.5) | 3.5 (4.0/3.5/3.5) | **3.50** | 补齐 36/36 留出重排 + 受控 L1 干预 + ZsRE 解码审计 |
+| **Round 2** | `7142898` | 8.00p / 17p / 9表 | 3.5 (4.0/3.5/4.0) | 3.5 (3.5/4.0/3.5) | 3.5 (4.0/3.5/3.5) | **3.50** | 原生 LORO 600 编辑恢复 + 三幕式结构重塑 |
+| **Round 3** | `d1a297f` | 8.00p / 17p / 9表 | **4.0** (4.0/4.0/3.5) | 3.5 (3.5/4.0/4.0) | 3.5 (4.0/4.0/3.5) | **3.67** | 扫描同 $\lambda$ 闭环 + 全量 CF 迁移复核 + §6 降密 |
+| **Round 4 (终版)** | `f6894d4` | **8.00p / 17p / 9表** | **4.0** (4.0/4.0/4.0) | **4.0** (4.0/4.0/3.5) | **4.0** (4.0/4.0/3.5) | **4.00 (全票 Accept)** | 留出 CF-64 `A1` 同 $\lambda$ 闭环 + 200 共享主体与全部符号口径清零 |
 
 
 
