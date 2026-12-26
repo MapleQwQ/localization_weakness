@@ -1,0 +1,57 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_oprank_framework.pdf}
+\caption{Probing layer reuse on Llama-3.1/\textsc{ROME}. \textbf{(a)}~The input factor scores responses before target fitting. \textbf{(b)}~Offline voting chooses L1 and dynamic scoring chooses L4 for the Ferrari example from \textsc{CF-150}. \textbf{(c)}~After fitting the requested answer (\emph{``Honda''}), the two edits score $0.908$ and $0.750$, respectively.}
+\label{fig:oprank_framework}
+\end{figure*}
+
+\subsection{From the Editor's Update Rule to Layer Response}
+\label{subsec:method_identity}
+We ask whether an editor's input factor can reveal reusable layers before target fitting (Figure~\ref{fig:oprank_framework}).
+For source prompt $x$ and probe $q$, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ be the subject \emph{key} entering the MLP output projection $W_\ell$ at the subject's last token.
+Under Eq.~\eqref{eq:rank1_update}, the local output change is
+\begin{equation}
+    \Delta \mathbf{h}_\ell(q)
+    = \Delta W_\ell \mathbf{k}_\ell(q)
+    = \mathbf{v}_\ell\, g_\ell(q \mid x),
+\label{eq:rank1_identity}
+\end{equation}
+where $g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q)$ is the signed \textbf{editor response}.
+The local change has norm $\|\mathbf{v}_\ell\|_2\,|g_\ell(q \mid x)|$, while $\mathbf{v}_\ell$ and subsequent layers govern the final output.
+Because rescaling $\mathbf{v}_\ell$ and $\mathbf{d}_\ell$ inversely preserves $\Delta W_\ell$ while changing $g_\ell$, we treat response scale under each editor's native normalization as a selection hypothesis to test against direction and depth controls.
+
+For \textsc{ROME}, \rrome, and single-layer \aedit, $\mathbf{d}_\ell(x)$ depends only on subject keys and precomputed editor factors, requiring no $y^*$:
+\begin{align}
+    \mathbf{d}_\ell^{\mathrm{ROME}}(x) &= \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell}, \nonumber \\
+    \mathbf{d}_\ell^{\mathrm{AE}}(x) &= \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda + \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
+\label{eq:duals}
+\end{align}
+Here $\mathbf{k}_\ell^{\mathrm{bare}}$ comes from $x$; \textsc{ROME} forms $\mathbf{u}_\ell$ from a covariance-adjusted three-template mean, while \aedit projects a six-template weighted mean $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ with null-space projector $P_\ell$ and ridge regularizer $\lambda$ (App.~\ref{app:method}).
+Define the bare-prompt response $c_0(x,\ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$.
+Whereas \textsc{ROME} normalizes $c_0$ to one, \aedit shrinks $c_0$ whenever $\|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2$ is small relative to $\lambda$, letting us separate input direction, response scale, and depth.
+
+\subsection{Context Transfer, Spillover, and Layer Ranking}
+\label{subsec:method_oprank}
+\paragraph{Context Transfer and Spillover.}
+In a causal model, changing tokens after the subject leaves the subject key unchanged.
+We therefore prepend \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''} to form two context-shifted probes $\mathcal{Q}^+(x)$ measuring whether the update stays aligned across contexts.
+To measure unintended spillover onto other subjects, we use an in-domain reference set $\mathcal{U}$ of 20 unlabeled prompts and set $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$ (19 probes inside $\mathcal{U}$, 20 for new requests).
+At each valid layer $\ell$, we compute
+\begin{align}
+    T_\ell(x) &= \frac{1}{|\mathcal{Q}^+|} \sum_{q \in \mathcal{Q}^+(x)} g_\ell(q \mid x), \nonumber \\
+    B_\ell(x) &= \frac{1}{|\mathcal{Q}^-(x)|} \sum_{q \in \mathcal{Q}^-(x)} \bigl|g_\ell(q \mid x)\bigr|.
+\label{eq:transfer_spillover}
+\end{align}
+
+\paragraph{Layer ranking.}
+To combine $T_\ell$ and $B_\ell$ without tunable weights, we rank valid layers separately by $T_\ell$ and $-B_\ell$, normalize both ranks to $[0, 1]$, and sum them:
+\begin{equation}
+    S_\ell(x) = \widetilde{R}_\ell\bigl(T(x)\bigr) + \widetilde{R}_\ell\bigl(-B(x)\bigr).
+\label{eq:oprank}
+\end{equation}
+A uniform positive rescaling leaves both rankings unchanged, whereas a layer-varying scale such as $c_0(x,\ell)$ can shift both rankings and the chosen layer.
+
+\subsection{Offline Selection with \opstatic}
+\label{subsec:method_selection}
+Motivated by our finding that layer preferences carry most of the gain of dynamic localizers, \textbf{\opstatic} lets each of the 20 unlabeled reference prompts vote for its highest-scoring layer under Eq.~\eqref{eq:oprank} and reuses the plurality winner (breaking ties by mean score, then lower layer index; App.~\ref{app:method}).
+For comparison, \textbf{Dynamic \oprank} scores each incoming request against all 20 reference prompts, while \textsc{Max-Mean} selects the layer with highest mean $S_\ell$; neither aggregation rule directly optimizes Eq.~\eqref{eq:opt_static} (Section~\ref{subsec:eval_reuse}).

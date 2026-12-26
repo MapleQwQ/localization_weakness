@@ -1,0 +1,6 @@
+Can a knowledge editor reuse a layer across requests, and can another editor reuse that layer?
+We study both questions through 19,600 rank-one edits on 100 \textsc{CounterFact} requests across three 7--8B models, followed by complete held-out counterfactual verification on \textsc{CounterFact} and \textsc{ZsRE} (36 panels, 17,676 additional edits).
+A frequency-preserving shuffle separates favoring useful layers from matching layers to requests.
+Three dynamic localizers average near-zero request matching on the scan ($+0.003$) and both held-out benchmarks ($-0.001$, $-0.000$), with zero positive Holm-significant panels despite large in-sample headroom.
+Transferring \textsc{ROME}'s layers to single-layer \aedit costs $0.154$ on held-out relations; controlled real-edit interventions (1,800 edits) show this early-layer failure stems from ridge shrinkage against small early-layer key norms rather than null-space projection.
+Using \textbf{\oprank} to probe the editor's pre-edit response scale, offline voting matches supervised scan calibration on \textsc{CounterFact} ($0.668$), whereas on \textsc{ZsRE} stable votes can misalign with prefix-stability locality on initially wrong answers.

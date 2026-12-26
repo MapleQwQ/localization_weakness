@@ -1,18 +1,16 @@
 \paragraph{Scope and model selection.}
-We study independent, single-layer edits on English factual benchmarks.
-Complete reassignment was available for three of 36 original-localizer panels on held-out requests.
-Other panels lack alternative request--layer edits, and coverage depends on the layers selected by the evaluated policies.
-Bounds and common-support analyses describe the observed requests but do not establish representative cross-editor replication.
-Our intervals condition on the observed relations and model suite and do not correct for finalizing the three-model suite after broader results including GPT-J (App.~\ref{app:exp}).
+We study independent, single-layer edits on English factual benchmarks across three 7--8B Transformer models.
+Although all 36 original-localizer held-out panels and all 60 ten-set \textsc{ZsRE-Conf} Dynamic \oprank panels now have complete counterfactual support, ten-set Dynamic \oprank on \textsc{CF-Conf} remains partially observed and is reported with sample bounds (App.~Table~\ref{tab:app_ten_set_zsre}).
+Our intervals condition on the observed relations and model suite and do not correct for finalizing the three-model suite after broader results that included GPT-J (App.~\ref{app:exp}).
 
-\paragraph{Interpreting response scale.}
-Response scale depends on the editor's native normalization, and our smooth depth controls still rely on editor-specific reference responses.
-Selection ablations leave the final editor unchanged and cannot isolate the contributions of value fitting, regularization, or downstream propagation.
+\paragraph{Scope of mechanistic interventions.}
+Our controlled $2{\times}2$ real-edit interventions test 30 relation-stratified requests at three representative depths (L1, L6, and L16) and isolate the combined fitting hyperparameter bundle versus the input operator; splitting individual optimizer hyperparameters or testing every layer remains future work.
+Similarly, \oprank's response scale is defined under each editor's native normalization rather than a reparameterization-invariant quantity.
 
 \paragraph{Reference prompts and objectives.}
 The ten additional reference sets reuse the same held-out test requests.
-On \textsc{ZsRE}, locality rewards preserving existing output prefixes, including incorrect ones, and our cached outcomes record prefix retention without identifying which changed predictions became correct.
-The comparison with \textsc{Random} conditions on one sampled assignment, and choosing a reliable reuse policy for an unfamiliar distribution remains open.
+Our decoded-generation audit on \textsc{ZsRE-Conf} covers Llama-3.1/\textsc{ROME} (L1, L5, and L23) and uses automatic alias matching, which may miss semantically equivalent paraphrases.
+Comparisons with \textsc{Random} condition on one deterministic draw per request and pair, and selecting a reliable reuse policy for an unfamiliar distribution without labeled validation remains open.
 
 \paragraph{Computational cost.}
-Reported timings assume precomputed editor factors; we measure loading and selection but lack comparable end-to-end factor-construction timings for all-layer versus preset-only deployments.
+Reported timings assume precomputed all-layer editor factors; we measure loading and selection times but do not benchmark end-to-end factor construction against preset-only deployments.

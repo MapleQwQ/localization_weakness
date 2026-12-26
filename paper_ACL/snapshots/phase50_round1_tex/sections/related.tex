@@ -1,0 +1,13 @@
+\paragraph{Knowledge editing.}
+Knowledge editors can store updates in external memory, adapters, or prompts \citep{mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise}, or modify model weights directly \citep{de2021editing,mitchell2022fast,huang2023transformer,yao2025cake}.
+A line of work treats MLP projections as key--value memories \citep{geva2021transformer,geva2022transformer} and edits them through localized weight updates \citep{meng2022locating,meng2023mass,li2024pmet,gupta2024rebuilding,gupta2024unified,fang2025alphaedit}.
+We compare two single-layer editing procedures, \textsc{ROME} and a single-request configuration of \aedit, to study how the update rule relates to layer choice.
+
+\paragraph{Localization for knowledge editing.}
+Causal tracing and related approaches identify components involved in factual recall \citep{meng2022locating,dai2022knowledge,mishra2024salem,liu2026cake}.
+Other methods use Fisher information (\textsc{FiDAL}, \citealp{xu2026fidal}), gradients from labeled edits (\textsc{LGA}, \citealp{datta2026golden}), or trial updates (\textsc{WilKE}, \citealp{hu2024wilke}).
+Comparing a dynamic selector with a preset layer conflates its preference for particular depths with its ability to match those depths to requests.
+\citet{hase2023does} investigate how well causal localization predicts editing success after accounting for layer identity.
+We measure the value of the resulting assignment directly by preserving the selector's layer frequencies and changing which requests receive them.
+We also test whether layers selected for one editor remain effective under another.
+\citet{yan2025keys} study key similarity at a fixed layer and train a key adapter; we instead compare responses across layers using the editor's existing input factor without training.

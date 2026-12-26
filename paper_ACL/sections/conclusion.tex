@@ -1,9 +1,10 @@
-Layer reuse depends on both the editor and the evaluation objective.
-On our complete scan, small average matching gains coexist with substantial differences across localizers and editors.
-Transferring a layer selected for another editor can also be costly, particularly at early depths.
+Layer reuse in rank-one knowledge editing depends on both the editor's update rule and the evaluation objective.
+Across our 100-request scan and all 36 held-out counterfactual panels, three dynamic localizers average near-zero request matching despite large outcome-informed headroom, showing that their performance is governed mainly by layer preferences rather than per-request alignment.
+Transferring early layers from \textsc{ROME} to single-layer \aedit is costly primarily because fixed ridge regularization shrinks updates where early-layer key norms are small---not because null-space projection discards the key.
+That same pre-edit scale signal explains why unlabeled offline voting matches supervised scan calibration on \textsc{CounterFact}, while failing on \textsc{ZsRE} when the benchmark rewards prefix stability on initially wrong answers.
 
-We draw three practical lessons.
-First, evaluate dynamic localizers against frequency-preserving shuffles and test layer transfer in both directions.
-Second, when all-layer factors are available and requests come from a familiar distribution, offline selection offers a low-online-cost baseline worth comparing with a preset layer.
-Third, when the editor, prompt distribution, or evaluation objective changes, validate candidate policies on a small labeled sample.
-Stable votes alone cannot tell practitioners whether to reuse a shared layer, select separately for each editor, or localize each request.
+We draw three practical lessons for knowledge editing research and deployment.
+First, evaluate dynamic localizers against frequency-preserving shuffles to verify genuine request matching, and test layer transfer across editors in both directions before reusing depths.
+Second, when all-layer editor factors are already available on a familiar prompt distribution, unlabeled offline selection offers a simple, low-online-cost baseline worth comparing alongside preset layers.
+Third, whenever the editor, prompt distribution, or evaluation metric changes, validate candidate layers on a small labeled sample: stable proxy votes alone cannot guarantee alignment with behavioral objectives such as prefix retention, nor reveal whether reuse should be shared across editors or selected per request.
+Separating layer preference from request matching, and checking operator compatibility and metric alignment, guides when layer reuse succeeds.

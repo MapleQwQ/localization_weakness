@@ -1,0 +1,16 @@
+\paragraph{Scope and model selection.}
+We study independent, single-layer edits on English factual benchmarks across three 7--8B Transformer models.
+Although all 36 original-localizer held-out panels and all 60 ten-set \textsc{ZsRE-Conf} Dynamic \oprank panels now have complete counterfactual support, ten-set Dynamic \oprank on \textsc{CF-Conf} remains partially observed and is reported with sample bounds (App.~Table~\ref{tab:app_ten_set_zsre}).
+Our intervals condition on the observed relations and model suite and do not correct for finalizing the three-model suite after broader results that included GPT-J (App.~\ref{app:exp}).
+
+\paragraph{Scope of mechanistic interventions.}
+Our controlled $2{\times}2$ real-edit interventions test 30 relation-stratified requests at three representative depths (L1, L6, and L16) and isolate the combined fitting hyperparameter bundle versus the input operator; splitting individual optimizer hyperparameters or testing every layer remains future work.
+Similarly, \oprank's response scale is defined under each editor's native normalization rather than a reparameterization-invariant quantity.
+
+\paragraph{Reference prompts and objectives.}
+The ten additional reference sets reuse the same held-out test requests.
+Our decoded-generation audit on \textsc{ZsRE-Conf} covers Llama-3.1/\textsc{ROME} (L1, L5, and L23) and uses automatic alias matching, which may miss semantically equivalent paraphrases.
+Comparisons with \textsc{Random} condition on one deterministic draw per request and pair, and selecting a reliable reuse policy for an unfamiliar distribution without labeled validation remains open.
+
+\paragraph{Computational cost.}
+Reported timings assume precomputed all-layer editor factors; we measure loading and selection times but do not benchmark end-to-end factor construction against preset-only deployments.

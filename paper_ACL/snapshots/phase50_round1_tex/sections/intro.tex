@@ -1,0 +1,26 @@
+Knowledge editing updates specific facts in a language model without retraining the entire model \citep{meng2022locating,yao2023editing}.
+Suppose we ask a model to name \emph{``Honda''} as the manufacturer of the Ferrari 333 SP; the edited model should generalize across paraphrases while preserving its answers about other cars.
+For a single-layer editor, each new request raises a practical question: should we locate a layer again or reuse one that worked before?
+
+Existing localizers use factual recall, parameter sensitivity, or trial updates to choose layers \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+Yet a localizer can perform well simply by favoring layers that work for many requests, and those layers may fail under a different editor.
+We therefore study two forms of layer reuse: \emph{across requests for a fixed editor} and \emph{across editors for the same model}.
+
+We apply covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit} at every layer of three 7--8B models (19,600 scan edits) and complete all 36 held-out counterfactual panels on \textsc{CounterFact} and \textsc{ZsRE}.
+Defining \emph{request matching} as the observed score minus its shuffled expectation at fixed layer frequencies, three dynamic localizers average near-zero matching across all three benchmarks ($+0.003$, $-0.001$, and $-0.000$) despite large outcome-informed headroom.
+
+Changing the editor exposes a distinct risk: early layers favored by \textsc{ROME} often fail under \aedit on DeepSeek and Llama-3.1 (Figure~\ref{fig:empirical_curves}), cutting Llama-3.1's held-out relation score from $0.558$ to $0.219$ while Qwen3 ranks layers similarly.
+Controlled real-edit interventions reveal that early-layer failure is driven primarily by \aedit's ridge shrinkage against small early-layer key norms, not by null-space projection.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
+\caption{Mean editing quality across layers on 100 \textsc{CounterFact} requests per model. Solid and dashed curves show \textsc{ROME} and single-layer \aedit, markers show preset layers, and shading shows $\pm 1$ SE. The warm band highlights layers 0--3, where the editors diverge on DeepSeek and Llama-3.1. Each panel reports the rank correlation ($\rho$) between the two layer curves; final-layer scores vanish under our subject-position fitting protocol, which leaves no subsequent attention block (App.~\ref{app:emp}).}
+\label{fig:empirical_curves}
+\end{figure*}
+
+Because this ridge attenuation appears directly in the editor's pre-edit input factor, we evaluate \textbf{\oprank}, an unlabeled probe of how that factor responds to the same subject across contexts and to other subjects.
+Its offline variant, \textbf{\opstatic}, lets 20 unlabeled prompts vote for one reusable layer.
+On held-out \textsc{CounterFact}, offline voting matches supervised scan calibration, and a simplified bare-key probe using editor-specific response scale performs similarly.
+On \textsc{ZsRE}, stable votes can favor a layer that alters existing output prefixes, and decoded generations show that large locality differences track prefix stability on initially wrong outputs rather than factual accuracy.
+Together, these results argue for separate tests of request matching, cross-editor operator compatibility, and proxy--objective alignment.

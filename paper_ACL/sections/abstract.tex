@@ -1,8 +1,6 @@
 Can a knowledge editor reuse a layer across requests, and can another editor reuse that layer?
-We investigate both questions through 19,600 independent rank-one edits on 100 \textsc{CounterFact} requests across three 7--8B models.
-A frequency-preserving shuffle separates the benefit of favoring useful layers from that of assigning them to particular requests.
-On this scan, three dynamic localizers gain only $0.003$ on average from request matching, with substantial variation across editor configurations.
-Transferring layers selected from \textsc{ROME} outcomes to single-layer \aedit costs $0.154$ on held-out relations.
-We use \textbf{\oprank}, an unlabeled probe of the editor's update rule, to test whether useful layer preferences can be estimated before editing.
-Offline voting approaches supervised scan calibration on held-out \textsc{CounterFact}.
-On \textsc{ZsRE}, stable votes can favor a poor layer, and changing layer frequencies accounts for most of the observed advantage of dynamic selection across additional reference sets.
+We study both questions through 19,600 rank-one edits on 100 \textsc{CounterFact} requests across three 7--8B models, followed by complete held-out counterfactual verification on \textsc{CounterFact} and \textsc{ZsRE} (36 panels, 17,676 additional edits).
+A frequency-preserving shuffle separates favoring useful layers from matching layers to requests.
+Three dynamic localizers average near-zero request matching on the scan ($+0.003$) and both held-out benchmarks ($-0.001$, $-0.000$), with zero positive Holm-significant panels despite large in-sample headroom.
+Transferring \textsc{ROME}'s layers to single-layer \aedit costs $0.154$ on held-out relations; controlled real-edit interventions (1,800 edits) show this early-layer failure stems from ridge shrinkage against small early-layer key norms rather than null-space projection.
+Using \textbf{\oprank} to probe the editor's pre-edit response scale, offline voting matches supervised scan calibration on \textsc{CounterFact} ($0.668$), whereas on \textsc{ZsRE} stable votes can misalign with prefix-stability locality on initially wrong answers.
