@@ -1,0 +1,7 @@
+Can a knowledge editor reuse one layer across requests, and can another editor reuse that same layer?
+We study both questions for covariance-adjusted \textsc{ROME} and single-layer \aedit across three 7--8B models, combining a 100-request full-layer \textsc{CounterFact} scan with complete held-out counterfactual evaluations on \textsc{CounterFact} and \textsc{ZsRE}.
+Shuffling selected layers while holding layer frequencies fixed separates favoring effective depths from matching layers to requests.
+Across all three evaluation splits, three dynamic localizers average near-zero request matching ($+0.003$, $-0.001$, and $\approx 0$), with zero positive Holm-significant panels despite large fixed-frequency headroom.
+In contrast, reusing layers calibrated for \textsc{ROME} on single-layer \aedit loses $0.154$ on held-out relations.
+Real-edit interventions on those exact native transfer layers show that removing null-space projection recovers almost nothing ($+0.002$), whereas relaxing ridge regularization ($\lambda\!: 10{\to}1$) recovers $95.7\%$ of the macro transfer gap ($+0.148$) because early-layer key norms are small relative to fixed $\lambda$.
+Finally, probing this pre-edit response scale with \textbf{\oprank} yields offline layer reuse that performs close to supervised scan calibration on \textsc{CounterFact} ($0.668$), while exposing on \textsc{ZsRE} how stable votes can misalign with prefix-retention locality on initially wrong answers.

@@ -41,5 +41,46 @@
   - 交付快照 PDF SHA-256：`bd9655df3e2fc2dee6d2bfd2188aa43a9d4ed42105cdb5adcc80350992e68051`（[phase50_round1_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round1_main.pdf)）。
   - 三项冻结文件 SHA-256 逐字节未变（`acl.sty`: `19dfeddc...`, `oprank_frozen.py`: `6a9e9e04...`, `multibank_manifest.json`: `f306e2a3...`）；匿名性与防泄漏检查 0 异常。
 
+### 4. Step 3 三位全新独立盲审结果（Commit `371f54c`）
+| 审稿人 | 角色视角 | Soundness | Excitement | Presentation | **Overall** | 置信度 | 完整报告 |
+|---|---|---:|---:|---:|---:|---:|---|
+| Reviewer A | 知识编辑领域专家（创新性导向） | 3.5 | 3.5 | **4.0** | **3.5** (Borderline Accept) | 4/5 | [phase50_r1_reviewer_a.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r1_reviewer_a.md) |
+| Reviewer B | 实证与机制分析专家（严谨性导向） | 3.5 | **4.0** | 3.5 | **3.5** (Borderline Accept) | 4/5 | [phase50_r1_reviewer_b.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r1_reviewer_b.md) |
+| Reviewer C | 通用 NLP 研究者（整体价值与表达） | **4.0** | 3.5 | 3.5 | **3.5** (Borderline Accept) | 4/5 | [phase50_r1_reviewer_c.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r1_reviewer_c.md) |
+| **三审均值** | — | **3.67** | **3.67** | **3.67** | **3.50 / 5.0** | — | 未达 4.0，进入 Round 2 |
+
+- **三审高度收敛的核心突破口**：
+  1. **一致第一阻塞项（A #1、B #1、C #3）**：现有 $\lambda=1$ 与 $P=I$ 干预仅在受控 `down_proj` AP 配置的 L1 上执行，尚未在**原生单层 AlphaEdit（`block_out` 与原生模板）的实际 ROME LORO 迁移层**上直接验证：仅放松 $\lambda$ 能恢复多少原始 `0.154` 跨编辑器迁移损失？
+  2. **一致第二提分项（C #1–#2、A #2–#3、B §7）**：当前第 4–6 节在“发现 → 方法 → 回到发现验证 → 方法评估”之间来回跳跃且第 6–7 页数字过密；按**三大连贯科学问题（§4 请求匹配 → §5 跨编辑器迁移与真实机制 → §6 编辑前响应与层复用）**重组正文，并将 Alias Accuracy 合并入正文表 3，可大幅提升可读性与 Presentation。
+  3. **B 审精确统计与口径修补（零增幅）**：统一 Qwen3 对比层级、表 10 正反区间舍入对称性、附录第 860 行宏平均标注、表 3 票数列含义、明确 $\mathcal{C}_1$/Piecewise 定义、收窄 Qwen3 L1 主导表述与 `Scan-best` 等效措辞。
+
+---
+
+## Round 2
+
+### 1. Step 1 资深导师方案（已完成）
+- **导师报告**：[phase50_r2_advisor.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase50_r2_advisor.md)（`phase50-r2-advisor`，`gpt-6.3-astra · high`，`read_only`）。
+- **核心裁决**：严格执行“只做一项原生迁移干预、随后冻结实验”的极简故事优先原则，拒绝一切方法研发/模型扩展/多折补全请求。
+
+### 2. Step 2 原生 Single-Layer AlphaEdit LORO 恢复干预（100% 完成，16m29s）
+- **独立隔离代码与输出**：[run_r2_native_loro.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase50_gpu/run_r2_native_loro.py)、[analyze_r2_native_loro.py](file:///data0/shuhanliu/code/localization_weakness/src/locweak/phase50_gpu/analyze_r2_native_loro.py)，结果独立保存于 `results/phase50_gpu/r2/`。
+- **8 点原生零误差门禁**：**8/8 PASS（全部误差 `0.00e+00` 逐位一致）**，覆盖全部 8 个实际 ROME LORO 选层（DS `L2/L3/L4`、LL `L0/L3`、QW `L5/L6/L7`）。
+- **600 次真实原生编辑结果**（固定历史 30 折，10,000 次关系分层配对 bootstrap，seed `4904`，原始迁移差距 $L = 0.1545\;[0.1176, 0.1925]$）：
+  - **3 模型宏平均**：原生移除零空间投影（$P{=}I, \lambda{=}10$）仅恢复 **`+0.0016 [-0.0072, +0.0107]`（1.0%）**；仅放松岭正则化（$\lambda{=}1$，保持原生 $P$、原生 `block_out` 与原生 6 模板拟合 $\mathbf{v}_\ell$）恢复 **`+0.1479 [+0.1128, +0.1844]`（95.7% 宏恢复；$G_\lambda - 0.5L = +0.0707\;[+0.0429, +0.0982]$；$G_\lambda - G_I = +0.1463\;[+0.1116, +0.1822]$；剩余差距 $+0.0066\;[-0.0240, +0.0384]$；去 Qwen3 同层折后恢复 95.5%）**！宏子指标：\texttt{Eff} `0.759 → 0.948`、\texttt{Gen} `0.384 → 0.525`、\texttt{Loc} `0.941`（高于 AE 自选层 `0.923`）、\texttt{KR} `0.992`。
+  - **Llama-3.1（L0/L3，$E_\ell = 4.5$，98% 被 $P$ 保留）**：$c_0: 0.284 \to 0.731$，$H: 0.219 \to 0.503$（恢复 **`+0.2843 [+0.2151, +0.3550]` = 83.9%**；$P{=}I$ 仅 `+0.0080`）。
+  - **DeepSeek（L2/L3/L4，$E_\ell = 14.4$，99% 被 $P$ 保留）**：$c_0: 0.558 \to 0.925$，$H: 0.512 \to 0.671$（恢复 **`+0.1591 [+0.0995, +0.2199]`**，超过原生自选参照 `0.624`；$P{=}I$ 仅 `+0.0075`）。
+  - **Qwen3（L5/L6/L7，$E_\ell = 327.1 \gg 10$）**：$\lambda{=}1$ 基本不变（`+0.0002 [-0.0031, +0.0040]`），作为天然阴性对照证实恢复严格对应小范数早层岭衰减。
+
+### 3. 三幕式正文重构、图表升级与 B 审精确口径清零
+- **三幕式连贯结构**：
+  - **§4 Do Dynamic Localizers Match Layers to Requests?**（合并 Scan-100 与 36/36 留出重排 + 升级版 **Figure 2** [fig2_swap_and_heldout.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/figures/fig2_swap_and_heldout.pdf) + Table 1）。
+  - **§5 Why Does Cross-Editor Layer Transfer Fail?**（Figure 1 + LORO + 更新规则公式 + 新 **Figure 3** [fig3_mechanism_interventions.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/figures/fig3_mechanism_interventions.pdf) 联呈受控 L1 与原生 LORO 恢复）。
+  - **§6 Can Pre-Edit Response Scale Guide Layer Reuse?**（Figure 4 OpRank 探针 + 升级 8 行 **Table 2** [含 `Random` 与 `Max-Mean` 及精确 `19,600` 预算] + 升级 **Table 3** [含 `Main /20`、`Add. /200`、`Wins`、`Gen`、`Loc`、`H`、`Alias Acc.`] + **Table 4** 方向×尺度 + 1 句效率与三情景实践决策规则）。
+- **附录精简至 9 张清晰表格（Tables 5–13）**：全面修复 B 审全部 7 项统计口径瑕疵（Qwen3 同级 `FiDAL` 对比、Table 10/12 正反区间严格对称 `±.005`、附录 A 宏平均 `.319→.287` 单位明确、Table 3 票数双列、精确列名替代笼统句、完整定义 $\mathcal{C}_1$/Piecewise/17,676 去重组成、收窄 Qwen3 主导与 `Scan-best` 等效表述、新增独立 Mechanism Table 7 含交互项 $I$ 与 `Op−Fit` 区间）。
+- **硬性验收全通过**：正文精确 **8.00 页整**（Conclusion 齐平第 8 页底端第 536 行，`Limitations` 起于第 9 页顶行第 537 行），全稿 **17 页**（$\le 18$），附录 **9 表**（$\le 10$），**0 Warnings / 0 Overfull / 0 Undefined**，三项冻结 SHA-256 逐字节未变，零匿名泄漏。
+- **交付快照 PDF SHA-256**：`deaa04ba1b766d47444a34487a2bef155106b089bbc691f2011e860c9aaac299`（[phase50_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round2_main.pdf)）。
+
 ### 4. Step 3 三位全新独立盲审（进行中）
-- 正在以最新本地 commit 为 `base_ref`，在独立只读 worktree 中并行派发三位全新盲审（Reviewer A / B / C，仅阅读 `paper_ACL/snapshots/phase50_round1_main.pdf`）。
+- 正在以 Round 2 本地 commit 为 `base_ref`，在独立只读 worktree 中并行派发三位全新盲审（Reviewer A / B / C，仅阅读 `paper_ACL/snapshots/phase50_round2_main.pdf`）。
+
+

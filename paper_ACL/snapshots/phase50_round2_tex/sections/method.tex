@@ -1,0 +1,56 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_mechanism_interventions.pdf}
+\caption{Isolating why early-layer transfer fails. \textbf{(a)}~Controlled Layer~1 real-edit interventions on 30 scan requests (first letter: fitting schedule \textsc{R}/\textsc{A}; second letter: input operator $\mathbf{d}_R$/$\mathbf{d}_P$; Qwen3 and L6/L16 in App.~Table~\ref{tab:app_mech_exp}). \textbf{(b)}~Native single-layer \aedit interventions on all 300 actual \textsc{ROME}-selected LORO transfer edits (fixed folds, 95\% relation-stratified percentile CIs). Removing null-space projection ($P{=}I$) recovers $1.0\%$, whereas relaxing ridge shrinkage ($\lambda{=}1$) recovers $95.7\%$ of the macro transfer gap and $83.9\%$ on Llama-3.1 while leaving Qwen3 unchanged.}
+\label{fig:mech_interventions}
+\end{figure*}
+
+\subsection{Cross-Editor Transfer Risk}
+\label{subsec:mech_transfer}
+On DeepSeek and Llama-3.1, \textsc{ROME} performs strongly near the input where single-layer \aedit often fails to install the target answer, whereas Qwen3 ranks layers similarly across both editors ($\rho{=}0.862$; Figure~\ref{fig:empirical_curves}).
+We quantify transfer risk with leave-one-relation-out (LORO) calibration on the 100-request scan, training on nine relations and weighting the ten held-out relations equally (App.~Table~\ref{tab:app_depth}).
+
+Reusing \textsc{ROME}'s calibrated layer on \aedit reduces $H$ by $0.154$ on average ($0.583{\to}0.429$, re-selection 95\% CI $[+0.029, +0.240]$): Llama-3.1 drops from $0.558$ to $0.219$ ($-0.339$), DeepSeek drops from $0.624$ to $0.512$ ($-0.112$), and Qwen3 changes little ($-0.012$; three folds select the exact same layer).
+Across the 30 folds, \textsc{ROME} selects L2/L3/L4 on DeepSeek, L0/L3 on Llama-3.1, and L5/L6/L7 on Qwen3; descriptive decomposition attributes $96.7\%$ of the $0.154$ loss to L0--3, and excluding L0--3 before re-selection lowers the loss to $0.046$ (paired reduction $0.108$, $[+0.027, +0.212]$).
+Reusing \aedit's layer on \textsc{ROME} costs much less on average ($0.017$, primarily reducing \texttt{Loc}), though the directional difference interval spans zero ($+0.138$, $[-0.002, +0.205]$).
+
+\subsection{A Testable Mechanism in the Update Rule}
+\label{subsec:mech_identity}
+For any probe prompt $q$, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ be the subject key entering $W_\ell$ at the subject's last token.
+Under Eq.~\eqref{eq:rank1_update}, the local MLP output perturbation is
+\begin{equation}
+    \Delta \mathbf{h}_\ell(q) = \Delta W_\ell \mathbf{k}_\ell(q) = \mathbf{v}_\ell\, g_\ell(q \mid x),
+\label{eq:rank1_identity}
+\end{equation}
+where $g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q)$ is the signed \textbf{editor response}.
+For our two primary editors, the input factor $\mathbf{d}_\ell(x)$ depends only on subject keys and precomputed factors, requiring no target $y^*$:
+\begin{align}
+    \mathbf{d}_\ell^{\mathrm{ROME}}(x) &= \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell}, \nonumber \\
+    \mathbf{d}_\ell^{\mathrm{AE}}(x) &= \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda + \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
+\label{eq:duals}
+\end{align}
+Here $\mathbf{u}_\ell$ is a covariance-adjusted three-template direction, $P_\ell$ is \aedit's orthogonal null-space projector, $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ is its six-template weighted key, and $\lambda{=}10$ is its ridge regularizer (App.~\ref{app:method}).
+
+Define the bare-prompt response $c_0(x,\ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$.
+Whereas \textsc{ROME} normalizes $c_0$ to one, \aedit's averaged-key response is $E_\ell / (\lambda + E_\ell)$ with projected energy $E_\ell = \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2$ (while $c_0$ also reflects bare-to-average alignment and key norms).
+Whenever $E_\ell$ is small relative to $\lambda$, fixed ridge shrinkage attenuates the realized update $\mathbf{v}_\ell c_0$ before it propagates downstream---even if $P_\ell$ preserves most of the key.
+
+\subsection{Controlled and Native Real-Edit Interventions}
+\label{subsec:mech_interventions}
+\paragraph{Controlled $2{\times}2$ disentanglement at L1, L6, and L16.}
+Because \textsc{ROME} and \aedit differ in both value fitting and input operators, we first cross fitting hyperparameters (\textsc{R} vs.\ \textsc{A}) with input operators ($\mathbf{d}_R$ vs.\ $\mathbf{d}_P$) on 30 relation-stratified scan requests at L1, L6, and L16, holding templates, keys, and \texttt{down\_proj} injection fixed and reusing each fitted $\mathbf{v}_\ell$ across both operators (1,800 edits; Figure~\ref{fig:mech_interventions}a; App.~Table~\ref{tab:app_mech_exp}).
+At L1 on Llama-3.1, the operator effect ($+0.609$, $[+0.504, +0.711]$) clearly exceeds fitting ($+0.046$; $\text{Op}{-}\text{Fit}{=}+0.562$, $[+0.429, +0.692]$): pairing \aedit's $\mathbf{v}_\ell$ with $\mathbf{d}_R$ still succeeds ($\text{AR}{=}0.629$), while $\mathbf{d}_P$ collapses editing ($\text{RP}{=}0.067$, $\text{AP}{=}0.033$).
+On DeepSeek L1, both operator ($+0.302$) and fitting ($+0.201$) matter with substantial interaction ($-0.235$), and switching only injection site to block output raises \text{AP} from $0.157$ to $0.369$ (native \aedit $0.389$); on Qwen3 L1, operator ($+0.167$) and fitting ($+0.158$) are comparable.
+Within controlled \text{AP} at L1, setting $P{=}I$ barely moves $H$, whereas $\lambda{=}1$ restores L1 sharply on both Llama-3.1 ($0.033{\to}0.518$) and DeepSeek ($0.157{\to}0.428$).
+
+\paragraph{Native \aedit recovery on actual LORO transfer layers.}
+Because L1 never appears in the 30 LORO folds and native \aedit uses block-output injection and six templates, we next intervene directly on unmodified native \aedit across all 300 actual \textsc{ROME}-selected LORO transfer requests (600 edits; 8/8 zero-error native parity checks; Figure~\ref{fig:mech_interventions}b; App.~Table~\ref{tab:app_mech_exp}).
+Fitting each request's native $\mathbf{v}_\ell$ once from the same weights, we compare native transfer ($\lambda{=}10$, $P_\ell$) against removing projection ($P{=}I$, $\lambda{=}10$) and relaxing ridge shrinkage ($\lambda{=}1$, keeping $P_\ell$).
+
+On the frozen LORO folds ($L{=}0.154$, fixed-fold 95\% CI $[+0.118, +0.192]$), removing null-space projection recovers almost nothing: $+0.002$ ($[-0.007, +0.011]$, $1.0\%$), because $P_\ell$ already retains $98\%$--$99\%$ of early-layer key energy on Llama-3.1 and DeepSeek.
+Relaxing only $\lambda$ from $10$ to $1$ recovers $+0.148$ ($[+0.113, +0.184]$)---$95.7\%$ of the macro transfer gap (exceeding half the gap by $+0.071$, $[+0.043, +0.098]$, and beating $P{=}I$ by $+0.146$, $[+0.112, +0.182]$), leaving a remaining gap of $+0.007$ ($[-0.024, +0.038]$).
+On Llama-3.1 (L0/L3; mean $E_\ell{=}4.5$), $c_0$ rebounds from $0.284$ to $0.731$ and $H$ rises from $0.219$ to $0.503$ ($83.9\%$ of its $0.339$ gap), restoring \texttt{Eff} ($0.396{\to}0.853$) and \texttt{Gen} ($0.193{\to}0.447$) while keeping \texttt{Loc} high ($0.969$ vs.\ $0.909$ for \aedit's own layer).
+On DeepSeek (L2--4; mean $E_\ell{=}14.4$), $c_0$ rises from $0.558$ to $0.925$ and $H$ climbs from $0.512$ to $0.671$ (surpassing the $0.624$ native-calibrated reference).
+On Qwen3 (L5--7; mean $E_\ell{=}327.1 \gg 10$), $\lambda{=}1$ leaves $H$ virtually unchanged ($+0.0002$, $[-0.003, +0.004]$), confirming that recovery is specific to ridge-attenuated early layers ($95.5\%$ macro recovery excluding Qwen3's three same-layer folds).
+Note that this fixed-layer intervention quantifies recovery relative to the native-calibrated reference rather than re-calibrating \aedit under $\lambda{=}1$.
+Because this ridge attenuation is visible directly in $c_0(x,\ell)$ before target fitting, we next test whether pre-edit editor responses can guide layer reuse.
