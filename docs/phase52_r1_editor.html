@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>英文句级精修指南 · Phase 52 / Round 1</title>
+<style>
+:root{--ink:#172e38;--muted:#51656b;--paper:#f6f5f0;--rule:#d4ddda;--accent:#006d62;--green:#e1f1ea;--p0:#b34230;--p1:#006d62;--p2:#52639a;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p,dl,dd,pre{margin:0}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit;border:1px solid #bbcaca;background:white;border-radius:6px;padding:.48rem .8rem;line-height:1.5}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d38122;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1176px,92%);margin:auto}
+header{background:#132e38;color:white;border-top:5px solid #64c5af}
+.mast,.row,.split,.filters,.status,.chhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast{padding:19px 0;border-bottom:1px solid #36535a;color:#cfe4e3;font:600 13px/1.5 var(--mono);letter-spacing:.105em}
+.mast a{font:14px/1.5 system-ui;letter-spacing:0}
+.hero{padding:30px 0 38px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+h1{font:700 clamp(29px,4vw,48px)/1.32 var(--serif);letter-spacing:.015em}
+.hero p{color:#d9e7e4;max-width:760px;margin-top:12px}
+.eyebrow{font:600 13px/1.6 var(--mono);color:#80dbca;letter-spacing:.08em;margin-bottom:8px}
+.totals{display:flex;align-items:center;gap:22px}
+.totals strong{font:56px/1.15 var(--serif);display:block}
+.totals small{color:#c7dbd8}
+.key{font-size:14px;border-left:1px solid #4c646b;padding-left:22px;line-height:2.1;white-space:nowrap}
+.key b{display:inline-block;min-width:2em;text-align:right;font-family:var(--mono);color:white}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tone);margin-right:9px}
+.p0{--tone:var(--p0);--tint:#ffede6}
+.p1{--tone:var(--p1);--tint:#e2f3ec}
+.p2{--tone:var(--p2);--tint:#eceefa}
+.key .dot{background:var(--tint)}
+.key .p0{--tint:#ff9478}.key .p1{--tint:#75daba}.key .p2{--tint:#adbdfa}
+.overview{display:grid;grid-template-columns:1fr 1.08fr;gap:32px;margin:30px auto 18px}
+h2{font-size:22px;line-height:1.5}
+.notes{padding:3px 0}
+.notes p{margin:12px 0;color:#374e55;font-size:15px}
+.notes b,.sources b,.teal{color:var(--accent)}
+em{font-family:var(--serif)}
+details{font-size:14px}
+summary{color:var(--accent);font-weight:650;padding:6px 0}
+.sources{margin:5px 0 10px;padding-left:23px}
+.sources li{margin-top:7px}
+.matrix{background:white;border:1px solid var(--rule);border-radius:10px;padding:14px 20px 12px;align-self:start}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;text-align:right}
+th{text-align:right;font-weight:600}th:first-child{text-align:left}
+thead th{font-size:13px;color:var(--muted);padding-bottom:5px}
+td,th{padding:2px 4px}
+tbody tr{border-top:1px solid #ecf0ef}
+tfoot{border-top:1px solid #b9cac6;font-weight:700}
+tfoot th,tfoot td{padding-top:6px}
+td:nth-child(3),td:nth-child(4),td:nth-child(5){color:var(--tone)}
+table a{text-decoration:none;display:block}table a:hover{text-decoration:underline;color:var(--accent)}
+.track{height:7px;display:flex;background:#eef1ef;border-radius:4px;overflow:hidden;min-width:65px}
+.track span{background:var(--tone)}
+.measure{border-top:1px solid var(--rule);padding:15px 0 22px;color:var(--muted);font-size:14px}
+.measure b{color:var(--ink)}
+.tools{background:#fff;border-block:1px solid var(--rule);position:sticky;top:0;z-index:3;box-shadow:0 4px 10px #193d3610;font-size:14px}
+.filters{padding:13px 0;justify-content:flex-start;flex-wrap:wrap}
+.filters input{min-width:160px;flex:1}
+.filters label{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.filters select{color:var(--ink)}
+input[type=checkbox]{min-width:auto;accent-color:var(--accent);width:16px;height:16px}
+.status{font-size:14px;color:var(--muted);padding:16px 0 0}
+#results,.chapter,article{scroll-margin-top:94px}
+.chhead{justify-content:flex-start;margin:36px 0 6px}
+.index{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:bold;letter-spacing:.04em}
+.chhead small{font-weight:400;color:var(--muted);font-size:14px}
+.chapter>p{color:var(--muted);font-size:15px;margin-bottom:15px}
+article{background:#fff;border-radius:10px;border:1px solid var(--rule);margin:0 0 20px;overflow:hidden;box-shadow:0 3px 7px #18353806}
+article:target{border-color:var(--accent)}
+.cardhead{padding:19px 22px 14px}
+.row{flex-wrap:wrap}
+h3{font-size:19px;line-height:1.55}
+h3 a{text-decoration:none;color:var(--muted);font:500 14px var(--mono);margin-right:12px}
+.rank{font-size:12px;color:var(--muted);white-space:nowrap}
+.rank b{background:var(--tint);color:var(--tone);font-size:13px;padding:5px 10px;border-radius:5px;margin-left:8px}
+.where{font-size:13px;color:var(--muted);margin-top:8px;display:flex;gap:5px 12px;align-items:baseline;flex-wrap:wrap}
+.where code{font:13px var(--mono);overflow-wrap:anywhere}
+.compare,.edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.box{padding:13px 22px 18px;background:#faf8f5;border-block:1px solid #e1e7e3;min-width:0}
+.box.new{background:#f2faf6;border-left:1px solid #dae8e1}
+.split{min-height:32px;font-size:14px;color:#6d5346}
+.new .split{color:#075e54}
+.copy{font-size:13px;padding:5px 10px}
+.new .copy{background:var(--accent);color:white;border-color:var(--accent)}
+.new .copy:hover{background:#074f4b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;tab-size:4}
+pre code{font:15px/1.77 var(--mono);font-variant-ligatures:none}
+mark{color:inherit;border-radius:2px;background:#fce0d2}
+.new mark{background:#c8efdd}
+.plain mark{background:transparent}
+.edit>div{padding:14px 22px 18px}
+dt{font-size:14px;font-weight:700;color:#3a5056;margin-bottom:3px}
+dd{font-size:15px;color:#30464e;overflow-wrap:anywhere}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142f38;color:#fff;padding:10px 18px;border-radius:6px;z-index:6;font-size:14px}
+#notice:empty{display:none}
+#empty{padding:70px 0;text-align:center}
+footer{margin-top:40px;background:#e8eeea;padding:23px 0;font-size:14px}
+@media(max-width:970px){.overview,.hero{grid-template-columns:1fr;gap:15px}.key{display:flex;gap:18px;flex-wrap:wrap}.totals strong{font-size:36px}.filters{gap:8px}.filters label span{display:none}.matrix{padding:12px}.hero{padding:24px 0}.overview{margin-top:16px}}
+@media(max-width:780px){.compare,.edit{grid-template-columns:1fr}.box.new{border-left:0;border-top:0}.cardhead,.edit>div,.box{padding:13px 15px}.edit>div+div{padding-top:0}.filters{display:grid;grid-template-columns:1fr 1fr auto}.filters input[type=search]{grid-column:1/3;grid-row:1}.filters label select{width:100%;min-width:0;padding:6px 3px}.filters .toggle{grid-column:3;grid-row:1}.filters{font-size:13px}.key{display:block;font-size:13px;line-height:1.7}.wrap{width:94%}.status{font-size:13px}.mast{font-size:11px}.chhead{align-items:baseline;flex-wrap:wrap;gap:6px}h3{font-size:17px}.chhead small{display:block}.track{min-width:26px}.matrix{padding:9px}td,th{padding:3px 2px}#results,.chapter,article{scroll-margin-top:135px}pre code{font-size:14px}.where code{white-space:normal}.row{gap:6px}.rank b{padding:2px 6px}}
+@media print{.tools,.copy,.status,#notice,footer,.mast a{display:none}body,header,.hero p,.key b,.totals small,.mast,.eyebrow{background:white;color:black}.wrap{width:100%}.hero,.overview{display:block}.totals{margin:12px 0}.key{display:flex;gap:1em}.matrix{margin:12px 0}article,.matrix{break-inside:avoid}pre code{font-size:10pt}.chhead{break-after:avoid}h1{font-size:25pt}mark{background:transparent}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="mast"><span>PHASE 52　/　ROUND 01</span><a href="#results">进入逐句对照 ↓</a></div>
+<div class="hero"><div><div class="eyebrow">WHERE TO EDIT DEPENDS ON HOW YOU EDIT</div>
+<h1>英文句级精修指南</h1>
+<p>本轮只处理英语表达。让主语承担正确的动作，让数字紧跟比较对象，给长句留出自然停顿。保留段落、公式、数据、引文和结论力度。未列出的句子沿用原稿。</p></div>
+<div class="totals"><div><strong>68</strong><small>处可选修改</small></div><div class="key"><div class="p0"><span class="dot"></span>P0　优先修改 <b>23</b></div><div class="p1"><span class="dot"></span>P1　建议修改 <b>39</b></div><div class="p2"><span class="dot"></span>P2　细节打磨 <b>6</b></div></div></div></div></div></header>
+<main>
+<div class="wrap overview">
+<div class="notes"><h2>九篇论文里，哪些写法值得借鉴？</h2>
+<p><b>让动作找到主语。</b> FiDAL 用方法名引出选择动作，DECODE 用 <em>we evaluate</em> 交代评测对象。原稿有时让定位器执行打乱、让置信区间执行抽样。这里优先补清谁做了什么。</p>
+<p><b>让数字带着对象出现。</b> OSS 与 RACE-bench 把比例、指标和比较组写在一起。原稿的 <em>0.475 observed, 0.472 shuffled</em> 读起来像表格行。保留数值，用 <em>before</em> 和 <em>after</em> 标清条件。</p>
+<p><b>按句意停顿。</b> AdaEdit 用短句交代评测目的，BOUND 则用 <em>while</em> 留住同步发生的两种结果。原稿开篇的并列问句、公式后的直接定义和结论首句都值得保留。只在动作或比较对象切换时考虑断句。</p>
+<details><summary>查看 9 处参考原句片段与用法</summary>
+<p>页码按各参考 PDF 的物理页计。下列短引只展示搭配，已合并断行。</p>
+<ol class="sources">
+<li><b>AdaEdit · p. 7</b>　<em>To assess the general capabilities of edited LLMs</em> 将评测目的放在主句前，不在中间堆条件。</li>
+<li><b>DECODE · p. 6</b>　<em>We evaluate DECODE on three MLLMs</em> 先搭好评测主干，再列模型。</li>
+<li><b>FiDAL · p. 1</b>　<em>FiDAL formulates localization as a weight-level decision problem</em> 用方法名与具体动词配对。</li>
+<li><b>CleanTest · p. 3</b>　<em>We use the coverage filter to predict</em> 把工具和用途放在同一句里。</li>
+<li><b>OSS Vulnerability · p. 1</b>　<em>over 80% of practitioners</em> 与 <em>only 55% of vulnerabilities</em> 分别写明比例对应的群体。</li>
+<li><b>CREME · p. 1</b>　<em>CREME first identifies robustness-sensitive layers</em> 先写动作，再用 by 交代依据。</li>
+<li><b>LLM Vulnerability · TOSEM · p. 9</b>　<em>we measured inter-rater agreement</em> 由研究者执行统计操作，结果随其后。</li>
+<li><b>BOUND · p. 7</b>　<em>reduces hallucinations while maintaining a high Valid-Rate</em> 两项结果共享主语，读者可直接对照。</li>
+<li><b>RACE-bench · p. 8</b>　<em>Recall@Files decreases by an average of 23.3%</em> 指标作主语，by 引出降幅。</li>
+</ol></details></div>
+<div class="matrix"><table aria-label="各章修改数量与优先级，点击章节跳转并重置筛选">
+<thead><tr><th scope="col">章节 · 点击跳转</th><th scope="col">分布</th><th scope="col">P0</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">合计</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#s-abstract">摘要</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:5.26%"></span><span class="p1" style="width:10.53%"></span><span class="p2" style="width:5.26%"></span></div></td><td class="p0">1</td><td class="p1">2</td><td class="p2">1</td><td><b>4</b></td></tr>
+<tr><th scope="row"><a href="#s-intro">1　引言</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:5.26%"></span><span class="p1" style="width:15.79%"></span><span class="p2" style="width:5.26%"></span></div></td><td class="p0">1</td><td class="p1">3</td><td class="p2">1</td><td><b>5</b></td></tr>
+<tr><th scope="row"><a href="#s-related">2　相关工作</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:5.26%"></span><span class="p1" style="width:0.00%"></span><span class="p2" style="width:0.00%"></span></div></td><td class="p0">1</td><td class="p1">0</td><td class="p2">0</td><td><b>1</b></td></tr>
+<tr><th scope="row"><a href="#s-formulation">3　问题定义</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:0.00%"></span><span class="p1" style="width:5.26%"></span><span class="p2" style="width:0.00%"></span></div></td><td class="p0">0</td><td class="p1">1</td><td class="p2">0</td><td><b>1</b></td></tr>
+<tr><th scope="row"><a href="#s-empirical">4　实证分析</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:15.79%"></span><span class="p1" style="width:31.58%"></span><span class="p2" style="width:5.26%"></span></div></td><td class="p0">3</td><td class="p1">6</td><td class="p2">1</td><td><b>10</b></td></tr>
+<tr><th scope="row"><a href="#s-method">5　迁移机制</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:15.79%"></span><span class="p1" style="width:36.84%"></span><span class="p2" style="width:5.26%"></span></div></td><td class="p0">3</td><td class="p1">7</td><td class="p2">1</td><td><b>11</b></td></tr>
+<tr><th scope="row"><a href="#s-evaluation">6　探针评估</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:31.58%"></span><span class="p1" style="width:15.79%"></span><span class="p2" style="width:5.26%"></span></div></td><td class="p0">6</td><td class="p1">3</td><td class="p2">1</td><td><b>10</b></td></tr>
+<tr><th scope="row"><a href="#s-conclusion">7　结论</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:5.26%"></span><span class="p1" style="width:10.53%"></span><span class="p2" style="width:0.00%"></span></div></td><td class="p0">1</td><td class="p1">2</td><td class="p2">0</td><td><b>3</b></td></tr>
+<tr><th scope="row"><a href="#s-limitations">局限性</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:15.79%"></span><span class="p1" style="width:0.00%"></span><span class="p2" style="width:0.00%"></span></div></td><td class="p0">3</td><td class="p1">0</td><td class="p2">0</td><td><b>3</b></td></tr>
+<tr><th scope="row"><a href="#s-ethics">伦理说明</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:0.00%"></span><span class="p1" style="width:5.26%"></span><span class="p2" style="width:0.00%"></span></div></td><td class="p0">0</td><td class="p1">1</td><td class="p2">0</td><td><b>1</b></td></tr>
+<tr><th scope="row"><a href="#s-appendix">附录</a></th><td><div class="track" aria-hidden="true"><span class="p0" style="width:21.05%"></span><span class="p1" style="width:73.68%"></span><span class="p2" style="width:5.26%"></span></div></td><td class="p0">4</td><td class="p1">14</td><td class="p2">1</td><td><b>19</b></td></tr>
+</tbody><tfoot><tr><th scope="row" colspan="2">全稿合计</th><td>23</td><td>39</td><td>6</td><td>68</td></tr></tfoot></table></div>
+</div>
+<div class="wrap measure"><p><b>篇幅核对</b>　现稿正文 8 页，Limitations 从第 9 页开始，全文 17 页。若全部采纳，按 LaTeX 源字符计，正文 +56，局限性与伦理合计 +18，附录 -28。正文目标为净增约 0 行，附录不增行。字符差只用于估算，本轮未改稿或重排，无法据此确认替换后的分页。</p>
+<p><b>使用方法</b>　先处理 P0 的语法与指代，再按需看 P1 的搭配与节奏、P2 的细节。只替换卡片中逐字列出的范围。题注没有独立审稿行号，另列正文引用行供定位。点击章节名跳转时会清除筛选。</p></div>
+<div class="tools"><div class="wrap filters">
+<label><span>章节</span><select id="section" aria-label="按章节筛选"><option value="">全部章节</option><option value="abstract">摘要</option><option value="intro">引言</option><option value="related">相关工作</option><option value="formulation">问题定义</option><option value="empirical">实证分析</option><option value="method">迁移机制</option><option value="evaluation">探针评估</option><option value="conclusion">结论</option><option value="limitations">局限性</option><option value="ethics">伦理说明</option><option value="appendix">附录</option></select></label>
+<label><span>优先级</span><select id="priority" aria-label="按优先级筛选"><option value="">全部优先级</option><option value="P0">P0　优先修改</option><option value="P1">P1　建议修改</option><option value="P2">P2　细节打磨</option></select></label>
+<input type="search" id="query" aria-label="搜索原文、替换文本、文件或说明" placeholder="搜索原文、替换、文件名或中文说明…" />
+<label class="toggle"><input id="show" type="checkbox" checked="checked" />高亮改动</label>
+<button type="button" id="reset">重置</button></div></div>
+<div class="wrap" id="results"><div class="status"><div aria-live="polite">当前显示　<b id="number">68 / 68</b></div><span>多词用空格分隔 · 复制保留 LaTeX</span></div>
+<p id="empty" hidden="hidden">没有匹配的修改。请缩短关键词或重置筛选。</p>
+<section class="chapter" id="s-abstract"><div class="chhead"><h2>摘要　<small lang="en">Abstract</small></h2><span class="index count">4 条</span></div><p>把两种复用放进同一个开篇问题，读者立即能看出比较维度。保留首句的两次 reuse。</p>
+<article id="edit-01" class="p1" data-priority="P1" data-section="abstract" data-line="3">
+<div class="cardhead"><div class="row"><h3><a href="#edit-01">#01</a>让读者看清打乱操作区分了什么</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>Abstract · 摘要 · PDF 第 1 页 · 审稿行 007–010</span><code>paper_ACL/sections/abstract.tex:3</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Shuffling selected layers <mark>while holding layer</mark> frequencies <mark>fixed </mark>separates matching <mark>layers to requests </mark>from <mark>favoring</mark> effective depths.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Shuffling selected layers <mark>at fixed</mark> frequencies separates <mark>request </mark>matching from <mark>a preference for </mark>effective depths.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>separates matching … from favoring … 把两个动名词短语塞进同一介词框架，前面还叠了 Shuffling 和 holding。</dd></div><div><dt>修改理由</dt><dd>沿用原来的操作主语，用文中已有的 request matching 和 layer preference 表示两种效应，保留对有效深度的偏好。</dd></div></dl>
+</article>
+<article id="edit-02" class="p1" data-priority="P1" data-section="abstract" data-line="5">
+<div class="cardhead"><div class="row"><h3><a href="#edit-02">#02</a>明确谁的得分下降</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>Abstract · 摘要 · PDF 第 1 页 · 审稿行 014–019</span><code>paper_ACL/sections/abstract.tex:5</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">In contrast, reusing \textsc{ROME}'s calibrated layers <mark>on</mark> \aedit <mark>loses</mark> $0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ eligible model--request evaluations).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">In contrast, reusing \textsc{ROME}'s calibrated layers <mark>lowers</mark> \aedit<mark>'s score by </mark>$0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ eligible model--request evaluations).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>reusing … on … loses 让“复用”承担丢分动作，on 又连续引出编辑器和评测范围。</dd></div><div><dt>修改理由</dt><dd>直接写分数如何变化，延续上文的 editing score。两组降幅仍分别对应关系和主体。</dd></div></dl>
+</article>
+<article id="edit-03" class="p0" data-priority="P0" data-section="abstract" data-line="6">
+<div class="cardhead"><div class="row"><h3><a href="#edit-03">#03</a>把正则化的作用条件和两组降幅说清</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>Abstract · 摘要 · PDF 第 1 页 · 审稿行 019–026</span><code>paper_ACL/sections/abstract.tex:6</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Real-edit interventions implicate fixed ridge regularization ($\lambda{=}10$) <mark>against small</mark> early-layer key norms<mark>: relaxing</mark> $\lambda$ to $1$ cuts the same-$\lambda$ transfer gap by $74.4\%$ on the scan ($0.154{\to}0.039$; $95.7\%$ relative to \aedit's $\lambda{=}10$ reference) and from $0.129$ to $0.009$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Real-edit interventions implicate fixed ridge regularization ($\lambda{=}10$) <mark>when</mark> early-layer key norms <mark>are small. Lowering </mark>$\lambda$ to $1$ cuts the same-$\lambda$ transfer gap by $74.4\%$ on the scan ($0.154{\to}0.039$; $95.7\%$ relative to \aedit's $\lambda{=}10$ reference) and <mark>cuts it </mark>from $0.129$ to $0.009$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>regularization against … norms 容易读成正则化用来抑制小范数。cuts … by … and from … 又在长括注后切换了量度。</dd></div><div><dt>修改理由</dt><dd>用 when 交代条件，保留 implicate 的归因力度。句号将机制判断和干预结果分开，by 和 from … to 仍分别标明比例与端点，固定参照紧跟扫描结果。</dd></div></dl>
+</article>
+<article id="edit-04" class="p2" data-priority="P2" data-section="abstract" data-line="7">
+<div class="cardhead"><div class="row"><h3><a href="#edit-04">#04</a>让 shows 紧接 how 从句</h3><div class="rank">修改优先级<b>P2 · 细节打磨</b></div></div>
+<div class="where"><b>具体位置</b><span>Abstract · 摘要 · PDF 第 1 页 · 审稿行 026–029</span><code>paper_ACL/sections/abstract.tex:7</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>A</mark> frozen probe<mark>,</mark> \textbf{\oprank}<mark>,</mark> further shows <mark>on \textsc{ZsRE} </mark>how stable layer preferences fail when prefix retention diverges from factual accuracy.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>On \textsc{ZsRE}, the </mark>frozen probe \textbf{\oprank} further shows how stable layer preferences fail when prefix retention diverges from factual accuracy.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>further shows on … how 把数据集插在谓语与其内容之间，读者需要等到 how 才能确定句型。</dd></div><div><dt>修改理由</dt><dd>先界定案例再交代探针与发现。保留 frozen 和 further，句末仍落在两个指标的分离上。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-intro"><div class="chhead"><h2>引言　<small lang="en">1 · Introduction</small></h2><span class="index count">5 条</span></div><p>Ferrari 例子沿用 we 的直接问法。列表内只改主语、搭配和比较结构，不移动问题或图号。</p>
+<article id="edit-05" class="p2" data-priority="P2" data-section="intro" data-line="3">
+<div class="cardhead"><div class="row"><h3><a href="#edit-05">#05</a>换掉 raises a choice</h3><div class="rank">修改优先级<b>P2 · 细节打磨</b></div></div>
+<div class="where"><b>具体位置</b><span>§1 · 引言 · PDF 第 1 页 · 审稿行 037–040</span><code>paper_ACL/sections/intro.tex:3</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">For a single-layer editor, each new request <mark>raises</mark> a practical choice: should we <mark>run a</mark> localizer <mark>again, </mark>or reuse a layer that already works?</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">For a single-layer editor, each new request <mark>presents</mark> a practical choice: should we <mark>rerun the</mark> localizer or reuse a layer that already works?</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>raise 通常接 question，choice 更常与 face 或 present 连用。原句后半本身就是直接问句。</dd></div><div><dt>修改理由</dt><dd>用 presents a choice 带出两种可选动作，rerun 与 reuse 并列，保留直接问句和 we。</dd></div></dl>
+</article>
+<article id="edit-06" class="p1" data-priority="P1" data-section="intro" data-line="10">
+<div class="cardhead"><div class="row"><h3><a href="#edit-06">#06</a>区分研究工具与评分方式</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§1 · 引言 · PDF 第 1 页 · 审稿行 052–056</span><code>paper_ACL/sections/intro.tex:10</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">We <mark>investigate</mark> both questions <mark>across three 7--8B models using</mark> covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer, single-request \aedit \citep{fang2025alphaedit} <mark>under</mark> a composite harmonic score $H \in [0,1]$:</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">We <mark>address</mark> both questions <mark>by evaluating</mark> covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer, single-request \aedit \citep{fang2025alphaedit} <mark>on three 7--8B models using </mark>a composite harmonic score $H \in [0,1]$:</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>using … under a composite harmonic score 让 score 像实验条件，且两条引文使 under 与主干相隔很远。</dd></div><div><dt>修改理由</dt><dd>仿照 DECODE 第 6 页的直接表述，让 evaluate 支配两个评测对象，using 交代评分方式。句末仍引出原列表。</dd></div></dl>
+</article>
+<article id="edit-07" class="p0" data-priority="P0" data-section="intro" data-line="12">
+<div class="cardhead"><div class="row"><h3><a href="#edit-07">#07</a>为 shuffle 找到真正的施事</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§1 · 引言 · PDF 第 1 页 · 审稿行 058–064</span><code>paper_ACL/sections/intro.tex:12</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Using</mark> a frequency-preserving shuffle <mark>across our</mark> full-layer scan and complete held-out matrices on \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers show no consistent positive matching gain on average ($+0.003$, $-0.001$, $\approx 0$), despite large outcome-informed headroom.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>With</mark> a frequency-preserving shuffle <mark>on the</mark> full-layer scan and complete held-out matrices on \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers show no consistent positive matching gain on average ($+0.003$, $-0.001$, $\approx 0$), despite large outcome-informed headroom.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Using … 后的主语是 three dynamic localizers，语法上成了定位器在执行打乱检验。</dd></div><div><dt>修改理由</dt><dd>With 引出检验条件，避免给定位器分配打乱操作。保留 on average 和 despite 两处关键信息。</dd></div></dl>
+</article>
+<article id="edit-08" class="p1" data-priority="P1" data-section="intro" data-line="13">
+<div class="cardhead"><div class="row"><h3><a href="#edit-08">#08</a>明确下降的是编辑表现，并点明正则化的作用条件</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§1 · 引言 · PDF 第 1 页 · 审稿行 066–076</span><code>paper_ACL/sections/intro.tex:13</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Early layers favored by \textsc{ROME} collapse under \aedit on</mark> DeepSeek and Llama-3.1, <mark>losing</mark> $0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ model--request evaluations; Figure~\ref{fig:empirical_curves}). Real-edit interventions implicate fixed ridge regularization <mark>against small</mark> early-layer key norms<mark>: relaxing</mark> $\lambda\!: 10{\to}1$ cuts the same-$\lambda$ transfer gap by $74.4\%$ on the scan and by $0.120$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>On</mark> DeepSeek and Llama-3.1, <mark>\aedit's performance collapses at \textsc{ROME}'s preferred early layers. Transfer lowers scores by </mark>$0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ model--request evaluations; Figure~\ref{fig:empirical_curves}). Real-edit interventions implicate fixed ridge regularization <mark>when</mark> early-layer key norms <mark>are small. Lowering </mark>$\lambda\!: 10{\to}1$ cuts the same-$\lambda$ transfer gap by $74.4\%$ on the scan and by $0.120$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Early layers … collapse 像是层本身坍缩，losing 又接在两个模型名之后。against 在此也没说明小范数是条件。</dd></div><div><dt>修改理由</dt><dd>以 performance 为主语保留 collapse 的强度。用 when 对齐摘要的机制表述，两组 by 分别保留原来的相对量和绝对量。</dd></div></dl>
+</article>
+<article id="edit-09" class="p1" data-priority="P1" data-section="intro" data-line="14">
+<div class="cardhead"><div class="row"><h3><a href="#edit-09">#09</a>把成绩比较和失败情形并列起来</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§1 · 引言 · PDF 第 1–2 页 · 审稿行 078–083</span><code>paper_ACL/sections/intro.tex:14</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Probing this response with \textbf{\oprank} <mark>yields</mark> unlabeled offline reuse <mark>near</mark> supervised calibration on \textsc{CounterFact}<mark>, while exposing on \textsc{ZsRE}</mark> how stable votes fail when locality rewards retaining initially wrong prefixes.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Probing this response with \textbf{\oprank} <mark>enables</mark> unlabeled offline reuse <mark>with scores close to those of </mark>supervised calibration on \textsc{CounterFact} <mark>and reveals</mark> how stable votes fail <mark>on \textsc{ZsRE} </mark>when locality rewards retaining initially wrong prefixes.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>yields unlabeled offline reuse near supervised calibration 把复用操作与校准方法直接比较，exposing on … how 又打断动宾关系。</dd></div><div><dt>修改理由</dt><dd>用 scores 明确比较的是表现。让同一主语支配 enables 和 reveals，保留数据集对照和投票失败的条件。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-related"><div class="chhead"><h2>相关工作　<small lang="en">2 · Related Work</small></h2><span class="index count">1 条</span></div><p>相关工作已经用具体方法和可观察的动作组织比较。只修正一处代词的先行词。</p>
+<article id="edit-10" class="p0" data-priority="P0" data-section="related" data-line="11">
+<div class="cardhead"><div class="row"><h3><a href="#edit-10">#10</a>消除 them 的歧义</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§2 · 相关工作 · PDF 第 2 页 · 审稿行 111–114</span><code>paper_ACL/sections/related.tex:11</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">We measure the value <mark>of the resulting assignment </mark>directly by <mark>preserving</mark> the selector's layer frequencies and <mark>changing which</mark> requests<mark> receive them</mark>.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">We measure the <mark>assignment's </mark>value directly by <mark>fixing</mark> the selector's layer frequencies and <mark>reassigning layers to </mark>requests.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>receive them 紧跟 layer frequencies，语法上最近的复数先行词是频率，实际分配给请求的是层。</dd></div><div><dt>修改理由</dt><dd>直接写明哪一层分给哪个请求。保留频率固定和分配改变这两个并列动作。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-formulation"><div class="chhead"><h2>问题定义　<small lang="en">3 · Problem Formulation</small></h2><span class="index count">1 条</span></div><p>保留请求、更新与各指标的正式定义。只处理静态和动态最优值之后的解释句。</p>
+<article id="edit-11" class="p1" data-priority="P1" data-section="formulation" data-line="28">
+<div class="cardhead"><div class="row"><h3><a href="#edit-11">#11</a>把样本内评价与分配增益分开</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§3.2 · 问题定义 · PDF 第 2 页 · 审稿行 155–158</span><code>paper_ACL/sections/formulation.tex:28</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Static and Dynamic Oracles evaluate <mark>these</mark> optima in sample <mark>from</mark> observed outcomes<mark>; holding</mark> a selector's empirical layer frequencies <mark>fixed </mark>isolates <mark>how much its request assignment adds</mark>.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Static and Dynamic Oracles evaluate <mark>both</mark> optima in sample <mark>using</mark> observed outcomes<mark>. Fixing</mark> a selector's empirical layer frequencies isolates <mark>the score gain from matching</mark>.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>in sample from observed outcomes 连用两个状语，how much its request assignment adds 又省略了增加的是什么。</dd></div><div><dt>修改理由</dt><dd>让 use 引出已观测结果，in sample 修饰 evaluate。后一句用 score gain 点明匹配对分数的贡献。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-empirical"><div class="chhead"><h2>实证分析　<small lang="en">4 · Do Dynamic Localizers Match Layers to Requests?</small></h2><span class="index count">10 条</span></div><p>分清选择策略、得分与得分差。观察值、打乱期望和均匀选择仍采用原有的比较顺序。</p>
+<article id="edit-12" class="p2" data-priority="P2" data-section="empirical" data-line="28">
+<div class="cardhead"><div class="row"><h3><a href="#edit-12">#12</a>给表注中的四种规则划清边界</h3><div class="rank">修改优先级<b>P2 · 细节打磨</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.1 · 实证分析 · PDF 第 4 页 · 表 1 表注（无独立审稿行号，引用见第 3 页审稿行 194）</span><code>paper_ACL/sections/empirical.tex:28</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">\textsc{Random} averages all layers uniformly<mark>;</mark> \fixed uses layer~5 for \textsc{ROME} and layer~6 for \aedit<mark>;</mark> \textsc{CT}, \textsc{WilKE}, and \textsc{FiDAL} (\texttt{down@1})<mark> are the per-request localizers analyzed in Figure~\ref{fig:swap_decomp};</mark> \textsc{LGA} uses 20 labeled edits with its original 1-IQR filter (App.~\ref{app:exp}).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">\textsc{Random} averages all layers uniformly<mark>, and </mark>\fixed uses layer~5 for \textsc{ROME} and layer~6 for \aedit<mark>. Figure~\ref{fig:swap_decomp} analyzes three per-request localizers: </mark>\textsc{CT}, \textsc{WilKE}, and \textsc{FiDAL} (\texttt{down@1})<mark>.</mark> \textsc{LGA} uses 20 labeled edits with its original 1-IQR filter (App.~\ref{app:exp}).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>三个分号把两种基线、三个定位器和带标签的 LGA 串成一长句，每个方法名都像表格字段。</dd></div><div><dt>修改理由</dt><dd>将两种基线并列，把图 2 中的对象和 LGA 的设置各自说完。与 BOUND 的结果段一样，方法名直接支配动作。</dd></div></dl>
+</article>
+<article id="edit-13" class="p1" data-priority="P1" data-section="empirical" data-line="34">
+<div class="cardhead"><div class="row"><h3><a href="#edit-13">#13</a>把三种设计接回研究动作</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.1 · 实证分析 · PDF 第 2 页 · 审稿行 162–168</span><code>paper_ACL/sections/empirical.tex:34</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">We <mark>study</mark> three 7--8B models<mark>---</mark>\textbf{DeepSeek-LLM-7B-Base} (30 layers; \citealp{bi2024deepseek}), \textbf{Llama-3.1-8B-Instruct} (32; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} (36; \citealp{yang2025qwen3})<mark>---with covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit}, organized into</mark> three designs:</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">We <mark>evaluate covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer \aedit \citep{fang2025alphaedit} on </mark>three 7--8B models<mark>: </mark>\textbf{DeepSeek-LLM-7B-Base} (30 layers; \citealp{bi2024deepseek}), \textbf{Llama-3.1-8B-Instruct} (32; \citealp{grattafiori2024llama3}), and \textbf{Qwen3-8B} (36; \citealp{yang2025qwen3})<mark>. We use</mark> three designs:</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>两道破折号隔开模型和编辑器，末尾 organized into three designs 紧跟编辑器引文，修饰对象不清。</dd></div><div><dt>修改理由</dt><dd>像 CREME 的评测句一样，先给动词和评测对象，再列模型。下一句直接引出表格，模型名、层数和引文一一对应。</dd></div></dl>
+</article>
+<article id="edit-14" class="p1" data-priority="P1" data-section="empirical" data-line="51">
+<div class="cardhead"><div class="row"><h3><a href="#edit-14">#14</a>把共享试更新的说明移出长括号</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.1 · 实证分析 · PDF 第 3 页 · 审稿行 178–188</span><code>paper_ACL/sections/empirical.tex:51</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>We</mark> compare \fixed (L5 \textsc{ROME}, L6 \aedit), \textsc{Random} (uniform mean on scan; one frozen uniform draw per request and pair on held-out sets), labeled static \textsc{LGA} \citep{datta2026golden}, and three per-request localizers<mark> under our unified protocol</mark>: causal restoration \textsc{CT} (all layers; \citealp{meng2022locating}), Fisher sensitivity \textsc{FiDAL} (\texttt{down@1}, all layers; \citealp{xu2026fidal}), and trial-update \textsc{WilKE} (first half of layers, <mark>sharing</mark> \textsc{ROME} trial updates<mark> for both editors</mark>, which may affect \aedit adaptation<mark>; \citealp{hu2024wilke}; </mark>App.~\ref{app:exp}).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Under one protocol, we </mark>compare \fixed (L5 \textsc{ROME}, L6 \aedit), \textsc{Random} (uniform mean on <mark>the </mark>scan; one frozen uniform draw per request and pair on held-out sets), labeled static \textsc{LGA} \citep{datta2026golden}, and three per-request localizers: causal restoration \textsc{CT} (all layers; \citealp{meng2022locating}), Fisher sensitivity \textsc{FiDAL} (\texttt{down@1}, all layers; \citealp{xu2026fidal}), and trial-update \textsc{WilKE} (first half of <mark>the </mark>layers<mark>; \citealp{hu2024wilke}). For the latter</mark>, <mark>both editors share </mark>\textsc{ROME} trial updates, which may affect \aedit adaptation <mark>(</mark>App.~\ref{app:exp}).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>sharing … which may affect 嵌在 WilKE 的括号里，读到引文前要同时记住层范围、共享做法和影响。</dd></div><div><dt>修改理由</dt><dd>单列试更新的共享方式，让编辑器作主语。保留 may 和影响范围。</dd></div></dl>
+</article>
+<article id="edit-15" class="p1" data-priority="P1" data-section="empirical" data-line="56">
+<div class="cardhead"><div class="row"><h3><a href="#edit-15">#15</a>把 capture this request-level opportunity 换成具体动作</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.2 · 实证分析 · PDF 第 3 页 · 审稿行 194–198</span><code>paper_ACL/sections/empirical.tex:56</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">To test whether dynamic localizers <mark>capture this request-level opportunity</mark> or <mark>simply prefer</mark> better depths, we shuffle the selected layers $\{\hat{\ell}_j\}_{j=1}^n$ across requests within each panel (Figure~\ref{fig:swap_decomp}a).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">To test whether dynamic localizers <mark>match requests to layers</mark> or <mark>just favor</mark> better depths, we shuffle the selected layers $\{\hat{\ell}_j\}_{j=1}^n$ across requests within each panel (Figure~\ref{fig:swap_decomp}a).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>抽象的 capture … opportunity 需要读者回看上句才能理解“机会”具体指什么。</dd></div><div><dt>修改理由</dt><dd>直接对照能否按请求匹配与是否只偏好更好的层，仍把面板内打乱作为检验动作。</dd></div></dl>
+</article>
+<article id="edit-16" class="p0" data-priority="P0" data-section="empirical" data-line="66">
+<div class="cardhead"><div class="row"><h3><a href="#edit-16">#16</a>让相减的两端都是得分</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.2 · 实证分析 · PDF 第 4 页 · 审稿行 206–208</span><code>paper_ACL/sections/empirical.tex:66</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">The shuffled score minus uniform selection measures \emph{layer preference}.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">The shuffled score minus <mark>that under </mark>uniform selection measures \emph{layer preference}.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>score minus uniform selection 把数值和选择操作放在减号两侧，第二个得分只靠读者补出。</dd></div><div><dt>修改理由</dt><dd>用 that 指代 score，保持先打乱、后均匀选择的减法顺序。</dd></div></dl>
+</article>
+<article id="edit-17" class="p1" data-priority="P1" data-section="empirical" data-line="67">
+<div class="cardhead"><div class="row"><h3><a href="#edit-17">#17</a>用并列状语标明三个均值的条件</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.2 · 实证分析 · PDF 第 4 页 · 审稿行 208–211</span><code>paper_ACL/sections/empirical.tex:67</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">On the scan, the three dynamic localizers average $0.475$ <mark>observed,</mark> $0.472$ <mark>shuffled, and</mark> $0.437$ uniform, yielding $+0.003$ from matching and $+0.035$ from layer preference (Figure~\ref{fig:swap_decomp}a).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">On the scan, the three dynamic localizers average $0.475$ <mark>before and </mark>$0.472$ <mark>after shuffling versus </mark>$0.437$ <mark>under </mark>uniform<mark> selection</mark>, yielding $+0.003$ from matching and $+0.035$ from layer preference (Figure~\ref{fig:swap_decomp}a).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>数值后直接接 observed、shuffled、uniform，像把表头倒置后逐格抄入正文。</dd></div><div><dt>修改理由</dt><dd>把三个条件分别放在相应数值后，末尾仍用 yielding 收束到两个增益。可对照 RACE-bench 第 8 页让指标与变化量相邻的写法。</dd></div></dl>
+</article>
+<article id="edit-18" class="p1" data-priority="P1" data-section="empirical" data-line="71">
+<div class="cardhead"><div class="row"><h3><a href="#edit-18">#18</a>把校正后的显著性归给结果</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.2 · 实证分析 · PDF 第 4 页 · 审稿行 217–223</span><code>paper_ACL/sections/empirical.tex:71</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Across all</mark> 36 held-out panels<mark>,</mark> zero <mark>positive panels survive Holm correction; the same near-zero pattern holds </mark>under within-relation shuffling, arithmetic averaging (\texttt{AM4}), and \texttt{H3} <mark>(with</mark> a <mark>non-significant $+0.008$</mark> shift on \textsc{ZsRE-Conf} <mark>when \texttt{Loc} is omitted; </mark>App.~Tables~\ref{tab:app_f2}, \ref{tab:app_six_obj}).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>After Holm correction, no positive gain remains significant in the </mark>36 held-out panels<mark>. Matching stays near </mark>zero under within-relation shuffling, arithmetic averaging (\texttt{AM4}), and \texttt{H3}<mark>. Omitting \texttt{Loc} gives </mark>a <mark>nonsignificant</mark> shift <mark>of $+0.008$ </mark>on \textsc{ZsRE-Conf} <mark>(</mark>App.~Tables~\ref{tab:app_f2}, \ref{tab:app_six_obj}).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>zero positive panels survive 把正负和显著性都压在 panel 上。后面括号又把 H3 的变化与表号挤在一起。</dd></div><div><dt>修改理由</dt><dd>用 no positive gain 指明校正检验的对象。单列省去 Loc 时的非显著变化，避免读成所有变体都出现该变化。</dd></div></dl>
+</article>
+<article id="edit-19" class="p1" data-priority="P1" data-section="empirical" data-line="74">
+<div class="cardhead"><div class="row"><h3><a href="#edit-19">#19</a>避免用多个零和否定词开头</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.2 · 实证分析 · PDF 第 4 页 · 审稿行 225–228</span><code>paper_ACL/sections/empirical.tex:74</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Zero positive Holm-significant panels do</mark> not <mark>imply exact</mark> zero <mark>matching everywhere: mean</mark> $|M|$ is $0.020$ (scan) and $0.017$ (both held-out splits).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Matching need</mark> not <mark>be exactly</mark> zero <mark>in every panel. Mean </mark>$|M|$ is $0.020$ (scan) and $0.017$ (both held-out splits).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Zero positive Holm-significant panels do not imply exact zero 连用数量词、叠加修饰语和否定，遮住了“各处并非必然为零”的含义。</dd></div><div><dt>修改理由</dt><dd>用 need not 表达逻辑上的不蕴含。紧接上段关于 Holm 校正的结论给出绝对值均值，避免把非显著写成相等。</dd></div></dl>
+</article>
+<article id="edit-20" class="p0" data-priority="P0" data-section="empirical" data-line="75">
+<div class="cardhead"><div class="row"><h3><a href="#edit-20">#20</a>区分匹配值的符号与编辑器之差的符号</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.2 · 实证分析 · PDF 第 4 页 · 审稿行 228–235</span><code>paper_ACL/sections/empirical.tex:75</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">On the scan, \aedit <mark>shows</mark> positive matching ($+0.018$, $[+0.004, +0.032]$) <mark>alongside</mark> near-zero layer preference ($+0.001$), <mark>whereas</mark> \textsc{ROME} <mark>is</mark> negative ($-0.013$)<mark>; on</mark> \textsc{CF-Conf}, \aedit <mark>exceeds</mark> \textsc{ROME} on Llama-3.1/\textsc{FiDAL} ($+0.058$) <mark>while reversing sign</mark> on Qwen3/\textsc{FiDAL} ($-0.019$)<mark>, and on \textsc{ZsRE-Conf} the</mark> gap vanishes (App.~Table~\ref{tab:app_f2}).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">On the scan, \aedit <mark>has</mark> positive matching ($+0.018$, $[+0.004, +0.032]$) <mark>but</mark> near-zero layer preference ($+0.001$), <mark>while</mark> \textsc{ROME} <mark>has</mark> negative <mark>matching </mark>($-0.013$)<mark>. On</mark> \textsc{CF-Conf}, \aedit <mark>leads</mark> \textsc{ROME} <mark>in matching </mark>on Llama-3.1/\textsc{FiDAL} ($+0.058$) <mark>but trails</mark> on Qwen3/\textsc{FiDAL} ($-0.019$)<mark>. The</mark> gap vanishes <mark>on \textsc{ZsRE-Conf} </mark>(App.~Table~\ref{tab:app_f2}).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>ROME is negative 没有点明量，while reversing sign 的语法主语又是编辑器。后两个数实际描述两编辑器的匹配差。</dd></div><div><dt>修改理由</dt><dd>前半明确 matching，后半用 leads 和 trails 配对两个差值，比较方向始终相同。ZsRE 仍单独说明差距消失。</dd></div></dl>
+</article>
+<article id="edit-21" class="p0" data-priority="P0" data-section="empirical" data-line="78">
+<div class="cardhead"><div class="row"><h3><a href="#edit-21">#21</a>补齐 raise 的宾语，去掉悬空的补述</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§4.2 · 实证分析 · PDF 第 4 页 · 审稿行 241–246</span><code>paper_ACL/sections/empirical.tex:78</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Under our <mark>tested </mark>protocols, existing dynamic localizers show no consistent positive matching out of sample <mark>(without ruling out</mark> future per-request methods<mark>), making layer</mark> preference the <mark>primary lever---and raising</mark> whether preferred layers transfer across editors.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Under our protocols, existing dynamic localizers show no consistent positive matching out of sample<mark>. This leaves room for </mark>future per-request methods<mark>. Layer</mark> preference <mark>dominates, raising </mark>the <mark>question of</mark> whether preferred layers transfer across editors.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>raising whether 缺少常用搭配中的 the question。without ruling out … 又插在结果和推论之间。</dd></div><div><dt>修改理由</dt><dd>补齐 the question of，保留原有迁移问题。让 layer preference 直接支配 dominates，保留未来逐请求方法的限定。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-method"><div class="chhead"><h2>迁移机制　<small lang="en">5 · Why Does Cross-Editor Layer Transfer Fail?</small></h2><span class="index count">11 条</span></div><p>读者应能从主语判断变化的是得分、差距还是操作者。保持迁移方向、配对口径和两种参照不变。</p>
+<article id="edit-22" class="p1" data-priority="P1" data-section="method" data-line="10">
+<div class="cardhead"><div class="row"><h3><a href="#edit-22">#22</a>把两组模型上的对照写清</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.1 · 迁移机制 · PDF 第 4 页 · 审稿行 250–255</span><code>paper_ACL/sections/method.tex:10</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>As shown in the early-layer band of Figure~\ref{fig:empirical_curves}</mark>, \textsc{ROME} excels near the input <mark>on DeepSeek and Llama-3.1 where</mark> single-layer \aedit often fails to install the target answer, <mark>whereas</mark> Qwen3 <mark>ranks layers similarly</mark> across <mark>both </mark>editors ($\rho{=}0.862$).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>On DeepSeek and Llama-3.1</mark>, \textsc{ROME} excels near the input <mark>while</mark> single-layer \aedit often fails to install the target answer<mark> (Figure~\ref{fig:empirical_curves}</mark>, <mark>early-layer band). On </mark>Qwen3<mark>, layer rankings are similar </mark>across editors ($\rho{=}0.862$).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>where 紧跟 Llama-3.1，容易只修饰后一个模型。Qwen3 ranks layers 又像是模型在执行排名。</dd></div><div><dt>修改理由</dt><dd>先交代两个模型共享的早层现象，再切换到 Qwen3 上两套排名的相似性。often 仍只限定目标答案安装失败。</dd></div></dl>
+</article>
+<article id="edit-23" class="p1" data-priority="P1" data-section="method" data-line="14">
+<div class="cardhead"><div class="row"><h3><a href="#edit-23">#23</a>直接报告默认设置下的平均迁移损失</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.1 · 迁移机制 · PDF 第 4 页 · 审稿行 264–271</span><code>paper_ACL/sections/method.tex:14</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">At default $\lambda{=}10$, <mark>reusing</mark> \textsc{ROME}'s calibrated layer <mark>on</mark> \aedit <mark>loses</mark> $\mathrm{Gap}(10){=}0.154$ <mark>on average </mark>($0.583{\to}0.429$, <mark>re-selection </mark>95\% CI $[+0.029, +0.240]$)<mark>:</mark> Llama-3.1 drops from $0.558$ to $0.219$ ($-0.339$), DeepSeek <mark>drops </mark>from $0.624$ to $0.512$ ($-0.112$), and Qwen3 changes little ($0.567{\to}0.554$, $-0.012$; three folds pick the same layer).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">At <mark>the </mark>default $\lambda{=}10$, <mark>transferring</mark> \textsc{ROME}'s calibrated layer <mark>to</mark> \aedit <mark>yields a mean loss of </mark>$\mathrm{Gap}(10){=}0.154$ ($0.583{\to}0.429$, 95\% <mark>re-selection </mark>CI $[+0.029, +0.240]$)<mark>.</mark> Llama-3.1 drops from $0.558$ to $0.219$ ($-0.339$), DeepSeek from $0.624$ to $0.512$ ($-0.112$), and Qwen3 changes little ($0.567{\to}0.554$, $-0.012$; three folds pick the same layer).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>At default 缺少限定词，reusing … on … loses 也让 Gap 的含义绕了一圈才出现。</dd></div><div><dt>修改理由</dt><dd>沿用紧前一句的 transfer loss，把方向放在动词两侧，并以平均损失带出三个模型的对照。</dd></div></dl>
+</article>
+<article id="edit-24" class="p0" data-priority="P0" data-section="method" data-line="16">
+<div class="cardhead"><div class="row"><h3><a href="#edit-24">#24</a>修正 each others，明确迁移损失的来源</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.1 · 迁移机制 · PDF 第 4–5 页 · 审稿行 277–286</span><code>paper_ACL/sections/method.tex:16</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">This failure <mark>generalizes</mark> to new subjects<mark>: across</mark> all 200 held-out \textsc{CF-Conf} subjects ($587$ eligible model--request evaluations<mark>:</mark> 187 DeepSeek<mark>,</mark> 200 each <mark>others</mark>), <mark>fixing each editor's \textsc{Scan-best} layer (DS L5/L2, LL L16/L3, QW L6/L7) loses</mark> $+0.137$ ($[+0.106, +0.168]$, shared-200-ID bootstrap)<mark>---driven by</mark> DeepSeek ($0.685{\to}0.530$, $+0.155$) and Llama-3.1 ($0.628{\to}0.378$, $+0.250$) with near-zero change on Qwen3 ($0.632{\to}0.626$, $+0.006$; App.~Table~\ref{tab:app_mech_exp}d).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">This failure <mark>extends</mark> to new subjects<mark>. Across</mark> all 200 held-out \textsc{CF-Conf} subjects ($587$ eligible model--request evaluations<mark>,</mark> 187 <mark>for </mark>DeepSeek <mark>and </mark>200 <mark>for </mark>each <mark>of the other models</mark>), <mark>transfer loss is</mark> $+0.137$ ($[+0.106, +0.168]$, shared-200-ID bootstrap) <mark>with each editor's \textsc{Scan-best} layer fixed. </mark>DeepSeek (<mark>L5/L2, </mark>$0.685{\to}0.530$, $+0.155$) and Llama-3.1 (<mark>L16/L3, </mark>$0.628{\to}0.378$, $+0.250$) <mark>drive the loss, </mark>with near-zero change on Qwen3 (<mark>L6/L7, </mark>$0.632{\to}0.626$, $+0.006$; App.~Table~\ref{tab:app_mech_exp}d).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>200 each others 不合语法。fixing … loses 使固定层看似直接造成损失，DS、LL、QW 在此也没有就地释义。</dd></div><div><dt>修改理由</dt><dd>用 for each of the other models 说明其余两种模型各有多少次评估，以 transfer loss 为主语。把层号贴回模型全名，保留区间和抽样方式。</dd></div></dl>
+</article>
+<article id="edit-25" class="p1" data-priority="P1" data-section="method" data-line="18">
+<div class="cardhead"><div class="row"><h3><a href="#edit-25">#25</a>区分点估计与方向差的区间</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.1 · 迁移机制 · PDF 第 5 页 · 审稿行 287–290</span><code>paper_ACL/sections/method.tex:18</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Reusing</mark> \aedit's LORO layer <mark>on</mark> \textsc{ROME} <mark>shows</mark> a much smaller <mark>point</mark> loss ($0.017$, mainly <mark>reducing</mark> \texttt{Loc}), though the directional difference <mark>interval </mark>spans zero ($+0.138$, $[-0.002, +0.205]$).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Transferring</mark> \aedit's LORO layer <mark>to</mark> \textsc{ROME} <mark>yields</mark> a much smaller <mark>estimated</mark> loss ($0.017$, mainly <mark>in</mark> \texttt{Loc}), though the <mark>interval for the </mark>directional difference spans zero ($+0.138$, $[-0.002, +0.205]$).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>point loss 可理解为扣分，directional difference interval 叠置三个名词，区间对应的比较不够直观。</dd></div><div><dt>修改理由</dt><dd>用 estimated loss 和 interval for … 分别引出反向损失及两方向之差。much smaller 与 spans zero 同时保留。</dd></div></dl>
+</article>
+<article id="edit-26" class="p0" data-priority="P0" data-section="method" data-line="46">
+<div class="cardhead"><div class="row"><h3><a href="#edit-26">#26</a>把五行长的主语还原成实验动作</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.3 · 迁移机制 · PDF 第 5 页 · 审稿行 325–333</span><code>paper_ACL/sections/method.tex:46</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Crossing</mark> fitting (\textsc{R} vs.\ \textsc{A}) with input operators ($\mathbf{d}_R$ vs.\ $\mathbf{d}_P$) on 30 stratified scan requests at L1/L6/L16 with fixed templates, keys, and \texttt{down\_proj} injection (1,800 edits; Figure~\ref{fig:mech_interventions}a; App.~Table~\ref{tab:app_mech_exp}a)<mark> shows strong operator dominance at</mark> Llama-3.1 L1 ($+0.609$ vs.\ $+0.046$; $\text{Op}{-}\text{Fit}{=}+0.562$, $[+0.429, +0.692]$): \aedit's $\mathbf{v}_\ell$ succeeds with $\mathbf{d}_R$ ($0.629$), <mark>while $\mathbf{d}_P$</mark> collapses <mark>editing</mark> ($0.067$/$0.033$).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>We cross </mark>fitting <mark>methods </mark>(\textsc{R} vs.\ \textsc{A}) with input operators ($\mathbf{d}_R$ vs.\ $\mathbf{d}_P$) on 30 stratified scan requests at L1/L6/L16 with fixed templates, keys, and \texttt{down\_proj} injection (1,800 edits; Figure~\ref{fig:mech_interventions}a; App.~Table~\ref{tab:app_mech_exp}a)<mark>. At</mark> Llama-3.1 L1<mark>, the operator effect far outweighs that of fitting </mark>($+0.609$ vs.\ $+0.046$; $\text{Op}{-}\text{Fit}{=}+0.562$, $[+0.429, +0.692]$): \aedit's $\mathbf{v}_\ell$ succeeds with $\mathbf{d}_R$ ($0.629$), <mark>but editing</mark> collapses <mark>with $\mathbf{d}_P$ </mark>($0.067$/$0.033$).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Crossing fitting … shows 要读过干预、样本、控制条件和两个引文才见到谓语。collapses editing 也不是自然的及物搭配。</dd></div><div><dt>修改理由</dt><dd>参照 CREME 的方法句，用 we 说明交叉设置，再让 operator 作结果句主语。保留 strong 的力度，结尾明确崩落的是编辑表现。</dd></div></dl>
+</article>
+<article id="edit-27" class="p1" data-priority="P1" data-section="method" data-line="48">
+<div class="cardhead"><div class="row"><h3><a href="#edit-27">#27</a>给两项干预共用一个结果变量</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.3 · 迁移机制 · PDF 第 6 页 · 审稿行 337–340</span><code>paper_ACL/sections/method.tex:48</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Within</mark> controlled \textsc{AP} at L1, $P{=}I$ ($\lambda{=}10$) barely <mark>moves</mark> $H$, whereas $\lambda{=}1$ restores Llama-3.1 ($0.033{\to}0.518$) and DeepSeek ($0.157{\to}0.428$).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>In</mark> controlled \textsc{AP} at L1, $P{=}I$ ($\lambda{=}10$) barely <mark>changes</mark> $H$, whereas $\lambda{=}1$ restores <mark>it on </mark>Llama-3.1 ($0.033{\to}0.518$) and DeepSeek ($0.157{\to}0.428$).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>barely moves 带口语色彩，restores Llama-3.1 则容易理解为恢复模型本身。</dd></div><div><dt>修改理由</dt><dd>用 changes 和 restores 对照，it 直接回指 H。两对箭头仍紧跟相应模型。</dd></div></dl>
+</article>
+<article id="edit-28" class="p1" data-priority="P1" data-section="method" data-line="51">
+<div class="cardhead"><div class="row"><h3><a href="#edit-28">#28</a>理顺迁移评估与配对评估的关系</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.3 · 迁移机制 · PDF 第 6 页 · 审稿行 342–346</span><code>paper_ACL/sections/method.tex:51</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Because L1 never appears in</mark> the 30 LORO folds, we intervene on <mark>unmodified </mark>native \aedit <mark>across</mark> all 300 <mark>transfer request</mark> evaluations and <mark>their paired own-layer evaluations</mark> (post-hoc frozen diagnostics; Figure~\ref{fig:mech_interventions}b; App.~Table~\ref{tab:app_mech_exp}b).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Since none of</mark> the 30 LORO folds<mark> use L1</mark>, we intervene on native \aedit <mark>in</mark> all 300 <mark>paired</mark> evaluations <mark>of transferred </mark>and <mark>own layers</mark> (post-hoc frozen diagnostics; Figure~\ref{fig:mech_interventions}b; App.~Table~\ref{tab:app_mech_exp}b).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>unmodified native 重叠，transfer request evaluations and their paired own-layer evaluations 又把同一中心词写了两次。</dd></div><div><dt>修改理由</dt><dd>保留 native，直接并列迁移层与自选层。300 仍修饰评估次数，post-hoc frozen 和两处引用仍在原位。</dd></div></dl>
+</article>
+<article id="edit-29" class="p2" data-priority="P2" data-section="method" data-line="54">
+<div class="cardhead"><div class="row"><h3><a href="#edit-29">#29</a>去掉多余的方向词和破折号</h3><div class="rank">修改优先级<b>P2 · 细节打磨</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.3 · 迁移机制 · PDF 第 6 页 · 审稿行 357–361</span><code>paper_ACL/sections/method.tex:54</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">The paired \textbf{same-$\lambda$ transfer gap} shrinks by $\Delta{=}\mathrm{Gap}(10){-}\mathrm{Gap}(1){=}+0.115$ ($[+0.075, +0.155]$)<mark>---</mark>a $74.4\%$ ($[54.7\%, 93.5\%]$) <mark>reduction</mark> from $0.154$ <mark>down </mark>to $\mathrm{Gap}(1){=}0.039$ ($[+0.010, +0.070]$).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">The paired \textbf{same-$\lambda$ transfer gap} shrinks by $\Delta{=}\mathrm{Gap}(10){-}\mathrm{Gap}(1){=}+0.115$ ($[+0.075, +0.155]$)<mark>, </mark>a $74.4\%$ ($[54.7\%, 93.5\%]$) <mark>drop</mark> from $0.154$ to $\mathrm{Gap}(1){=}0.039$ ($[+0.010, +0.070]$).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>shrinks、reduction 与 down 在同一句反复表示下降。长破折号还把绝对变化与百分比隔开。</dd></div><div><dt>修改理由</dt><dd>用同位语说明相对降幅，用 from … to 交代端点。所有配对区间保持原有顺序。</dd></div></dl>
+</article>
+<article id="edit-30" class="p1" data-priority="P1" data-section="method" data-line="55">
+<div class="cardhead"><div class="row"><h3><a href="#edit-30">#30</a>让 gap 贯穿模型对比和折内拆分</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.3 · 迁移机制 · PDF 第 6 页 · 审稿行 361–371</span><code>paper_ACL/sections/method.tex:55</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>DeepSeek eliminates its</mark> gap ($-0.019$, $E_\ell{=}14.4$), <mark>Qwen3 stays</mark> unchanged ($+0.016$, $E_\ell{=}327.1 \gg 10$), and Llama-3.1 ($E_\ell{=}4.5$) <mark>drops </mark>from $0.339$ to $0.121$<mark>: splitting its frozen folds directly shows that</mark> its 7 L3 folds (72 requests) <mark>fall</mark> from $0.296$ to $0.007$ ($[-0.050, +0.064]$), while <mark>its</mark> 3 L0 folds (28 requests) retain a $0.389$ ($[+0.220, +0.563]$)<mark> gap</mark>, accounting for $96.1\%$ of Llama-3.1's residual (exploratory 2-candidate re-selection in App.~Table~\ref{tab:app_mech_exp}c).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>The</mark> gap <mark>disappears on DeepSeek </mark>($-0.019$, $E_\ell{=}14.4$), <mark>remains</mark> unchanged <mark>on Qwen3 </mark>($+0.016$, $E_\ell{=}327.1 \gg 10$), and <mark>falls on </mark>Llama-3.1 ($E_\ell{=}4.5$) from $0.339$ to $0.121$<mark>. In</mark> its 7 <mark>frozen </mark>L3 folds (72 requests)<mark>, the gap falls </mark>from $0.296$ to $0.007$ ($[-0.050, +0.064]$), while <mark>the</mark> 3 <mark>frozen </mark>L0 folds (28 requests) retain a <mark>gap of </mark>$0.389$ ($[+0.220, +0.563]$), accounting for $96.1\%$ of Llama-3.1's residual (exploratory 2-candidate re-selection in App.~Table~\ref{tab:app_mech_exp}c).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>drops 和 fall 的主语先是模型、后是 folds，实际下降的始终是差距。splitting its frozen folds directly shows that its 重复指代。</dd></div><div><dt>修改理由</dt><dd>以同一个 gap 串起三组模型，再用折别短语转到 L3 与 L0。末句保留残差占比和探索性重选的出处。</dd></div></dl>
+</article>
+<article id="edit-31" class="p1" data-priority="P1" data-section="method" data-line="58">
+<div class="cardhead"><div class="row"><h3><a href="#edit-31">#31</a>拆开 pre-frozen common 的多重修饰</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.3 · 迁移机制 · PDF 第 6 页 · 审稿行 373–379</span><code>paper_ACL/sections/method.tex:58</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>On</mark> 64 <mark>pre-frozen </mark>common \textsc{CF-Conf} subjects (disjoint from the scan) <mark>at</mark> scan-fixed layers <mark>(</mark>$\mathrm{Gap}_{64}(10){=}0.129\,[+0.081, +0.179]$<mark>), setting</mark> $\lambda{=}1$ on both layers raises $T_1$ ($0.514{\to}0.672$) and $A_1$ ($0.643{\to}0.681$; Llama-3.1 own \texttt{Gen} $0.555{\to}0.664$, \texttt{Loc} $0.938{\to}0.853$; Figure~\ref{fig:mech_interventions}b; App.~Table~\ref{tab:app_mech_exp}d).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>For</mark> 64 common \textsc{CF-Conf} subjects <mark>selected in advance </mark>(disjoint from the scan)<mark>, the</mark> scan-fixed layers <mark>yield </mark>$\mathrm{Gap}_{64}(10){=}0.129\,[+0.081, +0.179]$<mark>. Setting</mark> $\lambda{=}1$ on both layers raises $T_1$ ($0.514{\to}0.672$) and $A_1$ ($0.643{\to}0.681$; Llama-3.1 own \texttt{Gen} $0.555{\to}0.664$, \texttt{Loc} $0.938{\to}0.853$; Figure~\ref{fig:mech_interventions}b; App.~Table~\ref{tab:app_mech_exp}d).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>pre-frozen common … subjects 和 scan-fixed layers 连用，让预先确定的对象与扫描确定的对象不易分辨。</dd></div><div><dt>修改理由</dt><dd>将 selected in advance 紧接主体，先交代扫描固定层上的原始差距，再写两层参数调整后的结果。保留样本互斥条件。</dd></div></dl>
+</article>
+<article id="edit-32" class="p0" data-priority="P0" data-section="method" data-line="60">
+<div class="cardhead"><div class="row"><h3><a href="#edit-32">#32</a>补全 trade 的含义，解除并列歧义</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§5.3 · 迁移机制 · PDF 第 6 页 · 审稿行 385–390</span><code>paper_ACL/sections/method.tex:60</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Thus, fixed ridge shrinkage is a primary controllable cause of early-layer transfer failure in this single-layer setup<mark>---though</mark> $P{\times}\lambda$ interactions <mark>and</mark> energy-specific <mark>versus</mark> uniform scaling<mark> remain unseparated, and lowering</mark> $\lambda$ <mark>trades</mark> own-layer \texttt{Loc} on Llama-3.1.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Thus, fixed ridge shrinkage is a primary controllable cause of early-layer transfer failure in this single-layer setup<mark>. We do not isolate </mark>$P{\times}\lambda$ interactions <mark>or distinguish </mark>energy-specific <mark>from</mark> uniform scaling<mark>. Lowering</mark> $\lambda$ <mark>reduces</mark> own-layer \texttt{Loc} on Llama-3.1.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>trades own-layer Loc 缺少交易的另一端。interactions and energy-specific versus uniform scaling remain unseparated 又把两种未分离的内容混在一起。</dd></div><div><dt>修改理由</dt><dd>保留 a primary controllable cause 原样。分开说清交互作用和两种缩放，直接用 reduces 表达原稿已报告的方向。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-evaluation"><div class="chhead"><h2>探针评估　<small lang="en">6 · Can Pre-Edit Response Scale Guide Layer Reuse?</small></h2><span class="index count">10 条</span></div><p>逐处核对跨层与跨请求的单位、前缀与事实的区别。保留主参考集和额外十组的范围。</p>
+<article id="edit-33" class="p2" data-priority="P2" data-section="evaluation" data-line="46">
+<div class="cardhead"><div class="row"><h3><a href="#edit-33">#33</a>区分离线投票和在线评分</h3><div class="rank">修改优先级<b>P2 · 细节打磨</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.1 · 探针评估 · PDF 第 6 页 · 审稿行 410–415</span><code>paper_ACL/sections/evaluation.tex:46</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">In \textbf{\opstatic}, each reference prompt votes for its top layer and the plurality winner is reused offline (ties broken by mean $S_\ell$, then lower index)<mark>;</mark> \textbf{Dynamic \oprank} scores each test request online, and \textsc{Max-Mean} picks the layer with highest mean $S_\ell$.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">In \textbf{\opstatic}, each reference prompt votes for its top layer<mark>,</mark> and the plurality winner is reused offline (ties broken by mean $S_\ell$, then lower index)<mark>.</mark> \textbf{Dynamic \oprank} scores each test request online, and \textsc{Max-Mean} picks the layer with <mark>the </mark>highest mean $S_\ell$.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>一个分号连接三个策略，末尾 with highest mean 缺少定冠词。</dd></div><div><dt>修改理由</dt><dd>将投票和决胜规则放在一起，再对照另两种选择方式。保留先均分、后层号的顺序。</dd></div></dl>
+</article>
+<article id="edit-34" class="p1" data-priority="P1" data-section="evaluation" data-line="56">
+<div class="cardhead"><div class="row"><h3><a href="#edit-34">#34</a>对齐两种相关性的比较单位</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.2 · 探针评估 · PDF 第 7 页 · 审稿行 431–434</span><code>paper_ACL/sections/evaluation.tex:56</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Consistent with Section~\ref{sec:empirical}, <mark>scan mean</mark> proxy scores correlate strongly with layer quality ($\rho{=}0.799$)<mark>, versus $0.060$ across</mark> requests at a fixed layer (App.~\ref{app:emp}).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Consistent with Section~\ref{sec:empirical}, <mark>layer-mean</mark> proxy scores correlate strongly with layer quality <mark>on the scan </mark>($\rho{=}0.799$)<mark>. Across</mark> requests at a fixed layer<mark>, the correlation is $0.060$ </mark>(App.~\ref{app:emp}).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>scan mean proxy scores 连用四个名词，versus 后直接给数字，与前面的 correlate strongly 不平行。</dd></div><div><dt>修改理由</dt><dd>用 layer-mean 标记第一项的聚合层级。第二句把固定层内的相关性与之对照，保留 strongly 和第 4 节的呼应。</dd></div></dl>
+</article>
+<article id="edit-35" class="p0" data-priority="P0" data-section="evaluation" data-line="76">
+<div class="cardhead"><div class="row"><h3><a href="#edit-35">#35</a>把剩余的一组写成可读的表注</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.2 · 探针评估 · PDF 第 7 页 · 表 3 表注（无独立审稿行号，引用见第 8 页审稿行 467）</span><code>paper_ACL/sections/evaluation.tex:76</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Llama-3.1/\textsc{ROME} on \textsc{ZsRE-Conf} (200 test edits, 400 locality prompts<mark>;</mark> remaining 1/10<mark> additional set</mark> picks L2<mark>,</mark> $H{=}.249$).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Llama-3.1/\textsc{ROME} on \textsc{ZsRE-Conf} (200 test edits, 400 locality prompts<mark>). The </mark>remaining <mark>additional set (</mark>1/10<mark>)</mark> picks L2 <mark>(</mark>$H{=}.249$).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>remaining 1/10 additional set picks 把分数直接当单数名词的限定语，且缺少冠词。</dd></div><div><dt>修改理由</dt><dd>先给样本规模，再用 remaining … 和括号里的比例标明唯一一组。H 仍与 L2 相邻。</dd></div></dl>
+</article>
+<article id="edit-36" class="p0" data-priority="P0" data-section="evaluation" data-line="82">
+<div class="cardhead"><div class="row"><h3><a href="#edit-36">#36</a>直接比较两个分量的点估计</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.2 · 探针评估 · PDF 第 8 页 · 审稿行 459–464</span><code>paper_ACL/sections/evaluation.tex:82</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Across all 60 <mark>ten-set </mark>pairs, the $+0.026$ gap <mark>splits into a</mark> larger <mark>point estimate from</mark> frequency <mark>shift</mark> ($+0.021$) than matching ($+0.006$<mark>;</mark> $F{-}M$ CI spans zero<mark>), and drops</mark> to $+0.007$ without Llama-3.1/\textsc{ROME} (App.~Table~\ref{tab:app_ten_set_zsre}c).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Across all 60 pairs<mark> in ten sets</mark>, the <mark>estimated contribution to the </mark>$+0.026$ gap <mark>is</mark> larger <mark>for</mark> frequency <mark>shifts</mark> ($+0.021$) than <mark>for </mark>matching ($+0.006$<mark>), though the </mark>$F{-}M$ CI spans zero<mark>. The gap falls </mark>to $+0.007$ without Llama-3.1/\textsc{ROME} (App.~Table~\ref{tab:app_ten_set_zsre}c).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>splits into a larger point estimate … than … 缺少与 split into 搭配的并列成分。60 ten-set pairs 还可能被读成 60 对十组集合。</dd></div><div><dt>修改理由</dt><dd>先明确十组中的 60 个组合，再并列两个估计值。区间跨零仍直接修饰两者之差，最后一句回到总差距。</dd></div></dl>
+</article>
+<article id="edit-37" class="p0" data-priority="P0" data-section="evaluation" data-line="85">
+<div class="cardhead"><div class="row"><h3><a href="#edit-37">#37</a>明确最初出错的是输出</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.2 · 探针评估 · PDF 第 8 页 · 审稿行 467–470</span><code>paper_ACL/sections/evaluation.tex:85</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Spillover probes</mark> \emph{other subjects}, whereas \textsc{ZsRE} \texttt{Loc} rewards retaining pre-edit prefixes on \emph{other prompts about the edited subject}, $373/400$ <mark>of which</mark> are <mark>initially </mark>wrong.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>We probe spillover on </mark>\emph{other subjects}, whereas \textsc{ZsRE} \texttt{Loc} rewards retaining pre-edit prefixes on \emph{other prompts about the edited subject}<mark>. Initially</mark>, $373/400$ <mark>prefixes</mark> are wrong.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>of which 最近的复数名词是 prompts，容易读成提示本身有误。Spillover probes 也可能被读成名词短语。</dd></div><div><dt>修改理由</dt><dd>改用 we 说明测量对象，末句用前缀作主语。保留两处斜体，突出跨主体与同一主体其他提示的区别。</dd></div></dl>
+</article>
+<article id="edit-38" class="p0" data-priority="P0" data-section="evaluation" data-line="87">
+<div class="cardhead"><div class="row"><h3><a href="#edit-38">#38</a>让正确性分组对应输出而非层号</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.2 · 探针评估 · PDF 第 8 页 · 审稿行 476–481</span><code>paper_ACL/sections/evaluation.tex:87</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Stratifying by initial correctness, </mark>L23 <mark>keeps</mark> $12/27$ initially correct prefixes vs.\ $8/27$ at L1<mark>, while lifting retention on</mark> initially wrong <mark>prompts</mark> from $99/373$ to $207/373$ <mark>(</mark>$108/112$<mark>,</mark> $96.4\%$<mark>,</mark> of <mark>new retentions) with</mark> alias accuracy <mark>near</mark> flat ($3.5\%$ vs.\ $4.0\%$).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">L23 <mark>retains</mark> $12/27$ initially correct prefixes vs.\ $8/27$ at L1<mark>. Retention of</mark> initially wrong <mark>prefixes rises </mark>from $99/373$ to $207/373$<mark>, accounting for </mark>$108/112$ <mark>(</mark>$96.4\%$<mark>)</mark> of <mark>newly retained prefixes, while </mark>alias accuracy <mark>stays nearly </mark>flat ($3.5\%$ vs.\ $4.0\%$).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Stratifying …, L23 让层号变成分组者。initially wrong prompts 错置修饰，near flat 和括号里的三处逗号也打断对照。</dd></div><div><dt>修改理由</dt><dd>直接按初始前缀正误对照。两个层号与计数就近配对，新增保留中的比例和别名准确率仍各有归属。</dd></div></dl>
+</article>
+<article id="edit-39" class="p0" data-priority="P0" data-section="evaluation" data-line="88">
+<div class="cardhead"><div class="row"><h3><a href="#edit-39">#39</a>删掉 keeping … retained 的重复</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.2 · 探针评估 · PDF 第 8 页 · 审稿行 481–483</span><code>paper_ACL/sections/evaluation.tex:88</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Behavioral stability has independent value, yet \textsc{ZsRE}'s metric mainly rewards <mark>keeping</mark> initially incorrect output prefixes<mark> retained</mark>.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Behavioral stability has independent value, yet \textsc{ZsRE}'s metric mainly rewards <mark>retaining</mark> initially incorrect output prefixes.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>keeping 和 retained 表达同一个保留动作，两个谓词把整组宾语夹在中间。</dd></div><div><dt>修改理由</dt><dd>retaining 一词就能承接 rewards。句首对行为稳定性价值的肯定及 mainly 的范围完全保留。</dd></div></dl>
+</article>
+<article id="edit-40" class="p1" data-priority="P1" data-section="evaluation" data-line="107">
+<div class="cardhead"><div class="row"><h3><a href="#edit-40">#40</a>给 varies 补上主语</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.3 · 探针评估 · PDF 第 8 页 · 表 4 表注（无独立审稿行号，引用见第 8 页审稿行 489）</span><code>paper_ACL/sections/evaluation.tex:107</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Probe direction $\times$ response scale for \aedit layer selection (three models, ten sets, all layers $\mathcal{C}_0$<mark>; varies</mark> the selector <mark>while keeping</mark> the final editor fixed<mark>;</mark> App.~Table~\ref{tab:app_unified_scale}).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Probe direction $\times$ response scale for \aedit layer selection (three models, ten sets, all layers $\mathcal{C}_0$<mark>). We vary </mark>the selector <mark>and keep</mark> the final editor fixed <mark>(</mark>App.~Table~\ref{tab:app_unified_scale}).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>括号内先列条件，随后直接接 varies，前面的 direction × scale 无法自然充当施事。</dd></div><div><dt>修改理由</dt><dd>把图表对象留在首句，用 we 并列说明变化项与固定项，延续 FiDAL 表注先交代对象的写法。</dd></div></dl>
+</article>
+<article id="edit-41" class="p0" data-priority="P0" data-section="evaluation" data-line="112">
+<div class="cardhead"><div class="row"><h3><a href="#edit-41">#41</a>分开控制动作、得分增益和层选择</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.3 · 探针评估 · PDF 第 8 页 · 审稿行 487–494</span><code>paper_ACL/sections/evaluation.tex:112</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Holding</mark> the final <mark>\aedit </mark>editor <mark>fixed while varying</mark> the selector over all layers ($\mathcal{C}_0$; Table~\ref{tab:mech_summary})<mark>, adding</mark> layer-mean bare scale $\bar{c}_\ell$ <mark>lifts bare-direction $H$ by $+0.260$ on \textsc{CF-Conf} and $+0.215$ on \textsc{ZsRE-Conf} by moving</mark> all 40 DeepSeek/Llama-3.1 runs out of L0--3 <mark>while keeping</mark> Qwen3 at L5--7<mark>; projected-vs-bare</mark> intervals span zero at every scale.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>We fix </mark>the final editor <mark>(\aedit) and vary</mark> the selector over all layers ($\mathcal{C}_0$; Table~\ref{tab:mech_summary})<mark>. Adding the </mark>layer-mean bare scale $\bar{c}_\ell$ <mark>moves</mark> all 40 DeepSeek/Llama-3.1 runs out of L0--3 <mark>and keeps</mark> Qwen3 at L5--7<mark>, thereby raising bare-direction $H$ by $+0.260$ on \textsc{CF-Conf} and $+0.215$ on \textsc{ZsRE-Conf}. Projected--bare </mark>intervals span zero at every scale.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Holding …, adding … 的两个动名词相互牵制，后面 by … by moving … while keeping 又让数字和解释争夺句子中心。</dd></div><div><dt>修改理由</dt><dd>仿照 CleanTest 第 3 页，用 we 交代控制动作。让 adding 统领选层变化，再用 thereby 引出两项增益，保留原有因果方向。</dd></div></dl>
+</article>
+<article id="edit-42" class="p1" data-priority="P1" data-section="evaluation" data-line="115">
+<div class="cardhead"><div class="row"><h3><a href="#edit-42">#42</a>展开括号内的批量测量记录</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§6.3 · 探针评估 · PDF 第 8 页 · 审稿行 503–507</span><code>paper_ACL/sections/evaluation.tex:115</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Because</mark> \textsc{ROME}<mark> theoretically fixes</mark> $c_0{=}1$ (<mark>measured </mark>batched $0.928$--$1.048$), <mark>its</mark> selection relies on context transfer and spillover rather than scale<mark>; overall</mark>, coarse editor-specific scale explains most of \aedit's offline benefit.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>With</mark> \textsc{ROME}<mark>,</mark> $c_0{=}1$ <mark>in theory </mark>(batched <mark>values span </mark>$0.928$--$1.048$), <mark>so</mark> selection relies on context transfer and spillover rather than scale<mark>. Overall</mark>, coarse editor-specific scale explains most of \aedit's offline benefit.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>measured batched 后直接接区间，连续两个分词没有说明区间与测量值之间的关系。分号还把总体结论接在 ROME 的原因从句后。</dd></div><div><dt>修改理由</dt><dd>用复数名词和范围动词承接实测区间。句号划定 ROME 推论的终点，下一句才归纳另一编辑器的收益。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-conclusion"><div class="chhead"><h2>结论　<small lang="en">7 · Conclusion</small></h2><span class="index count">3 条</span></div><p>首句用 how 与 what 并列概括主线，末句三个动词平行收束。两处保留。</p>
+<article id="edit-43" class="p1" data-priority="P1" data-section="conclusion" data-line="2">
+<div class="cardhead"><div class="row"><h3><a href="#edit-43">#43</a>把结论从句末的分词串中提出来</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§7 · 结论 · PDF 第 8 页 · 审稿行 520–526</span><code>paper_ACL/sections/conclusion.tex:2</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Across our scan and complete held-out matrices on \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers show no consistent positive matching on average under our <mark>tested </mark>protocols despite large outcome-informed headroom<mark>, leaving layer</mark> frequencies <mark>as</mark> the <mark>main driver over</mark> uniform selection.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Across our scan and complete held-out matrices on \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers show no consistent positive matching on average under our protocols despite large outcome-informed headroom<mark>. Layer</mark> frequencies <mark>largely explain </mark>the <mark>gap with</mark> uniform selection.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>under … despite … leaving … 让协议范围、可提升空间和主要来源连续后置，main driver over 也缺少明确的比较量。</dd></div><div><dt>修改理由</dt><dd>用同段第二句点明与均匀选择相比，层频率主导的是得分差。保留 on average、no consistent 和 headroom 的原有限定。</dd></div></dl>
+</article>
+<article id="edit-44" class="p0" data-priority="P0" data-section="conclusion" data-line="5">
+<div class="cardhead"><div class="row"><h3><a href="#edit-44">#44</a>保持归因力度，理顺两种降幅</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§7 · 结论 · PDF 第 8 页 · 审稿行 530–537</span><code>paper_ACL/sections/conclusion.tex:5</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Native interventions implicate fixed ridge regularization <mark>against small</mark> early-layer key norms<mark>: relaxing</mark> $\lambda\!: 10{\to}1$ cuts the same-$\lambda$ gap by $74.4\%$ on the scan ($0.154{\to}0.039$; $95.7\%$ vs.\ \aedit's $\lambda{=}10$ reference) and from $0.129$ to $0.009$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Native interventions implicate fixed ridge regularization <mark>when</mark> early-layer key norms <mark>are small. Lowering </mark>$\lambda\!: 10{\to}1$ cuts the same-$\lambda$ gap by $74.4\%$ on the scan ($0.154{\to}0.039$; $95.7\%$ vs.\ \aedit's $\lambda{=}10$ reference) and <mark>cuts it </mark>from $0.129$ to $0.009$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>against 仍可能把小范数误读为正则化的目标。长括注之后 and from 与较远的 by 对应，读者要回找动词。</dd></div><div><dt>修改理由</dt><dd>与摘要一致，先用 when 限定机制。第二次用 cuts it 引出绝对端点，不把固定参照的恢复率当作同参数降幅。</dd></div></dl>
+</article>
+<article id="edit-45" class="p1" data-priority="P1" data-section="conclusion" data-line="6">
+<div class="cardhead"><div class="row"><h3><a href="#edit-45">#45</a>消除 this scale 的近邻歧义</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>§7 · 结论 · PDF 第 8 页 · 审稿行 537–540</span><code>paper_ACL/sections/conclusion.tex:6</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Probing <mark>this</mark> scale enables unlabeled offline reuse on \textsc{CounterFact}, yet our \textsc{ZsRE} case shows stable votes fail when locality rewards retaining initially wrong prefixes.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Probing <mark>pre-edit response </mark>scale enables unlabeled offline reuse on \textsc{CounterFact}, yet our \textsc{ZsRE} case shows <mark>that </mark>stable votes fail when locality rewards retaining initially wrong prefixes.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>上句最后出现的是正则化参数和恢复比例，this scale 要回溯到第 6 节才能确认所指。</dd></div><div><dt>修改理由</dt><dd>直接沿用第 6 节的 pre-edit response scale。shows 后补出 that，让 stable votes 成为从句主语。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-limitations"><div class="chhead"><h2>局限性　<small lang="en">Limitations</small></h2><span class="index count">3 条</span></div><p>只修原有限定的语法关系，尤其是并列宾语、动词和否定范围。</p>
+<article id="edit-46" class="p0" data-priority="P0" data-section="limitations" data-line="3">
+<div class="cardhead"><div class="row"><h3><a href="#edit-46">#46</a>修复 know 后不平行的宾语</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>Limitations · 局限性 · PDF 第 9 页 · 审稿行 552–556</span><code>paper_ACL/sections/limitations.tex:3</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">\textsc{CounterFact} eligibility requires the base model to know the old answer and at least one <mark>base-correct </mark>neighborhood, so results do not extrapolate directly to injecting previously unknown facts.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">\textsc{CounterFact} eligibility requires the base model to know the old answer and <mark>answer </mark>at least one neighborhood<mark> prompt correctly</mark>, so results do not extrapolate directly to injecting previously unknown facts.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>know the old answer and at least one base-correct neighborhood 会读成模型“知道一个邻域”，丢失正确回答的动作。</dd></div><div><dt>修改理由</dt><dd>以 know 和 answer 两个动词分别对应旧答案和邻域提示。保留 at least one 及外推范围。</dd></div></dl>
+</article>
+<article id="edit-47" class="p0" data-priority="P0" data-section="limitations" data-line="9">
+<div class="cardhead"><div class="row"><h3><a href="#edit-47">#47</a>让研究者承担动作，修复否定列表</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>Limitations · 局限性 · PDF 第 9 页 · 审稿行 570–580</span><code>paper_ACL/sections/limitations.tex:9</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Our native \aedit interventions are</mark> post-hoc frozen diagnostics <mark>that</mark> establish same-$\lambda$ gap shrinkage on fixed LORO folds, <mark>exploratory</mark> 2-candidate re-selection over \textsc{Scan-best} pairs, and same-$\lambda$ closure on 64 held-out \textsc{CF-Conf} subjects<mark>, but</mark> do not perform unbiased all-layer re-calibration under $\lambda{=}1$, full $P{\times}\lambda$ factorials (so <mark>$P{=}I$ </mark>near-zero recovery is established only at $\lambda{=}10$), or <mark>separate</mark> energy-dependent scaling from uniform update amplification.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>In</mark> post-hoc frozen diagnostics <mark>with native \aedit, we </mark>establish same-$\lambda$ gap shrinkage on fixed LORO folds, <mark>explore</mark> 2-candidate re-selection over \textsc{Scan-best} pairs, and <mark>establish </mark>same-$\lambda$ closure on 64 held-out \textsc{CF-Conf} subjects<mark>. We</mark> do not perform unbiased all-layer re-calibration under $\lambda{=}1$, <mark>run </mark>full $P{\times}\lambda$ factorials (so near-zero recovery <mark>with $P{=}I$ </mark>is established only at $\lambda{=}10$), or <mark>distinguish</mark> energy-dependent scaling from uniform update amplification.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>interventions … establish … re-selection 搭配不当，do not perform 后又混入动词 separate，读者需回读确定否定范围。</dd></div><div><dt>修改理由</dt><dd>先并列已做的三件事，再让 we 统领三个并列动词。原文已有的 λ 条件仍紧贴全因子部分，既不扩大也不缩小。</dd></div></dl>
+</article>
+<article id="edit-48" class="p0" data-priority="P0" data-section="limitations" data-line="11">
+<div class="cardhead"><div class="row"><h3><a href="#edit-48">#48</a>使归一化约定和不变性各有谓语</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>Limitations · 局限性 · PDF 第 9 页 · 审稿行 581–584</span><code>paper_ACL/sections/limitations.tex:11</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Response scale <mark>is defined under</mark> native normalization <mark>rather than a reparameterization-invariant measure, </mark>and <mark>testing</mark> one $\sqrt{(\ell{+}1)/L}$ curve does not rule out other depth rules.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Response scale <mark>depends on</mark> native normalization and <mark>is not invariant to reparameterization. Testing </mark>one $\sqrt{(\ell{+}1)/L}$ curve does not rule out other depth rules.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>defined under native normalization rather than a … measure 将定义条件与度量属性并列，under 无法同时支配两项。</dd></div><div><dt>修改理由</dt><dd>用 depends on 说明归一化依赖，直接说明不具备重参数化不变性。把规则覆盖范围留在同段下一句。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-ethics"><div class="chhead"><h2>伦理说明　<small lang="en">Ethical Considerations</small></h2><span class="index count">1 条</span></div><p>沿用原有风险描述和 should 的规范力度。仅处理末句的三项核查动作。</p>
+<article id="edit-49" class="p1" data-priority="P1" data-section="ethics" data-line="5">
+<div class="cardhead"><div class="row"><h3><a href="#edit-49">#49</a>让三个审查动作平行</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>Ethical Considerations · 伦理说明 · PDF 第 9 页 · 审稿行 608–611</span><code>paper_ACL/sections/ethics.tex:5</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Real-world</mark> deployments should therefore <mark>independently audit</mark> target <mark>truth</mark>, retention of correct knowledge, and unintended behavioral spillover.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>In real-world </mark>deployments<mark>, independent audits </mark>should therefore <mark>verify</mark> target <mark>facts</mark>, <mark>check </mark>retention of correct knowledge, and <mark>detect </mark>unintended behavioral spillover.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>audit target truth 逐字压缩了“核实目标事实是否为真”，retention of correct knowledge 也把动作埋进名词。</dd></div><div><dt>修改理由</dt><dd>把三个名词改写成 verify、check 和 detect 引出的并列动作。保留独立核查、should 和原有三个对象，不加入额外要求。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="s-appendix"><div class="chhead"><h2>附录　<small lang="en">Appendix A–D</small></h2><span class="index count">19 条</span></div><p>按 A–D 和源文件顺序排列。保留表内缩写、统计细节、原始阈值和全部公式，处理定义句、协议描述及表注中的压缩表达。</p>
+<article id="edit-50" class="p0" data-priority="P0" data-section="appendix" data-line="37">
+<div class="cardhead"><div class="row"><h3><a href="#edit-50">#50</a>分开记号定义与参数设置</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 A · 附录 · PDF 第 11 页 · 审稿行 814–817</span><code>paper_ACL/sections/appendix.tex:37</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">For single-request \aedit <mark>with </mark>zero cumulative cache, <mark>write</mark> $\mathbf{p} = P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}$ <mark>for</mark> orthogonal null-space projector $P_\ell$ and $\lambda{=}10$.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">For single-request \aedit <mark>(</mark>zero cumulative cache<mark>)</mark>, <mark>set</mark> $\mathbf{p} = P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}$<mark>, with the </mark>orthogonal null-space projector $P_\ell$ and $\lambda{=}10$.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>write … for orthogonal null-space projector … and … 容易读成前面的向量代表投影算子与参数，projector 前也少冠词。</dd></div><div><dt>修改理由</dt><dd>用 set 定义向量，with 引出投影算子和参数。公式和默认参数均原样保留。</dd></div></dl>
+</article>
+<article id="edit-51" class="p1" data-priority="P1" data-section="appendix" data-line="43">
+<div class="cardhead"><div class="row"><h3><a href="#edit-51">#51</a>把筛除条件与结果放到一起</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 A · 附录 · PDF 第 11 页 · 审稿行 827–832</span><code>paper_ACL/sections/appendix.tex:43</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Across all</mark> 86,240 prompt--layer entries (two benchmarks, 11 sets of 20 prompts, <mark>and </mark>196 model--editor--layer entries), <mark>requiring $c_0 &gt; 0$ and $\|\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}\|_2^2 &gt; 10^{-12}$ drops only 4 entries (</mark>one main \textsc{CF-Conf} Qwen3/\aedit prompt<mark>;</mark> 0 on the ten additional sets).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Requiring $c_0 &gt; 0$ and $\|\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}\|_2^2 &gt; 10^{-12}$ excludes only 4 of </mark>86,240 prompt--layer entries (two benchmarks, 11 sets of 20 prompts, 196 model--editor--layer entries), <mark>all from</mark> one main \textsc{CF-Conf} Qwen3/\aedit prompt <mark>(</mark>0 on the ten additional sets).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Across all … 后先插入整套计数分解，再交代阈值和剔除量，读者要跨过近两行才能找到动作。</dd></div><div><dt>修改理由</dt><dd>让两个阈值直接支配筛除结果，随后给出条目的构成和出处。保留主集与额外集合的区别。</dd></div></dl>
+</article>
+<article id="edit-52" class="p1" data-priority="P1" data-section="appendix" data-line="45">
+<div class="cardhead"><div class="row"><h3><a href="#edit-52">#52</a>把六项尺度控制从分号链还原为定义</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 A · 附录 · PDF 第 11 页 · 审稿行 836–847</span><code>paper_ACL/sections/appendix.tex:45</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">For Table~\ref{tab:app_unified_scale} <mark>(sharing</mark> one <mark>valid candidate</mark> mask per domain before ranking and voting<mark>):</mark> \emph{Unit} <mark>sets</mark> $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}/\|\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}\|_2^2$<mark>;</mark> \emph{MeanSc} <mark>multiplies</mark> bare-unit channels by reference-set mean $\bar{c}_\ell$ of valid positive \aedit $c_0$<mark>;</mark> \emph{Piecewise} replaces $\bar{c}_\ell$ with <mark>two </mark>arithmetic <mark>region </mark>means over valid layers in $\mathcal{C}\cap\{0..3\}$ and $\mathcal{C}\cap\{4..L{-}1\}$<mark>;</mark> \emph{Quad} fits $\log \bar{c}_\ell = a + b z_\ell + c z_\ell^2$ on standardized depth $z_\ell$ <mark>within each</mark> candidate set using reference prompts<mark> only (no outcome labels);</mark> \emph{Sqrt} <mark>multiplies</mark> bare-unit channels by editor-agnostic $\sqrt{(\ell{+}1)/L}$<mark>;</mark> \emph{Bare-T+B} <mark>replaces $T_\ell$ with</mark> $c_0$ <mark>while retaining</mark> $B_\ell$.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">For Table~\ref{tab:app_unified_scale}<mark>, we share </mark>one <mark>valid-layer</mark> mask per domain before ranking and voting<mark>.</mark> \emph{Unit} <mark>uses</mark> $\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}/\|\tilde{\mathbf{k}}_\ell^{\mathrm{bare}}\|_2^2$<mark>.</mark> \emph{MeanSc} <mark>scales</mark> bare-unit channels by <mark>the </mark>reference-set mean $\bar{c}_\ell$ of valid positive \aedit $c_0$ <mark>values. </mark>\emph{Piecewise} replaces $\bar{c}_\ell$ with arithmetic means over valid layers in $\mathcal{C}\cap\{0..3\}$ and $\mathcal{C}\cap\{4..L{-}1\}$<mark>.</mark> \emph{Quad} fits $\log \bar{c}_\ell = a + b z_\ell + c z_\ell^2$ on standardized depth $z_\ell$ <mark>per</mark> candidate set using <mark>only unlabeled </mark>reference prompts<mark>.</mark> \emph{Sqrt} <mark>scales</mark> bare-unit channels by <mark>the </mark>editor-agnostic <mark>factor </mark>$\sqrt{(\ell{+}1)/L}$<mark>.</mark> \emph{Bare-T+B} <mark>uses</mark> $c_0$ <mark>for $T_\ell$ and keeps </mark>$B_\ell$.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>For Table … (sharing …) 没有交代谁共享掩码。后面五个分号连续切换方法，sets 后还缺少被设定的对象。</dd></div><div><dt>修改理由</dt><dd>先交代每个域共用的掩码和操作顺序。各方法名直接接 uses、scales 或 fits，保持同段和原顺序，避免改动式子。</dd></div></dl>
+</article>
+<article id="edit-53" class="p1" data-priority="P1" data-section="appendix" data-line="49">
+<div class="cardhead"><div class="row"><h3><a href="#edit-53">#53</a>让决胜规则与其影响分句对应</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 A · 附录 · PDF 第 11 页 · 审稿行 853–861</span><code>paper_ACL/sections/appendix.tex:49</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Static voting breaks <mark>vote </mark>ties by mean $S_\ell$ then lowest index<mark>; highest-index</mark> tie-breaking shifts ten-set macro $H$ by $+.004\,[-.001,+.009]$ (CF) and $-.005\,[-.019,+.010]$ (ZsRE)<mark>, and on</mark> main \textsc{ZsRE-Conf} moves DeepSeek/\aedit from L22 ($.217$) to L27 ($.029$), <mark>lowering</mark> the six-pair <mark>average</mark> from $.319$ to $.287$ <mark>(</mark>Llama-3.1/\textsc{ROME} <mark>keeps</mark> main<mark> L23</mark> and 9/10 additional <mark>L1 picks under every rule</mark>).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Static voting breaks ties by mean $S_\ell$<mark>,</mark> then lowest index<mark>. Highest-index</mark> tie-breaking shifts ten-set macro $H$ by $+.004\,[-.001,+.009]$ (CF) and $-.005\,[-.019,+.010]$ (ZsRE)<mark>. On the</mark> main \textsc{ZsRE-Conf} <mark>set it </mark>moves DeepSeek/\aedit from L22 ($.217$) to L27 ($.029$), <mark>cutting</mark> the six-pair <mark>mean</mark> from $.319$ to $.287$<mark>. All rules give </mark>Llama-3.1/\textsc{ROME} <mark>L23 (</mark>main<mark>)</mark> and <mark>L1 (</mark>9/10 additional <mark>sets</mark>).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Static voting breaks vote ties 重复 vote，另一个决胜规则又在长串数字后接 and on main … moves。</dd></div><div><dt>修改理由</dt><dd>先说默认规则，再报告最高索引规则的总体与个案结果。将 Llama 的稳定选择单列，同一规则下的比例不变。</dd></div></dl>
+</article>
+<article id="edit-54" class="p1" data-priority="P1" data-section="appendix" data-line="57">
+<div class="cardhead"><div class="row"><h3><a href="#edit-54">#54</a>分清区间宽度、单次对照和确定性界</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 A · 附录 · PDF 第 12 页 · 审稿行 880–888</span><code>paper_ACL/sections/appendix.tex:57</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Only 555 endpoints are <mark>unobserved</mark> across <mark>the </mark>six pairs (DS/\textsc{ROME} L28: 178; QW/\textsc{ROME} L22: 189; QW/\aedit L31: 188), giving <mark>interval</mark> width $[178/(200{\cdot}30)+377/(200{\cdot}36)]/6 = .0137$<mark>: while</mark> $Q=.1909$ <mark>vs.\</mark> frozen \textsc{Random} $=.2947$ <mark>gives</mark> $-.1038$, the deterministic sample bound <mark>against the unknown full-layer uniform mean </mark>is $[-.1141, -.1004]$ (<mark>two </mark>distinct estimands; <mark>the latter</mark> is not a CI for \textsc{Random}).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Only 555 endpoints are <mark>missing</mark> across six pairs (DS/\textsc{ROME} L28: 178; QW/\textsc{ROME} L22: 189; QW/\aedit L31: 188), giving <mark>a</mark> width <mark>of </mark>$[178/(200{\cdot}30)+377/(200{\cdot}36)]/6 = .0137$<mark>.</mark> $Q=.1909$ <mark>differs from </mark>frozen \textsc{Random} <mark>(</mark>$=.2947$<mark>) by</mark> $-.1038$<mark>. Against the unknown all-layer uniform mean</mark>, the deterministic sample bound is $[-.1141, -.1004]$ (distinct estimands; <mark>this</mark> is not a CI for \textsc{Random}).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>giving … : while … vs. … gives … 把宽度、冻结抽样的差值与另一估计量的界串成一条计算记录。</dd></div><div><dt>修改理由</dt><dd>让冻结抽样的差值和样本界各有清晰动词，保留两个估计目标不同以及后者并非置信区间的说明。</dd></div></dl>
+</article>
+<article id="edit-55" class="p1" data-priority="P1" data-section="appendix" data-line="104">
+<div class="cardhead"><div class="row"><h3><a href="#edit-55">#55</a>用动词说明正向结果能否通过校正</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 13 页 · 表 6(b) 表注（无独立审稿行号，引用见第 4 页审稿行 217）</span><code>paper_ACL/sections/appendix.tex:104</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Zero</mark> of 36 held-out panels <mark>are positive Holm-significant </mark>(0/18 on Scan).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>No positive matching gain survives Holm correction in any </mark>of <mark>the </mark>36 held-out panels (0/18 on Scan).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Zero of 36 … are positive Holm-significant 把两个形容词直接拼接，显著性归到面板本身。</dd></div><div><dt>修改理由</dt><dd>表注直接列出 Holm 校正后匹配显著为正的面板数，保持 36 与 0/18 的两个分母。</dd></div></dl>
+</article>
+<article id="edit-56" class="p2" data-priority="P2" data-section="appendix" data-line="127">
+<div class="cardhead"><div class="row"><h3><a href="#edit-56">#56</a>先写图中展示的时间，再附计时约定</h3><div class="rank">修改优先级<b>P2 · 细节打磨</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 14 页 · 图 5 图注（无独立审稿行号，引用见第 14 页审稿行 1014）</span><code>paper_ACL/sections/appendix.tex:127</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Timings exclude one-time factor construction; A100-80GB selection</mark> time across the six primary pairs (bars: min--max).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Selection</mark> time across the six primary pairs <mark>on an A100-80GB, excluding one-time factor construction </mark>(bars: min--max).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>分号后是没有谓语的 A100-80GB selection time …，设备名与时间连在一起像字段名。</dd></div><div><dt>修改理由</dt><dd>像 DECODE 图 1 一样先点明展示对象，再给阅读约定。保留设备、六组范围、误差棒和排除项。</dd></div></dl>
+</article>
+<article id="edit-57" class="p0" data-priority="P0" data-section="appendix" data-line="132">
+<div class="cardhead"><div class="row"><h3><a href="#edit-57">#57</a>把模型与编辑动作的施事分开</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 12 页 · 审稿行 891–895</span><code>paper_ACL/sections/appendix.tex:132</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>All models</mark> edit \texttt{mlp.down\_proj} in BF16 with greedy decoding (\texttt{max\_new\_tokens=12}), casefolded word-boundary alias matching (\texttt{Eff}/\texttt{Gen}), and base-correct \textsc{MMLU-500} <mark>logits</mark> ($204$/$349$/$376$) for \texttt{KR}.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>We</mark> edit <mark>each model's </mark>\texttt{mlp.down\_proj} in BF16 with greedy decoding (\texttt{max\_new\_tokens=12}), casefolded word-boundary alias matching (\texttt{Eff}/\texttt{Gen}), and <mark>logits on </mark>base-correct \textsc{MMLU-500} <mark>items</mark> ($204$/$349$/$376$) for \texttt{KR}.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>All models edit … 仿佛由模型编辑自身。base-correct … logits 也把答对题目说成了 logits 本身正确。</dd></div><div><dt>修改理由</dt><dd>用 we 明确谁执行编辑，正确性归于题目。别名匹配、解码参数、三组计数和 KR 仍各自对应。</dd></div></dl>
+</article>
+<article id="edit-58" class="p1" data-priority="P1" data-section="appendix" data-line="134">
+<div class="cardhead"><div class="row"><h3><a href="#edit-58">#58</a>把指标定义与初始正确率分开</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 12–13 页 · 审稿行 898–906</span><code>paper_ACL/sections/appendix.tex:134</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">\textsc{ZsRE-Conf} <mark>tests</mark> 1 paraphrase and 2 \texttt{Relation\_Specificity} prompts about the edited subject<mark>, setting</mark> $\texttt{Loc}=(m_1+m_2)/2\in\{0,0.5,1\}$ where $m_j$ checks <mark>retention of the </mark>pre-edit prefix (up to the <mark>word count of the </mark>first target <mark>alias</mark>)<mark>; only</mark> $14$/$27$/$16$ of $400$ <mark>prompts</mark> are <mark>initially </mark>correct ($3.5\%$--$6.8\%$)<mark>, and excluding</mark> 32 lexical-overlap items leaves 168 edits ($H{=}.221$ L1, $.497$ L23).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">\textsc{ZsRE-Conf} <mark>uses</mark> 1 paraphrase and 2 \texttt{Relation\_Specificity} prompts about the edited subject<mark>. We set </mark>$\texttt{Loc}=(m_1+m_2)/2\in\{0,0.5,1\}$<mark>,</mark> where $m_j$ checks pre-edit prefix <mark>retention </mark>(up to the first target <mark>alias's word count</mark>)<mark>. Only</mark> $14$/$27$/$16$ of $400$ <mark>initial answers </mark>are correct ($3.5\%$--$6.8\%$)<mark>. Excluding</mark> 32 lexical-overlap items leaves 168 edits ($H{=}.221$ L1, $.497$ L23).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>长 where 从句后用分号接正确率和排除条目，较难看出哪些数字仍是定义的一部分。</dd></div><div><dt>修改理由</dt><dd>先完成指标与长度定义，再交代正确率与排除结果。将 correct 落在初始回答上，保留模型顺序和两个层号。</dd></div></dl>
+</article>
+<article id="edit-59" class="p1" data-priority="P1" data-section="appendix" data-line="136">
+<div class="cardhead"><div class="row"><h3><a href="#edit-59">#59</a>补出统计量的计算动作</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 13 页 · 审稿行 911–913</span><code>paper_ACL/sections/appendix.tex:136</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Second</mark> moments (FP32) and projectors (eigenvalue <mark>threshold</mark> $|\mu|{&lt;}.02$) <mark>use</mark> disjoint \textsc{MMLU-Cal-512}.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>We derive second </mark>moments (FP32) and projectors (eigenvalue <mark>cutoff</mark> $|\mu|{&lt;}.02$) <mark>from</mark> disjoint \textsc{MMLU-Cal-512}<mark> data</mark>.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Second moments … and projectors … use disjoint … 把计算结果写成了取用数据的执行者，disjoint 后也缺中心名词。</dd></div><div><dt>修改理由</dt><dd>用 derive … from 标明数据来源，不改变精度或阈值。</dd></div></dl>
+</article>
+<article id="edit-60" class="p1" data-priority="P1" data-section="appendix" data-line="142">
+<div class="cardhead"><div class="row"><h3><a href="#edit-60">#60</a>把运行断言写成既有检查</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 13 页 · 审稿行 930–934</span><code>paper_ACL/sections/appendix.tex:142</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>The</mark> 1,174 <mark>cached </mark>\textsc{CF-Conf} transfer endpoints (587/layer across 200 shared subjects, 0 missing)<mark> come from prior runs asserting weight restoration before saving</mark>.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Prior runs verified weight restoration before caching </mark>1,174 \textsc{CF-Conf} transfer endpoints (587/layer across 200 shared subjects, 0 missing).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>runs asserting weight restoration before saving 像程序日志，saving 没有明确宾语。</dd></div><div><dt>修改理由</dt><dd>用 verified 明确保存前完成了什么检查。保留缓存来源、计数、缺失数和操作顺序。</dd></div></dl>
+</article>
+<article id="edit-61" class="p1" data-priority="P1" data-section="appendix" data-line="143">
+<div class="cardhead"><div class="row"><h3><a href="#edit-61">#61</a>修正 was focal on 的生硬搭配</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 13 页 · 审稿行 934–941</span><code>paper_ACL/sections/appendix.tex:143</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Originally,</mark> Dynamic \oprank <mark>was focal </mark>on GPT-J, Llama-3.1, and Qwen3 with a 20-request in-domain supervised baseline ($.660$ vs.\ $.675$ CF, $p_{\mathrm{H}}{=}.090$; $.322$ vs.\ $.463$ ZsRE, $p_{\mathrm{H}}{&lt;}.001$)<mark>; on</mark> the four Llama-3.1/Qwen3 pairs with that cache, main-set $H$ is $.622/.225$ (\fixed), $.655/.459$ (20-req.\ supervised), $.645/.303$ (\textsc{Scan-best}), and $.657/.374$ (\opstatic).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>We initially focused on </mark>Dynamic \oprank on GPT-J, Llama-3.1, and Qwen3 with a 20-request in-domain supervised baseline ($.660$ vs.\ $.675$ CF, $p_{\mathrm{H}}{=}.090$; $.322$ vs.\ $.463$ ZsRE, $p_{\mathrm{H}}{&lt;}.001$)<mark>. On</mark> the four Llama-3.1/Qwen3 pairs with that cache, main-set $H$ is $.622/.225$ (\fixed), $.655/.459$ (20-req.\ supervised), $.645/.303$ (\textsc{Scan-best}), and $.657/.374$ (\opstatic).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>was focal on 后连模型名和 with 基线，读者不易看出原研究以哪个方法为重点。</dd></div><div><dt>修改理由</dt><dd>让 we 承担研究动作，保留原研究以 Dynamic 为重点的含义。用句号划开原配置和有缓存的四组结果。</dd></div></dl>
+</article>
+<article id="edit-62" class="p0" data-priority="P0" data-section="appendix" data-line="149">
+<div class="cardhead"><div class="row"><h3><a href="#edit-62">#62</a>让研究者执行抽样，区间表示结果</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 14 页 · 审稿行 955–966</span><code>paper_ACL/sections/appendix.tex:149</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Scan</mark> matching CIs resample shared requests across panels (seed 202752; 10,000 global / 5,000 within-relation)<mark>;</mark> held-out global matching and <mark>full-200-subject</mark> \textsc{CF-Conf} transfer CIs sort <mark>the </mark>200 shared \texttt{case\_id} strings lexicographically and draw 10,000 shared 200-ID resamples (seed 4904, dropping DeepSeek's 13 ineligible IDs and renormalizing per draw<mark>;</mark> matching <mark>recomputes</mark> $p_\ell$, $\bar{H}_\ell$, and $\mathbb{E}_\pi[\bar{H}_\pi]$<mark>); within-relation</mark> CF <mark>resamples stratify</mark> within non-singleton <mark>relations</mark> (185/198/198; common-185 $+.001\,[-.005,+.007]$).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>For scan </mark>matching CIs<mark>, we </mark>resample shared requests across panels (seed 202752; 10,000 global / 5,000 within-relation)<mark>. For </mark>held-out global matching and <mark>200-subject</mark> \textsc{CF-Conf} transfer CIs<mark>, we </mark>sort 200 shared \texttt{case\_id} strings lexicographically and draw 10,000 shared 200-ID resamples (seed 4904, dropping DeepSeek's 13 ineligible IDs and renormalizing per draw<mark>). For </mark>matching<mark>, we recompute </mark>$p_\ell$, $\bar{H}_\ell$, and $\mathbb{E}_\pi[\bar{H}_\pi]$<mark>. For</mark> CF<mark>, we resample</mark> within non-singleton <mark>relation strata </mark>(185/198/198; common-185 $+.001\,[-.005,+.007]$).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>CIs resample … CIs sort … draw … 让区间执行排序和抽样。长分号链使两类重采样及分层规则难以对应。</dd></div><div><dt>修改理由</dt><dd>用 For …, we … 标出每种区间的计算动作，保留共享顺序、抽样次数、排除数、种子及重算量。</dd></div></dl>
+</article>
+<article id="edit-63" class="p1" data-priority="P1" data-section="appendix" data-line="151">
+<div class="cardhead"><div class="row"><h3><a href="#edit-63">#63</a>把抽样单位放在 resample 后</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 14 页 · 审稿行 969–975</span><code>paper_ACL/sections/appendix.tex:151</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Ten-set</mark> two-way intervals jointly resample ten set indices and 200 shared test IDs in \emph{prepared order} (the <mark>fixed row order of the </mark>frozen evaluation <mark>split</mark>; 10,000 draws, seed 202761; <mark>conditioning</mark> on fixed \textsc{Scan-best} layers)<mark>; ten-set</mark>, scale, objective, and intervention CIs are <mark>unadjusted </mark>exploratory <mark>intervals</mark>.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>For ten-set </mark>two-way intervals<mark>, we </mark>jointly resample ten set indices and 200 shared test IDs in \emph{prepared order} (the frozen evaluation <mark>split's row order</mark>; 10,000 draws, seed 202761; <mark>conditional</mark> on fixed \textsc{Scan-best} layers)<mark>. Ten-set</mark>, scale, objective, and intervention CIs are exploratory <mark>and unadjusted</mark>.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>intervals jointly resample 继续让区间承担抽样动作，长括注之后又用分号接另一条区间说明。</dd></div><div><dt>修改理由</dt><dd>开头点明两向区间对应的抽样，再用独立句交代原有的探索性和未校正属性。</dd></div></dl>
+</article>
+<article id="edit-64" class="p1" data-priority="P1" data-section="appendix" data-line="153">
+<div class="cardhead"><div class="row"><h3><a href="#edit-64">#64</a>把三种重采样方案与各自设置对应起来</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 B · 附录 · PDF 第 14 页 · 审稿行 979–991</span><code>paper_ACL/sections/appendix.tex:153</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Native \aedit interventions (Table~\ref{tab:app_mech_exp}b--d) pass <mark>zero-error</mark> parity <mark>gates</mark> (8/8, 14/14, 3/3; $0.00$<mark> max diff</mark>, 100\% \texttt{torch.equal} <mark>restore</mark>)<mark>: fixed-fold</mark> same-$\lambda$ <mark>uses</mark> 10,000 relation-stratified bootstraps (seed 4904; 300 transfer + 270 unique own-layer edits, <mark>reusing </mark>30 endpoints from 3 identical Qwen3 folds)<mark>;</mark> 2-candidate re-selection <mark>uses</mark> 2,000 stratified bootstraps (seed 202706; 109 edits completing $\{2,5\}$, $\{3,16\}$, $\{6,7\}$)<mark>; held-out</mark> same-$\lambda$ <mark>uses</mark> the first 64 common \textsc{CF-Conf} subjects sorted by deterministic SHA-256 of \texttt{case\_id} (192 $T_1$ + 192 $A_1$; paired shared-64-ID bootstrap, seed 4904).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">Native \aedit interventions (Table~\ref{tab:app_mech_exp}b--d) pass <mark>all</mark> parity <mark>checks</mark> (8/8, 14/14, 3/3; <mark>maximum difference </mark>$0.00$, 100\% \texttt{torch.equal} <mark>restoration</mark>)<mark>. Fixed-fold</mark> same-$\lambda$ <mark>tests use </mark>10,000 relation-stratified bootstraps (seed 4904; 300 transfer + 270 unique own-layer edits, 30 endpoints <mark>reused </mark>from 3 identical Qwen3 folds)<mark>. For </mark>2-candidate re-selection <mark>we use </mark>2,000 stratified bootstraps (seed 202706; 109 edits completing $\{2,5\}$, $\{3,16\}$, $\{6,7\}$)<mark>. Held-out</mark> same-$\lambda$ <mark>tests use </mark>the first 64 common \textsc{CF-Conf} subjects sorted by deterministic SHA-256 of \texttt{case\_id} (192 $T_1$ + 192 $A_1$; paired shared-64-ID bootstrap, seed 4904).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>pass zero-error parity gates 和 max diff 是检查日志的写法。后面的冒号与分号连续跨越三种设置，种子和抽样数不易配对。</dd></div><div><dt>修改理由</dt><dd>首句报告一致性检查，再按原顺序写三种设置。末句把排序依据紧贴主体，所有计数和种子原样保留。</dd></div></dl>
+</article>
+<article id="edit-65" class="p1" data-priority="P1" data-section="appendix" data-line="210">
+<div class="cardhead"><div class="row"><h3><a href="#edit-65">#65</a>为 Spearman 补回统计量名称</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 C · 附录 · PDF 第 14 页 · 审稿行 995–1003</span><code>paper_ACL/sections/appendix.tex:210</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">On the scan, \oprank's layer-mean Spearman with $H$ is $+.799\,[+.721,+.817]$ on $\mathcal{C}_0$ ($+.788$ on $\mathcal{C}_2$; $+.182\,[+.051,+.260]$ after quadratic depth regression), vs.\ $+.060\,[+.037,+.083]$ across requests at a fixed layer ($+.053$ on $\mathcal{C}_2$; interaction $+.069\,[+.035,+.104]$)<mark>;</mark> cross-editor $\mathrm{Spearman}(z(\bar{S}_{\mathrm{R}}){-}z(\bar{S}_{\mathrm{A}}), \bar{H}_{\mathrm{R}}{-}\bar{H}_{\mathrm{A}})$ on $\mathcal{C}_2$ is $+.528\,[+.334,+.596]$ ($+.286$ after depth regression).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en">On the scan, \oprank's layer-mean Spearman <mark>correlation </mark>with $H$ is $+.799\,[+.721,+.817]$ on $\mathcal{C}_0$ ($+.788$ on $\mathcal{C}_2$; $+.182\,[+.051,+.260]$ after quadratic depth regression), vs.\ $+.060\,[+.037,+.083]$ across requests at a fixed layer ($+.053$ on $\mathcal{C}_2$; interaction $+.069\,[+.035,+.104]$)<mark>. The </mark>cross-editor $\mathrm{Spearman}(z(\bar{S}_{\mathrm{R}}){-}z(\bar{S}_{\mathrm{A}}), \bar{H}_{\mathrm{R}}{-}\bar{H}_{\mathrm{A}})$ on $\mathcal{C}_2$ is $+.528\,[+.334,+.596]$ ($+.286$ after depth regression).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>layer-mean Spearman with … 省掉 correlation，紧接着 vs. 和分号又连续切换层、请求和编辑器三个维度。</dd></div><div><dt>修改理由</dt><dd>明确第一项是按层均值计算的秩相关。跨编辑器部分在同段另起一句，数学表达式保留原样。</dd></div></dl>
+</article>
+<article id="edit-66" class="p1" data-priority="P1" data-section="appendix" data-line="213">
+<div class="cardhead"><div class="row"><h3><a href="#edit-66">#66</a>分别陈述显存和耗时</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 C · 附录 · PDF 第 14 页 · 审稿行 1010–1014</span><code>paper_ACL/sections/appendix.tex:213</code></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Resident all-layer factors on A100-80GB use</mark> 26.6--46.9\,GiB (+12.80\,s preload; disk 14.0/25.3/21.4\,GiB \textsc{ROME}, 10.0/23.6/11.4\,GiB \aedit)<mark>;</mark> CPU streaming <mark>stays at</mark> 13.6--18.6\,GiB <mark>in</mark> 19.25\,s (Figure~\ref{fig:efficiency}).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Factors for all layers occupy</mark> 26.6--46.9\,GiB <mark>on an A100-80GB </mark>(+12.80\,s preload; disk 14.0/25.3/21.4\,GiB \textsc{ROME}, 10.0/23.6/11.4\,GiB \aedit)<mark>.</mark> CPU streaming <mark>uses</mark> 13.6--18.6\,GiB <mark>and takes </mark>19.25\,s (Figure~\ref{fig:efficiency}).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>CPU streaming stays at … GiB in … s 把内存占用写成在一定时间内达到的值。</dd></div><div><dt>修改理由</dt><dd>让 streaming 并列支配 uses 和 takes。前半仍保留常驻开销、预加载和磁盘占用。</dd></div></dl>
+</article>
+<article id="edit-67" class="p1" data-priority="P1" data-section="appendix" data-line="275">
+<div class="cardhead"><div class="row"><h3><a href="#edit-67">#67</a>给表注开头的修饰语分组</h3><div class="rank">修改优先级<b>P1 · 建议修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 D · 附录 · PDF 第 16 页 · 表 9 表注（无独立审稿行号，引用见第 14 页审稿行 1017–1018）</span><code>paper_ACL/sections/appendix.tex:275</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en"><mark>Complete per-pair main-set</mark> held-out $H\uparrow$ <mark>across</mark> all baselines <mark>with</mark> \opstatic <mark>selected </mark>layers <mark>in parentheses </mark>(\textbf{St.-CT} = \textsc{Static-CT}, \textbf{Dyn.} = Dynamic \oprank; \textbf{bold} marks row maxima).</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>Main-set</mark> held-out $H\uparrow$ <mark>for</mark> all <mark>pairs and </mark>baselines<mark>. Parentheses show </mark>\opstatic layers (\textbf{St.-CT} = \textsc{Static-CT}, \textbf{Dyn.} = Dynamic \oprank; \textbf{bold} marks row maxima).</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Complete per-pair main-set held-out 连续前置，读到 H 才能判断前面各词的作用。</dd></div><div><dt>修改理由</dt><dd>以 H 为中心，只保留两个必要的前置范围词。用 for all 标明覆盖范围，括号含义单独成句。</dd></div></dl>
+</article>
+<article id="edit-68" class="p0" data-priority="P0" data-section="appendix" data-line="390">
+<div class="cardhead"><div class="row"><h3><a href="#edit-68">#68</a>明确跨零的是差值区间</h3><div class="rank">修改优先级<b>P0 · 优先修改</b></div></div>
+<div class="where"><b>具体位置</b><span>附录 D · 附录 · PDF 第 17 页 · 表 13 表注（无独立审稿行号，引用见第 14 页审稿行 1020）</span><code>paper_ACL/sections/appendix.tex:390</code><span class="teal">仅替换行内所引部分</span></div></div>
+<div class="compare">
+<div class="box old"><div class="split"><b>原文</b><button class="copy" type="button">复制原文</button></div><pre><code lang="en">Full$-$\textsc{Scan-best} spans zero with no prespecified equivalence margin.</code></pre></div>
+<div class="box new"><div class="split"><b>可直接替换的英文表达</b><button class="copy" type="button">复制替换文本</button></div><pre><code lang="en"><mark>The </mark>Full$-$\textsc{Scan-best} <mark>CI </mark>spans zero with no prespecified equivalence margin.</code></pre></div></div>
+<dl class="edit"><div><dt>具体的语言或行文问题</dt><dd>Full−Scan-best spans zero 的主语是差值，点估计本身不能横跨零。</dd></div><div><dt>修改理由</dt><dd>让 CI 作 spans 的主语，保留无预设等效界值的原句含义。</dd></div></dl>
+</article>
+</section>
+</div></main>
+<footer><div class="wrap row"><span>Phase 52　/　英文句级精修　·　68 处对照</span><a href="#top">回到页首 ↑</a></div></footer>
+<div id="notice" role="status"></div>
+<script>//<![CDATA[
+'use strict';
+const $ = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const cards = all('article');
+const chapters = all('.chapter');
+const norm = value => value.toLowerCase().replace(/\s+/g,' ').trim();
+const index = cards.map(card => norm(card.textContent));
+function filter() {
+  const query = norm($('query').value).split(' ');
+  let count = 0;
+  cards.forEach((card,i) => {
+    card.hidden = !!(($('section').value && card.dataset.section !== $('section').value) ||
+      ($('priority').value && card.dataset.priority !== $('priority').value) ||
+      !query.every(token => index[i].includes(token)));
+    if (!card.hidden) count++;
+  });
+  chapters.forEach(chapter => {
+    const size = chapter.querySelectorAll('article:not([hidden])').length;
+    chapter.hidden = !size;
+    chapter.querySelector('.count').textContent = size + ' 条';
+  });
+  $('number').textContent = count + ' / ' + cards.length;
+  $('empty').hidden = count !== 0;
+}
+function reset() {
+  $('section').value = $('priority').value = $('query').value = '';
+  filter();
+}
+function go() { $('results').scrollIntoView({block:'start'}); }
+$('query').addEventListener('input', () => {filter();go()});
+for (const id of ['section','priority']) $(id).addEventListener('change', () => {filter();go()});
+$('reset').addEventListener('click', () => {reset();go()});
+$('show').addEventListener('change', () => document.body.classList.toggle('plain', !$('show').checked));
+all('table a').forEach(link => link.addEventListener('click', reset));
+let timer;
+function report(message) {
+  clearTimeout(timer);
+  $('notice').textContent = message;
+  timer = setTimeout(() => { $('notice').textContent = '' }, 2700);
+}
+$('results').addEventListener('click', async event => {
+  const button = event.target.closest('.copy');
+  if (!button) return;
+  const code = button.closest('.box').querySelector('code');
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    ok = true;
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try { ok = document.execCommand('copy') } catch {}
+    if (ok) selection.removeAllRanges();
+  }
+  report(ok ? (button.closest('.new') ? '已复制替换文本' : '已复制原文') : '已选中文本，请按 Ctrl+C 或 ⌘C 复制');
+});
+filter();
+//]]></script>
+</body></html>

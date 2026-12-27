@@ -1,7 +1,7 @@
 Can a knowledge editor reuse one layer across requests, and can another editor reuse that same layer?
 We study \textsc{ROME} and single-layer, single-request \aedit across three 7--8B models using a composite editing score $H \in [0,1]$.
-Shuffling selected layers while holding layer frequencies fixed separates matching layers to requests from favoring effective depths.
+Shuffling selected layers at fixed frequencies separates request matching from a preference for effective depths.
 Across a 100-request \textsc{CounterFact} scan and held-out \textsc{CounterFact} and \textsc{ZsRE} splits, three dynamic localizers show no consistent positive matching gain on average, leaving layer preference as the main driver.
-In contrast, reusing \textsc{ROME}'s calibrated layers on \aedit loses $0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ eligible model--request evaluations).
-Real-edit interventions implicate fixed ridge regularization ($\lambda{=}10$) against small early-layer key norms: relaxing $\lambda$ to $1$ cuts the same-$\lambda$ transfer gap by $74.4\%$ on the scan ($0.154{\to}0.039$; $95.7\%$ relative to \aedit's $\lambda{=}10$ reference) and from $0.129$ to $0.009$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.
-A frozen probe, \textbf{\oprank}, further shows on \textsc{ZsRE} how stable layer preferences fail when prefix retention diverges from factual accuracy.
+In contrast, reusing \textsc{ROME}'s calibrated layers lowers \aedit's score by $0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ eligible model--request evaluations).
+Real-edit interventions implicate fixed ridge regularization ($\lambda{=}10$) when early-layer key norms are small. Lowering $\lambda$ to $1$ cuts the same-$\lambda$ transfer gap by $74.4\%$ on the scan ($0.154{\to}0.039$; $95.7\%$ relative to \aedit's $\lambda{=}10$ reference) and reduces it from $0.129$ to $0.009$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.
+On \textsc{ZsRE}, the frozen probe \textbf{\oprank} further shows how stable layer preferences fail when prefix retention diverges from factual accuracy.
