@@ -1,7 +1,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.82\textwidth]{figures/fig3_oprank_framework.pdf}
-\caption{Diagnostic probe \oprank on Llama-3.1/\textsc{ROME}: \textbf{(a)}~pre-edit input factor scoring; \textbf{(b)}~offline voting picks L1 vs.\ dynamic L4 on Ferrari (\textsc{CF-150}); \textbf{(c)}~after fitting \emph{``Honda''}, the two edits score $0.908$ and $0.750$.}
+\caption{\oprank on the Ferrari request (\textsc{CF-150}, Llama-3.1/\textsc{ROME}). \textbf{(a)}~The diagnostic probe scores layers from pre-edit input factors. \textbf{(b)}~Offline voting selects L1 while dynamic scoring selects L4. \textbf{(c)}~After fitting \emph{``Honda''}, L1 scores $0.908$ and L4 scores $0.750$.}
 \label{fig:oprank_framework}
 \end{figure*}
 
@@ -13,7 +13,7 @@
 \toprule
 & & \multicolumn{2}{c}{\textbf{CF-Conf}} & \multicolumn{2}{c}{\textbf{ZsRE-Conf}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
-\textbf{Policy} & \textbf{Selection rule / budget} & \textbf{Main} & \textbf{Ten sets} & \textbf{Main} & \textbf{Ten sets} \\
+\textbf{Policy} & \textbf{Selection rule / budget} & \shortstack{\textbf{Main}\\\textbf{set}} & \shortstack{\textbf{10-set}\\\textbf{mean}} & \shortstack{\textbf{Main}\\\textbf{set}} & \shortstack{\textbf{10-set}\\\textbf{mean}} \\
 \midrule
 \textsc{Random} & Uniform draw per request and pair (no data) & .492 & .492 & .295 & .295 \\
 \rowcolor{fixedrow} \fixed & Preset L5 (\textsc{ROME}) / L6 (\aedit) (no data) & .640 & .640 & .223 & .223 \\
@@ -32,7 +32,7 @@ Dynamic \oprank & Per-request proxy scoring (20 unlabeled ref.\ prompts) & .641 
 \subsection{The \oprank Probe and Protocol}
 \label{subsec:eval_probe}
 We evaluate \textbf{\oprank} as a frozen, unlabeled diagnostic probe of Eq.~\eqref{eq:rank1_identity} (Figure~\ref{fig:oprank_framework}).
-Because changing tokens after the subject leaves a causal model's subject key unchanged, we prepend \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''} to form two context-shifted probes $\mathcal{Q}^+(x)$, and take $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$ from 20 unlabeled in-domain reference prompts $\mathcal{U}$ to measure cross-subject spillover:
+Changing tokens after the subject leaves its key unchanged in a causal model. To form two context-shifted probes $\mathcal{Q}^+(x)$, we therefore prepend \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}. For cross-subject spillover, we use $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$, where $\mathcal{U}$ contains 20 unlabeled in-domain reference prompts:
 \begin{align}
     T_\ell(x) &= \frac{1}{|\mathcal{Q}^+(x)|} \sum_{q \in \mathcal{Q}^+(x)} g_\ell(q \mid x), \nonumber \\
     B_\ell(x) &= \frac{1}{|\mathcal{Q}^-(x)|} \sum_{q \in \mathcal{Q}^-(x)} \bigl|g_\ell(q \mid x)\bigr|.
@@ -47,9 +47,8 @@ In \textbf{\opstatic}, each reference prompt votes for its top layer, and the pl
 Because rescaling $\mathbf{v}_\ell$ and $\mathbf{d}_\ell$ inversely preserves $\Delta W_\ell$ while changing $g_\ell$, response scale under native normalization is a testable hypothesis rather than a reparameterization-invariant property.
 
 \paragraph{Protocol provenance and supervised context.}
-Our initial study focused on Dynamic \oprank (with offline voting as a control) on GPT-J, Llama-3.1, and Qwen3.
-On the four Llama-3.1/Qwen3 pairs with a 20-request in-domain supervised cache, supervised calibration scores $.655$/$.459$ (CF/\textsc{ZsRE}) vs.\ $.657$/$.374$ for \opstatic and $.645$/$.303$ for \textsc{Scan-best} (omitted from Table~\ref{tab:main_results}; DeepSeek lacks this cache).
-We later finalized the 7--8B suite and added ten disjoint reference sets and Section~\ref{sec:method}'s interventions (App.~\ref{app:exp}).
+Our initial study focused on Dynamic \oprank (offline voting as control) on GPT-J, Llama-3.1, and Qwen3; we later finalized the 7--8B suite and added ten disjoint reference sets and Section~\ref{sec:method}'s interventions (App.~\ref{app:exp}).
+On the four Llama-3.1/Qwen3 pairs with a 20-request in-domain supervised cache, supervised calibration yields $.655$/$.459$ (CF/\textsc{ZsRE}), versus $.657$/$.374$ for \opstatic and $.645$/$.303$ for \textsc{Scan-best}; Table~\ref{tab:main_results} omits this comparison because DeepSeek lacks the cache.
 
 \subsection{Offline Reuse on CounterFact vs.\ ZsRE}
 \label{subsec:eval_reuse}
@@ -57,9 +56,9 @@ Consistent with Section~\ref{sec:empirical}, layer-mean proxy scores correlate s
 
 \paragraph{Unlabeled offline reuse works on CounterFact.}
 Across ten additional reference sets on \textsc{CF-Conf} (Table~\ref{tab:main_results}), \opstatic matches the observed mean of supervised \textsc{Scan-best} (paired CI $[-0.012, +0.013]$, no prespecified equivalence margin) and beats \fixed by $+0.028$ ($[+0.014, +0.044]$).
-It leads \fixed, \textsc{Static-CT} (20-prompt \textsc{CT} voting), and Dynamic \oprank on all ten sets (main-set standardized-margin \textsc{ROS} scores $.666$, Holm $p{=}.1188$; App.~Tables~\ref{tab:app_cells}--\ref{tab:app_ten_set_zsre}).
-However, its gain over \fixed narrows without Llama-3.1 (CI spans zero) and drops to $+0.006$ without \texttt{Loc}, while simpler \textsc{Simplified} and \textsc{Max-Mean} ($+0.009\,[+0.002, +0.017]$ over voting) match or exceed voting.
-Thus, gains stem from coarse editor-specific layer preferences rather than plurality voting.
+It leads \fixed, \textsc{Static-CT} (20-prompt \textsc{CT} voting), and Dynamic \oprank on all ten sets. On the main set, standardized-margin \textsc{ROS} scores $.666$ (Holm $p{=}.1188$; App.~Tables~\ref{tab:app_cells}--\ref{tab:app_ten_set_zsre}).
+The gain of \opstatic over \fixed narrows without Llama-3.1 (CI spans zero) and falls to $+0.006$ without \texttt{Loc}.
+\textsc{Simplified} and \textsc{Max-Mean} match or exceed voting, with \textsc{Max-Mean} ahead by $+0.009\,[+0.002, +0.017]$. The gains thus stem from coarse editor-specific layer preferences rather than plurality voting.
 
 \begin{table}[t]
 \centering
@@ -73,21 +72,21 @@ L1 & 3/20 & \textbf{60}/200 & 9/10 & .640 & .268 & .232 & 4.0\% \\
 L23 & \textbf{5}/20 & 20/200 & 0/10 & \textbf{.775} & \textbf{.548} & \textbf{.487} & 3.5\% \\
 \bottomrule
 \end{tabular*}
-\caption{Llama-3.1/\textsc{ROME} on \textsc{ZsRE-Conf} (200 test edits, 400 locality prompts). The remaining additional set (1/10) picks L2 ($H{=}.249$). \textbf{Loc} measures pre-edit prefix retention; \textbf{Acc.} measures decoded factual alias accuracy ($\Delta{=}-0.5$ pp, $[-2.3, +1.3]$; \fixed L5 is $5.3\%$; App.~Table~\ref{tab:app_submetrics}b).}
+\caption{Llama-3.1/\textsc{ROME} on \textsc{ZsRE-Conf} (200 edits, 400 locality prompts). Main/Add.\ count votes in the main and pooled additional sets; Wins counts additional sets won (remaining 1/10 picks L2, $H{=}.249$). \textbf{Loc} measures pre-edit prefix retention; \textbf{Acc.} measures decoded factual alias accuracy (L1$\to$L23, $\Delta{=}-0.5$ pp, $[-2.3, +1.3]$; \fixed L5 is $5.3\%$; App.~Table~\ref{tab:app_submetrics}b).}
 \label{tab:zsre_case}
 \end{table}
 
 \paragraph{ZsRE diagnostic case: metric mismatch and behavioral stability.}
-On \textsc{ZsRE-Conf} (Table~\ref{tab:main_results}), voting leads Dynamic \oprank on the main set but trails across all ten additional sets ($\text{Dynamic}{-}\text{Static}{=}+0.026\,[+0.005, +0.047]$), while unlabeled \textsc{Share AE} (distinct from Section~\ref{sec:method}'s scan-calibrated sharing) and \textsc{Random} both outscore voting.
-Across all 60 pairs in ten sets, the estimated contribution to the $+0.026$ gap is larger for frequency shifts ($+0.021$) than for matching ($+0.006$), though the $F{-}M$ CI spans zero. The gap falls to $+0.007$ without Llama-3.1/\textsc{ROME} (App.~Table~\ref{tab:app_ten_set_zsre}c).
+On \textsc{ZsRE-Conf}, voting leads Dynamic \oprank on the main set but trails on all ten additional sets (Table~\ref{tab:main_results}), where \textsc{Random} and unlabeled \textsc{Share AE} (reusing \aedit's voted layer, unlike Section~\ref{sec:method}'s scan calibration) both outscore voting.
+Across all 60 pairs in ten sets, $\text{Dynamic}{-}\text{Static}{=}+0.026\,[+0.005, +0.047]$: frequency shifts ($+0.021$) exceed matching ($+0.006$, $F{-}M$ CI spans zero), and removing Llama-3.1/\textsc{ROME} drops the gap to $+0.007$ (App.~Table~\ref{tab:app_ten_set_zsre}c).
 
 In this Llama-3.1/\textsc{ROME} case, 9/10 additional sets vote for L1 over L23 under every tie-breaker (Table~\ref{tab:zsre_case}).
-We probe spillover on \emph{other subjects}, whereas \textsc{ZsRE} \texttt{Loc} rewards retaining pre-edit prefixes on \emph{other prompts about the edited subject}. Initially, $373/400$ prefixes are wrong.
-Auditing all 400 decoded outputs shows how prefix retention, factual retention, and accuracy separate (App.~Table~\ref{tab:app_submetrics}b): L1$\to$L23 lifts $H$ by $+0.255$, with single-component counterfactual swaps adding $+0.185$ from \texttt{Loc} alone versus $+0.050$ from \texttt{Gen} alone.
-L23 retains $12/27$ initially correct prefixes vs.\ $8/27$ at L1. Retention of initially wrong prefixes rises from $99/373$ to $207/373$, accounting for $108/112$ ($96.4\%$) of additional retained prefixes, while alias accuracy stays nearly flat ($3.5\%$ vs.\ $4.0\%$).
+We probe spillover on \emph{other subjects}, whereas \textsc{ZsRE} \texttt{Loc} rewards preserving pre-edit prefixes on \emph{other prompts about the edited subject}. Initially, $373/400$ prefixes are wrong.
+Across all 400 decoded outputs, moving from L1 to L23 raises $H$ by $+0.255$ while alias accuracy stays nearly flat ($4.0\%$ to $3.5\%$; App.~Table~\ref{tab:app_submetrics}b). Single-component counterfactual swaps add $+0.185$ from \texttt{Loc} alone versus $+0.050$ from \texttt{Gen} alone.
+Retention rises from $8/27$ to $12/27$ for initially correct prefixes and from $99/373$ to $207/373$ for initially wrong ones, which account for $108/112$ ($96.4\%$) of the additional retained prefixes.
 Behavioral stability has independent value, yet \textsc{ZsRE}'s metric mainly rewards retaining initially incorrect output prefixes.
 
-\subsection{What Drives Selection, Cost, and Practice?}
+\subsection{Response Scale, Selection Cost, and Practical Guidance}
 \label{subsec:eval_mech}
 \begin{table}[t]
 \centering

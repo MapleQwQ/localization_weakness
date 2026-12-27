@@ -215,7 +215,7 @@ Factors for all layers occupy 26.6--46.9\,GiB on an A100-80GB (+12.80\,s preload
 \section{Held-Out Evaluation and Controls}
 \label{app:eval}
 
-Tables~\ref{tab:app_submetrics}--\ref{tab:app_depth_base} provide held-out sub-metrics and the decoded \textsc{ZsRE} audit (Table~\ref{tab:app_submetrics}), per-pair baselines (Table~\ref{tab:app_cells}), ten-set decompositions (Table~\ref{tab:app_ten_set_zsre}), scale controls (Table~\ref{tab:app_unified_scale}), alternative objectives (Table~\ref{tab:app_six_obj}), and depth-prior static baselines (Table~\ref{tab:app_depth_base}).
+We report held-out sub-metrics and the decoded \textsc{ZsRE} audit (Table~\ref{tab:app_submetrics}), per-pair baselines (Table~\ref{tab:app_cells}), and ten-set decompositions (Table~\ref{tab:app_ten_set_zsre}). Controls cover scale (Table~\ref{tab:app_unified_scale}), alternative objectives (Table~\ref{tab:app_six_obj}), and depth-prior static baselines (Table~\ref{tab:app_depth_base}).
 
 \begin{table*}[t]
 \centering
@@ -309,7 +309,7 @@ Llama-3.1 & .743 / .598 & .705 / .586 & .602 / .598 & .234 / .530 & .357 / .498 
 Qwen3 & .636 / .616 & .585 / .601 & .640 / .616 & .252 / .213 & .297 / .230 & \multicolumn{2}{c}{.267 / .213} \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{(c) Exact Ten-Set Dynamic vs.\ Voting Decomposition (\textsc{ZsRE} 60/60 Complete; \textsc{CF} 0/60 Sample Bounds)}} \\
-\textbf{Split / Subset} & \textbf{Comp.} & \multicolumn{2}{c}{\textbf{Dyn.$-$Stat.\ ($D{-}V$)}} & \multicolumn{2}{c}{\textbf{Freq.\ ($F{=}Q{-}V$)}} & \textbf{Match ($M$)} & \textbf{$F{-}M$} \\
+\textbf{Split / Subset} & \textbf{Complete} & \multicolumn{2}{c}{\textbf{Dyn.$-$Stat.\ ($D{-}V$)}} & \multicolumn{2}{c}{\textbf{Freq.\ ($F{=}Q{-}V$)}} & \textbf{Match ($M$)} & \textbf{$F{-}M$} \\
 \midrule
 \textsc{ZsRE} (all 6) & 60/60 & \multicolumn{2}{c}{$+.026\,[+.005,+.047]$} & \multicolumn{2}{c}{$+.021\,[+.007,+.034]$} & $+.006\,[-.009,+.020]$ & $+.015\,[-.004,+.034]$ \\
 \textsc{ZsRE} (no LL/R) & 50/50 & \multicolumn{2}{c}{$+.007\,[-.015,+.029]$} & \multicolumn{2}{c}{$+.002\,[-.012,+.017]$} & $+.005\,[-.011,+.020]$ & $-.002\,[-.022,+.018]$ \\

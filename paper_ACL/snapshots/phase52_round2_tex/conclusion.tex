@@ -1,0 +1,7 @@
+Layer reuse in single-layer rank-one editing depends on both how an editor updates weights and what the benchmark rewards.
+Across our scan and complete held-out matrices on \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers show no consistent positive matching on average under our protocols despite large outcome-informed headroom. Layer frequencies largely explain the difference from uniform selection.
+
+Transferring \textsc{ROME}'s layers to single-layer, single-request \aedit costs $0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ evaluations).
+Native interventions implicate fixed ridge regularization when early-layer key norms are small. Removing projection at $\lambda{=}10$ recovers $1.0\%$, whereas lowering $\lambda\!: 10{\to}1$ reduces the same-$\lambda$ gap from $0.154$ to $0.039$ on the scan ($74.4\%$; $95.7\%$ vs.\ \aedit's $\lambda{=}10$ reference) and from $0.129$ to $0.009$ on 64 held-out subjects.
+Probing pre-edit response scale enables unlabeled offline reuse on \textsc{CounterFact}; on \textsc{ZsRE}, stable votes fail when locality rewards retaining initially wrong prefixes.
+Layer reuse calls for frequency-preserving shuffles, cross-operator transfer checks, and metrics tracking factual correctness over superficial stability.

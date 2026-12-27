@@ -34,5 +34,26 @@
 
 ## Round 2：科研行文与段落逻辑精修
 
-### Step 1：Codex 资深科研论文编辑逐章指导（进行中）
-- 派发全新资深科研论文编辑 `phase52-r2-editor`（`gpt-6.3-astra · high`），对照全部 9 篇 ACL/SE 参考论文中承担相同科研功能的段落，从 Abstract/Intro 表达节奏、研究问题自然引出、段内信息组织、§4–§6 科研递进、克制的实验分析、图表标题/表头/图注清晰度与 Conclusion 凝练度出发，生成可视化中文 HTML 修改建议稿 [phase52_r2_editor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_editor.html)。
+### Step 1：Codex 资深科研论文编辑逐章指导（已完成）
+- 全新资深科研论文编辑 `phase52-r2-editor`（`gpt-6.3-astra · high`）逐章对照 9 篇 ACL/SE 参考论文中承担相同科研功能的段落，生成可视化中文 HTML 修改建议稿 [phase52_r2_editor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_editor.html)（共 22 张精准卡片：6 条 P0、10 条 P1、6 条 P2；§2、§3、Limitations、Ethics 四章明示“无需修改”；严格只写 HTML，零审稿信息介入）。
+
+### Step 2 & 3：Antigravity 独立甄别、落盘与冻结（已完成）
+- 逐卡研判后采纳 22 项段落组织、叙事节奏与图表文字精修，并对其中 2 处做独立作者权衡：
+  - **Card 01（Abstract）**：保留原稿极具辨识度的开篇设问，吸收后半段将扫描 `74.4% / 95.7%`、去投影 `1.0%` 与 64 主体留出 `0.129 -> 0.009` 清晰分句的节奏重组。
+  - **Card 10（§5.3 末尾）**：拒绝删除 `P×λ` 交互、能量缩放 vs 均匀缩放与 Llama-3.1 own-layer `Loc` 关键科学限定，而是通过改写 `this attenuation` → `fixed-ridge attenuation` 与去除重复过渡句同时解决代词指代和衔接流畅度，完整保留结论严谨性。
+- **代表性 Round 1 vs. Round 2 段落/行文精修对照**：
+  - *§1 Intro*：`Moreover ... both questions`（下接 3 项列表）→ `Even a layer that works across requests can fail when the update rule changes. We distinguish reuse ... We compare ...`；并将 `Figure 1` 引用移回早层分歧句旁。
+  - *§4.2 末段*：将 `headroom U` 归位至匹配差异之后，以 `ZsRE-Conf` 负偏好自然收束到层偏好，消除原稿“匹配 → 偏好 → Meanwhile 匹配 → 偏好”的来回跳切。
+  - *§5.3 Native AlphaEdit*：先报主结果 `same-λ` 降幅 `74.4%`（`0.154 -> 0.039`），再展开固定 $A_{10}$ 参照 `95.7%` 与 own-layer 子指标权衡，主次一目了然。
+  - *§6.2 ZsRE 案例*：全段统一按 **L1 → L23** 单一方向对比（`H +0.255`、别名准确率 `4.0% → 3.5%`、正确前缀 `8/27 → 12/27`、错误前缀 `99/373 → 207/373`），大幅降低读者心智负担。
+  - *§6.1–§6.3 & 图表*：理顺 `Protocol provenance` 时间线再给 4 对监督缓存；Table 2 列头升级为双行 `Main set / 10-set mean`（零超宽）；Table 3 表注先说明 `Main/Add./Wins` 含义与 `L1 -> L23` 方向；§6.3 改题为 `Response Scale, Selection Cost, and Practical Guidance`；Table 10(c) `Comp.` 展开为 `Complete`。
+- **零内容漂移与排版门控全部通过**：
+  - `pdflatex + bibtex + pdflatex × 2` 零错误、`0 Warnings / 0 Overfull / 0 Undefined`、正文精确 **8.00 页**（`Conclusion` 齐平第 8 页底，`Limitations` 顶格第 9 页首行）、总长 **17 页**、9 张附录表、3 份冻结文件 SHA-256 未变、相对 `db746bc` 新增/删减数字均为 **0**。
+- **冻结快照**：[phase52_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round2_main.pdf)（SHA-256 `0971460634b41e6dfa523e544c6f2418a0c0b57e5305113ed0695ae15578795c`）。
+
+---
+
+## Round 3：作者视角的最终通读与精修
+
+### Step 1：Codex 资深作者/编辑最终通读指导（进行中）
+- 派发全新资深作者兼学术编辑 `phase52-r3-editor`（`gpt-6.3-astra · high`），连续通读完整编译后的 Round 2 PDF 与 TeX，并对照 Phase 50 Round 4 原文与 9 篇参考论文，专门排查风格统一性、生硬表达、前两轮可能引入的过度润色或不如原稿自然有力之处，生成收官轮中文 HTML 修改建议稿 [phase52_r3_editor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_editor.html)。

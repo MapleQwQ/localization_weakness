@@ -1,0 +1,22 @@
+Knowledge editing updates specific facts in a language model without retraining the full model \citep{meng2022locating,yao2023editing}.
+Suppose we ask a model to name \emph{``Honda''} as the manufacturer of the Ferrari 333 SP; an effective edit should generalize across paraphrases while preserving answers to unrelated prompts.
+For a single-layer editor, each new request presents a practical choice: should we rerun the localizer or reuse a layer that already works?
+
+Existing localizers select layers per request using causal restoration, Fisher sensitivity, or trial updates \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+Yet a dynamic selector can score well simply by favoring depths that work for many requests, even without matching individual requests to their best layers.
+Even a layer that works across requests can fail when the update rule changes.
+We distinguish reuse \emph{across requests for a fixed editor} from reuse \emph{across editors for the same model}.
+
+We compare covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer, single-request \aedit \citep{fang2025alphaedit} on three 7--8B models using a composite harmonic score $H \in [0,1]$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+    \item \textbf{Do dynamic localizers match layers to requests?} (Section~\ref{sec:empirical}) With a frequency-preserving shuffle on the full-layer scan and complete held-out matrices on \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers show no consistent positive matching gain on average ($+0.003$, $-0.001$, $\approx 0$), despite large outcome-informed headroom.
+    \item \textbf{Why does cross-editor layer transfer fail?} (Section~\ref{sec:method}) On DeepSeek and Llama-3.1, \aedit's performance collapses at \textsc{ROME}'s preferred early layers (Figure~\ref{fig:empirical_curves}). Transferring \textsc{ROME}'s layers to \aedit lowers scores by $0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ model--request evaluations). Real-edit interventions implicate fixed ridge regularization when early-layer key norms are small. Removing projection at $\lambda{=}10$ recovers $1.0\%$, whereas lowering $\lambda\!: 10{\to}1$ cuts the same-$\lambda$ transfer gap by $74.4\%$ on the scan and by $0.120$ on 64 held-out subjects.
+    \item \textbf{Can pre-edit response scale guide layer reuse?} (Section~\ref{sec:evaluation}) Probing this response with \textbf{\oprank} enables unlabeled offline reuse with scores close to those of supervised calibration on \textsc{CounterFact} and reveals how stable votes fail on \textsc{ZsRE} when locality rewards retaining initially wrong prefixes.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
+\caption{Mean editing quality across layers on 100 \textsc{CounterFact} requests per model. \textsc{ROME} (solid) and single-layer \aedit (dashed) diverge at layers 0--3 (warm band) on DeepSeek and Llama-3.1. Markers show presets, shading denotes $\pm 1$ SE, and $\rho$ gives the rank correlation between curves in each panel. Final-layer scores vanish under subject-position fitting (App.~\ref{app:emp}).}
+\label{fig:empirical_curves}
+\end{figure*}
