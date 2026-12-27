@@ -83,5 +83,55 @@
 
 ---
 
-## 三轮完成后统一独立质量保障盲审（3 版本 × 3 审稿人 = 9 份独立报告，进行中）
-- 审稿仅作为防止润色导致质量下降的质量保障门控；审稿意见仅归档，绝不再改稿或开启第四轮。
+## 三轮完成后统一独立质量保障盲审（3 版本 × 3 审稿人 = 9 份独立报告，已完成）
+- **严格盲审隔离**：全部 9 份审稿均由全新、无历史上下文的 `gpt-6.3-astra · high` 在独立 `read_only` Git worktree 中仅阅读对应单份匿名 PDF（`phase52_round{1,2,3}_main.pdf`）完成，禁止访问任何仓库源码、文档、历史版本或审稿记录；全部 9 个临时 worktree 已在审稿完成后即时删除。
+- **零审稿驱动返工**：9 份报告仅作为防止润色导致质量下降的质量保障门控并原样归档，**未依据任何盲审意见再改稿，亦未开启第四轮**。
+
+### 四版本 × 三角色独立盲审评分总表（1–5 ACL 标尺）
+
+| 版本 | 盲审前写作排名 | Reviewer A（知识编辑专家）<br>`Overall / Sound / Excite / Pres / Conf` | Reviewer B（实证与机制专家）<br>`Overall / Sound / Excite / Pres / Conf` | Reviewer C（通用 NLP 研究者）<br>`Overall / Sound / Excite / Pres / Conf` | **Mean Overall** | **Mean Soundness** | **Mean Excitement** | **Mean Presentation** | 门控判定（Overall ≥ 4.00） |
+|---|---:|---|---|---|---|---:|---:|---:|---:|---|
+| **Phase 50 Round 4（基准）** | #4 | `4.0 / 4.0 / 4.0 / 3.5 / 4.0` | `4.0 / 4.0 / 4.0 / 3.5 / 4.0` | `4.0 / 4.0 / 4.0 / 4.0 / 4.0` | **4.00** | 4.00 | 4.00 | 3.67 | 基准参照 |
+| **Phase 52 Round 1（句级精修）** | #3 | `4.0 / 4.0 / 3.5 / 3.5 / 4.0` ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r1_reviewer_a.md)) | `4.0 / 4.0 / 4.0 / 3.5 / 4.0` ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r1_reviewer_b.md)) | `4.0 / 4.0 / 4.0 / 3.5 / 4.0` ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r1_reviewer_c.md)) | **4.00** | 4.00 | 3.83 | 3.50 | **通过（3/3 Accept）** |
+| **Phase 52 Round 2（段落叙事）** | #2 | `4.0 / 4.0 / 3.5 / 3.5 / 4.0` ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_reviewer_a.md)) | `3.5 / 4.0 / 3.5 / 3.5 / 4.0` ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_reviewer_b.md)) | `4.0 / 4.0 / 4.0 / 3.5 / 4.0` ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_reviewer_c.md)) | **3.83** | 4.00 | 3.67 | 3.50 | 未达 4.00 门槛 |
+| **Phase 52 Round 3（最终定稿）** | **#1** | **`4.0 / 4.0 / 4.0 / 4.0 / 4.0`** ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_reviewer_a.md)) | `4.0 / 4.0 / 4.0 / 3.5 / 4.0` ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_reviewer_b.md)) | `4.0 / 4.0 / 3.5 / 3.5 / 4.0` ([报告](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_reviewer_c.md)) | **4.00** | **4.00** | **3.83** | **3.67** | **通过（3/3 Accept）** |
+
+### 质量保障观察
+1. **三轮纯写作润色零质量滑坡**：与 Phase 51 相比，Phase 52 彻底剥离审稿导向与防御性降调后，Round 1 与 Round 3 均取得三位独立盲审**一致 4.0 / 5 Accept（Mean Overall = 4.00）**，全部 9 份独立盲审 Soundness 一致保持 **4.00 / 5**，零数值或论证矛盾。
+2. **Round 3 在写作品质与盲审表现上完全一致胜出**：Round 3 在盲审前即已被独立排为**英文写作质量第 1 名**；在随后进行的完全独立盲审中，Round 3 不仅以 **Overall 4.00（3/3 Accept）** 通过质量门控，而且是三轮中唯一恢复并持平最高 **Presentation 3.67** 的版本（Reviewer A 给出四项全 `4.0 / 4.0 / 4.0 / 4.0` 评价）。
+
+---
+
+## 最终版本选择与交付核验
+
+按 Phase 52 既定三项选择标准逐一裁决：
+1. **科研内容完整、准确、未变形**：**满足**（相对 `db746bc` 修改 `11` 个 `.tex` 文件 `100 insertions / 101 deletions`，新增数字 `0`、删减数字 `0`，零公式/方法/主张漂移，零防御性弱化措辞）。
+2. **三位独立盲审平均 Overall ≥ 4.00**：**满足**（Phase 52 Round 3 与 Round 1 均以 `4.0 / 4.0 / 4.0` 达到 **Mean Overall = 4.00**）。
+3. **在满足前两条的版本中优先选择英文写作质量与成熟科研风格最佳者**：**明确选定 `Phase 52 Round 3`**（盲审前独立排名 `#1`，且 Presentation 均值 `3.67` 高于 Round 1 的 `3.50`）。
+
+### 最终一致性核验（全部通过）
+- **当前工作区 `paper_ACL/`**：与冻结快照 [phase52_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round3_main.pdf) 逐字节一致（SHA-256 `6818ddcf66bf7b53b6157b9a4fb4649431e6e899f78f21aa1a39370d7b0c510e`）。
+- **版面与编译**：`0 Warnings / 0 Overfull / 0 Undefined`；正文精确 **8.00 页**（左右栏齐平）；`Limitations` 顶格第 **9** 页首行；全文 **17** 页；附录 **9** 张表（Tables 5–13）。
+- **冻结资产校验（3/3 哈希零变化）**：
+  - `paper_ACL/acl.sty`: `19dfeddc2c0e448f3926a0bef048a9db3f3611b46265b760caabd7ada4f361de`
+  - `src/locweak/phase21_oprank/oprank_frozen.py`: `6a9e9e040e17423d1d1fba7c453016cfb68cbb06e0afae81a5397c779c42f1d5`
+  - `data/phase21_oprank/multibank_manifest.json`: `f306e2a31ad45f5f3af22cc9135d2350a42110a7edb0ee0f1302921a6c9cd715`
+- **仓库卫生**：`git worktree list` 仅保留主仓（0 残留 Codex worktree），历史基线 `phase50_round4_main.pdf` 与 `paper_ACL 12.25/` 未触动，仅本地提交未执行 `git push`。
+
+### 完整交付清单
+1. **最终推荐主稿**：[paper_ACL/main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/main.pdf)（等同 [phase52_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round3_main.pdf)）与完整 `.tex` 源码 [paper_ACL/sections/](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/sections/)。
+2. **四版本冻结 PDF 与源码快照**：
+   - 基准稿 Phase 50 Round 4：[phase50_round4_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round4_main.pdf)
+   - Phase 52 Round 1：[phase52_round1_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round1_main.pdf) + `phase52_round1_{tex,figs}/`
+   - Phase 52 Round 2：[phase52_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round2_main.pdf) + `phase52_round2_{tex,figs}/`
+   - Phase 52 Round 3：[phase52_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round3_main.pdf) + `phase52_round3_{tex,figs}/`
+3. **风格指南与三份可视化中文编辑建议稿**：
+   - [phase52_style_guide.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_style_guide.md)
+   - [phase52_r1_editor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r1_editor.html)
+   - [phase52_r2_editor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_editor.html)
+   - [phase52_r3_editor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_editor.html)
+4. **九份独立 PDF-only 盲审原样报告**：
+   - Round 1：[Reviewer A](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r1_reviewer_a.md) · [Reviewer B](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r1_reviewer_b.md) · [Reviewer C](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r1_reviewer_c.md)
+   - Round 2：[Reviewer A](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_reviewer_a.md) · [Reviewer B](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_reviewer_b.md) · [Reviewer C](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r2_reviewer_c.md)
+   - Round 3：[Reviewer A](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_reviewer_a.md) · [Reviewer B](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_reviewer_b.md) · [Reviewer C](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_reviewer_c.md)
+5. **润色迭代总日志**：[phase52_english_polishing.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_english_polishing.md)。
