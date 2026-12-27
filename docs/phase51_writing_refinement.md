@@ -58,5 +58,40 @@
 - **编译与硬性门控全部通过**：`pdflatex + bibtex + pdflatex × 2` 零错误、`0 Warnings / 0 Overfull / 0 Undefined`、正文精确 **8.00 页**（`Conclusion` 齐平第 8 页第 543 行，`Limitations` 顶格第 9 页第 544 行）、总页数 **17 页**、9 张附录表（Tables 5–13）、3 份冻结文件 SHA-256 校验通过、零匿名/元文本泄漏、零数值漂移，逐页 PNG 视觉检查通过。
 - **归档快照**：[phase51_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round2_main.pdf)（SHA-256 `d21256db9a708f4fc2ce90d5374c2256c7b069d4de2be5748142bc1b6696a67e`）。
 
+### Step 3：三位全新独立 ACL 盲审（已完成）
+基于提交 `dbd422c` 的 PDF-only 盲审报告已原样保存并清理全部临时 worktree：
+- **Reviewer A（知识编辑领域专家）**：[phase51_r2_reviewer_a.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r2_reviewer_a.md) — Overall **4.0 (Accept)** | Soundness **4.0** | Excitement **3.5** | Presentation **4.0** | Confidence **4.5**
+- **Reviewer B（实证研究与机制分析专家）**：[phase51_r2_reviewer_b.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r2_reviewer_b.md) — Overall **4.0 (Accept)** | Soundness **4.0** | Excitement **3.5** | Presentation **3.5** | Confidence **4.0**
+- **Reviewer C（通用 NLP 研究者）**：[phase51_r2_reviewer_c.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r2_reviewer_c.md) — Overall **3.5 (Borderline Accept)** | Soundness **4.0** | Excitement **3.5** | Presentation **3.5** | Confidence **4.0**
+- **Round 2 三审均值**：**Overall `3.83`**（较 Round 1 `3.67` 显著回升；2/3 给出 `4.0 Accept`）、**Soundness `4.00`（全票 4.0！）**、Excitement **`3.50`**、Presentation **`3.67`**。
+
+#### Round 2 审稿意见核心诊断（收官轮 Round 3 精准发力点）
+1. **核心成果**：Round 2 的主张校准、L0/L3 边界明晰与去堆叠已推动 **Soundness 达到全票 4.00**，且 A/B 两位领域与方法专家均给出 **4.0 Accept**。
+2. **Round 3 最后一轮纯语言与叙事精修重点（目标：推升 Overall ≥ 4.00 且 Presentation ≥ 4.00）**：
+   - **明确贡献层级与开篇科学定位（A/C 共同指出）**：在 §1 清晰点出“知识召回位置 / 可编辑位置 / 特定更新规则产生有效扰动的位置”三者之分，并在全文保持“① 频次保持分解诊断 → ② 跨编辑器迁移机制与干预 → ③ 将 OpRank 定位为更新规则的预编辑诊断应用与 ZsRE 指标审计”的清晰贡献层级。
+   - **消除通用 NLP 读者的术语摩擦（B/C 共同指出）**：在 §3 式 (1) 前用通俗一句解释 input keys 与 output fitting；在 §5.2 式 (7) 前补一句直觉预告（为何 ROME 消去键范数而 AlphaEdit 会被 $\lambda$ 压缩）；将 §5.3 略显晦涩的标题 `Controlled, Native Same-λ, and Held-Out Interventions` 改为直观标题；首次出现 `own-layer`、`same-λ`、`CF-150` 等表达时用自然语言顺带界定。
+   - **打通 §6 内部过渡（A/C 共同指出）**：在 §6.2 ZsRE 审计与 §6.3 方向/尺度消融之间增加自然承接句，并将 §6.3 三主题并列标题改为更凝练统一的表达；在 Fig. 4 图注明晰区分 *pre-edit proxy scores* 与 *realized editing scores*，说明 `CF-150` 为 CounterFact 示例。
+   - **优化 §4.2 局部紧凑度与附录清晰度（B/C 指出）**：舒缓 §4.2 `AM4 / H3` 处缩写密集度；明确标注 Table 7a 消融列星号的参照比较对象（相对 `AP` 在 $\lambda=10$）；在不突破 17 页的前提下精炼附录措辞。
+3. **仅记录、不执行的新实验诉求（严格遵守零实验红线）**：
+   - 候选域匹配的均匀参照、等幅度均匀放大对照、Llama-3.1 L0/L3 同主体留出配对测试、$\lambda=1$ 下全层重校准及 OpRank 前瞻预测、其他模型对的 ZsRE 解码审计、替代目标下的 $\lambda$ 干预。以上均记录在案，不启动任何新实验。
+
+---
+
+## Round 3（最后一轮）
+
+### Step 1：Codex 导师逐章可视化 HTML 批注（已完成）
+- 全新资深博士生导师 `phase51-r3-advisor`（`gpt-6.3-astra · high`）完成全文与 Round 2 三审意见深度对照，生成收官轮可视化中文 HTML 修改建议稿 [phase51_r3_advisor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r3_advisor.html)（共 32 张精准手术刀卡片：15 条 P0、15 条 P1、2 条 P2；仅新增 HTML，未触碰其他文件）。
+
+### Step 2：Antigravity 独立研判、修改与编译核验（已完成）
+- 逐条审核并采纳全部 32 张收官精修卡，在严格保留 Round 2 全票 4.00 Soundness 校准与零实验红线的前提下，将叙事连贯性、贡献层级与通用 NLP 可读性打磨至终稿水准：
+  - **Abstract & Intro（Cards 01–04）**：将岭正则化削弱早层小投影键更新的直觉置于 `0.154` 之前；§1 清晰拆开“事实回忆位置 / 可改写位置 / 特定更新规则兼顾泛化与选择性的位置”三层概念，用每层选中次数直观解释保频打乱，将 `OpRank` 明确锚定为诊断探针并前置总结三条核心评测建议。
+  - **Related Work & Formulation（Cards 05–07）**：精准对齐 Hase et al. 与 Yan et al. 的增量问题；在式 (1) 处用通俗一句话解释输入键激活与输出方向拟合，并将调和均值遇零归零的规则提为主句。
+  - **Empirical Study（Cards 08–11）**：准确界定 18 个原始面板的留出覆盖范围，补充 `LGA` 在扫描集上大幅波动（Qwen3/AlphaEdit `.000`）的客观呈现，说明打乱仍允许多层复用，并用自然英文展开算术均值与去局部性调和均值。
+  - **Mechanism & Interventions（Cards 12–18）**：明晰 $\mathrm{Gap}(\lambda)$ 为同一编辑器 AlphaEdit 两层之差；在式 (7) 正前方新增一句直觉预测（ROME 消去裸键尺度 vs AlphaEdit $\lambda$ 压缩小投影平均键）；将 §5.3 标题简化为 `Testing the Mechanism Through Real Edits`，首段改题 `Output fit or input operator?`，末段改题 `Held-out intervention on frozen scan-selected layers.`，并明晰固定折条件区间与重选区间的区别。
+  - **Evaluation & Conclusion（Cards 19–26）**：图 4 明确区分预编辑代理分 $S_\ell$ 与实测编辑分 $H$ 并标明 `CF-150` 为 CounterFact 示例；表 2 标题以简单对照 `Max-Mean / Share AE` 起首；在 §6.2 审计末补入桥接句自然引向 §6.3（统一改题 `What Does Offline Reuse Require?`）；表 4 清晰对照 Unit / Layer mean / Native；实用段强调全层因子可用性；Conclusion 末段与摘要的克制口径完全统一。
+  - **Appendix（Cards 27–32）**：按 `run_exp2_interventions.py` 核实后在附录 B 补明受控 R/A 拟合仅在学习率、范数截断与权重衰减不同；在表 7 标题明确 `(a)` 消融列星号是将 $\lambda=1$ 与同行 $\lambda=10$ 的 `AP` 对比；精炼附录 B 缓存叙事与附录 D 附表分组导航，并在表 10 清晰解释 `Spec / ShAE / ShR / W/T/L`。
+- **编译与硬性门控全部通过**：`pdflatex + bibtex + pdflatex × 2` 零错误、`0 Warnings / 0 Overfull / 0 Undefined`、正文精确 **8.00 页**（`Conclusion` 齐平第 8 页第 539 行，`Limitations` 顶格第 9 页首行）、总页数 **17 页**、9 张附录表（Tables 5–13）、3 份冻结文件 SHA-256 校验通过、零匿名/元文本泄漏、零数值漂移，逐页 PNG 视觉检查通过。
+- **归档快照**：[phase51_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round3_main.pdf)（SHA-256 `6d8b9bbdd1793768c3208aec653d9cbd1b382dd7a625cd1af9d16b42cc51a137`）。
+
 ### Step 3：三位全新独立 ACL 盲审（进行中）
-- 即将基于 Round 2 本地提交并行派发三位全新、无历史上下文的 PDF-only 盲审审稿人（A：知识编辑领域专家；B：实证研究与机制分析专家；C：通用 NLP 研究者）。
+- 即将基于 Round 3 本地提交并行派发三位全新、无历史上下文的 PDF-only 盲审审稿人（A：知识编辑领域专家；B：实证研究与机制分析专家；C：通用 NLP 研究者）。完成后将综合对比基准稿与 Round 1–3 四版本，择优定稿并移交。

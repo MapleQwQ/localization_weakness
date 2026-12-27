@@ -8,15 +8,15 @@ At layer $\ell$, a rank-one editor adds an outer product to the MLP output proje
     W_\ell' = W_\ell + \mathbf{v}_\ell \mathbf{d}_\ell^\top,
 \label{eq:rank1_update}
 \end{equation}
-where $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the output direction and $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ governs how strongly any input key activates the update.
-Across prompts, the dot product of each input key with $\mathbf{d}_\ell$ determines the signed change along $\mathbf{v}_\ell$.
+where the dot product of $\mathbf{d}_\ell \in \mathbb{R}^{d_{\mathrm{ff}}}$ with each input key sets the signed change along $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$.
+The key is the activation entering the projection, and fitting chooses an output vector that favors the target answer.
 
 \subsection{Evaluation Metrics and Layer Selection}
 \label{subsec:form_loc}
 Each edit is evaluated on target installation (\texttt{Eff}), paraphrase generalization (\texttt{Gen}), locality (\texttt{Loc}), and retention on initially correct \textsc{MMLU-500} items (\texttt{KR}; \citealp{hendrycks2021measuring}).
 \textsc{CounterFact} checks whether up to 10 initially correct answers to neighborhood prompts about \emph{other subjects} remain correct.
 \textsc{ZsRE} rewards retaining pre-edit prefixes on two other prompts about the \emph{edited subject}, even for initially incorrect answers (App.~\ref{app:exp}).
-We aggregate $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$ per edit via the harmonic mean, setting $H_{\mathcal{E}}{=}0$ if any component is zero:
+For each edit, any zero in $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$ forces the harmonic mean to zero ($H_{\mathcal{E}}{=}0$):
 \begin{equation}
     H_{\mathcal{E}}(r, \ell) = \frac{4}{\sum_{m \in \mathcal{M}} m^{-1}}.
 \label{eq:h_score}

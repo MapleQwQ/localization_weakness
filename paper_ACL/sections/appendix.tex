@@ -142,10 +142,11 @@ Second moments (FP32) and projectors (eigenvalue threshold $|\mu|{<}.02$) use di
 Presets use L5 (\textsc{ROME}/\rrome) and L6 (\aedit) \citep{wang2024easyedit,fang2025alphaedit} (relative-depth L5/6, L5/6, L6/7 score $.641/.223$).
 Held-out \textsc{Random} draws one uniform layer per request and pair via SHA-256 of \texttt{Phase21-Random-v1|\allowbreak dataset|\allowbreak model|\allowbreak editor|\allowbreak case\_id}.
 
-The 100-request scan spans ten \textsc{CounterFact} relations (50+50 disjoint); held-out splits draw 200 new subjects each (hash-deduplicated against prior subjects; DeepSeek passes 187/200 on \textsc{CF-Conf}, 185 in non-singleton relations; zero scan overlap).
-Reusing 39,460 cached edits left 17,676 distinct endpoints to complete, including 16,472 for 36 original panels.
-We completed 930 for 60/60 \textsc{ZsRE-Conf} Dynamic \oprank panels and 274 for \textsc{CF-Conf} $\mathcal{C}_0$ \textsc{Quad} (10-point parity $|\Delta H|{<}10^{-6}$).
-All 1,174 cached \textsc{CF-Conf} transfer endpoints passed restoration checks before storage (587/layer, 200 shared subjects, 0 missing).
+The 100-request scan (ten \textsc{CounterFact} relations, 50+50 disjoint) shares no subjects with either held-out split.
+Each has 200 new subjects after hash deduplication against prior subjects (DeepSeek \textsc{CF-Conf} 187/200 eligible, 185 in non-singleton relations).
+We reused 39,460 edits and completed 17,676 distinct endpoints, including 16,472 for 36 original panels.
+The remaining endpoints covered 60/60 \textsc{ZsRE-Conf} Dynamic \oprank panels (930) and \textsc{CF-Conf} $\mathcal{C}_0$ \textsc{Quad} (274, 10-point parity $|\Delta H|{<}10^{-6}$).
+All 1,174 \textsc{CF-Conf} transfer endpoints passed restoration checks before caching (587/layer, 200 shared subjects, 0 missing).
 Originally, Dynamic \oprank was focal on GPT-J, Llama-3.1, and Qwen3 with a 20-request in-domain supervised baseline ($.660$ vs.\ $.675$ CF, $p_{\mathrm{H}}{=}.090$; $.322$ vs.\ $.463$ ZsRE, $p_{\mathrm{H}}{<}.001$); on the four Llama-3.1/Qwen3 pairs with that cache, main-set $H$ is $.622/.225$ (\fixed), $.655/.459$ (20-req.\ supervised), $.645/.303$ (\textsc{Scan-best}), and $.657/.374$ (\opstatic).
 Main-set (\fixed/\opstatic/Dyn./\textsc{Random}): original suite $.648/.676/.660/.504$ (CF), $.239/.328/.322/.326$ (ZsRE); GPT-J $.700/.713/.730/.551$, $.268/.235/.280/.376$; 4-model avg.\ $.655/.686/.664/.507$ (exact $.68574$), $.234/.298/.288/.315$.
 
@@ -157,10 +158,11 @@ Held-out global matching and full \textsc{CF-Conf} transfer resample 200 shared,
 Within-relation \textsc{CF} resampling stratifies by non-singleton relation (185/198/198; common-185 $+.001\,[-.005,+.007]$).
 Global tests permute layer labels assuming within-panel exchangeability, breaking relation links preserved by within-relation shuffles (9,999 draws, seed 42, plus-one, Holm-18/36).
 Ten-set intervals jointly resample ten sets and 200 shared IDs in frozen row order (10,000 draws, seed 202761, fixed \textsc{Scan-best}); ten-set, scale, objective, and intervention CIs are exploratory and unadjusted.
-Controlled $2{\times}2$ swaps use 30 scan requests (3/relation by SHA-256), \textsc{ROME} keys, and \texttt{down\_proj} injection at L1/L6/L16 (shared within-relation weights, 10,000 draws, seed 4904).
+Controlled $2{\times}2$ swaps fix \textsc{ROME} keys and \texttt{down\_proj} injection at L1/L6/L16 (30 scan requests, 3/relation by SHA-256, shared within-relation weights, 10,000 draws, seed 4904); with shared templates, the R and A fits differ only in learning rate, norm clamp, and weight decay.
 Fixed folds use 10,000 relation-stratified bootstraps (seed 4904; 300 transfer, 270 unique own-layer edits, 30 reused across 3 identical Qwen3 folds).
 Two-candidate re-selection adds 109 edits completing $\{2,5\}$, $\{3,16\}$, and $\{6,7\}$ (2,000 stratified bootstraps, seed 202706).
-The first 64 common \textsc{CF-Conf} subjects by SHA-256 of \texttt{case\_id} share paired draws (192 $T_1$ + 192 $A_1$, seed 4904); native \aedit tests pass parity gates (8/8, 14/14, 3/3; $0.00$ max diff, 100\% \texttt{torch.equal} restore; Table~\ref{tab:app_mech_exp}b--d).
+Paired draws use the first 64 common \textsc{CF-Conf} subjects by SHA-256 of \texttt{case\_id} (192 $T_1$ + 192 $A_1$, seed 4904).
+Native \aedit passed parity checks (8/8, 14/14, 3/3, max difference $0.00$, 100\% \texttt{torch.equal} restoration, Table~\ref{tab:app_mech_exp}b--d).
 
 \section{Mechanism Interventions and Scan Notes}
 \label{app:emp}
@@ -212,7 +214,7 @@ Qwen3 & L6/L7 & \multicolumn{2}{c}{$+.006[-.027,+.038]$} & .617/.610 & .604/.607
 \rowcolor{fixedrow} \textbf{Macro} & Fixed & \multicolumn{2}{c}{\textbf{$+.137[+.106,+.168]$}} & .643/.514 & .681/.672 & $+.129^*$ & $+.009[-.023,+.041]$ & \multicolumn{2}{c}{\textbf{$+.120[+.068,+.175]$}} \\
 \bottomrule
 \end{tabular*}
-\caption{L1--L16 swaps (a), scan folds (b), 2-cand.\ re-selection (c), held-out subjects (d); $\mathrm{Gap}(\lambda){=}A_\lambda{-}T_\lambda$, $\Delta{=}\mathrm{Gap}(10){-}\mathrm{Gap}(1)$, $^*$CI excludes 0. \textbf{(a)}~$\text{Op.}=[(H_{\mathrm{RR}}{-}H_{\mathrm{RP}})+(H_{\mathrm{AR}}{-}H_{\mathrm{AP}})]/2$, $\text{Fit.}=[(H_{\mathrm{RR}}{-}H_{\mathrm{AR}})+(H_{\mathrm{RP}}{-}H_{\mathrm{AP}})]/2$, $I=(H_{\mathrm{RR}}{-}H_{\mathrm{RP}})-(H_{\mathrm{AR}}{-}H_{\mathrm{AP}})$, $\text{Op}{-}\text{Fit}=H_{\mathrm{AR}}{-}H_{\mathrm{RP}}$ (L1 CIs: DS $[-.020,+.223]$, LL $[+.429,+.692]$, QW $[-.105,+.120]$). \textbf{(b)}~Unrounded $\mathrm{Gap}(10){=}.154453$: same-$\lambda$ $\Delta/\mathrm{Gap}(10){=}74.4\%\,[54.7\%,93.5\%]$ (own $+.033\,[+.011,+.054]$); vs.\ $A_{10}$, $G{=}+.148\,[+.113,+.184]$ gives $95.7\%\,[77.3\%,117.5\%]$ ($95.5\%$ excl.\ 3 QW ties; $G_\lambda{-}G_I{=}+.146\,[+.112,+.182]$). Mean transferred $E_\ell$: DS $14.4$ (L2--4), LL $4.5$ (L0,3), QW $327.1$ (L5--7); $P_\ell$ keeps $98\%$--$99\%$ of DS/LL early energy, while within-layer Spearman $\rho$ of recovery vs.\ $(10{+}E_\ell)/(1{+}E_\ell)$ varies in sign (DS $+.262/-.037/+.426$, LL $-.351/-.145$, QW $+.058/-.029/-.031$). Sub-metrics ($A_{10}/T_{10}/A_1/T_1$): \texttt{Eff} $.993/.759/1.00/.948$, \texttt{Gen} $.535/.384/.592/.525$, \texttt{Loc} $.923/.971/.881/.941$ (LL $A_{10}{\to}A_1$ $.909{\to}.809$), \texttt{KR} $.992$. \textbf{(c)}~Scan-best pairs (exploratory). \textbf{(d)}~Own/Tr: \aedit own / transferred \textsc{ROME} layer; 64 common subjects: $\mathrm{Gap}_{64}(10)$ CI $[+.081,+.179]$, $\Delta_{64}{-}.5\mathrm{Gap}_{64}(10){=}+.056\,[+.020,+.092]$; sub-metrics: \texttt{Eff} $.990/.844/1.00/.995$, \texttt{Gen} $.544/.432/.604/.565$, \texttt{Loc} $.968/.987/.931/.978$, \texttt{KR} $.992$ (LL $A_{10}{\to}A_1$: \texttt{Gen} $.555{\to}.664$, \texttt{Loc} $.938{\to}.853$).}
+\caption{$\mathrm{Gap}(\lambda){=}A_\lambda{-}T_\lambda$, $\Delta{=}\mathrm{Gap}(10){-}\mathrm{Gap}(1)$, $^*$CI excludes 0; in (a)'s ablation column, $^*$ compares $\lambda{=}1$ with AP at $\lambda{=}10$ in the same row. \textbf{(a)}~$\text{Op.}=[(H_{\mathrm{RR}}{-}H_{\mathrm{RP}})+(H_{\mathrm{AR}}{-}H_{\mathrm{AP}})]/2$, $\text{Fit.}=[(H_{\mathrm{RR}}{-}H_{\mathrm{AR}})+(H_{\mathrm{RP}}{-}H_{\mathrm{AP}})]/2$, $I=(H_{\mathrm{RR}}{-}H_{\mathrm{RP}})-(H_{\mathrm{AR}}{-}H_{\mathrm{AP}})$, $\text{Op}{-}\text{Fit}=H_{\mathrm{AR}}{-}H_{\mathrm{RP}}$ (L1 CIs: DS $[-.020,+.223]$, LL $[+.429,+.692]$, QW $[-.105,+.120]$). \textbf{(b)}~Unrounded $\mathrm{Gap}(10){=}.154453$: same-$\lambda$ $\Delta/\mathrm{Gap}(10){=}74.4\%\,[54.7\%,93.5\%]$ (own $+.033\,[+.011,+.054]$); vs.\ $A_{10}$, $G{=}+.148\,[+.113,+.184]$ gives $95.7\%\,[77.3\%,117.5\%]$ ($95.5\%$ excl.\ 3 QW ties; $G_\lambda{-}G_I{=}+.146\,[+.112,+.182]$). Mean transferred $E_\ell$: DS $14.4$ (L2--4), LL $4.5$ (L0,3), QW $327.1$ (L5--7); $P_\ell$ keeps $98\%$--$99\%$ of DS/LL early energy, while within-layer Spearman $\rho$ of recovery vs.\ $(10{+}E_\ell)/(1{+}E_\ell)$ varies in sign (DS $+.262/-.037/+.426$, LL $-.351/-.145$, QW $+.058/-.029/-.031$). Sub-metrics ($A_{10}/T_{10}/A_1/T_1$): \texttt{Eff} $.993/.759/1.00/.948$, \texttt{Gen} $.535/.384/.592/.525$, \texttt{Loc} $.923/.971/.881/.941$ (LL $A_{10}{\to}A_1$ $.909{\to}.809$), \texttt{KR} $.992$. \textbf{(c)}~Scan-best pairs (exploratory). \textbf{(d)}~Own/Tr: \aedit own / transferred \textsc{ROME} layer; 64 common subjects: $\mathrm{Gap}_{64}(10)$ CI $[+.081,+.179]$, $\Delta_{64}{-}.5\mathrm{Gap}_{64}(10){=}+.056\,[+.020,+.092]$; sub-metrics: \texttt{Eff} $.990/.844/1.00/.995$, \texttt{Gen} $.544/.432/.604/.565$, \texttt{Loc} $.968/.987/.931/.978$, \texttt{KR} $.992$ (LL $A_{10}{\to}A_1$: \texttt{Gen} $.555{\to}.664$, \texttt{Loc} $.938{\to}.853$).}
 \label{tab:app_mech_exp}
 \end{table*}
 
@@ -227,7 +229,7 @@ Resident all-layer factors on A100-80GB use 26.6--46.9\,GiB (+12.80\,s preload; 
 \section{Held-Out Evaluation and Controls}
 \label{app:eval}
 
-Tables~\ref{tab:app_submetrics}--\ref{tab:app_depth_base} cover component scores and correctness, baselines by pair, ten-set comparisons, scale controls, alternative objectives, and depth priors, respectively.
+See Tables~\ref{tab:app_submetrics}--\ref{tab:app_ten_set_zsre} for components, accuracy, baselines by pair, and ten-set scores, and Tables~\ref{tab:app_unified_scale}--\ref{tab:app_depth_base} for scale, objectives, and depth priors.
 
 \begin{table*}[t]
 \centering
@@ -328,7 +330,7 @@ Qwen3 & .636 / .616 & .585 / .601 & .640 / .616 & .252 / .213 & .297 / .230 & \m
 \textsc{CF} (all 6) & 0/60 & \multicolumn{2}{c}{$-.038\,[-.054,-.022]$} & \multicolumn{2}{c}{$[-.081,+.002]$} & $[-.040,+.043]$ & --- \\
 \bottomrule
 \end{tabular*}
-\caption{Spec votes separately by editor, while ShAE and ShR share the layers chosen for \aedit and \textsc{ROME}; W/T/L counts Spec wins/ties/losses over ten additional sets per benchmark. With incomplete \textsc{CF} matrices, $F$ and $M$ have sample bounds, whereas complete \textsc{ZsRE} matrices give $D{-}V{=}+.0262\,[+.0055,+.0470]$, $F{=}+.0206$, and $M{=}+.0056$ (all CIs exploratory two-way 95\% percentile, prepared order). \textbf{(a)}~\textsc{ShAE} beats Dynamic \oprank on \textsc{ZsRE} by $+.042\,[+.020,+.065]$; \textsc{Max-Mean} gives $.677$ ($+.009\,[+.002,+.017]$ over voting) on CF and $.275$ ($+.007\,[-.005,+.020]$) on ZsRE. \textbf{(b)}~Without Llama-3.1, CF Spec$-$\fixed is $+.010\,[-.006,+.025]$ and ZsRE Spec$-$\fixed is $-.016\,[-.042,+.010]$. \textbf{(c)}~On main \textsc{ZsRE-Conf}, exact $F{=}-.0299$, $M{=}+.0015$.}
+\caption{Spec votes by editor, while ShAE and ShR share the layers chosen for \aedit and \textsc{ROME}, respectively. W/T/L counts wins, ties, and losses for Spec over ten additional reference sets per benchmark. With incomplete \textsc{CF} matrices, $F$ and $M$ have sample bounds, whereas complete \textsc{ZsRE} matrices give $D{-}V{=}+.0262\,[+.0055,+.0470]$, $F{=}+.0206$, and $M{=}+.0056$ (all CIs exploratory two-way 95\% percentile, prepared order). \textbf{(a)}~\textsc{ShAE} beats Dynamic \oprank on \textsc{ZsRE} by $+.042\,[+.020,+.065]$; \textsc{Max-Mean} gives $.677$ ($+.009\,[+.002,+.017]$ over voting) on CF and $.275$ ($+.007\,[-.005,+.020]$) on ZsRE. \textbf{(b)}~Without Llama-3.1, CF Spec$-$\fixed is $+.010\,[-.006,+.025]$ and ZsRE Spec$-$\fixed is $-.016\,[-.042,+.010]$. \textbf{(c)}~On main \textsc{ZsRE-Conf}, exact $F{=}-.0299$, $M{=}+.0015$.}
 \label{tab:app_ten_set_zsre}
 \end{table*}
 

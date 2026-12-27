@@ -8,5 +8,6 @@ Lowering $\lambda$ from $10$ to $1$ on both layers narrows the mean scan gap by 
 On 64 held-out subjects, this intervention reduces the gap to $0.009$ ($[-0.023, +0.041]$), with no detectable residual on the tested scan-selected layers.
 Llama-3.1 trades some own-layer locality for higher generalization, and the held-out test covers transferred L3 but leaves L0 untested.
 
-Pre-edit responses guide unlabeled offline reuse on \textsc{CounterFact}, whereas our Llama-3.1/\textsc{ROME} case on \textsc{ZsRE} shows that higher prefix retention need not reflect factual accuracy.
-Together, these findings motivate three safeguards for evaluating layer reuse: compare adaptive selectors against frequency-preserving shuffles, verify transfer when the update rule changes, and separate factual correctness from behavioral stability.
+Our diagnostic \oprank guides unlabeled offline reuse, with modest, uneven voting gains on \textsc{CounterFact}.
+Our Llama-3.1/\textsc{ROME} \textsc{ZsRE} audit shows prefix retention rising without higher factual accuracy.
+These findings motivate three safeguards: compare adaptive selectors against frequency-preserving shuffles, verify transfer when the update rule changes, and separate factual correctness from behavioral stability.
