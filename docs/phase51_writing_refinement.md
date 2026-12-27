@@ -93,5 +93,33 @@
 - **编译与硬性门控全部通过**：`pdflatex + bibtex + pdflatex × 2` 零错误、`0 Warnings / 0 Overfull / 0 Undefined`、正文精确 **8.00 页**（`Conclusion` 齐平第 8 页第 539 行，`Limitations` 顶格第 9 页首行）、总页数 **17 页**、9 张附录表（Tables 5–13）、3 份冻结文件 SHA-256 校验通过、零匿名/元文本泄漏、零数值漂移，逐页 PNG 视觉检查通过。
 - **归档快照**：[phase51_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round3_main.pdf)（SHA-256 `6d8b9bbdd1793768c3208aec653d9cbd1b382dd7a625cd1af9d16b42cc51a137`）。
 
-### Step 3：三位全新独立 ACL 盲审（进行中）
-- 即将基于 Round 3 本地提交并行派发三位全新、无历史上下文的 PDF-only 盲审审稿人（A：知识编辑领域专家；B：实证研究与机制分析专家；C：通用 NLP 研究者）。完成后将综合对比基准稿与 Round 1–3 四版本，择优定稿并移交。
+### Step 3：三位全新独立 ACL 盲审（已完成）
+基于提交 `42d5aed` 的 PDF-only 盲审报告已原样保存并清理全部临时 worktree：
+- **Reviewer A（知识编辑领域专家）**：[phase51_r3_reviewer_a.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r3_reviewer_a.md) — Overall **3.5 (Borderline Accept)** | Soundness **4.0** | Excitement **3.5** | Presentation **4.0** | Confidence **4.5**
+- **Reviewer B（实证研究与机制分析专家）**：[phase51_r3_reviewer_b.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r3_reviewer_b.md) — Overall **3.5 (Borderline Accept)** | Soundness **4.0** | Excitement **3.5** | Presentation **3.5** | Confidence **4.5**
+- **Reviewer C（通用 NLP 研究者）**：[phase51_r3_reviewer_c.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r3_reviewer_c.md) — Overall **3.5 (Borderline Accept)** | Soundness **4.0** | Excitement **3.5** | Presentation **3.5** | Confidence **4.0**
+- **Round 3 三审均值**：**Overall `3.50`**、**Soundness `4.00`（连续两轮全票 4.0）**、Excitement **`3.50`**、Presentation **`3.67`**。
+
+---
+
+## 全阶段四版本横向对比与最终择优决策
+
+| 版本 | 本地提交 | 快照 PDF | Rev A (O/S/E/P) | Rev B (O/S/E/P) | Rev C (O/S/E/P) | **Overall 均值** | **Soundness** | **Excitement** | **Presentation** |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **基准稿（Phase 50 R4）** | `db746bc` | [phase50_round4_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round4_main.pdf) | 4.0 / 4.0 / 4.0 / 4.0 | 4.0 / 4.0 / 4.0 / 3.5 | 4.0 / 4.0 / 4.0 / 3.5 | **4.00**（3/3 Accept） | **4.00** | **4.00** | **3.67** |
+| **Phase 51 Round 1** | `1fba6a4` | [phase51_round1_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round1_main.pdf) | 3.5 / 4.0 / 3.5 / 4.0 | 3.5 / 3.5 / 3.5 / 3.5 | 4.0 / 4.0 / 3.5 / 3.5 | 3.67（1/3 Accept） | 3.83 | 3.50 | 3.67 |
+| **Phase 51 Round 2** | `dbd422c` | [phase51_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round2_main.pdf) | **4.0** / **4.0** / 3.5 / **4.0** | **4.0** / **4.0** / 3.5 / 3.5 | 3.5 / **4.0** / 3.5 / 3.5 | **3.83**（2/3 Accept） | **4.00** | 3.50 | **3.67** |
+| **Phase 51 Round 3** | `42d5aed` | [phase51_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round3_main.pdf) | 3.5 / **4.0** / 3.5 / **4.0** | 3.5 / **4.0** / 3.5 / 3.5 | 3.5 / **4.0** / 3.5 / 3.5 | 3.50（0/3 Accept） | **4.00** | 3.50 | **3.67** |
+
+### 核心科研发现（为什么三轮纯文字精修呈现上述分值变化）
+1. **Presentation 的结构性天花板**：四个版本的 Presentation 始终稳定在 **`3.67`（A: `4.0`，B: `3.5`，C: `3.5`）**。三轮 9 份盲审均明确指出，B/C 给 Presentation `3.5` 的核心原因不是句子不通顺，而是**内容总密度**（8 页正文承载三大实证/机制/诊断研究、Figure 3 双面板多元素编码、附录 9 张密集表格尤其是 Table 7 的四合一分表与长表注）。在“严禁增删实验/表格/数据”的纯文字约束下，单靠句式润色无法突破这一结构上限。
+2. **过度防御性自我降调会压低 Excitement 与 Overall**：基准稿（Phase 50 R4）在保持全票 Soundness `4.00` 的同时，拿到了全票 Excitement `4.00` 与全票 Overall `4.00`；而在 Phase 51 逐轮采纳审稿人谨慎措辞的过程中（例如在 Abstract、§5.3、§6.2、Conclusion 多处反复强调 `modest, uneven gains`、`within-layer correlations vary in sign`、`leaves L0 untested` 并不断弱化 OpRank 定位），虽然 **Soundness 在 Round 2–3 稳守全票 `4.00`** 且微措辞更精准，却同步把 Excitement 压低至 `3.50`，最终使 Round 3 的 Overall 滑落至 `3.50`（而 Round 2 平衡得最好，达到 `3.83` / 2/3 Accept）。
+
+### 最终版本择优决定与一致性核验
+- **选定并恢复为当前 `paper_ACL/` 主稿**：**基准稿 Phase 50 Round 4（`db746bc` / `phase50_round4_main.pdf`）**。
+  - **理由**：它是四个版本中**唯一满足 Phase 51 硬目标“Overall 均值 ≥ 4.0”**的版本（全票 **Overall `4.00` / Soundness `4.00` / Excitement `4.00` / Presentation `3.67`**），且符合“若后续轮次综合表现退化则回退保留更优版本”的明确规则。
+- **Phase 51 最佳精修伴随版（供最终人工润色择取）**：**Phase 51 Round 2（`dbd422c` / [phase51_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round2_main.pdf)）**（Overall `3.83`、2/3 Accept、全票 Soundness `4.00`），保留了最清晰的 Table 2/3 列头（`Main set / 10-set mean`、`Main votes / Extra votes / Sets won / Alias acc.`）、`108/112 (96.4%) of the net gain in retained prefixes` 精准措辞、`D/V/Q` 与 `Own/Tr` 显式标注及最顺滑的 §5/§6 叙事。若后续人工定稿希望吸收 Phase 51 的微措辞收益而不损失 Excitement，可直接从 Round 2 快照与三份 HTML 导师指南中仅挑选表格列头和局部微修正，避免在 Abstract/Conclusion 重复堆叠自我降调句。
+- **最终一致性门控全部通过**：
+  - `paper_ACL/main.pdf` 重编译零错误、`0 Warnings / 0 Overfull / 0 Undefined`、正文精确 **8.00 页**、总长 **17 页**、9 张附录表（Tables 5–13），`pdftotext` 与 [phase50_round4_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round4_main.pdf) **100% 逐字一致**。
+  - 三份冻结文件 SHA-256 全部未变（`acl.sty`、`oprank_frozen.py`、`multibank_manifest.json`）。
+  - 全部临时 worktree 已清理干净，未执行 `git push`，未触碰 `"paper_ACL 12.25/"`。

@@ -1,17 +1,12 @@
 \paragraph{Scope, eligibility, and protocol provenance.}
 We study independent, single-layer, single-request edits (zero cumulative cache) on English factual benchmarks across three 7--8B Transformer models; sequential, batched, and multi-layer editing remain outside our scope.
 \textsc{CounterFact} eligibility requires the base model to know the old answer and at least one base-correct neighborhood, so results do not extrapolate directly to injecting previously unknown facts.
-Counterfactuals are complete for all 36 original held-out panels and all 60 ten-set Dynamic \oprank panels on \textsc{ZsRE-Conf}.
-For ten-set Dynamic \oprank on \textsc{CF-Conf}, bounding missing outcomes in $[0,1]$ permits either sign for matching (App.~Table~\ref{tab:app_ten_set_zsre}c).
-Intervals condition on the observed models and relations, holding \textsc{Scan-best} layers fixed where applicable in evaluation.
-After examining broader results including GPT-J, we finalized the model suite and shifted from Dynamic \oprank to static reuse.
-Intervals omit uncertainty from these choices, and we did not preregister every post-hoc diagnostic threshold (App.~\ref{app:exp}).
+All 36 original-localizer held-out panels and all 60 ten-set \textsc{ZsRE-Conf} Dynamic \oprank panels have complete counterfactual support, whereas ten-set Dynamic \oprank on \textsc{CF-Conf} remains partially observed and is reported with $[0,1]$ sample bounds (App.~Table~\ref{tab:app_ten_set_zsre}).
+Our intervals condition on the observed relations, model suite, and fixed \textsc{Scan-best} layers, and do not adjust for finalizing the three-model suite and shifting focus from Dynamic to static reuse after examining broader results including GPT-J; not all post-hoc diagnostic thresholds were preregistered (App.~\ref{app:exp}).
 
 \paragraph{Scope of mechanistic interventions.}
 Our controlled $2{\times}2$ interventions test 30 requests at three depths and bundle fitting hyperparameters.
-Our post-hoc native \aedit tests show same-$\lambda$ gap reductions on fixed LORO layers and on 64 held-out \textsc{CF-Conf} subjects.
-Exploratory re-selection uses only two \textsc{Scan-best} candidates per model, leaving unbiased all-layer recalibration at $\lambda{=}1$ open.
-We tested $P{=}I$ only at $\lambda{=}10$, where recovery was minimal; these tests neither cover the full $P{\times}\lambda$ factorial nor distinguish energy-dependent scaling from uniform amplification.
+Our native \aedit interventions are post-hoc frozen diagnostics that establish same-$\lambda$ gap shrinkage on fixed LORO folds, exploratory 2-candidate re-selection over \textsc{Scan-best} pairs, and same-$\lambda$ closure on 64 held-out \textsc{CF-Conf} subjects, but do not perform unbiased all-layer re-calibration under $\lambda{=}1$, full $P{\times}\lambda$ factorials (so $P{=}I$ near-zero recovery is established only at $\lambda{=}10$), or separate energy-dependent scaling from uniform update amplification.
 Lowering $\lambda$ also reduces own-layer \texttt{Loc} on Llama-3.1.
 Response scale is defined under native normalization rather than a reparameterization-invariant measure, and testing one $\sqrt{(\ell{+}1)/L}$ curve does not rule out other depth rules.
 

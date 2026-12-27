@@ -2,23 +2,21 @@ Knowledge editing updates specific facts in a language model without retraining 
 Suppose we ask a model to name \emph{``Honda''} as the manufacturer of the Ferrari 333 SP; an effective edit should generalize across paraphrases while preserving answers to unrelated prompts.
 For a single-layer editor, each new request raises a practical choice: should we run a localizer again, or reuse a layer that already works?
 
-Dynamic localizers use causal restoration, Fisher sensitivity, or trial updates to select a layer for each request \citep{meng2022locating,xu2026fidal,hu2024wilke}.
-Supervised \textsc{LGA} uses labeled edits to choose a single shared layer for reuse across requests \citep{datta2026golden}.
-Layers supporting factual recall may differ from those where an update can change the answer.
-Can a specific editing rule produce a change strong enough to generalize yet selective enough to preserve unrelated answers?
-We study reuse across requests with one editor and across editors on the same model.
+Existing localizers select layers per request using causal restoration, Fisher sensitivity, or trial updates \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+Yet a dynamic selector can score well simply by favoring depths that work for many requests, even without matching individual requests to their best layers.
+Moreover, a layer that works well for one editor can fail under a different update rule.
+We therefore separate two forms of layer reuse: \emph{across requests for a fixed editor} and \emph{across editors for the same model}.
 
 We investigate both questions across three 7--8B models using covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer, single-request \aedit \citep{fang2025alphaedit} under a composite harmonic score $H \in [0,1]$:
 \begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
-    \item \textbf{Do dynamic localizers match layers to requests?} (Section~\ref{sec:empirical}) On the scan and both held-out splits, we shuffle assignments while preserving each layer's selection count. Better assignments exist at these frequencies, yet the three localizers show no consistent average matching gain.
-    \item \textbf{Why does cross-editor layer transfer fail?} (Section~\ref{sec:method}) On DeepSeek and Llama-3.1, early layers that work for \textsc{ROME} often fail under \aedit (Figure~\ref{fig:empirical_curves}). At the tested fixed layers, weaker ridge regularization narrows this gap, while removing projection at the default setting helps little.
-    \item \textbf{Can pre-edit responses guide reuse?} (Section~\ref{sec:evaluation}) We use \oprank as a diagnostic probe on \textsc{CounterFact} and audit what locality rewards in a \textsc{ZsRE} case.
+    \item \textbf{Do dynamic localizers match layers to requests?} (Section~\ref{sec:empirical}) Using a frequency-preserving shuffle across our full-layer scan and complete held-out matrices on \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers show no consistent positive matching gain on average ($+0.003$, $-0.001$, $\approx 0$), despite large outcome-informed headroom.
+    \item \textbf{Why does cross-editor layer transfer fail?} (Section~\ref{sec:method}) Early layers favored by \textsc{ROME} collapse under \aedit on DeepSeek and Llama-3.1, losing $0.154$ on held-out scan relations and $0.137$ across 200 held-out \textsc{CounterFact} subjects ($587$ model--request evaluations; Figure~\ref{fig:empirical_curves}). Real-edit interventions implicate fixed ridge regularization against small early-layer key norms: relaxing $\lambda\!: 10{\to}1$ cuts the same-$\lambda$ transfer gap by $74.4\%$ on the scan and by $0.120$ on 64 held-out subjects, whereas removing projection at $\lambda{=}10$ recovers $1.0\%$.
+    \item \textbf{Can pre-edit response scale guide layer reuse?} (Section~\ref{sec:evaluation}) Probing this response with \textbf{\oprank} yields unlabeled offline reuse near supervised calibration on \textsc{CounterFact}, while exposing on \textsc{ZsRE} how stable votes fail when locality rewards retaining initially wrong prefixes.
 \end{enumerate}
-We recommend frequency-preserving shuffles, transfer checks across editing rules, and separate assessments of stability and factual correctness.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
-\caption{On 100 \textsc{CounterFact} requests per model, \textsc{ROME} (solid) and single-layer \aedit (dashed) diverge at L0--3 (warm band) on DeepSeek and Llama-3.1. Markers indicate presets, ribbons show $\pm 1$ SE, and $\rho$ compares the editors' layer rankings by mean $H$. At the final block, subject-position MLP changes have no later attention layer to reach subsequent positions (App.~\ref{app:emp}).}
+\caption{Mean editing quality across layers on 100 \textsc{CounterFact} requests per model (solid: \textsc{ROME}; dashed: single-layer \aedit; markers: presets; shading: $\pm 1$ SE). The warm band marks layers 0--3, where the editors diverge on DeepSeek and Llama-3.1. Each panel reports the rank correlation ($\rho$) between the two curves; final-layer scores vanish under subject-position fitting (App.~\ref{app:emp}).}
 \label{fig:empirical_curves}
 \end{figure*}
