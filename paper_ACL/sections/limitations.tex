@@ -1,6 +1,6 @@
 \paragraph{Scope, eligibility, and protocol provenance.}
 We study independent, single-layer, single-request edits (zero cumulative cache) on English factual benchmarks across three 7--8B Transformer models; sequential, batched, and multi-layer editing remain outside our scope.
-\textsc{CounterFact} eligibility requires the base model to know the old answer and answer at least one neighborhood prompt correctly, so results do not extrapolate directly to injecting previously unknown facts.
+\textsc{CounterFact} eligibility requires the base model to know the old answer and respond correctly to at least one neighborhood prompt, so results do not extrapolate directly to injecting previously unknown facts.
 All 36 original-localizer held-out panels and all 60 ten-set \textsc{ZsRE-Conf} Dynamic \oprank panels have complete counterfactual support, whereas ten-set Dynamic \oprank on \textsc{CF-Conf} remains partially observed and is reported with $[0,1]$ sample bounds (App.~Table~\ref{tab:app_ten_set_zsre}).
 Our intervals condition on the observed relations, model suite, and fixed \textsc{Scan-best} layers, and do not adjust for finalizing the three-model suite and shifting focus from Dynamic to static reuse after examining broader results including GPT-J; not all post-hoc diagnostic thresholds were preregistered (App.~\ref{app:exp}).
 

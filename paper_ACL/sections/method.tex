@@ -12,7 +12,7 @@ We quantify transfer risk via leave-one-relation-out (LORO) calibration on the 1
 
 Define transfer loss as $\mathrm{Gap}(\lambda) = A_\lambda - T_\lambda$, where $A_\lambda$ and $T_\lambda$ are \aedit's scores on its own calibrated layer and on \textsc{ROME}'s transferred layer at regularization $\lambda$.
 At the default $\lambda{=}10$, transferring \textsc{ROME}'s calibrated layer to \aedit yields a mean loss of $\mathrm{Gap}(10){=}0.154$ ($0.583{\to}0.429$, 95\% re-selection CI $[+0.029, +0.240]$). Llama-3.1 drops from $0.558$ to $0.219$ ($-0.339$), DeepSeek from $0.624$ to $0.512$ ($-0.112$), and Qwen3 changes little ($0.567{\to}0.554$, $-0.012$; three folds pick the same layer).
-Across the 30 folds, the 19 folds where \textsc{ROME} picks L0--3 (9 DeepSeek, 10 Llama-3.1, 0 Qwen3) account for $96.7\%$ of the signed loss; excluding L0--3 before re-selection lowers the loss to $0.046$ (paired drop $0.108$, $[+0.027, +0.212]$).
+Of the 30 folds, the 19 in which \textsc{ROME} picks L0--3 (9 DeepSeek, 10 Llama-3.1, 0 Qwen3) account for $96.7\%$ of the signed loss; excluding L0--3 before re-selection lowers the loss to $0.046$ (paired drop $0.108$, $[+0.027, +0.212]$).
 With each editor's \textsc{Scan-best} layer fixed, transfer loss is $+0.137$ across all 200 held-out \textsc{CF-Conf} subjects ($[+0.106, +0.168]$, shared-200-ID bootstrap). The $587$ eligible model--request evaluations include 187 for DeepSeek and 200 for each of the other models.
 DeepSeek and Llama-3.1 drive the loss: scores fall from $0.685$ to $0.530$ on DeepSeek (L5/L2, $+0.155$) and from $0.628$ to $0.378$ on Llama-3.1 (L16/L3, $+0.250$), while Qwen3 changes little (L6/L7, $0.632{\to}0.626$, $+0.006$; App.~Table~\ref{tab:app_mech_exp}d).
 

@@ -53,7 +53,7 @@ Under one protocol, we compare \fixed (L5 \textsc{ROME}, L6 \aedit), \textsc{Ran
 \subsection{Frequency-Preserving Shuffle Decomposition}
 \label{subsec:emp_matching}
 On the scan, preset \fixed achieves the highest non-oracle average ($0.580$) and leads in four of six pairs, yet the Dynamic Oracle reaches $0.784$ versus $0.620$ for the Static Oracle (Table~\ref{tab:emp_main}).
-To test whether dynamic localizers match requests to layers or just favor better depths, we shuffle the selected layers $\{\hat{\ell}_j\}_{j=1}^n$ across requests within each panel (Figure~\ref{fig:swap_decomp}a).
+To test whether dynamic localizers match layers to requests or simply favor better depths, we shuffle the selected layers $\{\hat{\ell}_j\}_{j=1}^n$ across requests within each panel (Figure~\ref{fig:swap_decomp}a).
 This preserves every layer's empirical frequency $p_\ell = \frac{1}{n}\sum_j \mathbb{I}[\hat{\ell}_j{=}\ell]$ while removing request alignment.
 With layer mean $\bar{H}_\ell = \frac{1}{n}\sum_i H_{\mathcal{E}}(r_i, \ell)$, the expected score under a uniform permutation $\pi$ is
 \begin{equation}
@@ -62,7 +62,7 @@ With layer mean $\bar{H}_\ell = \frac{1}{n}\sum_i H_{\mathcal{E}}(r_i, \ell)$, t
     = \sum_{\ell \in \mathcal{L}} p_\ell \bar{H}_\ell.
 \label{eq:swap_bound}
 \end{equation}
-We call the observed score minus Eq.~\eqref{eq:swap_bound} \emph{request matching} ($M$); a negative value means random reassignment improves performance.
+We define \emph{request matching} ($M$) as the observed score minus the expectation in Eq.~\eqref{eq:swap_bound}; a negative value means random reassignment improves performance.
 The shuffled score minus that under uniform selection measures \emph{layer preference}.
 On the scan, the three dynamic localizers average $0.475$ before and $0.472$ after shuffling versus $0.437$ under uniform selection, yielding $+0.003$ from matching and $+0.035$ from layer preference (Figure~\ref{fig:swap_decomp}a).
 

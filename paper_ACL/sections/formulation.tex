@@ -13,7 +13,7 @@ where $\mathbf{v}_\ell \in \mathbb{R}^{d_{\mathrm{out}}}$ sets the output direct
 \subsection{Evaluation Metrics and Layer Selection}
 \label{subsec:form_loc}
 Each edit is evaluated on target installation (\texttt{Eff}), paraphrase generalization (\texttt{Gen}), locality (\texttt{Loc}), and retention on initially correct \textsc{MMLU-500} items (\texttt{KR}; \citealp{hendrycks2021measuring}).
-Crucially, the two benchmarks define \texttt{Loc} differently: \textsc{CounterFact} checks retention of initially correct answers on up to 10 neighborhood prompts about \emph{other subjects}, whereas \textsc{ZsRE} checks whether the edited model preserves its pre-edit output prefix on two other prompts about the \emph{edited subject}, including initially wrong answers (App.~\ref{app:exp}).
+Crucially, the two benchmarks define \texttt{Loc} differently: \textsc{CounterFact} checks retention of initially correct answers on up to 10 neighborhood prompts about \emph{other subjects}, whereas \textsc{ZsRE} checks whether the edited model preserves its pre-edit output prefix on two other prompts about the \emph{edited subject}, even when the initial answer is wrong (App.~\ref{app:exp}).
 We aggregate $\mathcal{M}{=}\{\texttt{Eff}, \texttt{Gen}, \texttt{Loc}, \texttt{KR}\}$ per edit via the harmonic mean, setting $H_{\mathcal{E}}{=}0$ if any component is zero:
 \begin{equation}
     H_{\mathcal{E}}(r, \ell) = \frac{4}{\sum_{m \in \mathcal{M}} m^{-1}}.

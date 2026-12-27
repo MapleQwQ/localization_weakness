@@ -32,7 +32,7 @@ Dynamic \oprank & Per-request proxy scoring (20 unlabeled ref.\ prompts) & .641 
 \subsection{The \oprank Probe and Protocol}
 \label{subsec:eval_probe}
 We evaluate \textbf{\oprank} as a frozen, unlabeled diagnostic probe of Eq.~\eqref{eq:rank1_identity} (Figure~\ref{fig:oprank_framework}).
-Changing tokens after the subject leaves its key unchanged in a causal model. To form two context-shifted probes $\mathcal{Q}^+(x)$, we therefore prepend \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}. For cross-subject spillover, we use $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$, where $\mathcal{U}$ contains 20 unlabeled in-domain reference prompts:
+Changing tokens after the subject leaves its key unchanged in a causal model. We therefore prepend \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''} to form two context-shifted probes $\mathcal{Q}^+(x)$. For cross-subject spillover, we use $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$, where $\mathcal{U}$ contains 20 unlabeled in-domain reference prompts:
 \begin{align}
     T_\ell(x) &= \frac{1}{|\mathcal{Q}^+(x)|} \sum_{q \in \mathcal{Q}^+(x)} g_\ell(q \mid x), \nonumber \\
     B_\ell(x) &= \frac{1}{|\mathcal{Q}^-(x)|} \sum_{q \in \mathcal{Q}^-(x)} \bigl|g_\ell(q \mid x)\bigr|.
@@ -47,7 +47,7 @@ In \textbf{\opstatic}, each reference prompt votes for its top layer, and the pl
 Because rescaling $\mathbf{v}_\ell$ and $\mathbf{d}_\ell$ inversely preserves $\Delta W_\ell$ while changing $g_\ell$, response scale under native normalization is a testable hypothesis rather than a reparameterization-invariant property.
 
 \paragraph{Protocol provenance and supervised context.}
-Our initial study focused on Dynamic \oprank (offline voting as control) on GPT-J, Llama-3.1, and Qwen3; we later finalized the 7--8B suite and added ten disjoint reference sets and Section~\ref{sec:method}'s interventions (App.~\ref{app:exp}).
+Our initial study focused on Dynamic \oprank (with offline voting as a control) on GPT-J, Llama-3.1, and Qwen3; we later finalized the 7--8B suite and added ten disjoint reference sets and Section~\ref{sec:method}'s interventions (App.~\ref{app:exp}).
 On the four Llama-3.1/Qwen3 pairs with a 20-request in-domain supervised cache, supervised calibration yields $.655$/$.459$ (CF/\textsc{ZsRE}), versus $.657$/$.374$ for \opstatic and $.645$/$.303$ for \textsc{Scan-best}; Table~\ref{tab:main_results} omits this comparison because DeepSeek lacks the cache.
 
 \subsection{Offline Reuse on CounterFact vs.\ ZsRE}
@@ -78,7 +78,7 @@ L23 & \textbf{5}/20 & 20/200 & 0/10 & \textbf{.775} & \textbf{.548} & \textbf{.4
 
 \paragraph{ZsRE diagnostic case: metric mismatch and behavioral stability.}
 On \textsc{ZsRE-Conf}, voting leads Dynamic \oprank on the main set but trails on all ten additional sets (Table~\ref{tab:main_results}), where \textsc{Random} and unlabeled \textsc{Share AE} (reusing \aedit's voted layer, unlike Section~\ref{sec:method}'s scan calibration) both outscore voting.
-Across all 60 pairs in ten sets, $\text{Dynamic}{-}\text{Static}{=}+0.026\,[+0.005, +0.047]$: frequency shifts ($+0.021$) exceed matching ($+0.006$, $F{-}M$ CI spans zero), and removing Llama-3.1/\textsc{ROME} drops the gap to $+0.007$ (App.~Table~\ref{tab:app_ten_set_zsre}c).
+Across all 60 panels in ten sets, $\text{Dynamic}{-}\text{Static}{=}+0.026\,[+0.005, +0.047]$: frequency shifts ($+0.021$) exceed matching ($+0.006$, $F{-}M$ CI spans zero), and removing Llama-3.1/\textsc{ROME} drops the gap to $+0.007$ (App.~Table~\ref{tab:app_ten_set_zsre}c).
 
 In this Llama-3.1/\textsc{ROME} case, 9/10 additional sets vote for L1 over L23 under every tie-breaker (Table~\ref{tab:zsre_case}).
 We probe spillover on \emph{other subjects}, whereas \textsc{ZsRE} \texttt{Loc} rewards preserving pre-edit prefixes on \emph{other prompts about the edited subject}. Initially, $373/400$ prefixes are wrong.
@@ -109,10 +109,10 @@ Projected & Native (Full) & .635 & .302 \\
 
 \paragraph{Coarse editor-specific scale drives \aedit selection.}
 We fix the final editor (\aedit) and vary the selector over all layers ($\mathcal{C}_0$; Table~\ref{tab:mech_summary}). Adding the layer-mean bare scale $\bar{c}_\ell$ moves all 40 DeepSeek/Llama-3.1 runs out of L0--3 and keeps Qwen3 at L5--7, thereby raising bare-direction $H$ by $+0.260$ on \textsc{CF-Conf} and $+0.215$ on \textsc{ZsRE-Conf}. Projected--bare intervals span zero at every scale.
-A smooth quadratic fit to \aedit's reference responses ($\mathcal{C}_0$ \textsc{Quad}) already scores $0.599$ on \textsc{CF-Conf} and beats full \aedit on \textsc{ZsRE-Conf} ($0.347$ vs.\ $0.302$), with near-zero differences on interior layers $\mathcal{C}_2$ (excluding L0--3 and the final layer; App.~Table~\ref{tab:app_unified_scale}).
+A smooth quadratic fit to \aedit's reference responses ($\mathcal{C}_0$ \textsc{Quad}) already scores $0.599$ on \textsc{CF-Conf} and beats the full \aedit selector on \textsc{ZsRE-Conf} ($0.347$ vs.\ $0.302$), with near-zero differences on interior layers $\mathcal{C}_2$ (excluding L0--3 and the final layer; App.~Table~\ref{tab:app_unified_scale}).
 In contrast, an editor-agnostic $\sqrt{(\ell{+}1)/L}$ rule drops three-model \aedit macro $H$ to $0.228$ on \textsc{ZsRE-Conf}, with Qwen3 collapsing to $0.015$ at L28--30.
 With \textsc{ROME}, $c_0{=}1$ in theory (batched values span $0.928$--$1.048$), so selection relies on context transfer and spillover rather than scale. Overall, coarse editor-specific scale explains most of \aedit's offline benefit.
 
 \paragraph{Cost and practical guidance.}
 With precomputed factors (excluding construction), \opstatic selects a layer in $3.84$\,s on an A100-80GB GPU ($19.25$\,s streaming under $19$\,GiB; App.~Figure~\ref{fig:efficiency}).
-Practically: (i)~without precomputed factors, start with \fixed; (ii)~with factors on a familiar distribution, compare unlabeled offline reuse with \fixed; and (iii)~when the editor, distribution, or metric changes, validate on a small labeled sample.
+(i)~Without precomputed factors, start with \fixed; (ii)~with factors on a familiar distribution, compare unlabeled offline reuse with \fixed; and (iii)~when the editor, distribution, or metric changes, validate on a small labeled sample.

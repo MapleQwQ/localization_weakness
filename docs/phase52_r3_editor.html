@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>终稿通读与精修 · Round 3 | ACL 作者编辑指南</title>
+<style>
+:root{--ink:#192f35;--muted:#53666b;--paper:#f7f6f1;--line:#d5ded9;--teal:#036657;--wash:#e6f4ef;--red:#9a3c26;--ochre:#815718;--blue:#415785;--serif:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,main,footer,.tools{width:min(1160px,92%);margin:auto}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.3}
+h1{font-size:clamp(34px,5vw,60px);letter-spacing:.04em;margin:20px 0 8px}
+h2{font-size:27px}
+h3{font-size:19px;line-height:1.5}
+a{color:var(--teal);text-underline-offset:4px}
+button,select,input{font:inherit;line-height:1.45;border:1px solid #becdc7;border-radius:7px;padding:9px 12px;color:var(--ink);background:#fff;min-width:0}
+button,select{cursor:pointer}
+button:hover,select:hover,.jump[aria-pressed="true"]{color:var(--teal);border-color:var(--teal);background:var(--wash)}
+:focus-visible{outline:3px solid #ba7421;outline-offset:3px}
+.mast,.row,.banner,.field,.level,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.mast{border-top:5px solid var(--ink);border-bottom:1px solid var(--line);margin-top:24px;padding:13px 0;font:600 12px var(--mono);letter-spacing:.12em}
+.mast span:last-child{color:var(--teal)}
+.paper{font:italic 18px/1.4 var(--serif);color:var(--muted)}
+.intro{display:grid;grid-template-columns:1.6fr 1fr;gap:4%;margin:25px 0}
+.verdict p+p{margin-top:10px}
+strong{color:var(--teal)}
+.stats{padding:17px 21px;border-radius:12px;background:#173c3d;color:#fff;align-self:start}
+.stats b{font:700 32px var(--serif);margin-right:6px}
+.stats .row{font-size:14px;gap:4px}
+.stats span{white-space:nowrap}
+.bar{display:flex;height:7px;gap:3px;border-radius:4px;overflow:hidden;margin:9px 0}
+.bar i{background:#78d8c0}
+.bar i+i{background:#e2ba80}
+.bar.prio i:first-child{background:#f28c74}
+.bar.prio i:last-child{background:#a7c1e5}
+.stats .small{color:#d0e4df}
+.small,dt,.field,.label{font-size:13px;color:var(--muted)}
+.label,dt,.field{font-weight:650}
+.banner{border-block:1px solid var(--line);padding:12px 0}
+.banner p{font-size:14px}
+#overview{margin:23px 0 19px}
+#overview h2{font:700 16px system-ui,sans-serif}
+#map{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:11px 0}
+.jump{text-align:left;font-size:14px;padding:10px;background:#fff;border-color:var(--line);display:flex;flex-direction:column;gap:4px}
+.jump b{font-size:12px;color:var(--teal);font-weight:600}
+.jump.none{background:transparent}
+.jump.none b{font-weight:400;color:var(--muted)}
+.jump[aria-pressed="true"]{box-shadow:inset 0 -3px var(--teal)}
+details{margin:10px 0 20px;font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+details p{margin-top:6px}
+code{font: .94em/1.6 var(--mono)}
+#dock{position:sticky;z-index:2;top:0;background:#f7f6f1fa;box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line)}
+.tools{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;gap:10px;padding:11px 0;font-size:14px;align-items:end}
+.tools label{display:grid;gap:3px;font-size:12px;color:var(--muted);font-weight:600}
+.tools input,.tools select{width:100%;font-size:14px;font-weight:400}
+#count{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--teal);line-height:1.25}
+.chapter{margin:34px 0;scroll-margin-top:130px}
+.chaphead{display:flex;gap:15px;align-items:baseline;border-top:2px solid var(--ink);padding-top:17px;flex-wrap:wrap}
+.chaphead .en{font:italic 17px var(--serif);color:var(--muted)}
+.chaphead small{margin-left:auto;color:var(--teal);font-weight:650}
+.note{margin:8px 0 15px;color:var(--muted);font-size:15px}
+.card{background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 3px 8px #20342d05;padding:22px;margin-top:16px;scroll-margin-top:130px;--tone:var(--teal)}
+.restore{--tone:var(--ochre)}
+.cardtop{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.idx{color:var(--muted);font:600 14px var(--mono)}
+.action{padding:3px 8px;background:var(--wash);color:var(--tone);font-weight:700;font-size:13px;border-radius:5px}
+.restore .action{background:#fff0d7}
+.level{margin-left:auto;font-size:13px;gap:7px}
+.level b{padding:2px 8px;border-radius:5px}
+.p0{color:var(--red);background:#ffebe4}
+.p1{color:var(--ochre);background:#fff3d9}
+.p2{color:var(--blue);background:#edf1fb}
+.loc{display:flex;gap:6px 15px;flex-wrap:wrap;border-top:1px solid #e3e9e6;margin:15px 0 13px;padding-top:12px;align-items:baseline}
+.loc dd{font-size:14px}
+.loc code{color:var(--muted)}
+.compare,.why{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pane{border-radius:8px;padding:12px 15px 16px;background:#f5f5f3;min-width:0}
+.after{background:#eff8f4}
+.field{min-height:32px;margin-bottom:9px}
+.after .field{color:var(--teal)}
+.copy{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:#fff;background:var(--teal);border-color:var(--teal);padding:5px 10px}
+.copy:before{content:"";width:8px;height:10px;border:1px solid;border-radius:2px;box-shadow:-3px -3px 0 -1px currentColor;margin:2px 3px 0}
+.tex{display:block;white-space:pre-wrap;font:15px/1.72 var(--mono);overflow-wrap:anywhere;user-select:all;color:#182e33}
+mark{color:inherit;background:#ffe0d3;border-radius:2px}
+.after mark{background:#bdebd9}
+.baseline{margin-top:14px;padding:10px 13px;background:#fffaf0;border-left:3px solid #dcb778}
+.baseline dt{color:var(--ochre);margin-bottom:4px}
+.baseline .tex{font-size:14px}
+.why{margin-top:15px}
+.why dd{font-size:15px;line-height:1.7;margin-top:4px}
+.why dt{color:var(--ink)}
+.why div+div dt{color:var(--teal)}
+#empty{padding:55px 0;text-align:center;color:var(--muted)}
+footer{padding:22px 0 45px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173c3d;color:white;border-radius:8px;padding:10px 18px;z-index:4;font-size:14px;width:max-content;max-width:92vw}
+#msg:empty{display:none}
+@media(max-width:1020px){#map{grid-template-columns:repeat(4,1fr)}.intro{grid-template-columns:1fr 1fr;gap:20px}.level{margin-left:0}.tools{gap:6px}.tools input,.tools select{padding-inline:6px}}
+@media(max-width:800px){.intro,.compare,.why{grid-template-columns:1fr}#dock{position:static}.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}.card{padding:15px}.chaphead{gap:6px 12px}.chaphead .en{width:100%;order:3}.cardtop h3{order:4;width:100%}.chapter{margin:24px 0}.tex{font-size:14px}.mast{line-height:1.6}.tools input,.tools select{font-size:16px}}
+@media(max-width:590px){#map{grid-template-columns:repeat(2,1fr)}.jump{flex-direction:row;align-items:center;justify-content:space-between;font-size:13px;padding:8px 6px}.jump b{font-size:11px}.stats{padding:12px}.stats .row{font-size:13px}.stats .small{width:100%}h2{font-size:23px}.paper{font-size:16px}.level .label{display:none}.cardtop{gap:8px}.level{margin-left:auto}.pane{padding:10px}.loc{gap:4px 10px}}
+@media print{body{background:white;color:black}header,main,footer{width:100%}#dock,.copy,#msg,footer a,#overview details{display:none}.card,.chaphead{break-inside:avoid;box-shadow:none}.stats{color:var(--ink);border:1px solid var(--line);background:#fff}.stats .small{color:var(--ink)}.card{padding:12px}.tex,.why dd,.note{font-size:12px}.compare,.why{grid-template-columns:1fr 1fr}#map{grid-template-columns:repeat(7,1fr)}}
+</style>
+</head>
+<body id="top">
+<header>
+<div class="mast"><span>ACL &#160; / &#160; AUTHOR EDITION</span><span>PHASE 52 &#160; · &#160; ROUND 03</span></div>
+<h1>终稿通读与精修</h1>
+<p class="paper" lang="en">Where to Edit Depends on How You Edit: Diagnosing Layer Reuse in Rank-One Knowledge Editing</p>
+<div class="intro">
+<div class="verdict">
+<p><strong>第二轮已接近定稿，建议保留现有结构。</strong> 从摘要的两种复用，到第 4 节拆开请求匹配与层偏好，第 5 节追踪跨编辑器迁移损失，再到第 6 节区分前缀保留与事实正确性，全文语气连贯。与 Phase 50 Round 4 相比，现稿让机制、分数和各自的参照更容易相互核对。</p>
+<p><strong>发现局部过度润色。</strong> 引言的两分结构和结尾的三个动作被压紧，协议括注读起来像表格简写，附录 B 有一处拆句模糊了步骤的适用范围。建议逐字回退这四处，其余只修局部。先看 P0 的提示串标点、选择器指代与重采样范围。</p>
+</div>
+<div class="stats" aria-label="全稿建议统计">
+<div class="row"><span><b>16</b> 条建议</span><span class="small">14 个部分 · 4 个无需修改</span></div>
+<div class="bar"><i style="flex:12"></i><i style="flex:4"></i></div>
+<div class="row"><span>精修微调 &#160; 12</span><span>回退更优原文 &#160; 4</span></div>
+<div class="bar prio"><i style="flex:3"></i><i style="flex:6"></i><i style="flex:7"></i></div>
+<div class="row"><span>P0 优先修改 3</span><span>P1 建议修改 6</span><span>P2 细节打磨 7</span></div>
+</div>
+</div>
+<div class="banner"><p><strong>冻结版页界</strong>　正文 1–8 页　·　第 9 页页首 Limitations　·　全稿 17 页　·　附录 9 张表（表 5–13）</p><p>目标净增约 0 行</p></div>
+<div id="overview">
+<div class="row"><h2>按章通读</h2><span class="small">数字为全稿条数 · 点选章节筛选，再点取消</span></div>
+<div id="map">
+<button class="jump none" type="button" data-ch="0" aria-pressed="false"><span>摘要</span><b>无需修改</b></button>
+<button class="jump" type="button" data-ch="1" aria-pressed="false"><span>§1 引言</span><b>1 条</b></button>
+<button class="jump none" type="button" data-ch="2" aria-pressed="false"><span>§2 相关工作</span><b>无需修改</b></button>
+<button class="jump" type="button" data-ch="3" aria-pressed="false"><span>§3 问题定义</span><b>1 条</b></button>
+<button class="jump" type="button" data-ch="4" aria-pressed="false"><span>§4 请求匹配</span><b>2 条</b></button>
+<button class="jump" type="button" data-ch="5" aria-pressed="false"><span>§5 跨编辑器迁移</span><b>1 条</b></button>
+<button class="jump" type="button" data-ch="6" aria-pressed="false"><span>§6 编辑前响应</span><b>5 条</b></button>
+<button class="jump" type="button" data-ch="7" aria-pressed="false"><span>§7 结论</span><b>1 条</b></button>
+<button class="jump" type="button" data-ch="8" aria-pressed="false"><span>局限性</span><b>1 条</b></button>
+<button class="jump none" type="button" data-ch="9" aria-pressed="false"><span>伦理说明</span><b>无需修改</b></button>
+<button class="jump" type="button" data-ch="10" aria-pressed="false"><span>附录 A</span><b>1 条</b></button>
+<button class="jump" type="button" data-ch="11" aria-pressed="false"><span>附录 B</span><b>2 条</b></button>
+<button class="jump" type="button" data-ch="12" aria-pressed="false"><span>附录 C</span><b>1 条</b></button>
+<button class="jump none" type="button" data-ch="13" aria-pressed="false"><span>附录 D</span><b>无需修改</b></button>
+</div>
+<details><summary>通读依据与替换说明</summary>
+<p>以 <code>paper_ACL/main.pdf</code> 的双栏顺序和审稿行号定位。原文取自 <code>paper_ACL/sections/</code>，回退只对照 <code>paper_ACL/snapshots/phase50_round4_tex/sections/</code>。每次只替换卡内所引的连续片段，保留片段之外的标点、引用和换行。</p>
+<p>浅橙标出原文中的改动处，浅绿标出替换中的对应文字。复制时只取替换栏的纯文本。离线打开若无法写入剪贴板，页面会选中文字供手动复制。</p>
+<p>以指定写作指南和九篇论文校准语气。AdaEdit、DECODE、FiDAL 用于核对术语与机制叙述，CleanTest、OSS 漏洞披露研究、CREME、TOSEM 的 LLM 依赖研究、BOUND 和 RACE-bench 用于校准实例、结果与解释的衔接。</p>
+<p>页码和行号对应冻结版，未应用建议或重编译。第 8 页第 546 行已是正文末行，第 11 条会增加 67 个英文字符，仅在不增行时采用。其余正文替换合计净增 50 个 TeX 源字符，实际行数取决于双栏断行。第 12 页的表 5 使用相邻行号定位。</p>
+</details></div>
+</header>
+<div id="dock">
+<div class="tools" role="search" aria-label="筛选编辑建议">
+<label>全文检索<input type="search" id="q" placeholder="词句、宏名、文件或行号" /></label>
+<label>修改优先级<select id="priority"><option value="">全部优先级</option>
+<option value="0">P0 优先修改</option>
+<option value="1">P1 建议修改</option>
+<option value="2">P2 细节打磨</option>
+</select></label><label>章节<select id="section"><option value="">全部章节</option>
+<option value="0">摘要</option>
+<option value="1">§1 引言</option>
+<option value="2">§2 相关工作</option>
+<option value="3">§3 问题定义</option>
+<option value="4">§4 请求匹配</option>
+<option value="5">§5 跨编辑器迁移</option>
+<option value="6">§6 编辑前响应</option>
+<option value="7">§7 结论</option>
+<option value="8">局限性</option>
+<option value="9">伦理说明</option>
+<option value="10">附录 A</option>
+<option value="11">附录 B</option>
+<option value="12">附录 C</option>
+<option value="13">附录 D</option>
+</select></label><label>动作类型<select id="type"><option value="">全部类型</option><option value="0">精修微调</option><option value="1">回退更优原文</option></select></label>
+<button type="button" id="clear">重置筛选</button>
+<div id="count" role="status">显示 16 / 16 条建议 · 另有 4 个部分无需修改</div>
+</div></div>
+<main>
+<p id="empty" hidden="hidden">没有符合条件的内容。请调整关键词或重置筛选。</p>
+<section class="chapter" id="ch0" data-ch="0" aria-labelledby="head0">
+<div class="chaphead"><h2 id="head0">摘要</h2><span class="en" lang="en">Abstract</span><small>第 1 页 · 无需修改</small></div>
+<p class="note">开篇两问各有落点。保留现稿把扫描与 64 个留出对象分开叙述的安排，74.4% 的同 λ 差距缩减和 95.7% 的固定参照恢复各有所指。</p>
+</section>
+<section class="chapter" id="ch1" data-ch="1" aria-labelledby="head1">
+<div class="chaphead"><h2 id="head1">§1 引言</h2><span class="en" lang="en">Introduction</span><small>第 1–2 页 · 1 条建议</small></div>
+<p class="note">Ferrari 实例自然引出层复用。保留第 2 点先说两个模型的早层表现，再报总体转移损失的顺序。</p>
+<article class="card restore" id="edit01" aria-labelledby="title01" data-p="1" data-type="1" data-file="intro.tex" data-line="8" data-base="8">
+<div class="cardtop"><span class="idx">#01</span><span class="action">回退更优原文</span>
+<h3 id="title01">让两种复用并列出现</h3><div class="level"><span class="label">修改优先级</span><b class="p1">P1 建议修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§1 引言 · 第二段末句</dd><dd>PDF 第 1 页 · 审稿行号 050–052</dd><dd><code>paper_ACL/sections/intro.tex:8</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">We <mark>distinguish</mark> reuse \emph{across requests for a fixed editor} <mark>from reuse</mark> \emph{across editors for the same model}.</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace01" aria-label="复制第 01 条替换文本">复制</button></div><code class="tex" lang="en" id="replace01">We <mark>therefore separate two forms of layer</mark> reuse<mark>:</mark> \emph{across requests for a fixed editor} <mark>and</mark> \emph{across editors for the same model}.</code></div>
+</div><dl class="baseline"><dt>基线原文 · Phase 50 Round 4　<code>paper_ACL/snapshots/phase50_round4_tex/sections/intro.tex:8</code></dt>
+<dd><code class="tex" lang="en">We therefore separate two forms of layer reuse: \emph{across requests for a fixed editor} and \emph{across editors for the same model}.</code></dd></dl>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>两个 reuse 各自带一串介词短语。读到 from 时，读者需要回头找到句首的 distinguish，才能确定第二个比较项从哪里开始。</dd></div>
+<div><dt>修改理由</dt><dd>基线先给出 two forms，再让两个强调短语平行展开。前文的两种情形由 therefore 收束，固定编辑器与固定模型的条件一目了然。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch2" data-ch="2" aria-labelledby="head2">
+<div class="chaphead"><h2 id="head2">§2 相关工作</h2><span class="en" lang="en">Related Work</span><small>第 2 页 · 无需修改</small></div>
+<p class="note">Hase 等人的层身份控制与本文的频率固定紧邻出现，差异已经说清。现稿的 reassigning layers to requests 也解除了基线末尾 them 的指代歧义。</p>
+</section>
+<section class="chapter" id="ch3" data-ch="3" aria-labelledby="head3">
+<div class="chaphead"><h2 id="head3">§3 问题定义</h2><span class="en" lang="en">Problem Formulation</span><small>第 2 页 · 1 条建议</small></div>
+<p class="note">式 (1)–(4) 和两类 Oracle 的定义均可定稿。只处理后文会再次用到的 Loc 定义。</p>
+<article class="card" id="edit02" aria-labelledby="title02" data-p="1" data-type="0" data-file="formulation.tex" data-line="16" data-base="">
+<div class="cardtop"><span class="idx">#02</span><span class="action">精修微调</span>
+<h3 id="title02">把“初始错误”明确落到回答上</h3><div class="level"><span class="label">修改优先级</span><b class="p1">P1 建议修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§3 问题定义 · §3.2 · ZsRE 的 Loc 定义</dd><dd>PDF 第 2 页 · 审稿行号 145–148</dd><dd><code>paper_ACL/sections/formulation.tex:16</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">on two other prompts about the \emph{edited subject}, <mark>including</mark> <mark>initially</mark> wrong<mark> answers</mark></code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace02" aria-label="复制第 02 条替换文本">复制</button></div><code class="tex" lang="en" id="replace02">on two other prompts about the \emph{edited subject}, <mark>even</mark> <mark>when the initial answer is</mark> wrong</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>尾部的 including 紧跟 subject，前面的复数名词又是 prompts，读者容易把 answers 当作列举中的另一类对象。</dd></div>
+<div><dt>修改理由</dt><dd>用 even when 直接限定“是否保留前缀”这一判断。这样第 8 页讨论最初答错的情况时，读者可以直接回到这一定义。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch4" data-ch="4" aria-labelledby="head4">
+<div class="chaphead"><h2 id="head4">§4 请求匹配</h2><span class="en" lang="en">Do Dynamic Localizers Match Layers to Requests?</span><small>第 2–4 页 · 2 条建议</small></div>
+<p class="note">从两类 Oracle 的差距转向保频置换，再分别解释均值与异质性。保留现稿按数据划分逐一指明 U 的写法。</p>
+<article class="card" id="edit03" aria-labelledby="title03" data-p="2" data-type="0" data-file="empirical.tex" data-line="56" data-base="">
+<div class="cardtop"><span class="idx">#03</span><span class="action">精修微调</span>
+<h3 id="title03">沿用本节标题的匹配方向</h3><div class="level"><span class="label">修改优先级</span><b class="p2">P2 细节打磨</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§4 请求匹配 · §4.2 · 式 (5) 前</dd><dd>PDF 第 3 页 · 审稿行号 196–198</dd><dd><code>paper_ACL/sections/empirical.tex:56</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">To test whether dynamic localizers match <mark>requests</mark> to <mark>layers</mark> or <mark>just</mark> favor better depths,</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace03" aria-label="复制第 03 条替换文本">复制</button></div><code class="tex" lang="en" id="replace03">To test whether dynamic localizers match <mark>layers</mark> to <mark>requests</mark> or <mark>simply</mark> favor better depths,</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>标题和引言都把 layers 作为分配对象，这里临时换成 requests。下一分句又马上回到 shuffle the selected layers。</dd></div>
+<div><dt>修改理由</dt><dd>沿用 match layers to requests，让分配对象与实际打乱的对象连续出现。simply 也与引言关于深度偏好的表述一致。</dd></div></dl>
+</article>
+<article class="card" id="edit04" aria-labelledby="title04" data-p="1" data-type="0" data-file="empirical.tex" data-line="65" data-base="">
+<div class="cardtop"><span class="idx">#04</span><span class="action">精修微调</span>
+<h3 id="title04">说清从观测分数中减去什么</h3><div class="level"><span class="label">修改优先级</span><b class="p1">P1 建议修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§4 请求匹配 · §4.2 · 式 (5) 后的定义</dd><dd>PDF 第 3–4 页 · 审稿行号 206–208</dd><dd><code>paper_ACL/sections/empirical.tex:65</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">We <mark>call the observed score minus Eq.~\eqref{eq:swap_bound}</mark> \emph{request matching} ($M$)</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace04" aria-label="复制第 04 条替换文本">复制</button></div><code class="tex" lang="en" id="replace04">We <mark>define</mark> \emph{request matching} ($M$)<mark> as the observed score minus the expectation in Eq.~\eqref{eq:swap_bound}</mark></code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>minus Eq. (5) 把方程编号当作减数，术语又迟至句末才出现，紧接着就是跨页的负值解释。</dd></div>
+<div><dt>修改理由</dt><dd>把术语和 M 紧接在 define 后面，用 expectation 承接式前的 expected score。保留式号、相减方向以及后半句对负值的解释。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch5" data-ch="5" aria-labelledby="head5">
+<div class="chaphead"><h2 id="head5">§5 跨编辑器迁移</h2><span class="en" lang="en">Why Does Cross-Editor Layer Transfer Fail?</span><small>第 4–6 页 · 1 条建议</small></div>
+<p class="note">保留从 LORO 到真实编辑干预的顺序。第 6 页先报告同 λ 差距，再说明固定参照恢复率，比基线更容易核对。</p>
+<article class="card" id="edit05" aria-labelledby="title05" data-p="2" data-type="0" data-file="method.tex" data-line="15" data-base="">
+<div class="cardtop"><span class="idx">#05</span><span class="action">精修微调</span>
+<h3 id="title05">去掉相邻的两次 folds</h3><div class="level"><span class="label">修改优先级</span><b class="p2">P2 细节打磨</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§5 跨编辑器迁移 · §5.1 · 早层折的损失占比</dd><dd>PDF 第 4 页 · 审稿行号 273–275</dd><dd><code>paper_ACL/sections/method.tex:15</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en"><mark>Across</mark> the 30 folds, the 19 <mark>folds</mark> <mark>where</mark> \textsc{ROME} picks L0--3</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace05" aria-label="复制第 05 条替换文本">复制</button></div><code class="tex" lang="en" id="replace05"><mark>Of</mark> the 30 folds, the 19 <mark>in</mark> <mark>which</mark> \textsc{ROME} picks L0--3</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>第 273 行两次出现 folds，紧接着还有三个模型各自的折数。读者在进入占比之前要连续处理两次相同的名词。</dd></div>
+<div><dt>修改理由</dt><dd>Of 先给总数，the 19 直接抽出子集。后面的模型分解与 96.7% 的有符号损失占比仍由同一个主语带出。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch6" data-ch="6" aria-labelledby="head6">
+<div class="chaphead"><h2 id="head6">§6 编辑前响应</h2><span class="en" lang="en">Can Pre-Edit Response Scale Guide Layer Reuse?</span><small>第 6–8 页 · 5 条建议</small></div>
+<p class="note">保留两种基准的对照。尤其是 L1 到 L23 的分数和别名准确率紧邻出现，随后才按初始正误拆开保留数，这一顺序比基线清楚。</p>
+<article class="card" id="edit06" aria-labelledby="title06" data-p="0" data-type="0" data-file="evaluation.tex" data-line="35" data-base="">
+<div class="cardtop"><span class="idx">#06</span><span class="action">精修微调</span>
+<h3 id="title06">保留提示串内的逗号，移开句号</h3><div class="level"><span class="label">修改优先级</span><b class="p0">P0 优先修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§6 编辑前响应 · §6.1 · 式 (8) 前的两条前缀</dd><dd>PDF 第 6 页 · 审稿行号 404–406</dd><dd><code>paper_ACL/sections/evaluation.tex:35</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en"><mark>To form two context-shifted probes $\mathcal{Q}^+(x)$, we</mark> therefore prepend \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}.</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace06" aria-label="复制第 06 条替换文本">复制</button></div><code class="tex" lang="en" id="replace06"><mark>We</mark> therefore prepend \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''}<mark> to form two context-shifted probes $\mathcal{Q}^+(x)$</mark>.</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>第 406 行的「records,”.」让逗号和句号隔着引号相撞。逗号属于提示前缀，直接删除会改变字符串。基线把目的短语放在两个前缀之后，原本没有这处标点碰撞。</dd></div>
+<div><dt>修改理由</dt><dd>保留现稿的分句和 therefore，只把 to form 移回句末。两个提示串、斜体及集合记号逐字保留，英文句号落在数学记号后。</dd></div></dl>
+</article>
+<article class="card restore" id="edit07" aria-labelledby="title07" data-p="1" data-type="1" data-file="evaluation.tex" data-line="50" data-base="50">
+<div class="cardtop"><span class="idx">#07</span><span class="action">回退更优原文</span>
+<h3 id="title07">恢复完整的对照角色说明</h3><div class="level"><span class="label">修改优先级</span><b class="p1">P1 建议修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§6 编辑前响应 · §6.1 · 协议沿革的括注</dd><dd>PDF 第 6 页 · 审稿行号 426</dd><dd><code>paper_ACL/sections/evaluation.tex:50</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">(offline voting as control)</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace07" aria-label="复制第 07 条替换文本">复制</button></div><code class="tex" lang="en" id="replace07">(<mark>with </mark>offline voting as <mark>a </mark>control)</code></div>
+</div><dl class="baseline"><dt>基线原文 · Phase 50 Round 4　<code>paper_ACL/snapshots/phase50_round4_tex/sections/evaluation.tex:50</code></dt>
+<dd><code class="tex" lang="en">(with offline voting as a control)</code></dd></dl>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>压缩后 as control 像实验表格的列注。夹在研究对象和模型名单之间时，读到 control 还要补出它在句中的关系。</dd></div>
+<div><dt>修改理由</dt><dd>恢复基线括注中的 with 和 a，明确离线投票在早期研究中充当一个对照。只回退括注，保留现稿先讲沿革再讲结果的顺序。</dd></div></dl>
+</article>
+<article class="card" id="edit08" aria-labelledby="title08" data-p="1" data-type="0" data-file="evaluation.tex" data-line="81" data-base="">
+<div class="cardtop"><span class="idx">#08</span><span class="action">精修微调</span>
+<h3 id="title08">统一六个配对与六十个面板的称呼</h3><div class="level"><span class="label">修改优先级</span><b class="p1">P1 建议修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§6 编辑前响应 · §6.2 · ZsRE 的十组分解</dd><dd>PDF 第 8 页 · 审稿行号 464–465</dd><dd><code>paper_ACL/sections/evaluation.tex:81</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">Across all 60 <mark>pairs</mark> in ten sets,</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace08" aria-label="复制第 08 条替换文本">复制</button></div><code class="tex" lang="en" id="replace08">Across all 60 <mark>panels</mark> in ten sets,</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>表 2 和表 10 以 pair 表示模型与编辑器的配对。这里的 60 pairs 容易被理解成 60 种不同配对。</dd></div>
+<div><dt>修改理由</dt><dd>六个配对各在十组参考集上出现。沿用第 9 页第 558–560 行的 panels，保留 60 和十组的原有统计口径。</dd></div></dl>
+</article>
+<article class="card" id="edit09" aria-labelledby="title09" data-p="0" data-type="0" data-file="evaluation.tex" data-line="112" data-base="">
+<div class="cardtop"><span class="idx">#09</span><span class="action">精修微调</span>
+<h3 id="title09">让 Quad 和完整选择器处在同一比较层次</h3><div class="level"><span class="label">修改优先级</span><b class="p0">P0 优先修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§6 编辑前响应 · §6.3 · 表 4 后的 Quad 对照</dd><dd>PDF 第 8 页 · 审稿行号 498–500</dd><dd><code>paper_ACL/sections/evaluation.tex:112</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">and beats full \aedit on \textsc{ZsRE-Conf}</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace09" aria-label="复制第 09 条替换文本">复制</button></div><code class="tex" lang="en" id="replace09">and beats <mark>the </mark>full \aedit<mark> selector</mark> on \textsc{ZsRE-Conf}</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>full 直接修饰编辑器名，容易让人读成 Quad 与完整编辑算法的比较。该段首句和表 4 已明确固定最终编辑器。</dd></div>
+<div><dt>修改理由</dt><dd>补出 selector，让 Full 对应表 11 的选层条件。保留 beats 以及紧随其后的 0.347 与 0.302，比较方向和力度均不变。</dd></div></dl>
+</article>
+<article class="card" id="edit10" aria-labelledby="title10" data-p="2" data-type="0" data-file="evaluation.tex" data-line="118" data-base="">
+<div class="cardtop"><span class="idx">#10</span><span class="action">精修微调</span>
+<h3 id="title10">让第一条建议直接接上小标题</h3><div class="level"><span class="label">修改优先级</span><b class="p2">P2 细节打磨</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§6 编辑前响应 · §6.3 · 实践建议首项</dd><dd>PDF 第 8 页 · 审稿行号 515–516</dd><dd><code>paper_ACL/sections/evaluation.tex:118</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en"><mark>Practically: </mark>(i)~<mark>without</mark> precomputed factors, start with \fixed</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace10" aria-label="复制第 10 条替换文本">复制</button></div><code class="tex" lang="en" id="replace10">(i)~<mark>Without</mark> precomputed factors, start with \fixed</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>小标题刚写过 practical guidance，紧接着用 Practically 加冒号再次报幕。这个副词单独出现也容易读成“几乎”。</dd></div>
+<div><dt>修改理由</dt><dd>直接从第一个适用条件起笔。三项编号、默认选择及后两项条件完全保留。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch7" data-ch="7" aria-labelledby="head7">
+<div class="chaphead"><h2 id="head7">§7 结论</h2><span class="en" lang="en">Conclusion</span><small>第 8 页 · 1 条建议</small></div>
+<p class="note">开头同时点明更新规则和指标，准确呼应题名。数字、机制和两个基准的对照均按现稿保留。</p>
+<article class="card restore" id="edit11" aria-labelledby="title11" data-p="2" data-type="1" data-file="conclusion.tex" data-line="7" data-base="7">
+<div class="cardtop"><span class="idx">#11</span><span class="action">回退更优原文</span>
+<h3 id="title11">用三个动作收束全文</h3><div class="level"><span class="label">修改优先级</span><b class="p2">P2 细节打磨</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>§7 结论 · 末段最后一句</dd><dd>PDF 第 8 页 · 审稿行号 544–546</dd><dd><code>paper_ACL/sections/conclusion.tex:7</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en"><mark>Layer</mark> <mark>reuse</mark> <mark>calls</mark> <mark>for</mark> frequency-preserving shuffles, <mark>cross-operator</mark> transfer <mark>checks</mark>, and metrics <mark>tracking</mark> factual correctness <mark>over</mark> superficial stability.</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace11" aria-label="复制第 11 条替换文本">复制</button></div><code class="tex" lang="en" id="replace11"><mark>These</mark> <mark>findings</mark> <mark>motivate</mark> <mark>three safeguards: test adaptive selectors with</mark> frequency-preserving shuffles, <mark>check layer</mark> transfer <mark>across operators</mark>, and <mark>ensure </mark>metrics <mark>track</mark> factual correctness <mark>rather than</mark> superficial stability.</code></div>
+</div><dl class="baseline"><dt>基线原文 · Phase 50 Round 4　<code>paper_ACL/snapshots/phase50_round4_tex/sections/conclusion.tex:7</code></dt>
+<dd><code class="tex" lang="en">These findings motivate three safeguards: test adaptive selectors with frequency-preserving shuffles, check layer transfer across operators, and ensure metrics track factual correctness rather than superficial stability.</code></dd></dl>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>现稿把前两项压成名词组。cross-operator transfer checks 尤其紧，读者需要从上下文补出第一项要检验的对象和第二项要迁移的对象。</dd></div>
+<div><dt>修改理由</dt><dd>基线的 test、check、ensure 逐一落到选择器、跨算子层迁移和指标上，结尾与引言三问呼应。这是较长的一处回退，只有在第 8 页不增行时才采用。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch8" data-ch="8" aria-labelledby="head8">
+<div class="chaphead"><h2 id="head8">局限性</h2><span class="en" lang="en">Limitations</span><small>第 9 页 · 1 条建议</small></div>
+<p class="note">范围、干预边界和成本各占一段。保留 establish 与 explore 对不同分析的区分。</p>
+<article class="card" id="edit12" aria-labelledby="title12" data-p="2" data-type="0" data-file="limitations.tex" data-line="3" data-base="">
+<div class="cardtop"><span class="idx">#12</span><span class="action">精修微调</span>
+<h3 id="title12">避免跨行连读 answer and answer</h3><div class="level"><span class="label">修改优先级</span><b class="p2">P2 细节打磨</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>局限性 · 第一段 · CounterFact 纳入条件</dd><dd>PDF 第 9 页 · 审稿行号 553–555</dd><dd><code>paper_ACL/sections/limitations.tex:3</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">to know the old answer and <mark>answer</mark> at least one neighborhood prompt<mark> correctly</mark></code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace12" aria-label="复制第 12 条替换文本">复制</button></div><code class="tex" lang="en" id="replace12">to know the old answer and <mark>respond correctly to</mark> at least one neighborhood prompt</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>第 554 行以 answer and 结尾，下一行用 answer 起头。名词和动词同形，连续阅读时很像误排的重复词。</dd></div>
+<div><dt>修改理由</dt><dd>让 know 与 respond 并列。保留两个必须同时满足的条件和 at least one 的阈值，不回到基线省略动作的写法。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch9" data-ch="9" aria-labelledby="head9">
+<div class="chaphead"><h2 id="head9">伦理说明</h2><span class="en" lang="en">Ethical Considerations</span><small>第 9 页 · 无需修改</small></div>
+<p class="note">末句的 verify、check、detect 逐一对应目标事实、已有知识和意外影响。现稿比基线的名词列举更明确。</p>
+</section>
+<section class="chapter" id="ch10" data-ch="10" aria-labelledby="head10">
+<div class="chaphead"><h2 id="head10">附录 A</h2><span class="en" lang="en">Editor Responses and Layer Selection</span><small>第 11–12 页 · 1 条建议</small></div>
+<p class="note">候选层、并列处理和样本界限均可保留。第 12 页把冻结随机抽样与未知均匀均值分开写，避免了基线长句内的切换。</p>
+<article class="card" id="edit13" aria-labelledby="title13" data-p="2" data-type="0" data-file="appendix.tex" data-line="23" data-base="">
+<div class="cardtop"><span class="idx">#13</span><span class="action">精修微调</span>
+<h3 id="title13">去掉表中分号前的空格</h3><div class="level"><span class="label">修改优先级</span><b class="p2">P2 细节打磨</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>附录 A · 表 5(b) · ROME 转入 AlphaEdit 的 Sensitivity Checks 列</dd><dd>PDF 第 12 页 · 审稿行号 表内无行号 · 位于 866 与 867 之间，紧邻 867 上方</dd><dd><code>paper_ACL/sections/appendix.tex:23</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">No LL: $+.062$ ; Drop-Rel: $[.071,.254]$</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace13" aria-label="复制第 13 条替换文本">复制</button></div><code class="tex" lang="en" id="replace13">No LL: $+.062$; Drop-Rel: $[.071,.254]$</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>第 12 页表 5(b) 的 +.062 与分号之间多出一个可见空格。该行是跨栏浮动表的一部分，PDF 没有为单元格编号。</dd></div>
+<div><dt>修改理由</dt><dd>只去掉数学模式结束符与分号之间的普通空格，使分隔符紧贴前项。两项缩写、符号和数字照录。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch11" data-ch="11" aria-labelledby="head11">
+<div class="chaphead"><h2 id="head11">附录 B</h2><span class="en" lang="en">Experimental and Statistical Protocols</span><small>第 12–14 页 · 2 条建议</small></div>
+<p class="note">保留分句后的协议说明。只在同一源文件行内厘清整体匹配、迁移和关系内匹配的适用范围。</p>
+<article class="card restore" id="edit14" aria-labelledby="title14" data-p="0" data-type="1" data-file="appendix.tex" data-line="149" data-base="149">
+<div class="cardtop"><span class="idx">#14</span><span class="action">回退更优原文</span>
+<h3 id="title14">恢复重算步骤的主语</h3><div class="level"><span class="label">修改优先级</span><b class="p0">P0 优先修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>附录 B · 统计协议 · 全局匹配与迁移的重采样</dd><dd>PDF 第 14 页 · 审稿行号 963–965</dd><dd><code>paper_ACL/sections/appendix.tex:149</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">dropping DeepSeek's 13 ineligible IDs<mark>,</mark> renormalizing per draw<mark>,</mark> <mark>and</mark> <mark>recomputing</mark> $p_\ell$, $\bar{H}_\ell$, and $\mathbb{E}_\pi[\bar{H}_\pi]$</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace14" aria-label="复制第 14 条替换文本">复制</button></div><code class="tex" lang="en" id="replace14">dropping DeepSeek's 13 ineligible IDs<mark> and</mark> renormalizing per draw<mark>;</mark> <mark>matching</mark> <mark>recomputes</mark> $p_\ell$, $\bar{H}_\ell$, and $\mathbb{E}_\pi[\bar{H}_\pi]$</code></div>
+</div><dl class="baseline"><dt>基线原文 · Phase 50 Round 4　<code>paper_ACL/snapshots/phase50_round4_tex/sections/appendix.tex:149</code></dt>
+<dd><code class="tex" lang="en">dropping DeepSeek's 13 ineligible IDs and renormalizing per draw; matching recomputes $p_\ell$, $\bar{H}_\ell$, and $\mathbb{E}_\pi[\bar{H}_\pi]$</code></dd></dl>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>现稿把 dropping、renormalizing 和 recomputing 并列在同一个括号里。由于句首同时列出匹配与迁移，最后三个量看起来也要为迁移重算。</dd></div>
+<div><dt>修改理由</dt><dd>基线单独点明 matching，恰好限定式 (5) 各量的重算范围。只回退括号中的这一段，共用抽样步骤、种子与公式不变。</dd></div></dl>
+</article>
+<article class="card" id="edit15" aria-labelledby="title15" data-p="1" data-type="0" data-file="appendix.tex" data-line="149" data-base="">
+<div class="cardtop"><span class="idx">#15</span><span class="action">精修微调</span>
+<h3 id="title15">把关系内匹配与全局匹配分开指明</h3><div class="level"><span class="label">修改优先级</span><b class="p1">P1 建议修改</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>附录 B · 统计协议 · 紧接上一条的关系内抽样</dd><dd>PDF 第 14 页 · 审稿行号 965–967</dd><dd><code>paper_ACL/sections/appendix.tex:149</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">For CF, we resample within non-singleton <mark>relation </mark>strata</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace15" aria-label="复制第 15 条替换文本">复制</button></div><code class="tex" lang="en" id="replace15">For <mark>within-relation </mark>CF<mark> matching</mark>, we resample within non-singleton strata</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>上句刚说过 CF 的全局匹配和迁移，这里的 For CF 范围过宽。基线所写的 within-relation 在拆句时失去了限定分析类型的作用。</dd></div>
+<div><dt>修改理由</dt><dd>把 within-relation 放回 matching 前，呼应表 6 的列名。后面的 non-singleton strata 仍指关系分层，保留原有各组计数与区间。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch12" data-ch="12" aria-labelledby="head12">
+<div class="chaphead"><h2 id="head12">附录 C</h2><span class="en" lang="en">Mechanism Interventions and Scan Notes</span><small>第 14–15 页 · 1 条建议</small></div>
+<p class="note">保留层均值相关与固定层相关的并列，以及显存占用和耗时的分句。表 7 的数值与说明不动。</p>
+<article class="card" id="edit16" aria-labelledby="title16" data-p="2" data-type="0" data-file="appendix.tex" data-line="212" data-base="">
+<div class="cardtop"><span class="idx">#16</span><span class="action">精修微调</span>
+<h3 id="title16">给特定重叠子集补上限定词</h3><div class="level"><span class="label">修改优先级</span><b class="p2">P2 细节打磨</b></div></div>
+<dl class="loc"><dt>具体位置</dt><dd>附录 C · 扫描说明 · GPT-J 重叠子集</dd><dd>PDF 第 14 页 · 审稿行号 1008–1009</dd><dd><code>paper_ACL/sections/appendix.tex:212</code></dd></dl>
+<div class="compare">
+<div class="pane before"><div class="field">原文 · Round 2</div><code class="tex" lang="en">on 48-request GPT-J<mark> overlap</mark>,</code></div>
+<div class="pane after"><div class="field"><span>可直接替换的英文表达</span><button type="button" class="copy" data-target="replace16" aria-label="复制第 16 条替换文本">复制</button></div><code class="tex" lang="en" id="replace16">on<mark> the</mark> 48-request <mark>overlap with </mark>GPT-J,</code></div>
+</div>
+<dl class="why"><div><dt>具体的语言或行文问题</dt><dd>48-request GPT-J overlap 连续堆了两个前置修饰语，还缺少限定词。PDF 又恰好在 48-request 后换行。</dd></div>
+<div><dt>修改理由</dt><dd>用 the 指回该子集，并把 GPT-J 放到 overlap 后。阅读顺序变为样本数、重叠集合、对应模型，后文的三组数值按原顺序保留。</dd></div></dl>
+</article>
+</section>
+<section class="chapter" id="ch13" data-ch="13" aria-labelledby="head13">
+<div class="chaphead"><h2 id="head13">附录 D</h2><span class="en" lang="en">Held-Out Evaluation and Controls</span><small>第 14–17 页 · 无需修改</small></div>
+<p class="note">两句导读分别对应表 8–10 和表 11–13，查找结果和对照都很方便。保留表 13 末句明确以 CI 为主语的修订。</p>
+</section>
+</main>
+<footer><span>Round 3　·　仅供逐处替换，未改动冻结稿</span><a href="#top">回到页首 ↑</a></footer>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+//<![CDATA[
+'use strict';
+const byId = id => document.getElementById(id);
+const q = byId('q'), level = byId('priority'), section = byId('section'), type = byId('type');
+const jumps = [...document.querySelectorAll('.jump')];
+const groups = [...document.querySelectorAll('.chapter')].map(node => ({
+  node, cards: [...node.querySelectorAll('.card')], heading: node.querySelector('.chaphead').textContent.toLowerCase()
+}));
+const total = groups.reduce((n,g) => n + g.cards.length, 0);
+function filter() {
+  const words = q.value.trim().toLowerCase().split(/\s+/);
+  let shown = 0, ready = 0;
+  for (const {node, cards, heading} of groups) {
+    const chosen = !section.value || node.dataset.ch === section.value;
+    const keep = chosen && !cards.length && !level.value && !type.value &&
+      words.every(w => node.textContent.toLowerCase().includes(w));
+    if (keep) ready++;
+    let found = 0;
+    for (const card of cards) {
+      const text = heading + ' ' + card.textContent.toLowerCase();
+      card.hidden = !(chosen && (!level.value || level.value === card.dataset.p) &&
+        (!type.value || type.value === card.dataset.type) && words.every(w => text.includes(w)));
+      if (!card.hidden) found++;
+    }
+    shown += found;
+    node.hidden = !keep && !found;
+  }
+  for (const b of jumps) b.setAttribute('aria-pressed', String(b.dataset.ch === section.value));
+  byId('count').textContent = '显示 ' + shown + ' / ' + total + ' 条建议' +
+    (ready ? ' · ' + ready + ' 个部分无需修改' : '');
+  byId('empty').hidden = Boolean(shown || ready);
+}
+q.addEventListener('input', filter);
+for (const field of [level,section,type]) field.addEventListener('change', filter);
+byId('clear').addEventListener('click', () => {
+  q.value = level.value = section.value = type.value = '';
+  filter();
+  q.focus();
+});
+for (const b of jumps) b.addEventListener('click', () => {
+  section.value = section.value === b.dataset.ch ? '' : b.dataset.ch;
+  filter();
+  byId('dock').scrollIntoView({block:'start'});
+});
+let timer;
+function announce(message) {
+  byId('msg').textContent = message;
+  clearTimeout(timer);
+  timer = setTimeout(() => { byId('msg').textContent = ''; }, 3000);
+}
+for (const button of document.querySelectorAll('.copy')) button.addEventListener('click', async () => {
+  const node = byId(button.dataset.target);
+  try {
+    await navigator.clipboard.writeText(node.textContent);
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    if (!copied) return announce('已选中替换文本，请按 Ctrl+C 或 ⌘C 复制');
+    selection.removeAllRanges();
+  }
+  announce('已复制第 ' + node.id.slice(-2) + ' 条替换文本');
+});
+filter();
+//]]>
+</script>
+</body>
+</html>

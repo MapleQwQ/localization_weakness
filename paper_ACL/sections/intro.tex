@@ -5,7 +5,7 @@ For a single-layer editor, each new request presents a practical choice: should 
 Existing localizers select layers per request using causal restoration, Fisher sensitivity, or trial updates \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
 Yet a dynamic selector can score well simply by favoring depths that work for many requests, even without matching individual requests to their best layers.
 Even a layer that works across requests can fail when the update rule changes.
-We distinguish reuse \emph{across requests for a fixed editor} from reuse \emph{across editors for the same model}.
+We therefore separate two forms of layer reuse: \emph{across requests for a fixed editor} and \emph{across editors for the same model}.
 
 We compare covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer, single-request \aedit \citep{fang2025alphaedit} on three 7--8B models using a composite harmonic score $H \in [0,1]$:
 \begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]

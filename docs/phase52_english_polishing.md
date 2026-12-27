@@ -55,5 +55,33 @@
 
 ## Round 3：作者视角的最终通读与精修
 
-### Step 1：Codex 资深作者/编辑最终通读指导（进行中）
-- 派发全新资深作者兼学术编辑 `phase52-r3-editor`（`gpt-6.3-astra · high`），连续通读完整编译后的 Round 2 PDF 与 TeX，并对照 Phase 50 Round 4 原文与 9 篇参考论文，专门排查风格统一性、生硬表达、前两轮可能引入的过度润色或不如原稿自然有力之处，生成收官轮中文 HTML 修改建议稿 [phase52_r3_editor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_editor.html)。
+### Step 1：Codex 资深作者/编辑最终通读指导（已完成）
+- 全新资深作者兼学术编辑 `phase52-r3-editor`（`gpt-6.3-astra · high`）连续通读 Round 2 编译 PDF 并逐章对照 Phase 50 Round 4 基准原稿与 9 篇参考论文，生成可视化中文 HTML 修改建议稿 [phase52_r3_editor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase52_r3_editor.html)（共 16 条收敛级建议：精修微调 12 条、回退更优原文 4 条；摘要、§2、Ethics 与附表主体标为“无需修改”）。
+
+### Step 2 & 3：Antigravity 独立甄别、落盘与冻结（已完成）
+- 独立审核后采纳 15 条高价值微调与回退（保留 Round 2 紧凑的 Conclusion 末句以维持第 8 页精确齐平，遵从编辑本身标注的“不增行才采用”条件）：
+  - **回退更优原文（3 处）**：§1 恢复平行清晰的 `We therefore separate two forms of layer reuse: across requests for a fixed editor and across editors for the same model.`；§6.1 恢复完整的 `(with offline voting as a control)`；附录 B 恢复 `; matching recomputes p_\ell, \bar{H}_\ell, and \mathbb{E}_\pi[\bar{H}_\pi]` 以防误归因至迁移重采样。
+  - **最终收敛微调（12 处）**：修复 §6.1 `records,''.` 标点碰撞、§6.3 `beats full AlphaEdit` → `beats the full AlphaEdit selector`、§6.2 `60 pairs` → `60 panels`、§3.2 `even when the initial answer is wrong`、§4.2 `match layers to requests` 与 `define request matching (M) as ... the expectation in Eq. (5)`、§5.1 `Of the 30 folds, the 19 in which`、§6.3 去除重复的 `Practically:`、Limitations 消除 `answer and answer` 重复（改为 `respond correctly to`）、附录 Table 5(b) 去除分号前多余空格、附录 B 明确 `For within-relation CF matching`、附录 C 优化 `the 48-request overlap with GPT-J`。
+- **零内容漂移与排版门控全部通过**：
+  - `pdflatex + bibtex + pdflatex × 2` 零错误、`0 Warnings / 0 Overfull / 0 Undefined`、正文精确 **8.00 页**（`Limitations` 顶格第 9 页首行）、总长 **17 页**、9 张附录表、3 份冻结文件 SHA-256 未变、相对 `db746bc` 新增/删减数字均为 **0**。
+- **冻结快照**：[phase52_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round3_main.pdf)（SHA-256 `6818ddcf66bf7b53b6157b9a4fb4649431e6e899f78f21aa1a39370d7b0c510e`）。
+
+---
+
+## 盲审前独立英文写作质量排序（在获知任何审稿评分之前锁定记录）
+
+在未启动、未获知任何 Phase 52 模拟盲审评分之前，仅从**英文语言自然度、成熟顶会科研表达、段落与图表可读性、零防御性降调及原意/数字 100% 保真度**四个维度，对全部四个冻结版本独立排序如下：
+
+1. **第 1 名（最优写作质量推荐）：Phase 52 Round 3（[phase52_round3_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round3_main.pdf)）**
+   - **理由**：完整汇聚了 Round 1 的 68 项纯英语语法/搭配/去日志腔修正与 Round 2 的 22 项段落节奏/统一比较方向/清晰表头表注精修，同时经由 Round 3 作者级通读消除了最后的标点碰撞（`records,''.`）、指代精度（`full AlphaEdit selector`、`60 panels`、`matching recomputes`）与微重复（`answer and answer`、`Practically:`），并回退了 3 处更自然有力的基准原句；全文在**新增数字 0、删减数字 0、零弱化贡献措辞**的前提下，最接近资深科研工作者投稿前的定稿水准。
+2. **第 2 名：Phase 52 Round 2（[phase52_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round2_main.pdf)）**
+   - **理由**：段落逻辑与分析克制度已大幅超越基准稿和 Round 1，仅余 Round 3 收敛阶段清理的十余处微瑕疵。
+3. **第 3 名：Phase 52 Round 1（[phase52_round1_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase52_round1_main.pdf)）**
+   - **理由**：句级英语显著更地道准确，但保留了原稿若干段落内信息顺序不够聚焦之处（如 §5.3 先 `95.7%` 后 `74.4%`、§6.2 ZsRE 指标方向反复颠倒）。
+4. **第 4 名：Phase 50 Round 4 基准稿（[phase50_round4_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase50_round4_main.pdf)）**
+   - **理由**：科研立意与自信表达俱佳，但存在十余处真实英语语法/搭配瑕疵（如 `200 each others`、悬垂分词、`receive them`、`keeping ... retained`、`CIs resample`、`Full−Scan-best spans zero` 等）。
+
+---
+
+## 三轮完成后统一独立质量保障盲审（3 版本 × 3 审稿人 = 9 份独立报告，进行中）
+- 审稿仅作为防止润色导致质量下降的质量保障门控；审稿意见仅归档，绝不再改稿或开启第四轮。
