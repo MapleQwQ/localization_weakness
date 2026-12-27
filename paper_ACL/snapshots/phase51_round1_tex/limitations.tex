@@ -1,0 +1,19 @@
+\paragraph{Scope, eligibility, and protocol provenance.}
+We study independent, single-layer, single-request edits (zero cumulative cache) on English factual benchmarks across three 7--8B Transformer models; sequential, batched, and multi-layer editing remain outside our scope.
+\textsc{CounterFact} eligibility requires the base model to know the old answer and at least one base-correct neighborhood, so results do not extrapolate directly to injecting previously unknown facts.
+Counterfactuals are complete for all 36 held-out panels of the original localizers and all 60 ten-set Dynamic \oprank panels on \textsc{ZsRE-Conf}; for ten-set Dynamic \oprank on \textsc{CF-Conf}, we bound missing outcomes in $[0,1]$ (App.~Table~\ref{tab:app_ten_set_zsre}).
+Intervals condition on the observed relations and models, with \textsc{Scan-best} layers fixed where used.
+After examining broader results including GPT-J, we finalized the model suite and shifted focus from Dynamic \oprank to static reuse; intervals do not adjust for these choices, and we did not preregister every post-hoc diagnostic threshold (App.~\ref{app:exp}).
+
+\paragraph{Scope of mechanistic interventions.}
+Our controlled $2{\times}2$ interventions test 30 requests at three depths and bundle fitting hyperparameters.
+Our post-hoc native \aedit tests show same-$\lambda$ gap reductions on fixed LORO layers and on 64 held-out \textsc{CF-Conf} subjects.
+Exploratory re-selection uses only two \textsc{Scan-best} candidates per model, leaving unbiased all-layer recalibration at $\lambda{=}1$ open.
+We tested $P{=}I$ only at $\lambda{=}10$, where recovery was minimal; these tests neither cover the full $P{\times}\lambda$ factorial nor distinguish energy-dependent scaling from uniform amplification.
+Lowering $\lambda$ also reduces own-layer \texttt{Loc} on Llama-3.1.
+Response scale is defined under native normalization rather than a reparameterization-invariant measure, and testing one $\sqrt{(\ell{+}1)/L}$ curve does not rule out other depth rules.
+
+\paragraph{Reference sets, metrics, and cost.}
+The ten additional reference sets reuse the same held-out test requests and provide limited precision on set-level variance; across models, the 587 \textsc{CF-Conf} evaluations share 200 unique subjects.
+Our \textsc{ZsRE-Conf} decoded-generation audit is a single-pair case study (Llama-3.1/\textsc{ROME}) using automatic alias matching, which may miss semantically equivalent answers.
+Comparisons with \textsc{Random} condition on one deterministic draw per request and pair, and reported timings exclude one-time all-layer factor construction relative to preset-only deployments.

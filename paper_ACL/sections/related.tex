@@ -9,5 +9,6 @@ Other methods use Fisher information (\textsc{FiDAL}, \citealp{xu2026fidal}), gr
 Comparing a dynamic selector with a preset layer conflates its preference for particular depths with its ability to match those depths to requests.
 \citet{hase2023does} investigate how well causal localization predicts editing success after accounting for layer identity.
 We measure the value of the resulting assignment directly by preserving the selector's layer frequencies and changing which requests receive them.
-We also test whether layers selected for one editor remain effective under another.
-\citet{yan2025keys} study key similarity at a fixed layer and train a key adapter; we instead compare responses across layers using the editor's existing input factor without training.
+We then ask whether a layer transfers between editors.
+\citet{yan2025keys} study key similarity at a fixed layer and train a key adapter.
+We use the editor's existing input factor to compare responses across layers without additional training.

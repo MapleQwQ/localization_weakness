@@ -1,0 +1,22 @@
+Knowledge editing updates specific facts in a language model without retraining the full model \citep{meng2022locating,yao2023editing}.
+Suppose we ask a model to name \emph{``Honda''} as the manufacturer of the Ferrari 333 SP; an effective edit should generalize across paraphrases while preserving answers to unrelated prompts.
+For a single-layer editor, each new request raises a practical choice: should we run a localizer again, or reuse a layer that already works?
+
+Existing localizers select layers per request using causal restoration, Fisher sensitivity, or trial updates \citep{meng2022locating,hu2024wilke,xu2026fidal,datta2026golden}.
+Yet a dynamic selector can score well simply by favoring depths that work for many requests, even without matching individual requests to their best layers.
+Even on the same model, changing the update rule can make a previously effective layer fail.
+We therefore study reuse \emph{across requests for a fixed editor} and \emph{across editors for the same model}.
+
+We investigate both questions across three 7--8B models using covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer, single-request \aedit \citep{fang2025alphaedit} under a composite harmonic score $H \in [0,1]$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+    \item \textbf{Do dynamic localizers match layers to requests?} (Section~\ref{sec:empirical}) We preserve layer frequencies while shuffling assignments on the scan and complete held-out matrices for \textsc{CounterFact} and \textsc{ZsRE}. Even when better assignments exist at those same frequencies, the three localizers show no consistent average gain from matching.
+    \item \textbf{Why does cross-editor layer transfer fail?} (Section~\ref{sec:method}) Early layers that work for \textsc{ROME} often fail under \aedit on DeepSeek and Llama-3.1 (Figure~\ref{fig:empirical_curves}). We test transfer across relations and on 200 held-out subjects. At these early layers, fixed ridge regularization can attenuate the response when projected key energy is small. With layer choices fixed, relaxing ridge regularization substantially narrows the gap, whereas removing projection at the default setting helps little.
+    \item \textbf{Can pre-edit response scale guide layer reuse?} (Section~\ref{sec:evaluation}) If attenuation is visible before fitting, we can probe it without edit outcomes. With \textbf{\oprank}, offline selection approaches supervised calibration on \textsc{CounterFact}. A \textsc{ZsRE} case shows why a stable choice can score poorly and why retaining a prefix need not preserve a fact.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
+\caption{Mean editing quality across layers on 100 \textsc{CounterFact} requests per model (solid: \textsc{ROME}; dashed: single-layer \aedit; markers: presets; shading: $\pm 1$ SE). The warm band marks layers 0--3, where the editors diverge on DeepSeek and Llama-3.1. Each panel reports the rank correlation ($\rho$) between the two curves; final-layer scores vanish under subject-position fitting (App.~\ref{app:emp}).}
+\label{fig:empirical_curves}
+\end{figure*}

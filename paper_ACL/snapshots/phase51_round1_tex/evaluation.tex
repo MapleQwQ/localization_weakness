@@ -1,0 +1,134 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig3_oprank_framework.pdf}
+\caption{Diagnostic probe \oprank on Llama-3.1/\textsc{ROME}: \textbf{(a)}~pre-edit input factor scoring; \textbf{(b)}~offline voting picks L1 vs.\ dynamic L4 on Ferrari (\textsc{CF-150}); \textbf{(c)}~after fitting \emph{``Honda''}, the two edits score $0.908$ and $0.750$.}
+\label{fig:oprank_framework}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{CF-Conf}} & \multicolumn{2}{c}{\textbf{ZsRE-Conf}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Policy} & \textbf{Selection rule / budget} & \textbf{Main} & \textbf{Ten sets} & \textbf{Main} & \textbf{Ten sets} \\
+\midrule
+\textsc{Random} & Uniform draw per request and pair (no data) & .492 & .492 & .295 & .295 \\
+\rowcolor{fixedrow} \fixed & Preset L5 (\textsc{ROME}) / L6 (\aedit) (no data) & .640 & .640 & .223 & .223 \\
+\textsc{Scan-best} & Best layer on 100 labeled CF requests (all layers; 19,600 edits) & .668 & .668 & .261 & .261 \\
+Dynamic \oprank & Per-request proxy scoring (20 unlabeled ref.\ prompts) & .641 & .631 & .290 & .294 \\
+\rowcolor{staticrow} \opstatic & Offline per-editor voting (20 unlabeled ref.\ prompts) & \textbf{.676} & .668 & .319 & .268 \\
+\textsc{Simplified} & Bare key + editor-specific response scale (20 ref.\ prompts) & .665 & .675 & .257 & .264 \\
+\textsc{Max-Mean} & Highest mean proxy score $S_\ell$ (20 ref.\ prompts) & \textbf{.676} & \textbf{.677} & .272 & .275 \\
+\textsc{Share AE} & Reuse \aedit's voted layer for both editors & .618 & .624 & \textbf{.357} & \textbf{.337} \\
+\bottomrule
+\end{tabular*}
+\caption{Voting is competitive on \textsc{CF-Conf} but trails \textsc{Share AE} on \textsc{ZsRE-Conf}. We average held-out $H\uparrow$ equally over six model--editor pairs; disjoint 20-prompt reference sets share test requests. \textbf{Bold} marks column leaders. On main \textsc{CF-Conf}, \opstatic and \textsc{Max-Mean} select identical layers and tie at $.6765$ (shown as $.676$). See App.~Tables~\ref{tab:app_cells}--\ref{tab:app_ten_set_zsre} for prior localizers, per-pair scores, and Holm tests.}
+\label{tab:main_results}
+\end{table*}
+
+\subsection{The \oprank Probe and Protocol}
+\label{subsec:eval_probe}
+We evaluate \textbf{\oprank} as a frozen, unlabeled diagnostic probe of Eq.~\eqref{eq:rank1_identity} (Figure~\ref{fig:oprank_framework}).
+In a causal model, tokens after the subject cannot affect its key.
+To probe context transfer, we form $\mathcal{Q}^+(x)$ by prepending \emph{``In an encyclopedia entry,''} and \emph{``According to published records,''} separately.
+To measure spillover to other subjects, we take $\mathcal{Q}^-(x) = \mathcal{U} \setminus \{x\}$ from a set $\mathcal{U}$ of 20 unlabeled in-domain reference prompts:
+\begin{align}
+    T_\ell(x) &= \frac{1}{|\mathcal{Q}^+(x)|} \sum_{q \in \mathcal{Q}^+(x)} g_\ell(q \mid x), \nonumber \\
+    B_\ell(x) &= \frac{1}{|\mathcal{Q}^-(x)|} \sum_{q \in \mathcal{Q}^-(x)} \bigl|g_\ell(q \mid x)\bigr|.
+\label{eq:transfer_spillover}
+\end{align}
+We combine normalized ranks over valid layers without tunable weights:
+\begin{equation}
+    S_\ell(x) = \widetilde{R}_\ell\bigl(T(x)\bigr) + \widetilde{R}_\ell\bigl(-B(x)\bigr).
+\label{eq:oprank}
+\end{equation}
+In \textbf{\opstatic}, each reference prompt votes for its top layer; we reuse the plurality winner offline, breaking ties by mean $S_\ell$ and then by lower index.
+\textsc{Max-Mean} directly selects the highest mean $S_\ell$, and \textbf{Dynamic \oprank} scores each test request online.
+Because rescaling $\mathbf{v}_\ell$ and $\mathbf{d}_\ell$ inversely preserves $\Delta W_\ell$ while changing $g_\ell$, response scale under native normalization is a testable hypothesis rather than a reparameterization-invariant property.
+
+\paragraph{Protocol provenance and supervised context.}
+Our initial study focused on Dynamic \oprank (with offline voting as a control) on GPT-J, Llama-3.1, and Qwen3.
+Only the four Llama-3.1 and Qwen3 pairs have cached 20-request supervised results: supervised calibration averages $.655$ on \textsc{CF-Conf} and $.459$ on \textsc{ZsRE-Conf}, versus $.657$ and $.374$ for \opstatic and $.645$ and $.303$ for \textsc{Scan-best} (App.~\ref{app:exp}).
+Because DeepSeek lacks this cache, Table~\ref{tab:main_results} reports all six pairs without it.
+We later finalized the 7--8B suite and added ten disjoint reference sets and Section~\ref{sec:method}'s interventions (App.~\ref{app:exp}).
+
+\subsection{Offline Reuse on CounterFact vs.\ ZsRE}
+\label{subsec:eval_reuse}
+Consistent with Section~\ref{sec:empirical}, scan mean proxy scores correlate strongly with layer quality ($\rho{=}0.799$), versus $0.060$ across requests at a fixed layer (App.~\ref{app:emp}).
+
+\paragraph{Unlabeled offline reuse works on CounterFact.}
+Across ten additional reference sets on \textsc{CF-Conf}, \opstatic and supervised \textsc{Scan-best} both average $.668$ to three decimals (Table~\ref{tab:main_results}), with no prespecified equivalence margin (App.~Table~\ref{tab:app_depth_base}).
+Voting leads \fixed, 20-prompt \textsc{Static-CT}, and Dynamic \oprank on all ten sets, gaining $+0.028$ ($[+0.014, +0.044]$) over \fixed; net zero-to-positive transitions account for $74.0\%$ of this gain (App.~Table~\ref{tab:app_submetrics}a).
+Without Llama-3.1, the gain over \fixed spans zero, and omitting \texttt{Loc} leaves $+0.006$.
+\textsc{Simplified} and \textsc{Max-Mean} match or exceed voting, showing that the gain comes from coarse editor-specific layer preferences rather than fine vote aggregation (App.~Tables~\ref{tab:app_ten_set_zsre}--\ref{tab:app_six_obj}).
+App.~Table~\ref{tab:app_cells} reports the separate main-set comparison with standardized-margin \textsc{ROS}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr|rrrr@{}}
+\toprule
+\textbf{Layer} & \textbf{Main} & \textbf{Extra} & \textbf{Sets} & \textbf{Gen} & \textbf{Loc} & \textbf{$H$} & \textbf{Acc.} \\
+\midrule
+L1 & 3/20 & \textbf{60}/200 & 9/10 & .640 & .268 & .232 & 4.0\% \\
+L23 & \textbf{5}/20 & 20/200 & 0/10 & \textbf{.775} & \textbf{.548} & \textbf{.487} & 3.5\% \\
+\bottomrule
+\end{tabular*}
+\caption{Llama-3.1/\textsc{ROME} on \textsc{ZsRE-Conf}. Main and Extra count votes in the main and additional reference sets; Sets counts additional sets won (L2 wins one, $H{=}.249$). Across 200 test edits and 400 locality prompts, L23 retains more pre-edit prefixes (\textbf{Loc}) than L1 without higher alias accuracy (\textbf{Acc.}, $\Delta{=}-0.5$ pp, $[-2.3, +1.3]$; \fixed L5 $5.3\%$; App.~Table~\ref{tab:app_submetrics}b).}
+\label{tab:zsre_case}
+\end{table}
+
+\paragraph{Why does voting falter on \textsc{ZsRE}?}
+On \textsc{ZsRE-Conf}, voting leads Dynamic \oprank on the main set but trails it on every additional set (Table~\ref{tab:main_results}).
+Across those sets, \textsc{Random} and \textsc{Share AE} (using unlabeled votes, unlike Section~\ref{sec:method}'s scan calibration) also score higher than voting.
+Across six pairs and ten sets, the estimated contribution of frequency shifts ($F$) to the $+0.026$ dynamic advantage exceeds that of matching ($M$), though the CI for $F{-}M$ spans zero (App.~Table~\ref{tab:app_ten_set_zsre}c).
+Removing Llama-3.1/\textsc{ROME} leaves just $+0.007$, motivating a closer look at this pair.
+
+For Llama-3.1/\textsc{ROME}, nine of ten additional sets select L1 under every tie-breaker, yet L23 scores higher (Table~\ref{tab:zsre_case}).
+What does that higher score reward?
+Spillover probes \emph{other subjects}, while \textsc{ZsRE} \texttt{Loc} rewards prefix retention on other prompts about the \emph{edited subject}, $373/400$ of which the model initially answers incorrectly.
+Moving from L1 to L23 raises $H$ by $+0.255$: in separate counterfactual swaps, changing only \texttt{Loc} adds $+0.185$ and changing only \texttt{Gen} adds $+0.050$ (App.~Table~\ref{tab:app_submetrics}b).
+From L1 to L23, prefix retention rises from $8/27$ to $12/27$ among initially correct answers and from $99/373$ to $207/373$ among initially incorrect answers.
+This second group accounts for $108/112$ ($96.4\%$) of the net gain in retained prefixes, while alias accuracy changes from $4.0\%$ to $3.5\%$.
+Behavioral stability can be valuable, but in this case preserving more prefixes does not imply greater factual accuracy.
+
+\subsection{What Drives Selection, Cost, and Practice?}
+\label{subsec:eval_mech}
+\begin{table}[t]
+\centering
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+\textbf{Direction} & \textbf{Response scale} & \textbf{CF $H\uparrow$} & \textbf{ZsRE $H\uparrow$} \\
+\midrule
+Bare & Unit & .384 & .085 \\
+Projected & Unit & .390 & .085 \\
+Bare & Layer mean & .644 & .300 \\
+Projected & Layer mean & .644 & .306 \\
+Bare & Native & .637 & .299 \\
+Projected & Native (Full) & .635 & .302 \\
+\bottomrule
+\end{tabular*}
+\caption{Layer-mean scaling improves both directions over unit scale. Only the selector varies across $\mathcal{C}_0$ (all layers, three models, ten sets); the \aedit update rule stays fixed (App.~Table~\ref{tab:app_unified_scale}).}
+\label{tab:mech_summary}
+\end{table}
+
+\paragraph{Coarse editor-specific scale drives \aedit selection.}
+We vary the selector across all layers ($\mathcal{C}_0$) while keeping the final \aedit update rule fixed (Table~\ref{tab:mech_summary}).
+For the bare direction, replacing unit scale with the layer mean $\bar{c}_\ell$ raises $H$ by $+0.260$ on \textsc{CF-Conf} and $+0.215$ on \textsc{ZsRE-Conf}, moving all 40 DeepSeek and Llama-3.1 runs out of L0--3 while keeping Qwen3 at L5--7.
+Intervals comparing projected and bare directions span zero at every scale.
+A smooth quadratic fit to \aedit's reference responses (\textsc{Quad}) already scores $0.599$ on \textsc{CF-Conf} and beats the full selector on \textsc{ZsRE-Conf} ($0.347$ vs.\ $0.302$) over $\mathcal{C}_0$.
+Differences are near zero on interior layers $\mathcal{C}_2$, which exclude L0--3 and the final layer (App.~Table~\ref{tab:app_unified_scale}).
+In contrast, an editor-agnostic $\sqrt{(\ell{+}1)/L}$ rule drops three-model \aedit macro $H$ to $0.228$ on \textsc{ZsRE-Conf}, with Qwen3 collapsing to $0.015$ at L28--30.
+Because \textsc{ROME} theoretically fixes $c_0{=}1$ (measured batched $0.928$--$1.048$), its selection relies on context transfer and spillover rather than scale; overall, coarse editor-specific scale explains most of \aedit's offline benefit.
+
+\paragraph{Cost and practical guidance.}
+With precomputed factors (excluding one-time construction), \opstatic selects a layer in $3.84$\,s on an A100-80GB GPU, or $19.25$\,s under CPU streaming below $19$\,GiB (App.~Figure~\ref{fig:efficiency}).
+These results suggest a simple practical rule.
+Without precomputed factors, start with \fixed.
+With precomputed factors on a familiar distribution, compare unlabeled offline reuse against \fixed for the specific editor in use.
+Whenever the editor, distribution, or evaluation metric changes, validate the layer choice on a small labeled sample.
