@@ -1,0 +1,12 @@
+Layer reuse in single-layer rank-one editing depends on both how an editor updates weights and what the benchmark rewards.
+Across \textsc{CounterFact} and \textsc{ZsRE}, the three tested localizers show no consistent average gain from matching requests to layers.
+Layer preferences explain most differences from uniform selection, although assignments informed by outcomes can improve scores at the same frequencies.
+
+At the tested frozen layers, fixed ridge shrinkage is a primary controllable driver of early-layer transfer loss for single-request \aedit.
+Within-layer correlations vary in sign, and the tests cannot distinguish energy-dependent scaling from uniform amplification (App.~Table~\ref{tab:app_mech_exp}b).
+Lowering $\lambda$ from $10$ to $1$ on both layers narrows the mean scan gap by $74.4\%$.
+On 64 held-out subjects, this intervention reduces the gap to $0.009$ ($[-0.023, +0.041]$), with no detectable residual on the tested scan-selected layers.
+Llama-3.1 trades some own-layer locality for higher generalization, and the held-out test covers transferred L3 but leaves L0 untested.
+
+Pre-edit responses guide unlabeled offline reuse on \textsc{CounterFact}, whereas our Llama-3.1/\textsc{ROME} case on \textsc{ZsRE} shows that higher prefix retention need not reflect factual accuracy.
+Together, these findings motivate three safeguards for evaluating layer reuse: compare adaptive selectors against frequency-preserving shuffles, verify transfer when the update rule changes, and separate factual correctness from behavioral stability.

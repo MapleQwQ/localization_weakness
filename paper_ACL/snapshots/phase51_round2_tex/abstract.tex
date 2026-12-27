@@ -1,0 +1,6 @@
+When can a knowledge editor reuse one layer across different factual requests, and will the same layer work if we change the editing rule?
+We study \textsc{ROME} and single-layer, single-request \aedit across three 7--8B models by shuffling layer assignments at fixed frequencies and testing transfer through actual edits.
+Across \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers primarily rely on layer preferences, with no consistent average gain from matching layers to requests.
+Transferring layers from \textsc{ROME} to \aedit lowers the mean composite score on our \textsc{CounterFact} scan by $0.154$, partly because ridge regularization limits update strength.
+Weakening regularization from $10$ to $1$ on both fixed layers narrows the scan gap by $74.4\%$ and also reduces it on 64 held-out subjects.
+\textbf{\oprank} identifies promising layers before editing, but voting yields modest, uneven \textsc{CounterFact} gains, and one \textsc{ZsRE} case shows better prefix retention without higher factual accuracy.

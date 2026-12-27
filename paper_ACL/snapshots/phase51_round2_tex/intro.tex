@@ -1,0 +1,23 @@
+Knowledge editing updates specific facts in a language model without retraining the full model \citep{meng2022locating,yao2023editing}.
+Suppose we ask a model to name \emph{``Honda''} as the manufacturer of the Ferrari 333 SP; an effective edit should generalize across paraphrases while preserving answers to unrelated prompts.
+For a single-layer editor, each new request raises a practical choice: should we run a localizer again, or reuse a layer that already works?
+
+Dynamic localizers use causal restoration, Fisher sensitivity, or trial updates to select a layer for each request \citep{meng2022locating,xu2026fidal,hu2024wilke}.
+Supervised \textsc{LGA} uses labeled edits to choose a single shared layer for reuse across requests \citep{datta2026golden}.
+Even dynamic selectors can score well simply by favoring layers that work across many requests.
+Even on the same model, changing the update rule can make a previously effective layer fail.
+We therefore study reuse \emph{across requests for a fixed editor} and \emph{across editors for the same model}.
+
+We investigate both questions across three 7--8B models using covariance-adjusted \textsc{ROME} \citep{meng2022locating} and single-layer, single-request \aedit \citep{fang2025alphaedit} under a composite harmonic score $H \in [0,1]$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+    \item \textbf{Do dynamic localizers match layers to requests?} (Section~\ref{sec:empirical}) We preserve layer frequencies while shuffling assignments on the scan and complete held-out matrices for \textsc{CounterFact} and \textsc{ZsRE}. Even when better assignments exist at those same frequencies, the three localizers show no consistent average gain from matching.
+    \item \textbf{Why does cross-editor layer transfer fail?} (Section~\ref{sec:method}) On DeepSeek and Llama-3.1, early layers that work for \textsc{ROME} often fail under \aedit (Figure~\ref{fig:empirical_curves}). At the tested fixed layers, weaker ridge regularization narrows this gap, while removing projection at the default setting helps little.
+    \item \textbf{Can pre-edit response scale guide layer reuse?} (Section~\ref{sec:evaluation}) We can observe the response before fitting an update, which lets us compare layers without using edit outcomes. With \textbf{\oprank}, we find useful layer preferences on \textsc{CounterFact} and examine why stable choices can disappoint on \textsc{ZsRE}.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_empirical_curves.pdf}
+\caption{On 100 \textsc{CounterFact} requests per model, \textsc{ROME} (solid) and single-layer \aedit (dashed) diverge at L0--3 (warm band) on DeepSeek and Llama-3.1. Markers indicate presets, ribbons show $\pm 1$ SE, and $\rho$ compares the editors' layer rankings by mean $H$. At the final block, subject-position MLP changes have no later attention layer to reach subsequent positions (App.~\ref{app:emp}).}
+\label{fig:empirical_curves}
+\end{figure*}

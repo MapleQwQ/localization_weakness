@@ -1,6 +1,6 @@
-Can a knowledge editor reuse one layer across requests, and can another editor reuse that same layer?
-We study \textsc{ROME} and single-layer, single-request \aedit across three 7--8B models, using frequency-preserving shuffles to assess matching and real edits to test transfer.
-Across a 100-request \textsc{CounterFact} scan and held-out \textsc{CounterFact} and \textsc{ZsRE} requests, three dynamic localizers rely mainly on layer preferences and show no consistent average gain from request matching.
-Giving held-out scan relations equal weight, transferring \textsc{ROME}'s calibrated layers to \aedit lowers the composite score $H \in [0,1]$ by $0.154$, mainly at early layers.
-With layer choices fixed, lowering ridge regularization from $\lambda{=}10$ to $1$ for both layers narrows this same-$\lambda$ gap by $74.4\%$ on the scan and reduces it on 64 held-out subjects.
-Our frozen diagnostic probe \textbf{\oprank} supports unlabeled offline reuse on \textsc{CounterFact}, but a \textsc{ZsRE} case shows that preserving more output prefixes need not improve factual accuracy.
+When can a knowledge editor reuse one layer across different factual requests, and will the same layer work if we change the editing rule?
+We study \textsc{ROME} and single-layer, single-request \aedit across three 7--8B models by shuffling layer assignments at fixed frequencies and testing transfer through actual edits.
+Across \textsc{CounterFact} and \textsc{ZsRE}, three dynamic localizers primarily rely on layer preferences, with no consistent average gain from matching layers to requests.
+Transferring layers from \textsc{ROME} to \aedit lowers the mean composite score on our \textsc{CounterFact} scan by $0.154$, partly because ridge regularization limits update strength.
+Weakening regularization from $10$ to $1$ on both fixed layers narrows the scan gap by $74.4\%$ and also reduces it on 64 held-out subjects.
+\textbf{\oprank} identifies promising layers before editing, but voting yields modest, uneven \textsc{CounterFact} gains, and one \textsc{ZsRE} case shows better prefix retention without higher factual accuracy.

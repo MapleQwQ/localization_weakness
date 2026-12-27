@@ -24,5 +24,39 @@
 - **编译与硬性门控全部通过**：`pdflatex + bibtex + pdflatex × 2` 零错误、`0 Warnings / 0 Overfull / 0 Undefined`、正文精确 **8.00 页**（`Conclusion` 齐平第 8 页底行，`Limitations` 顶格第 9 页首行）、总页数 **17 页**、9 张附录表（Tables 5–13）、3 份冻结文件 SHA-256 不变、零匿名/元文本泄漏、逐页 PNG 视觉抽检通过。
 - **归档快照**：[phase51_round1_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round1_main.pdf)（SHA-256 `01484b887c9e4f47ce48bf02c598de0e33f3344909f169b75458e763252da3f8`）。
 
+### Step 3：三位全新独立 ACL 盲审（已完成）
+基于提交 `1fba6a4` 的 PDF-only 盲审报告已原样保存并清理全部临时 worktree：
+- **Reviewer A（知识编辑领域专家）**：[phase51_r1_reviewer_a.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r1_reviewer_a.md) — Overall **3.5** | Soundness **4.0** | Excitement **3.5** | Presentation **4.0** | Confidence **4.0**
+- **Reviewer B（实证研究与机制分析专家）**：[phase51_r1_reviewer_b.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r1_reviewer_b.md) — Overall **3.5** | Soundness **3.5** | Excitement **3.5** | Presentation **3.5** | Confidence **4.5**
+- **Reviewer C（通用 NLP 研究者）**：[phase51_r1_reviewer_c.md](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r1_reviewer_c.md) — Overall **4.0** | Soundness **4.0** | Excitement **3.5** | Presentation **3.5** | Confidence **4.0**
+- **Round 1 三审均值**：**Overall `3.67`**（vs 基准 `4.00`）、Soundness **`3.83`**、Excitement **`3.50`**、Presentation **`3.67`**。
+
+#### Round 1 审稿意见核心诊断（区分“可语言/逻辑解决”与“不执行的新实验诉求”）
+1. **核心写作、校准与叙事问题（Round 2 重点攻关）**：
+   - **机制表述过强与 L0/L3 边界未显式区分（A/B/C 共同指出）**：Conclusion 的 `closes the held-out gap on 64 subjects` 过强（实际 64 主体测试的是 scan-selected L3，而 Llama-3.1 的 L0 仍存在 `0.389` 残差未在留出集验证），且机制归因需明确限定于“已测固定层上固定岭正则化衰减”，同时前置点明“能量依赖缩放 vs 均匀放大尚未分离（且层内相关符号不一致）”。
+   - **创新定位可更锋利（A/C 共同指出）**：§2 Related Work 需用 1–2 句更清晰地界定本文相对 Hase et al. (2023) 的本质跃升（从“控制层后的预测相关性”到“固定层频下的直接分配价值分解”），并突出“编辑器更新规则决定跨层可迁移性”的核心科学贡献。
+   - **局部信息密度仍偏高与叙事被打断（A/B/C 共同指出）**：Abstract 过早引入 `Giving held-out scan relations equal weight`、`same-λ gap`、`frozen diagnostic probe`；§4.2 末段与 §6.2 `Unlabeled offline reuse` 段落一次塞入过多子议题；§5.1 夹入附录表列顺序说明；§5.3 同一段混排 `74.4%` same-$\lambda$ 与 `95.7%` fixed-$A_{10}$ 恢复率；§6.1 `Protocol provenance` 过长打断从方法到结果的过渡；§6.2 末尾突兀提及正文中未展开的 `ROS`。
+   - **区分诊断探针贡献与投票规则（A/C 指出）**：在 Abstract 和 §6.2 中明确区分“更新规则响应作为无标签诊断信号”的价值与“具体投票聚合规则收益集中于特定模型/指标”的事实。
+2. **仅记录、不执行的新实验诉求（严格遵守 Phase 51 零实验红线）**：
+   - 等幅度均匀放大对照（matched-norm amplification vs energy-dependent scaling）、完整 $P\times\lambda$ 全因子实验、Llama-3.1 L0 的 64 主体留出干预、$\lambda=1$ 下全层重校准、DeepSeek 20 请求有标签校准缓存、补齐 CF-Conf Dynamic OpRank 缺失矩阵、扩展 ZsRE 解码正确性人工审核。以上请求均记录在案，**不启动任何新实验**，而是通过精准校准主张与清晰表述回应其科学边界。
+
+---
+
+## Round 2
+
+### Step 1：Codex 导师逐章可视化 HTML 批注（已完成）
+- 全新资深博士生导师 `phase51-r2-advisor`（`gpt-6.3-astra · high`）完成全文与 Round 1 三审意见深度对照，生成可视化中文 HTML 修改建议稿 [phase51_r2_advisor.html](file:///data0/shuhanliu/code/localization_weakness/docs/phase51_r2_advisor.html)（共 45 张卡片：19 条 P0、22 条 P1、4 条 P2；仅新增 HTML，未触碰其他文件）。
+
+### Step 2：Antigravity 独立研判、修改与编译核验（已完成）
+- 逐条审核并采纳全部 45 张卡片的核心精修点，在“零实验/数据/方法/公式变动”红线下系统回应了 Round 1 三审的每一项可写作解决的意见：
+  - **Abstract & Intro（Cards 01–03, 33）**：去除摘要过早出现的技术细节（`Giving held-out scan relations equal weight`、`same-λ gap`、`frozen diagnostic probe`），直观交代正则化限制更新强度，并将 OpRank 投票精准界定为 `modest, uneven CounterFact gains` 与 `one ZsRE case`；Intro 明确区分动态定位与监督静态 `LGA`，精炼 RQ2/RQ3 过渡与 Fig. 1 导读。
+  - **Related Work & Formulation（Cards 04–07）**：用鲜明对句突出本文相对 `Hase et al. (2023)`（预测相关性 vs 固定层频下的直接分配价值）与 `Yan et al. (2025)`（真实编辑联结跨编辑器迁移失效与归一化/正则化）的原创贡献；在式 (1) 后补充外积内积直觉，对齐 `CounterFact`/`ZsRE` 的 `Loc` 对比。
+  - **Empirical Study（Cards 08–12, 34, 37）**：明确资格条件、`panel` 定义与 `Random` 在 scan/held-out 的差异；说明全层均匀参照（含末层）对 `layer preference` 与 `WilKE` 的影响；将 §4.2 末段拆分为面板异质性、ZsRE 负偏好与知晓结果后的提升空间三层。
+  - **Mechanism & Calibration（Cards 13–20, 35）**：移除 §5.1 夹叙的附录列序说明（移至 Table 7d），区分平均键响应与裸提示响应，正文 §5.3 聚焦单一 `74.4%` same-$\lambda$ 主口径（`95.7%` 与 `G=+.148` 完整保留于 Table 7b），显式说明 Llama-3.1 L3/L0 折对应不同关系、64 主体留出测试覆盖 **L3** 而 **L0（0.389 残差）未在留出集测试**，并将“层内相关变号、能量依赖缩放 vs 均匀放大尚未分离、$P\times\lambda$ 未解”紧邻主结论给出。
+  - **Evaluation & Conclusion（Cards 21–30, 36, 38–40）**：将 §6.1 `Protocol provenance` 压缩为不打断阅读的两句披露；§6.2 交代深度回归后相关 `+.182`，清晰拆解收益、敏感性与简化规则（区分诊断信号与具体投票规则，移除正文突兀的 `ROS` 提及），自然引入 ZsRE 去掉 `Loc` 后与 `Random` 反转的动机并精准表述 `373/400` 初始错误主导；Table 2 列头升级为 `Main set / 10-set mean`，Table 3 升级为 `Main votes / Extra votes / Sets won / Alias acc.`；Conclusion 将 `closes the held-out gap` 精准修正为 `reduces the gap to 0.009 ([-0.023, +0.041]), with no detectable residual on the tested scan-selected layers`，并点明 L3 已测、L0 未测。
+  - **Limitations, Ethics & Appendix（Cards 31–32, 41–45）**：分离 `[0,1]` 缺失界限与协议历史；按推断单位重排附录 B；Table 7d 将 `Closure` 改为 `Reduction` 并补齐 `Own/Tr` 列序、$E_\ell$ 层范围与两种恢复口径；Table 10c 去除 `Exact` 避免误导；Table 11 消歧 `B/Unit` 与 `B-only`。
+- **编译与硬性门控全部通过**：`pdflatex + bibtex + pdflatex × 2` 零错误、`0 Warnings / 0 Overfull / 0 Undefined`、正文精确 **8.00 页**（`Conclusion` 齐平第 8 页第 543 行，`Limitations` 顶格第 9 页第 544 行）、总页数 **17 页**、9 张附录表（Tables 5–13）、3 份冻结文件 SHA-256 校验通过、零匿名/元文本泄漏、零数值漂移，逐页 PNG 视觉检查通过。
+- **归档快照**：[phase51_round2_main.pdf](file:///data0/shuhanliu/code/localization_weakness/paper_ACL/snapshots/phase51_round2_main.pdf)（SHA-256 `d21256db9a708f4fc2ce90d5374c2256c7b069d4de2be5748142bc1b6696a67e`）。
+
 ### Step 3：三位全新独立 ACL 盲审（进行中）
-- 即将基于 Round 1 本地提交并行派发三位全新、无历史上下文的 PDF-only 盲审审稿人（A：知识编辑领域专家；B：实证研究与机制分析专家；C：通用 NLP 研究者）。
+- 即将基于 Round 2 本地提交并行派发三位全新、无历史上下文的 PDF-only 盲审审稿人（A：知识编辑领域专家；B：实证研究与机制分析专家；C：通用 NLP 研究者）。

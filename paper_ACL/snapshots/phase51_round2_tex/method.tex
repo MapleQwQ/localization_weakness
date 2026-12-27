@@ -1,0 +1,86 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_mechanism_interventions.pdf}
+\caption{Weaker ridge regularization narrows the transfer gap when native \aedit uses the same fixed layers at both settings. \textbf{(a)}~For 30 scan requests at L1, R/A indicate \textsc{ROME}/\aedit fits above independently varied input operators R-op/P-op; AP pairs A with P-op, and colors distinguish Llama-3.1 from DeepSeek. \textbf{(b)}~Compare transfer bars at $\lambda{=}10$ and $1$ with own-layer dashes and diamonds, respectively (gray omits projection at $10$). Error bars show 95\% CIs for means, while App.~Table~\ref{tab:app_mech_exp}b,d reports paired $\Delta$ intervals for scan folds and 64 held-out subjects.}
+\label{fig:mech_interventions}
+\end{figure*}
+
+\subsection{Cross-Editor Transfer Risk}
+\label{subsec:mech_transfer}
+Whether a layer transfers depends on the model (Figure~\ref{fig:empirical_curves}).
+Early layers work well for \textsc{ROME} on DeepSeek and Llama-3.1, where \aedit often fails to install the target; on Qwen3, both editors rank layers similarly ($\rho{=}0.862$).
+We use leave-one-relation-out (LORO) calibration on the 100-request scan, selecting layers on nine relations and testing on the tenth.
+We weight held-out relations equally across 30 model--relation folds (300 request evaluations; App.~Table~\ref{tab:app_depth}).
+
+Define transfer loss as $\mathrm{Gap}(\lambda) = A_\lambda - T_\lambda$, where $A_\lambda$ and $T_\lambda$ are \aedit's scores on its own calibrated layer and on \textsc{ROME}'s transferred layer at regularization $\lambda$.
+At $\lambda{=}10$, the mean loss is $\mathrm{Gap}(10){=}0.154$ (re-selection 95\% CI $[+0.029, +0.240]$), with losses largest on Llama-3.1 and smallest on Qwen3.
+Transfer lowers \texttt{Eff} and \texttt{Gen} while raising \texttt{Loc}, and dropping individual relations gives losses spanning $[.071,.254]$ (App.~Table~\ref{tab:app_depth}a,b).
+\textsc{ROME} selects L0--3 in 19 of 30 folds, accounting for $96.7\%$ of the signed transfer loss.
+Excluding these layers before re-selection reduces mean loss to $0.046$ across the observed relations (App.~Table~\ref{tab:app_depth}).
+
+To test transfer on new subjects, we freeze each editor's \textsc{Scan-best} layer and evaluate 200 held-out subjects (587 model--request evaluations) on \textsc{CF-Conf}.
+We average eligible requests within each model and weight models equally, obtaining a loss of $0.137$.
+Resampling 200 shared IDs gives a 95\% CI of $[+0.106, +0.168]$ for this mean loss (App.~Table~\ref{tab:app_mech_exp}d).
+After transfer, scores fall on DeepSeek ($0.685{\to}0.530$) and Llama-3.1 ($0.628{\to}0.378$) but change little on Qwen3 ($0.632{\to}0.626$).
+
+In reverse, \textsc{ROME} loses only $0.017$ on \aedit's LORO layers, mainly through lower \texttt{Loc}; the directional difference is $+0.138$ with an interval spanning zero ($[-0.002, +0.205]$).
+On the scan, comparing separate calibration against joint calibration and against sharing \aedit's layer yields intervals that include zero, so both alternatives can remain competitive (App.~Table~\ref{tab:app_depth}).
+Why, then, do early \textsc{ROME} layers work so poorly for \aedit?
+
+\subsection{A Testable Mechanism in the Update Rule}
+\label{subsec:mech_identity}
+For any probe prompt $q$, let $\mathbf{k}_\ell(q) \in \mathbb{R}^{d_{\mathrm{ff}}}$ be the subject key entering $W_\ell$ at the subject's last token.
+Under Eq.~\eqref{eq:rank1_update}, the local MLP output perturbation is
+\begin{equation}
+    \Delta \mathbf{h}_\ell(q) = \Delta W_\ell \mathbf{k}_\ell(q) = \mathbf{v}_\ell\, g_\ell(q \mid x),
+\label{eq:rank1_identity}
+\end{equation}
+where $g_\ell(q \mid x) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell(q)$ is the signed \textbf{editor response}.
+For our two editors, the input factor $\mathbf{d}_\ell(x)$ depends only on subject keys and precomputed factors, requiring no target $y^*$:
+\begin{align}
+    \mathbf{d}_\ell^{\mathrm{ROME}}(x) &= \frac{\mathbf{u}_\ell}{(\mathbf{k}_\ell^{\mathrm{bare}})^\top \mathbf{u}_\ell}, \nonumber \\
+    \mathbf{d}_\ell^{\mathrm{AE}}(x) &= \frac{P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}{\lambda + \bar{\mathbf{k}}_\ell^{\mathrm{A}\top} P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}}.
+\label{eq:duals}
+\end{align}
+Here $\mathbf{u}_\ell$ is a covariance-adjusted three-template direction, $P_\ell$ is \aedit's orthogonal null-space projector, $\bar{\mathbf{k}}_\ell^{\mathrm{A}}$ is its six-template weighted key, and $\lambda{=}10$ is its ridge regularizer (App.~\ref{app:method}).
+
+Define the bare-prompt response $c_0(x,\ell) = \mathbf{d}_\ell(x)^\top \mathbf{k}_\ell^{\mathrm{bare}}$.
+\textsc{ROME} normalizes $c_0$ to one in theory.
+For \aedit, the response to the averaged key is $E_\ell / (\lambda + E_\ell)$, with projected energy $E_\ell = \|P_\ell \bar{\mathbf{k}}_\ell^{\mathrm{A}}\|_2^2$.
+When $E_\ell$ is small relative to $\lambda$, ridge regularization attenuates the averaged-key response even if projection retains most key energy.
+The bare-prompt perturbation $\mathbf{v}_\ell c_0$ also depends on how closely the bare key aligns with the projected average key (App.~\ref{app:method}).
+
+\subsection{Controlled, Native \texorpdfstring{Same-$\lambda$}{Same-Lambda}, and Held-Out Interventions}
+\label{subsec:mech_interventions}
+\paragraph{Controlled $2{\times}2$ interventions.}
+Does early transfer fail because of output fitting or the input operator?
+We cross fits (\textsc{R}, \textsc{A}) with operators ($\mathbf{d}_R$, $\mathbf{d}_P$) on 30 stratified scan requests at L1, L6, and L16, holding templates, keys, and \texttt{down\_proj} injection fixed (1,800 edits; Figure~\ref{fig:mech_interventions}a).
+At Llama-3.1 L1, the operator effect ($+0.609$) outweighs fitting ($+0.046$): the vector $\mathbf{v}_\ell$ fitted by \aedit works with $\mathbf{d}_R$, while both fits score poorly with $\mathbf{d}_P$.
+On DeepSeek at L1, both factors contribute and injecting at the block output also helps; on Qwen3 at L1, the two main effects are similar.
+With fit A and operator P (\textsc{AP}), removing projection at $\lambda{=}10$ barely changes $H$ on DeepSeek and Llama-3.1, whereas lowering $\lambda$ to $1$ substantially improves both (App.~Table~\ref{tab:app_mech_exp}a).
+
+\paragraph{Native \aedit on fixed LORO layers.}
+The controlled swaps separate fitting and operator effects at L1, a layer \textsc{ROME} never selects in the 30 LORO folds.
+We therefore pair all 300 transfer evaluations with own-layer evaluations in a post-hoc test of native \aedit (Figure~\ref{fig:mech_interventions}b).
+Keeping the layers selected at $\lambda{=}10$, the transfer loss is $\mathrm{Gap}(10){=}0.154$ (conditional CI $[+0.118, +0.192]$; App.~Table~\ref{tab:app_mech_exp}b).
+The projector retains most early-layer key energy, so removing it ($P{=}I$) at $\lambda{=}10$ recovers only $1.0\%$ of the gap ($+0.002$, CI $[-0.007, +0.011]$).
+
+Lowering $\lambda$ from $10$ to $1$ on both frozen layers reduces the \textbf{same-$\lambda$ transfer gap} by $74.4\%$, from $0.154$ to $\mathrm{Gap}(1){=}0.039$.
+The paired reduction is $\Delta{=}\mathrm{Gap}(10){-}\mathrm{Gap}(1){=}+0.115$ (95\% CI $[+0.075, +0.155]$), accounting for improvement on \aedit's own layer as well (App.~Table~\ref{tab:app_mech_exp}b).
+At $\lambda{=}1$, DeepSeek shows no detectable residual gap ($-0.019$, CI $[-0.076, +0.040]$), while Qwen3 changes little ($+0.016$).
+
+On Llama-3.1, the gap falls from $0.339$ to $0.121$, but the folds selecting L3 and L0 cover different relations.
+Across seven L3 folds (72 requests), the mean transfer gap falls from $0.296$ to $0.007$ ($[-0.050, +0.064]$).
+Three L0 folds (28 requests) retain a gap of $0.389$ ($[+0.220, +0.563]$), accounting for $96.1\%$ of the residual on Llama-3.1.
+This breakdown describes the observed folds, while App.~Table~\ref{tab:app_mech_exp}c reports exploratory re-selection between two candidates.
+
+\paragraph{Which layers does the held-out test cover?}
+We freeze the scan-selected layers and evaluate a fixed subset of 64 common \textsc{CF-Conf} subjects disjoint from the scan.
+For Llama-3.1, the transferred layer is L3, leaving the $0.389$ scan residual at L0 untested on held-out subjects.
+Lowering $\lambda$ to $1$ on both layers reduces the gap by $\Delta_{64}{=}+0.120$ (95\% CI $[+0.068, +0.175]$), mainly on DeepSeek and Llama-3.1.
+The gap falls from $\mathrm{Gap}_{64}(10){=}0.129$ to $\mathrm{Gap}_{64}(1){=}0.009$, with no detectable residual ($[-0.023, +0.041]$) on these layers (Figure~\ref{fig:mech_interventions}b, App.~Table~\ref{tab:app_mech_exp}d).
+At the layer selected by \aedit, Llama-3.1 gains in \texttt{Gen} ($0.555{\to}0.664$) while losing ground in \texttt{Loc} ($0.938{\to}0.853$).
+For single-request \aedit at the tested frozen layers, fixed ridge shrinkage is a primary controllable driver of early-layer transfer loss.
+Within-layer correlations between predicted amplification and recovery vary in sign, so we cannot separate energy-dependent scaling from uniform amplification (App.~Table~\ref{tab:app_mech_exp}b).
+Our tests also leave the $P{\times}\lambda$ interaction unresolved because we removed projection only at the default setting.
+Since we can observe $c_0(x,\ell)$ before fitting, can pre-edit responses help identify layers worth reusing?

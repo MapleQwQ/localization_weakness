@@ -1,6 +1,5 @@
 We use publicly available open-weight models and factual benchmarks and collect no new human-subject data.
 We restore the original parameters after each edit.
 \textsc{CounterFact} deliberately requests counterfactual answers, and knowledge editing could be misused for targeted insertion of false facts.
-Stronger updates can disrupt previously correct answers: on the fixed LORO layers, lowering $\lambda$ reduces Llama-3.1's own-layer \texttt{Loc} from $0.909$ to $0.809$.
-Metrics based on prefix retention can also reward preserving errors.
-Real-world deployments should therefore independently audit target truth, retention of correct knowledge, and unintended behavioral spillover.
+On fixed LORO scan folds, lowering $\lambda$ reduces Llama-3.1's own-layer \texttt{Loc} from $0.909$ to $0.809$, illustrating potential harm to previously correct answers.
+Since prefix retention can reward preserving errors, deployments should independently audit target truth, retention of correct knowledge, and unintended behavioral spillover.

@@ -1,0 +1,12 @@
+\paragraph{Knowledge editing.}
+Knowledge editors can store updates in external memory, adapters, or prompts \citep{mitchell2022memory,hartvigsen2023aging,zheng2023can,wang2024wise}, or modify model weights directly \citep{de2021editing,mitchell2022fast,huang2023transformer,yao2025cake}.
+A line of work treats MLP projections as key--value memories \citep{geva2021transformer,geva2022transformer} and edits them through localized weight updates \citep{meng2022locating,meng2023mass,li2024pmet,gupta2024rebuilding,gupta2024unified,fang2025alphaedit}.
+We compare two single-layer editing procedures, \textsc{ROME} and a single-request configuration of \aedit, to study how the update rule relates to layer choice.
+
+\paragraph{Localization for knowledge editing.}
+Causal tracing and related approaches identify components involved in factual recall \citep{meng2022locating,dai2022knowledge,mishra2024salem,liu2026cake}.
+Other methods use Fisher information (\textsc{FiDAL}, \citealp{xu2026fidal}), gradients from labeled edits (\textsc{LGA}, \citealp{datta2026golden}), or trial updates (\textsc{WilKE}, \citealp{hu2024wilke}).
+\citet{hase2023does} ask how well causal localization predicts editing success after controlling for the identity of the edited layer.
+We measure the value of request assignments directly by comparing editing scores before and after shuffling assignments at fixed layer frequencies.
+\citet{yan2025keys} study key similarity at a fixed layer and train an adapter, whereas we compare existing input factors across layers.
+Through actual edits, we link failures of cross-editor layer transfer to how editors normalize and regularize their updates.
